@@ -1,0 +1,40 @@
+name: Build pack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow and NumPy
+        run: pip install pillow numpy
+
+      - name: Regenerate the pack and check it matches what's committed
+        run: |
+          python3 tools/generate.py
+          git diff --stat --exit-code -- pack models.json || {
+            echo "::warning::pack/ differs from tools/ output; run tools/generate.py and commit the result"; }
+
+      - name: Zip the pack
+        run: |
+          cd pack
+          zip -r -X ../CombinedArms-Pack.zip .
+          cd ..
+          sha1sum CombinedArms-Pack.zip | tee CombinedArms-Pack.sha1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CombinedArms-Pack
+          path: |
+            CombinedArms-Pack.zip
+            CombinedArms-Pack.sha1

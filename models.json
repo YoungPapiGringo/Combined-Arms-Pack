@@ -1,0 +1,635 @@
+{
+  "namespace": "combinedarms",
+  "pack_format": 97,
+  "units_per_block": 16,
+  "forward": "-Z",
+  "entity_origin": [
+    8,
+    8,
+    8
+  ],
+  "about": "An item display entity draws the model with model point entity_origin at the entity's position. scale is the suggested display scale; pivot is the point a turret turns or a barrel elevates about; attach names where another part sits.",
+  "models": {
+    "combinedarms:control/helm": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          -2.0
+        ],
+        [
+          16,
+          16,
+          16
+        ]
+      ],
+      "notes": "Ship helm: a console with a wheel facing the pilot (north)."
+    },
+    "combinedarms:control/cockpit": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          25.5,
+          16
+        ]
+      ],
+      "notes": "Aircraft cockpit: instrument panel on the front, control stick on top."
+    },
+    "combinedarms:control/tank_controls": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          24,
+          16
+        ]
+      ],
+      "notes": "Tank driver: periscope and steering levers on top."
+    },
+    "combinedarms:engine/boiler": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ]
+      ],
+      "notes": "Boiler: riveted drum casing, firebox door, steam pipes on top."
+    },
+    "combinedarms:engine/diesel": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ]
+      ],
+      "notes": "Diesel: engine block with a row of cylinder heads and an exhaust."
+    },
+    "combinedarms:engine/turbine": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.25,
+          -0.25,
+          0
+        ],
+        [
+          16.25,
+          16.25,
+          16
+        ]
+      ],
+      "notes": "Gas turbine: light casing with an intake fan on the front."
+    },
+    "combinedarms:engine/reactor": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ]
+      ],
+      "notes": "Nuclear reactor: shielded vessel with a glowing core window and hazard trim."
+    },
+    "combinedarms:engine/piston": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ]
+      ],
+      "notes": "Aircraft piston engine: radial cylinders round a hub on the front."
+    },
+    "combinedarms:engine/jet": {
+      "kind": "block",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ]
+      ],
+      "notes": "Jet engine: nacelle with a fan intake on the front and an exhaust nozzle behind."
+    },
+    "combinedarms:control/controls": {
+      "kind": "held",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.5,
+          0,
+          5.5
+        ],
+        [
+          10.5,
+          16.6,
+          10.5
+        ]
+      ],
+      "notes": "Held control stick, replacing the plain stick item."
+    },
+    "combinedarms:naval/gun_5in_mount": {
+      "kind": "part",
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8,
+          10,
+          -12
+        ]
+      },
+      "bounds": [
+        [
+          -8,
+          0,
+          -15.6
+        ],
+        [
+          25,
+          23,
+          30
+        ]
+      ],
+      "notes": "Modern 5-inch gun house: faceted, low radar profile. Turns about its pivot."
+    },
+    "combinedarms:naval/gun_5in_barrel": {
+      "kind": "part",
+      "scale": [
+        1.25,
+        1.25,
+        2.2
+      ],
+      "pivot": [
+        8,
+        8,
+        32
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.5,
+          5.5,
+          -16
+        ],
+        [
+          10.5,
+          10.5,
+          32
+        ]
+      ],
+      "notes": "Barrel for the 5-inch gun; elevates about its root (pivot), muzzle at -Z."
+    },
+    "combinedarms:naval/twin_turret_ww2": {
+      "kind": "part",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrels": [
+          8,
+          10,
+          -11
+        ]
+      },
+      "bounds": [
+        [
+          -16,
+          0,
+          -15.6
+        ],
+        [
+          32,
+          23,
+          30.5
+        ]
+      ],
+      "notes": "WW2 twin main-battery turret: armoured house, sloped face, rangefinder."
+    },
+    "combinedarms:naval/twin_turret_ww2_barrels": {
+      "kind": "part",
+      "scale": [
+        1.5,
+        1.5,
+        2.4
+      ],
+      "pivot": [
+        8,
+        8,
+        32
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.6,
+          5.4,
+          -16
+        ],
+        [
+          16.6,
+          10.6,
+          32
+        ]
+      ],
+      "notes": "Pair of barrels for the WW2 twin turret; elevate together about the root."
+    },
+    "combinedarms:munition/shell": {
+      "kind": "munition",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.25,
+          6.25,
+          0
+        ],
+        [
+          9.75,
+          9.75,
+          14
+        ]
+      ],
+      "notes": "Gun shell in flight. Scale it per calibre (small, medium, large)."
+    },
+    "combinedarms:munition/torpedo": {
+      "kind": "munition",
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4,
+          4,
+          -15
+        ],
+        [
+          12,
+          12,
+          31.2
+        ]
+      ],
+      "notes": "Torpedo, about 0.6 m across and 7 m long at its default scale."
+    },
+    "combinedarms:munition/missile": {
+      "kind": "munition",
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.5,
+          2.5,
+          -14
+        ],
+        [
+          13.5,
+          13.5,
+          28.01
+        ]
+      ],
+      "notes": "Anti-ship or air-to-air missile; about 0.5 m across and 5.5 m long at its default scale."
+    },
+    "combinedarms:munition/bomb": {
+      "kind": "munition",
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.5,
+          4.5,
+          -2.5
+        ],
+        [
+          11.5,
+          11.5,
+          30
+        ]
+      ],
+      "notes": "WW2-style general-purpose bomb with a box tail."
+    },
+    "combinedarms:aircraft/wing_gun": {
+      "kind": "part",
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "pivot": [
+        8,
+        8,
+        20
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.5,
+          6.5,
+          -14
+        ],
+        [
+          9.5,
+          10.5,
+          28
+        ]
+      ],
+      "notes": "Wing-mounted machine gun or cannon; muzzle at -Z."
+    },
+    "combinedarms:tank/turret": {
+      "kind": "part",
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8,
+          7,
+          -14
+        ]
+      },
+      "bounds": [
+        [
+          -8,
+          0,
+          -16
+        ],
+        [
+          24,
+          32,
+          31
+        ]
+      ],
+      "notes": "Medium tank turret with mantlet, cupola and bustle."
+    },
+    "combinedarms:tank/gun": {
+      "kind": "part",
+      "scale": [
+        1.25,
+        1.25,
+        1.7
+      ],
+      "pivot": [
+        8,
+        8,
+        32
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6,
+          6,
+          -16
+        ],
+        [
+          10,
+          10,
+          32
+        ]
+      ],
+      "notes": "Tank main gun with muzzle brake; elevates about its root."
+    }
+  },
+  "materials": {
+    "minecraft:polished_tuff": "Haze gray paint (modern US Navy)",
+    "minecraft:polished_blackstone_bricks": "Deck gray paint",
+    "minecraft:mud_bricks": "Navy blue paint (WW2 Measure 21)",
+    "minecraft:end_stone_bricks": "Light gray paint",
+    "minecraft:resin_bricks": "Hull red (below the waterline)",
+    "minecraft:nether_bricks": "Black (boot-top and dark hulls)",
+    "minecraft:red_nether_bricks": "Olive drab (tanks and vehicles)",
+    "minecraft:tuff_bricks": "Anti-slip steel deck plate",
+    "minecraft:chiseled_tuff": "Riveted hull plate (side)",
+    "minecraft:chiseled_tuff_top": "Riveted hull plate (top)",
+    "minecraft:chiseled_tuff_bricks": "Ventilation grille (side)",
+    "minecraft:chiseled_tuff_bricks_top": "Ventilation grille (top)",
+    "minecraft:iron_trapdoor": "Watertight hatch",
+    "minecraft:iron_door_top": "Watertight door (top half)",
+    "minecraft:iron_door_bottom": "Watertight door (bottom half)",
+    "minecraft:copper_grate": "Deck grating",
+    "minecraft:exposed_copper_grate": "Deck grating (same, so it never changes colour)",
+    "minecraft:weathered_copper_grate": "Deck grating (same)",
+    "minecraft:oxidized_copper_grate": "Deck grating (same)",
+    "minecraft:target_side": "Control console (side)",
+    "minecraft:target_top": "Control console (top)",
+    "minecraft:dried_kelp_side": "Electrical cabinet (side)",
+    "minecraft:dried_kelp_top": "Electrical cabinet (top)",
+    "minecraft:dried_kelp_bottom": "Electrical cabinet (bottom)",
+    "minecraft:sea_lantern": "Light fitting",
+    "minecraft:honeycomb_block": "Hazard stripes",
+    "minecraft:chiseled_polished_blackstone": "Porthole",
+    "minecraft:tinted_glass": "Bridge window glass",
+    "minecraft:mangrove_planks": "Teak deck planks",
+    "minecraft:white_glazed_terracotta": "US star insignia",
+    "minecraft:red_glazed_terracotta": "Soviet red star insignia",
+    "minecraft:light_blue_glazed_terracotta": "RAF roundel",
+    "minecraft:black_glazed_terracotta": "German cross insignia",
+    "minecraft:pink_glazed_terracotta": "Japanese roundel"
+  }
+}
