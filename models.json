@@ -8,35 +8,8 @@
     8,
     8
   ],
-  "about": "An item display entity draws the model with model point entity_origin at the entity's position. scale is the suggested display scale; pivot is the point a turret turns or a barrel elevates about; attach names where another part sits.",
+  "about": "An item display entity draws the model with model point entity_origin at the entity's position. scale is the suggested display scale; pivot is the point a turret turns or a barrel elevates about; attach names where another part sits. materials gives the naval name of every vanilla block the pack changes, and block_models the vanilla blocks that get a new shape.",
   "models": {
-    "combinedarms:control/helm": {
-      "kind": "block",
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          0,
-          0,
-          -2.0
-        ],
-        [
-          16,
-          16,
-          16
-        ]
-      ],
-      "notes": "Ship helm: a console with a wheel facing the pilot (north)."
-    },
     "combinedarms:control/cockpit": {
       "kind": "block",
       "scale": [
@@ -91,168 +64,6 @@
       ],
       "notes": "Tank driver: periscope and steering levers on top."
     },
-    "combinedarms:engine/boiler": {
-      "kind": "block",
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          16,
-          16,
-          16
-        ]
-      ],
-      "notes": "Boiler: riveted drum casing, firebox door, steam pipes on top."
-    },
-    "combinedarms:engine/diesel": {
-      "kind": "block",
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          16,
-          16,
-          16
-        ]
-      ],
-      "notes": "Diesel: engine block with a row of cylinder heads and an exhaust."
-    },
-    "combinedarms:engine/turbine": {
-      "kind": "block",
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -0.25,
-          -0.25,
-          0
-        ],
-        [
-          16.25,
-          16.25,
-          16
-        ]
-      ],
-      "notes": "Gas turbine: light casing with an intake fan on the front."
-    },
-    "combinedarms:engine/reactor": {
-      "kind": "block",
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          16,
-          16,
-          16
-        ]
-      ],
-      "notes": "Nuclear reactor: shielded vessel with a glowing core window and hazard trim."
-    },
-    "combinedarms:engine/piston": {
-      "kind": "block",
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          16,
-          16,
-          16
-        ]
-      ],
-      "notes": "Aircraft piston engine: radial cylinders round a hub on the front."
-    },
-    "combinedarms:engine/jet": {
-      "kind": "block",
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          16,
-          16,
-          16
-        ]
-      ],
-      "notes": "Jet engine: nacelle with a fan intake on the front and an exhaust nozzle behind."
-    },
     "combinedarms:control/controls": {
       "kind": "held",
       "scale": [
@@ -302,7 +113,7 @@
       "bounds": [
         [
           -8,
-          0,
+          0.0,
           -15.6
         ],
         [
@@ -362,7 +173,7 @@
       "bounds": [
         [
           -16,
-          0,
+          0.0,
           -15.6
         ],
         [
@@ -395,7 +206,7 @@
         [
           16.6,
           10.6,
-          32
+          32.0
         ]
       ],
       "notes": "Pair of barrels for the WW2 twin turret; elevate together about the root."
@@ -417,12 +228,12 @@
         [
           6.25,
           6.25,
-          0
+          0.0
         ],
         [
           9.75,
           9.75,
-          14
+          14.0
         ]
       ],
       "notes": "Gun shell in flight. Scale it per calibre (small, medium, large)."
@@ -444,7 +255,7 @@
         [
           4,
           4,
-          -15
+          -15.0
         ],
         [
           12,
@@ -471,12 +282,12 @@
         [
           2.5,
           2.5,
-          -14
+          -14.0
         ],
         [
           13.5,
           13.5,
-          28.01
+          28.1
         ]
       ],
       "notes": "Anti-ship or air-to-air missile; about 0.5 m across and 5.5 m long at its default scale."
@@ -503,7 +314,7 @@
         [
           11.5,
           11.5,
-          30
+          25
         ]
       ],
       "notes": "WW2-style general-purpose bomb with a box tail."
@@ -525,7 +336,7 @@
         [
           6.5,
           6.5,
-          -14
+          -14.0
         ],
         [
           9.5,
@@ -594,42 +405,1976 @@
         ]
       ],
       "notes": "Tank main gun with muzzle brake; elevates about its root."
+    },
+    "combinedarms:naval/ciws_mount": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrels": [
+          8,
+          13,
+          8
+        ]
+      },
+      "bounds": [
+        [
+          -2,
+          0.0,
+          -1
+        ],
+        [
+          18,
+          32.0,
+          19
+        ]
+      ],
+      "notes": "Close-in weapon system: turning base, yoke and radar dome."
+    },
+    "combinedarms:naval/ciws_barrels": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        8,
+        18
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4,
+          1.5,
+          -10
+        ],
+        [
+          12,
+          11,
+          24.0
+        ]
+      ],
+      "notes": "CIWS gun: six barrels and an ammunition drum. Elevates about its pivot; can also spin."
+    },
+    "combinedarms:naval/vls_8cell": {
+      "kind": "part",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "cell1": [
+          1.75,
+          3,
+          -6.6
+        ],
+        "cell2": [
+          1.75,
+          3,
+          3.1000000000000005
+        ],
+        "cell3": [
+          1.75,
+          3,
+          12.8
+        ],
+        "cell4": [
+          1.75,
+          3,
+          22.5
+        ],
+        "cell5": [
+          14.25,
+          3,
+          -6.6
+        ],
+        "cell6": [
+          14.25,
+          3,
+          3.1000000000000005
+        ],
+        "cell7": [
+          14.25,
+          3,
+          12.8
+        ],
+        "cell8": [
+          14.25,
+          3,
+          22.5
+        ]
+      },
+      "bounds": [
+        [
+          -4,
+          0,
+          -12
+        ],
+        [
+          20,
+          3.2,
+          28
+        ]
+      ],
+      "notes": "Eight-cell vertical launcher, flush in the deck. Cells are the attach points."
+    },
+    "combinedarms:naval/vls_hatch": {
+      "kind": "part",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pivot": [
+        8,
+        0,
+        13
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.25,
+          -0.2,
+          3.6
+        ],
+        [
+          12.75,
+          1.2,
+          13.4
+        ]
+      ],
+      "notes": "One cell lid on its own, hinged at the back, for opening on launch."
+    },
+    "combinedarms:naval/ssm_launcher": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "tube1": [
+          3.8,
+          6.5,
+          -12
+        ],
+        "tube2": [
+          12.2,
+          6.5,
+          -12
+        ],
+        "tube3": [
+          3.8,
+          14,
+          -12
+        ],
+        "tube4": [
+          12.2,
+          14,
+          -12
+        ]
+      },
+      "bounds": [
+        [
+          -3,
+          0,
+          -12.09
+        ],
+        [
+          19,
+          17.8,
+          28.09
+        ]
+      ],
+      "notes": "Four anti-ship missile canisters on a fixed ramp."
+    },
+    "combinedarms:naval/torpedo_tubes_triple": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "tube1": [
+          4.6,
+          8.8,
+          -14
+        ],
+        "tube2": [
+          11.4,
+          8.8,
+          -14
+        ],
+        "tube3": [
+          8,
+          14.4,
+          -14
+        ]
+      },
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          -14.09
+        ],
+        [
+          15.0,
+          18.0,
+          30.06
+        ]
+      ],
+      "notes": "Triple lightweight torpedo tubes on a turning base."
+    },
+    "combinedarms:naval/gun_30mm_mount": {
+      "kind": "part",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8,
+          14,
+          7
+        ]
+      },
+      "bounds": [
+        [
+          -1.5,
+          0.0,
+          1
+        ],
+        [
+          19,
+          20,
+          15
+        ]
+      ],
+      "notes": "Small remote-controlled gun mount with a camera ball."
+    },
+    "combinedarms:naval/gun_30mm_barrel": {
+      "kind": "part",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "pivot": [
+        8,
+        8,
+        18
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.5,
+          5.5,
+          -15.96
+        ],
+        [
+          10.5,
+          11,
+          26
+        ]
+      ],
+      "notes": "Barrel for the 30 mm mount."
+    },
+    "combinedarms:naval/sam_launcher_mount": {
+      "kind": "part",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "launcher": [
+          8,
+          15,
+          8
+        ]
+      },
+      "bounds": [
+        [
+          -1.5,
+          0.0,
+          1
+        ],
+        [
+          17.5,
+          18,
+          15
+        ]
+      ],
+      "notes": "Turning base for the point-defence missile box."
+    },
+    "combinedarms:naval/sam_launcher_box": {
+      "kind": "part",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {
+        "cell1": [
+          4.1,
+          3.2,
+          -8.6
+        ],
+        "cell2": [
+          8.0,
+          3.2,
+          -8.6
+        ],
+        "cell3": [
+          11.899999999999999,
+          3.2,
+          -8.6
+        ],
+        "cell4": [
+          4.1,
+          7.499999999999999,
+          -8.6
+        ],
+        "cell5": [
+          8.0,
+          7.499999999999999,
+          -8.6
+        ],
+        "cell6": [
+          11.899999999999999,
+          7.499999999999999,
+          -8.6
+        ],
+        "cell7": [
+          4.1,
+          11.8,
+          -8.6
+        ],
+        "cell8": [
+          8.0,
+          11.8,
+          -8.6
+        ],
+        "cell9": [
+          11.899999999999999,
+          11.8,
+          -8.6
+        ]
+      },
+      "bounds": [
+        [
+          1.5,
+          0.5,
+          -8.6
+        ],
+        [
+          14.5,
+          14.5,
+          20
+        ]
+      ],
+      "notes": "Missile box with 21 cells; elevates about its pivot."
+    },
+    "combinedarms:naval/triple_turret_16in": {
+      "kind": "part",
+      "scale": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrels": [
+          8,
+          7.4,
+          -8.5
+        ]
+      },
+      "bounds": [
+        [
+          -16,
+          0.0,
+          -12.6
+        ],
+        [
+          32.0,
+          16.0,
+          30.4
+        ]
+      ],
+      "notes": "Battleship triple turret. About 9 blocks wide at its default scale."
+    },
+    "combinedarms:naval/triple_turret_16in_barrels": {
+      "kind": "part",
+      "scale": [
+        3.2,
+        3.2,
+        4.4
+      ],
+      "pivot": [
+        8,
+        8,
+        32
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.15,
+          5.6,
+          -15.99
+        ],
+        [
+          21.15,
+          10.4,
+          32.0
+        ]
+      ],
+      "notes": "Three battleship barrels; elevate together about their root."
+    },
+    "combinedarms:naval/gun_5in38_twin": {
+      "kind": "part",
+      "scale": [
+        1.35,
+        1.35,
+        1.35
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrels": [
+          8,
+          11,
+          -4
+        ]
+      },
+      "bounds": [
+        [
+          -5.6,
+          0.0,
+          -8.6
+        ],
+        [
+          21.6,
+          23.5,
+          24
+        ]
+      ],
+      "notes": "WW2 twin 5-inch dual-purpose mount: rounded gun house, high elevation."
+    },
+    "combinedarms:naval/gun_5in38_twin_barrels": {
+      "kind": "part",
+      "scale": [
+        1.35,
+        1.35,
+        1.8
+      ],
+      "pivot": [
+        8,
+        8,
+        30
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.05,
+          5.8,
+          -9.06
+        ],
+        [
+          15.95,
+          10.2,
+          31.0
+        ]
+      ],
+      "notes": "Barrels for the twin 5-inch mount."
+    },
+    "combinedarms:naval/aa_40mm_quad_mount": {
+      "kind": "part",
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrels": [
+          8,
+          13,
+          9
+        ]
+      },
+      "bounds": [
+        [
+          -7,
+          0.0,
+          -5
+        ],
+        [
+          23,
+          17,
+          22
+        ]
+      ],
+      "notes": "Quadruple 40 mm anti-aircraft mount with a splinter shield and crew seats."
+    },
+    "combinedarms:naval/aa_40mm_quad_barrels": {
+      "kind": "part",
+      "scale": [
+        1.15,
+        1.15,
+        1.35
+      ],
+      "pivot": [
+        8,
+        8,
+        22
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.1,
+          6.6,
+          -12
+        ],
+        [
+          13.9,
+          14.5,
+          27
+        ]
+      ],
+      "notes": "Four 40 mm barrels with flash cones and loading trays."
+    },
+    "combinedarms:naval/aa_20mm_mount": {
+      "kind": "part",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8,
+          19,
+          8
+        ]
+      },
+      "bounds": [
+        [
+          -3,
+          0.0,
+          1
+        ],
+        [
+          19,
+          25,
+          13
+        ]
+      ],
+      "notes": "Single 20 mm pedestal with a shield."
+    },
+    "combinedarms:naval/aa_20mm_barrel": {
+      "kind": "part",
+      "scale": [
+        1,
+        1,
+        1.15
+      ],
+      "pivot": [
+        8,
+        8,
+        18
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.6,
+          6.5,
+          -13.0
+        ],
+        [
+          11.4,
+          12.4,
+          30
+        ]
+      ],
+      "notes": "20 mm gun with its drum and shoulder rests."
+    },
+    "combinedarms:naval/torpedo_tubes_quint": {
+      "kind": "part",
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "tube1": [
+          -3.2,
+          6.6,
+          -15.9
+        ],
+        "tube2": [
+          2.3999999999999995,
+          6.6,
+          -15.9
+        ],
+        "tube3": [
+          7.999999999999999,
+          6.6,
+          -15.9
+        ],
+        "tube4": [
+          13.599999999999998,
+          6.6,
+          -15.9
+        ],
+        "tube5": [
+          19.2,
+          6.6,
+          -15.9
+        ]
+      },
+      "bounds": [
+        [
+          -5.95,
+          0.0,
+          -15.99
+        ],
+        [
+          21.95,
+          15,
+          30.0
+        ]
+      ],
+      "notes": "WW2 five-tube torpedo mount. Turns to fire over the side."
+    },
+    "combinedarms:naval/depth_charge_rack": {
+      "kind": "part",
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "release": [
+          8,
+          6,
+          30
+        ]
+      },
+      "bounds": [
+        [
+          0.5,
+          0,
+          -12
+        ],
+        [
+          15.5,
+          11.2,
+          30
+        ]
+      ],
+      "notes": "Stern rack that rolls depth charges off toward +Z (astern)."
+    },
+    "combinedarms:naval/k_gun": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "charge": [
+          8,
+          14.5,
+          -0.5
+        ]
+      },
+      "bounds": [
+        [
+          2.0,
+          0,
+          -4.5
+        ],
+        [
+          14.0,
+          18.5,
+          15
+        ]
+      ],
+      "notes": "Depth-charge thrower; throws toward -Z."
+    },
+    "combinedarms:sensor/radar_base": {
+      "kind": "part",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "antenna": [
+          8,
+          12,
+          8
+        ]
+      },
+      "bounds": [
+        [
+          4,
+          0.0,
+          4
+        ],
+        [
+          12,
+          12.0,
+          12
+        ]
+      ],
+      "notes": "Pedestal for any turning radar antenna."
+    },
+    "combinedarms:sensor/radar_air_search": {
+      "kind": "part",
+      "scale": [
+        1.8,
+        1.8,
+        1.8
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -12.4,
+          0,
+          -3
+        ],
+        [
+          28.4,
+          18.4,
+          9
+        ]
+      ],
+      "notes": "Large open-mesh air-search antenna. Spin it about its pivot."
+    },
+    "combinedarms:sensor/radar_navigation": {
+      "kind": "part",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6,
+          0.0,
+          6
+        ],
+        [
+          22,
+          5,
+          10
+        ]
+      ],
+      "notes": "Navigation radar bar. Spin it about its pivot."
+    },
+    "combinedarms:sensor/radar_phased_array": {
+      "kind": "part",
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        8,
+        8,
+        16
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3,
+          -3,
+          14
+        ],
+        [
+          19,
+          19,
+          16
+        ]
+      ],
+      "notes": "Flat phased-array face; put its back (+Z) against a superstructure wall."
+    },
+    "combinedarms:sensor/radar_ww2": {
+      "kind": "part",
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.5,
+          0,
+          5.5
+        ],
+        [
+          18.5,
+          25.5,
+          9.05
+        ]
+      ],
+      "notes": "WW2 \"bedspring\" air-warning radar. Spin it about its pivot."
+    },
+    "combinedarms:sensor/gun_director_ww2": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -9.5,
+          0.0,
+          -1.4
+        ],
+        [
+          25.5,
+          26,
+          17
+        ]
+      ],
+      "notes": "WW2 gun director with its rangefinder and radar dish."
+    },
+    "combinedarms:sensor/fire_control_modern": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.5,
+          0.0,
+          -0.5
+        ],
+        [
+          15.5,
+          21,
+          13
+        ]
+      ],
+      "notes": "Modern fire-control illuminator: a round dish on a turning yoke."
+    },
+    "combinedarms:aircraft/propeller": {
+      "kind": "part",
+      "scale": [
+        1.8,
+        1.8,
+        1.8
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.5,
+          -7.5,
+          4.4
+        ],
+        [
+          23.5,
+          23.5,
+          10.0
+        ]
+      ],
+      "notes": "Four-bladed propeller with a spinner. Spin it about Z."
+    },
+    "combinedarms:aircraft/rocket_pod": {
+      "kind": "part",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "pivot": [
+        8,
+        14,
+        8
+      ],
+      "attach": {
+        "muzzle": [
+          8,
+          8,
+          -8
+        ]
+      },
+      "bounds": [
+        [
+          4,
+          4,
+          -8.07
+        ],
+        [
+          12,
+          14,
+          24.0
+        ]
+      ],
+      "notes": "Rocket pod with 19 tubes; hangs from its pivot."
+    },
+    "combinedarms:aircraft/gun_pod": {
+      "kind": "part",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "pivot": [
+        8,
+        14,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.6,
+          4.6,
+          -14
+        ],
+        [
+          11.4,
+          14,
+          26.0
+        ]
+      ],
+      "notes": "Cannon pod; hangs from its pivot."
+    },
+    "combinedarms:aircraft/ball_turret": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {
+        "guns": [
+          8,
+          8,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          0.5,
+          0.5,
+          0.2
+        ],
+        [
+          15.5,
+          15.5,
+          15.5
+        ]
+      ],
+      "notes": "Bomber ball turret; turns and elevates about its centre."
+    },
+    "combinedarms:aircraft/ball_turret_guns": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        8,
+        12
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.0,
+          7.2,
+          -11
+        ],
+        [
+          13.0,
+          8.8,
+          12
+        ]
+      ],
+      "notes": "Twin machine guns for the ball turret."
+    },
+    "combinedarms:aircraft/missile_rail": {
+      "kind": "part",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        12,
+        8
+      ],
+      "attach": {
+        "missile": [
+          8,
+          4,
+          6
+        ]
+      },
+      "bounds": [
+        [
+          7,
+          5.4,
+          -6
+        ],
+        [
+          9,
+          12,
+          22
+        ]
+      ],
+      "notes": "Launch rail under a wing. A missile hangs at its attach point."
+    },
+    "combinedarms:tank/turret_modern": {
+      "kind": "part",
+      "scale": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8,
+          5.5,
+          -8
+        ],
+        "roof_gun": [
+          2,
+          10.6,
+          14
+        ]
+      },
+      "bounds": [
+        [
+          -9,
+          0.0,
+          -12
+        ],
+        [
+          25,
+          31,
+          30
+        ]
+      ],
+      "notes": "Modern main battle tank turret: wedge armour, sights, bustle rack."
+    },
+    "combinedarms:tank/gun_modern": {
+      "kind": "part",
+      "scale": [
+        1.45,
+        1.45,
+        2.0
+      ],
+      "pivot": [
+        8,
+        8,
+        32
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.8,
+          5.8,
+          -15.99
+        ],
+        [
+          10.2,
+          10.2,
+          32
+        ]
+      ],
+      "notes": "120 mm smoothbore with thermal sleeve and bore evacuator."
+    },
+    "combinedarms:tank/roof_gun": {
+      "kind": "part",
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "pivot": [
+        8,
+        0,
+        12
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3,
+          0.0,
+          -14.0
+        ],
+        [
+          9.6,
+          12.6,
+          21.5
+        ]
+      ],
+      "notes": "Heavy machine gun on a ring mount, for tank roofs, trucks and rails."
+    },
+    "combinedarms:base/flak_mount": {
+      "kind": "part",
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8,
+          14,
+          8
+        ]
+      },
+      "bounds": [
+        [
+          -14.05,
+          -0.05,
+          -14.05
+        ],
+        [
+          30.05,
+          22,
+          30.05
+        ]
+      ],
+      "notes": "Heavy anti-aircraft gun: cruciform base, pedestal and shield."
+    },
+    "combinedarms:base/flak_barrel": {
+      "kind": "part",
+      "scale": [
+        1.4,
+        1.4,
+        1.9
+      ],
+      "pivot": [
+        8,
+        8,
+        22
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6,
+          5,
+          -15.99
+        ],
+        [
+          10,
+          13,
+          28
+        ]
+      ],
+      "notes": "Long anti-aircraft barrel with its cradle."
+    },
+    "combinedarms:base/howitzer_carriage": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8,
+          12,
+          4
+        ]
+      },
+      "bounds": [
+        [
+          -4.3,
+          0,
+          -3
+        ],
+        [
+          20.3,
+          19,
+          31
+        ]
+      ],
+      "notes": "Field howitzer carriage: split trails, wheels and shield."
+    },
+    "combinedarms:base/howitzer_barrel": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.6
+      ],
+      "pivot": [
+        8,
+        8,
+        22
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.5,
+          3.6,
+          -10.06
+        ],
+        [
+          10.5,
+          10.5,
+          29
+        ]
+      ],
+      "notes": "Howitzer barrel, breech and recoil gear."
+    },
+    "combinedarms:base/sam_battery_mount": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "launcher": [
+          8,
+          11,
+          17
+        ]
+      },
+      "bounds": [
+        [
+          -10,
+          0,
+          -8
+        ],
+        [
+          26,
+          13,
+          26
+        ]
+      ],
+      "notes": "Turning base of a long-range missile battery."
+    },
+    "combinedarms:base/sam_battery_launcher": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        4,
+        24
+      ],
+      "attach": {
+        "cell1": [
+          4.0,
+          7.4,
+          -14
+        ],
+        "cell2": [
+          4.0,
+          14.8,
+          -14
+        ],
+        "cell3": [
+          11.9,
+          7.4,
+          -14
+        ],
+        "cell4": [
+          11.9,
+          14.8,
+          -14
+        ]
+      },
+      "bounds": [
+        [
+          0,
+          3.4,
+          -14
+        ],
+        [
+          16,
+          18.8,
+          30
+        ]
+      ],
+      "notes": "Four missile canisters; elevates about its pivot at the back."
+    },
+    "combinedarms:base/bunker_gun": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8,
+          0,
+          -14.0
+        ],
+        [
+          24,
+          12,
+          15
+        ]
+      ],
+      "notes": "Machine gun behind sandbags."
+    },
+    "combinedarms:munition/shell_heavy": {
+      "kind": "munition",
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.3,
+          5.3,
+          -2.0
+        ],
+        [
+          10.7,
+          10.7,
+          17.0
+        ]
+      ],
+      "notes": "Battleship armour-piercing shell."
+    },
+    "combinedarms:munition/tracer": {
+      "kind": "munition",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          7.6,
+          7.6,
+          0
+        ],
+        [
+          8.4,
+          8.4,
+          14
+        ]
+      ],
+      "notes": "Tracer round for small and medium guns. Show it at full brightness."
+    },
+    "combinedarms:munition/rocket": {
+      "kind": "munition",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.6,
+          4.6,
+          -11.0
+        ],
+        [
+          11.4,
+          11.4,
+          20.05
+        ]
+      ],
+      "notes": "Unguided aircraft rocket."
+    },
+    "combinedarms:munition/sam": {
+      "kind": "munition",
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.4,
+          3.4,
+          -15.5
+        ],
+        [
+          12.6,
+          12.6,
+          28.05
+        ]
+      ],
+      "notes": "Surface-to-air missile: long and thin with strakes."
+    },
+    "combinedarms:munition/aam": {
+      "kind": "munition",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.6,
+          2.6,
+          -12.5
+        ],
+        [
+          13.4,
+          13.4,
+          24.05
+        ]
+      ],
+      "notes": "Short-range air-to-air missile with nose canards."
+    },
+    "combinedarms:munition/cruise_missile": {
+      "kind": "munition",
+      "scale": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3,
+          5.2,
+          -14.5
+        ],
+        [
+          19,
+          13.5,
+          26.06
+        ]
+      ],
+      "notes": "Cruise missile with flip-out wings."
+    },
+    "combinedarms:munition/glide_bomb": {
+      "kind": "munition",
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6,
+          3.2,
+          -10.0
+        ],
+        [
+          22,
+          12.8,
+          25.05
+        ]
+      ],
+      "notes": "Guided glide bomb: seeker nose, strakes and swing-out wings."
+    },
+    "combinedarms:munition/depth_charge": {
+      "kind": "munition",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.5,
+          2.0,
+          3.5
+        ],
+        [
+          12.5,
+          14.0,
+          12.5
+        ]
+      ],
+      "notes": "Depth charge drum."
+    },
+    "combinedarms:munition/naval_mine": {
+      "kind": "munition",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          15.5,
+          15.5,
+          15.5
+        ]
+      ],
+      "notes": "Moored contact mine with its horns."
+    },
+    "combinedarms:munition/flare": {
+      "kind": "munition",
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          7,
+          7,
+          5
+        ],
+        [
+          9,
+          9,
+          11
+        ]
+      ],
+      "notes": "Countermeasure flare. Show it at full brightness."
     }
   },
+  "block_models": {
+    "minecraft:lodestone": "combinedarms:block/control/helm",
+    "minecraft:blast_furnace": "combinedarms:block/engine/boiler",
+    "minecraft:smoker": "combinedarms:block/engine/diesel",
+    "minecraft:dropper": "combinedarms:block/engine/turbine",
+    "minecraft:beacon": "combinedarms:block/engine/reactor",
+    "minecraft:crafter": "combinedarms:block/engine/piston",
+    "minecraft:dispenser": "combinedarms:block/engine/jet",
+    "minecraft:lightning_rod": "combinedarms:block/fitting/whip_antenna",
+    "minecraft:grindstone": "combinedarms:block/fitting/searchlight",
+    "minecraft:stonecutter": "combinedarms:block/fitting/life_raft",
+    "minecraft:daylight_detector": "combinedarms:block/fitting/capstan",
+    "minecraft:brewing_stand": "combinedarms:block/fitting/binnacle",
+    "minecraft:heavy_core": "combinedarms:block/fitting/satcom_dome",
+    "minecraft:end_rod": "combinedarms:block/fitting/strip_light",
+    "minecraft:lectern": "combinedarms:block/fitting/radar_repeater",
+    "minecraft:soul_campfire": "combinedarms:block/fitting/funnel_cap",
+    "minecraft:flower_pot": "combinedarms:block/fitting/bollard",
+    "minecraft:tripwire_hook": "combinedarms:block/fitting/fire_extinguisher",
+    "minecraft:copper_lantern": "combinedarms:block/fitting/deck_lamp"
+  },
   "materials": {
-    "minecraft:polished_tuff": "Haze gray paint (modern US Navy)",
-    "minecraft:polished_blackstone_bricks": "Deck gray paint",
-    "minecraft:mud_bricks": "Navy blue paint (WW2 Measure 21)",
-    "minecraft:end_stone_bricks": "Light gray paint",
-    "minecraft:resin_bricks": "Hull red (below the waterline)",
-    "minecraft:nether_bricks": "Black (boot-top and dark hulls)",
-    "minecraft:red_nether_bricks": "Olive drab (tanks and vehicles)",
-    "minecraft:tuff_bricks": "Anti-slip steel deck plate",
-    "minecraft:chiseled_tuff": "Riveted hull plate (side)",
-    "minecraft:chiseled_tuff_top": "Riveted hull plate (top)",
-    "minecraft:chiseled_tuff_bricks": "Ventilation grille (side)",
-    "minecraft:chiseled_tuff_bricks_top": "Ventilation grille (top)",
-    "minecraft:iron_trapdoor": "Watertight hatch",
-    "minecraft:iron_door_top": "Watertight door (top half)",
-    "minecraft:iron_door_bottom": "Watertight door (bottom half)",
-    "minecraft:copper_grate": "Deck grating",
-    "minecraft:exposed_copper_grate": "Deck grating (same, so it never changes colour)",
-    "minecraft:weathered_copper_grate": "Deck grating (same)",
-    "minecraft:oxidized_copper_grate": "Deck grating (same)",
-    "minecraft:target_side": "Control console (side)",
-    "minecraft:target_top": "Control console (top)",
-    "minecraft:dried_kelp_side": "Electrical cabinet (side)",
-    "minecraft:dried_kelp_top": "Electrical cabinet (top)",
-    "minecraft:dried_kelp_bottom": "Electrical cabinet (bottom)",
-    "minecraft:sea_lantern": "Light fitting",
-    "minecraft:honeycomb_block": "Hazard stripes",
+    "minecraft:polished_tuff": "Haze Gray Paint",
+    "minecraft:polished_tuff_stairs": "Haze Gray Paint Stairs",
+    "minecraft:polished_tuff_slab": "Haze Gray Paint Slab",
+    "minecraft:polished_tuff_wall": "Haze Gray Paint Wall",
+    "minecraft:end_stone_bricks": "Light Gray Paint",
+    "minecraft:end_stone_brick_stairs": "Light Gray Paint Stairs",
+    "minecraft:end_stone_brick_slab": "Light Gray Paint Slab",
+    "minecraft:end_stone_brick_wall": "Light Gray Paint Wall",
+    "minecraft:polished_blackstone_bricks": "Deck Gray Paint",
+    "minecraft:polished_blackstone_brick_stairs": "Deck Gray Paint Stairs",
+    "minecraft:polished_blackstone_brick_slab": "Deck Gray Paint Slab",
+    "minecraft:polished_blackstone_brick_wall": "Deck Gray Paint Wall",
+    "minecraft:polished_cinnabar": "Ocean Gray Paint",
+    "minecraft:polished_cinnabar_stairs": "Ocean Gray Paint Stairs",
+    "minecraft:polished_cinnabar_slab": "Ocean Gray Paint Slab",
+    "minecraft:polished_cinnabar_wall": "Ocean Gray Paint Wall",
+    "minecraft:mud_bricks": "Navy Blue Paint",
+    "minecraft:mud_brick_stairs": "Navy Blue Paint Stairs",
+    "minecraft:mud_brick_slab": "Navy Blue Paint Slab",
+    "minecraft:mud_brick_wall": "Navy Blue Paint Wall",
+    "minecraft:nether_bricks": "Boot-top Black Paint",
+    "minecraft:nether_brick_stairs": "Boot-top Black Paint Stairs",
+    "minecraft:nether_brick_slab": "Boot-top Black Paint Slab",
+    "minecraft:nether_brick_wall": "Boot-top Black Paint Wall",
+    "minecraft:nether_brick_fence": "Boot-top Black Paint Fence",
+    "minecraft:resin_bricks": "Hull Red Paint",
+    "minecraft:resin_brick_stairs": "Hull Red Paint Stairs",
+    "minecraft:resin_brick_slab": "Hull Red Paint Slab",
+    "minecraft:resin_brick_wall": "Hull Red Paint Wall",
+    "minecraft:red_nether_bricks": "Olive Drab Paint",
+    "minecraft:red_nether_brick_stairs": "Olive Drab Paint Stairs",
+    "minecraft:red_nether_brick_slab": "Olive Drab Paint Slab",
+    "minecraft:red_nether_brick_wall": "Olive Drab Paint Wall",
+    "minecraft:sulfur_bricks": "Forest Green Paint",
+    "minecraft:sulfur_brick_stairs": "Forest Green Paint Stairs",
+    "minecraft:sulfur_brick_slab": "Forest Green Paint Slab",
+    "minecraft:sulfur_brick_wall": "Forest Green Paint Wall",
+    "minecraft:polished_sulfur": "Desert Tan Paint",
+    "minecraft:polished_sulfur_stairs": "Desert Tan Paint Stairs",
+    "minecraft:polished_sulfur_slab": "Desert Tan Paint Slab",
+    "minecraft:polished_sulfur_wall": "Desert Tan Paint Wall",
+    "minecraft:crimson_planks": "Camo Brown Paint",
+    "minecraft:crimson_stairs": "Camo Brown Paint Stairs",
+    "minecraft:crimson_slab": "Camo Brown Paint Slab",
+    "minecraft:crimson_fence": "Camo Brown Paint Fence",
+    "minecraft:crimson_fence_gate": "Camo Brown Paint Fence Gate",
+    "minecraft:crimson_button": "Camo Brown Paint Button",
+    "minecraft:crimson_pressure_plate": "Camo Brown Paint Pressure Plate",
+    "minecraft:oxidized_cut_copper": "Zinc Chromate Primer",
+    "minecraft:oxidized_cut_copper_stairs": "Zinc Chromate Primer Stairs",
+    "minecraft:oxidized_cut_copper_slab": "Zinc Chromate Primer Slab",
+    "minecraft:waxed_oxidized_cut_copper": "Zinc Chromate Primer",
+    "minecraft:waxed_oxidized_cut_copper_stairs": "Zinc Chromate Primer Stairs",
+    "minecraft:waxed_oxidized_cut_copper_slab": "Zinc Chromate Primer Slab",
+    "minecraft:purpur_block": "Bare Aluminum",
+    "minecraft:purpur_stairs": "Bare Aluminum Stairs",
+    "minecraft:purpur_slab": "Bare Aluminum Slab",
+    "minecraft:tuff_bricks": "Deck Plate",
+    "minecraft:tuff_brick_stairs": "Deck Plate Stairs",
+    "minecraft:tuff_brick_slab": "Deck Plate Slab",
+    "minecraft:tuff_brick_wall": "Deck Plate Wall",
+    "minecraft:polished_blackstone": "Flight Deck",
+    "minecraft:polished_blackstone_stairs": "Flight Deck Stairs",
+    "minecraft:polished_blackstone_slab": "Flight Deck Slab",
+    "minecraft:polished_blackstone_wall": "Flight Deck Wall",
+    "minecraft:polished_blackstone_button": "Flight Deck Button",
+    "minecraft:polished_blackstone_pressure_plate": "Flight Deck Pressure Plate",
+    "minecraft:mangrove_planks": "Teak Deck",
+    "minecraft:mangrove_stairs": "Teak Deck Stairs",
+    "minecraft:mangrove_slab": "Teak Deck Slab",
+    "minecraft:mangrove_fence": "Teak Deck Fence",
+    "minecraft:mangrove_fence_gate": "Teak Deck Fence Gate",
+    "minecraft:mangrove_button": "Teak Deck Button",
+    "minecraft:mangrove_pressure_plate": "Teak Deck Pressure Plate",
+    "minecraft:cinnabar_bricks": "Linoleum Deck",
+    "minecraft:cinnabar_brick_stairs": "Linoleum Deck Stairs",
+    "minecraft:cinnabar_brick_slab": "Linoleum Deck Slab",
+    "minecraft:cinnabar_brick_wall": "Linoleum Deck Wall",
+    "minecraft:bamboo_mosaic": "Interior Deck Tile",
+    "minecraft:bamboo_mosaic_stairs": "Interior Deck Tile Stairs",
+    "minecraft:bamboo_mosaic_slab": "Interior Deck Tile Slab",
+    "minecraft:warped_planks": "Interior Bulkhead",
+    "minecraft:warped_stairs": "Interior Bulkhead Stairs",
+    "minecraft:warped_slab": "Interior Bulkhead Slab",
+    "minecraft:warped_fence": "Interior Bulkhead Fence",
+    "minecraft:warped_fence_gate": "Interior Bulkhead Fence Gate",
+    "minecraft:warped_button": "Interior Bulkhead Button",
+    "minecraft:warped_pressure_plate": "Interior Bulkhead Pressure Plate",
+    "minecraft:prismarine_bricks": "Corrugated Steel",
+    "minecraft:prismarine_brick_stairs": "Corrugated Steel Stairs",
+    "minecraft:prismarine_brick_slab": "Corrugated Steel Slab",
+    "minecraft:dark_prismarine": "Rusted Steel",
+    "minecraft:dark_prismarine_stairs": "Rusted Steel Stairs",
+    "minecraft:dark_prismarine_slab": "Rusted Steel Slab",
+    "minecraft:chiseled_tuff": "Riveted Hull Plate",
+    "minecraft:netherite_block": "Armor Plate",
+    "minecraft:cracked_polished_blackstone_bricks": "Weathered Haze Gray",
+    "minecraft:cracked_nether_bricks": "Weathered Black Hull",
+    "minecraft:chiseled_resin_bricks": "Weathered Hull Red",
     "minecraft:chiseled_polished_blackstone": "Porthole",
-    "minecraft:tinted_glass": "Bridge window glass",
-    "minecraft:mangrove_planks": "Teak deck planks",
-    "minecraft:white_glazed_terracotta": "US star insignia",
-    "minecraft:red_glazed_terracotta": "Soviet red star insignia",
-    "minecraft:light_blue_glazed_terracotta": "RAF roundel",
-    "minecraft:black_glazed_terracotta": "German cross insignia",
-    "minecraft:pink_glazed_terracotta": "Japanese roundel"
+    "minecraft:tinted_glass": "Bridge Window",
+    "minecraft:chiseled_tuff_bricks": "Ventilation Grille",
+    "minecraft:copper_grate": "Deck Grating",
+    "minecraft:exposed_copper_grate": "Deck Grating",
+    "minecraft:weathered_copper_grate": "Deck Grating",
+    "minecraft:oxidized_copper_grate": "Deck Grating",
+    "minecraft:waxed_copper_grate": "Deck Grating",
+    "minecraft:waxed_exposed_copper_grate": "Deck Grating",
+    "minecraft:waxed_weathered_copper_grate": "Deck Grating",
+    "minecraft:waxed_oxidized_copper_grate": "Deck Grating",
+    "minecraft:honeycomb_block": "Hazard Stripes",
+    "minecraft:chiseled_sulfur": "Danger Sign",
+    "minecraft:quartz_bricks": "White Interior Panel",
+    "minecraft:purpur_pillar": "Pipe Bundle",
+    "minecraft:bone_block": "Cable Tray",
+    "minecraft:chiseled_cinnabar": "Fire Station",
+    "minecraft:chiseled_nether_bricks": "Switchboard",
+    "minecraft:target": "Control Console",
+    "minecraft:loom": "Radar Console",
+    "minecraft:jukebox": "Radio Set",
+    "minecraft:cartography_table": "Chart Table",
+    "minecraft:smithing_table": "Workbench",
+    "minecraft:fletching_table": "Ammunition Crate",
+    "minecraft:dried_kelp_block": "Electrical Cabinet",
+    "minecraft:sea_lantern": "Light Fitting",
+    "minecraft:copper_bulb": "Switched Deck Light",
+    "minecraft:exposed_copper_bulb": "Switched Deck Light",
+    "minecraft:weathered_copper_bulb": "Switched Deck Light",
+    "minecraft:oxidized_copper_bulb": "Switched Deck Light",
+    "minecraft:waxed_copper_bulb": "Switched Deck Light",
+    "minecraft:waxed_exposed_copper_bulb": "Switched Deck Light",
+    "minecraft:waxed_weathered_copper_bulb": "Switched Deck Light",
+    "minecraft:waxed_oxidized_copper_bulb": "Switched Deck Light",
+    "minecraft:ochre_froglight": "White Light Panel",
+    "minecraft:pearlescent_froglight": "Red Light Panel",
+    "minecraft:verdant_froglight": "Green Light Panel",
+    "minecraft:iron_door": "Watertight Door (redstone)",
+    "minecraft:crimson_door": "Watertight Door (opens by hand)",
+    "minecraft:warped_door": "Cabin Door (opens by hand)",
+    "minecraft:iron_trapdoor": "Watertight Hatch (redstone)",
+    "minecraft:crimson_trapdoor": "Watertight Hatch (opens by hand)",
+    "minecraft:warped_trapdoor": "Grating Hatch (opens by hand)",
+    "minecraft:copper_bars": "Guard Rail",
+    "minecraft:exposed_copper_bars": "Guard Rail",
+    "minecraft:weathered_copper_bars": "Guard Rail",
+    "minecraft:oxidized_copper_bars": "Guard Rail",
+    "minecraft:waxed_copper_bars": "Guard Rail",
+    "minecraft:waxed_exposed_copper_bars": "Guard Rail",
+    "minecraft:waxed_weathered_copper_bars": "Guard Rail",
+    "minecraft:waxed_oxidized_copper_bars": "Guard Rail",
+    "minecraft:copper_chain": "Rigging Wire",
+    "minecraft:exposed_copper_chain": "Rigging Wire",
+    "minecraft:weathered_copper_chain": "Rigging Wire",
+    "minecraft:oxidized_copper_chain": "Rigging Wire",
+    "minecraft:waxed_copper_chain": "Rigging Wire",
+    "minecraft:waxed_exposed_copper_chain": "Rigging Wire",
+    "minecraft:waxed_weathered_copper_chain": "Rigging Wire",
+    "minecraft:waxed_oxidized_copper_chain": "Rigging Wire",
+    "minecraft:glow_lichen": "Life Ring",
+    "minecraft:resin_clump": "Rust Stain",
+    "minecraft:sculk_vein": "Cargo Net",
+    "minecraft:lightning_rod": "Whip Antenna",
+    "minecraft:exposed_lightning_rod": "Whip Antenna",
+    "minecraft:weathered_lightning_rod": "Whip Antenna",
+    "minecraft:oxidized_lightning_rod": "Whip Antenna",
+    "minecraft:waxed_lightning_rod": "Whip Antenna",
+    "minecraft:waxed_exposed_lightning_rod": "Whip Antenna",
+    "minecraft:waxed_weathered_lightning_rod": "Whip Antenna",
+    "minecraft:waxed_oxidized_lightning_rod": "Whip Antenna",
+    "minecraft:copper_lantern": "Deck Lamp",
+    "minecraft:exposed_copper_lantern": "Deck Lamp",
+    "minecraft:weathered_copper_lantern": "Deck Lamp",
+    "minecraft:oxidized_copper_lantern": "Deck Lamp",
+    "minecraft:waxed_copper_lantern": "Deck Lamp",
+    "minecraft:waxed_exposed_copper_lantern": "Deck Lamp",
+    "minecraft:waxed_weathered_copper_lantern": "Deck Lamp",
+    "minecraft:waxed_oxidized_copper_lantern": "Deck Lamp",
+    "minecraft:end_rod": "Strip Light",
+    "minecraft:grindstone": "Searchlight",
+    "minecraft:heavy_core": "Satellite Dome",
+    "minecraft:soul_campfire": "Funnel Cap (smokes)",
+    "minecraft:stonecutter": "Life Raft",
+    "minecraft:daylight_detector": "Anchor Capstan",
+    "minecraft:flower_pot": "Mooring Bollard",
+    "minecraft:brewing_stand": "Compass Binnacle",
+    "minecraft:lectern": "Radar Repeater",
+    "minecraft:tripwire_hook": "Fire Extinguisher",
+    "minecraft:note_block": "Hull Number (right-click to change)",
+    "minecraft:lodestone": "Helm (decorative)",
+    "minecraft:blast_furnace": "Boiler (decorative)",
+    "minecraft:smoker": "Diesel Engine (decorative)",
+    "minecraft:dropper": "Gas Turbine (decorative)",
+    "minecraft:beacon": "Nuclear Reactor (decorative)",
+    "minecraft:crafter": "Piston Engine (decorative)",
+    "minecraft:dispenser": "Jet Engine (decorative)",
+    "minecraft:white_glazed_terracotta": "US Star (WW2)",
+    "minecraft:gray_glazed_terracotta": "US Star (modern, low visibility)",
+    "minecraft:red_glazed_terracotta": "Soviet Red Star",
+    "minecraft:light_blue_glazed_terracotta": "British Roundel",
+    "minecraft:blue_glazed_terracotta": "French Roundel",
+    "minecraft:black_glazed_terracotta": "German Cross",
+    "minecraft:pink_glazed_terracotta": "Japanese Roundel",
+    "minecraft:purple_glazed_terracotta": "Chinese Star and Bars",
+    "minecraft:light_gray_glazed_terracotta": "Deck Marking: White Line",
+    "minecraft:orange_glazed_terracotta": "Deck Marking: Yellow Line",
+    "minecraft:cyan_glazed_terracotta": "Deck Marking: White Corner",
+    "minecraft:yellow_glazed_terracotta": "Deck Marking: Yellow Corner",
+    "minecraft:green_glazed_terracotta": "Deck Marking: White Quarter Circle",
+    "minecraft:lime_glazed_terracotta": "Deck Marking: Helipad H",
+    "minecraft:magenta_glazed_terracotta": "Deck Marking: Red and White Foul Line",
+    "minecraft:brown_glazed_terracotta": "Deck Tie-down Point"
   }
 }

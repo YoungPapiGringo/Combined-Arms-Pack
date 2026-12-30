@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "combinedarms:block/engine/turbine"
+    },
+    "facing=east": {
+      "model": "combinedarms:block/engine/turbine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "combinedarms:block/engine/turbine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "combinedarms:block/engine/turbine",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "combinedarms:block/engine/turbine",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "combinedarms:block/engine/turbine",
+      "x": 90
+    }
+  }
+}

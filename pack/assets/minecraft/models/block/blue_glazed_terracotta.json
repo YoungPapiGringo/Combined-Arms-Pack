@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "combinedarms:block/insignia_french_roundel",
+    "up": "combinedarms:block/insignia_french_roundel",
+    "down": "combinedarms:block/insignia_french_roundel",
+    "north": "combinedarms:block/insignia_french_roundel",
+    "south": "combinedarms:block/insignia_french_roundel",
+    "east": "combinedarms:block/insignia_french_roundel",
+    "west": "combinedarms:block/insignia_french_roundel"
+  }
+}

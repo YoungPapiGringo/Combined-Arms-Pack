@@ -1,0 +1,137 @@
+# Naval materials
+
+Every vanilla block this pack changes. In game, type **naval** in the creative menu's search to see them all,
+or part of a name, such as "haze" or "deck".
+
+*Written by `tools/generate.py`; edit the lists there, not here.*
+
+## Paints, plates and decks
+
+| Naval name | Vanilla block | Also comes as |
+| --- | --- | --- |
+| Haze Gray Paint | Polished tuff | stairs, slab, wall |
+| Light Gray Paint | End stone bricks | stairs, slab, wall |
+| Deck Gray Paint | Polished blackstone bricks | stairs, slab, wall |
+| Ocean Gray Paint | Polished cinnabar | stairs, slab, wall |
+| Navy Blue Paint | Mud bricks | stairs, slab, wall |
+| Boot-top Black Paint | Nether bricks | stairs, slab, wall, fence |
+| Hull Red Paint | Resin bricks | stairs, slab, wall |
+| Olive Drab Paint | Red nether bricks | stairs, slab, wall |
+| Forest Green Paint | Sulfur bricks | stairs, slab, wall |
+| Desert Tan Paint | Polished sulfur | stairs, slab, wall |
+| Camo Brown Paint | Crimson planks | stairs, slab, fence, fence gate, button, pressure plate |
+| Zinc Chromate Primer | Oxidized cut copper | stairs, slab |
+| Bare Aluminum | Purpur block | stairs, slab |
+| Deck Plate | Tuff bricks | stairs, slab, wall |
+| Flight Deck | Polished blackstone | stairs, slab, wall, button, pressure plate |
+| Teak Deck | Mangrove planks | stairs, slab, fence, fence gate, button, pressure plate |
+| Linoleum Deck | Cinnabar bricks | stairs, slab, wall |
+| Interior Deck Tile | Bamboo mosaic | stairs, slab |
+| Interior Bulkhead | Warped planks | stairs, slab, fence, fence gate, button, pressure plate |
+| Corrugated Steel | Prismarine bricks | stairs, slab |
+| Rusted Steel | Dark prismarine | stairs, slab |
+
+## Single blocks
+
+| Naval name | Vanilla block |
+| --- | --- |
+| Riveted Hull Plate | Chiseled tuff |
+| Armor Plate | Netherite block |
+| Weathered Haze Gray | Cracked polished blackstone bricks |
+| Weathered Black Hull | Cracked nether bricks |
+| Weathered Hull Red | Chiseled resin bricks |
+| Porthole | Chiseled polished blackstone |
+| Bridge Window | Tinted glass |
+| Ventilation Grille | Chiseled tuff bricks |
+| Deck Grating | Copper grate (every copper age) |
+| Hazard Stripes | Honeycomb block |
+| Danger Sign | Chiseled sulfur |
+| White Interior Panel | Quartz bricks |
+| Pipe Bundle | Purpur pillar |
+| Cable Tray | Bone block |
+| Fire Station | Chiseled cinnabar |
+| Switchboard | Chiseled nether bricks |
+| Control Console | Target |
+| Radar Console | Loom |
+| Radio Set | Jukebox |
+| Chart Table | Cartography table |
+| Workbench | Smithing table |
+| Ammunition Crate | Fletching table |
+| Electrical Cabinet | Dried kelp block |
+| Light Fitting | Sea lantern |
+| Switched Deck Light | Copper bulb (every copper age) |
+| White Light Panel | Ochre froglight |
+| Red Light Panel | Pearlescent froglight |
+| Green Light Panel | Verdant froglight |
+| Watertight Door (redstone) | Iron door |
+| Watertight Door (opens by hand) | Crimson door |
+| Cabin Door (opens by hand) | Warped door |
+| Watertight Hatch (redstone) | Iron trapdoor |
+| Watertight Hatch (opens by hand) | Crimson trapdoor |
+| Grating Hatch (opens by hand) | Warped trapdoor |
+| Guard Rail | Copper bars (every copper age) |
+| Rigging Wire | Copper chain (every copper age) |
+| Life Ring | Glow lichen |
+| Rust Stain | Resin clump |
+| Cargo Net | Sculk vein |
+
+## Ship fittings (new shapes)
+
+| Naval name | Vanilla block |
+| --- | --- |
+| Whip Antenna | Lightning rod (every copper age) |
+| Deck Lamp | Copper lantern (every copper age) |
+| Strip Light | End rod |
+| Searchlight | Grindstone |
+| Satellite Dome | Heavy core |
+| Funnel Cap (smokes) | Soul campfire |
+| Life Raft | Stonecutter |
+| Anchor Capstan | Daylight detector |
+| Mooring Bollard | Flower pot |
+| Compass Binnacle | Brewing stand |
+| Radar Repeater | Lectern |
+| Fire Extinguisher | Tripwire hook |
+| Hull Number (right-click to change) | Note block |
+
+## Insignia and deck markings
+
+Glazed terracotta. Insignia stand upright on all four sides; on top, the picture turns with the way you face when you place it.
+
+| Picture | Vanilla block |
+| --- | --- |
+| US Star (WW2) | White glazed terracotta |
+| US Star (modern, low visibility) | Gray glazed terracotta |
+| Soviet Red Star | Red glazed terracotta |
+| British Roundel | Light blue glazed terracotta |
+| French Roundel | Blue glazed terracotta |
+| German Cross | Black glazed terracotta |
+| Japanese Roundel | Pink glazed terracotta |
+| Chinese Star and Bars | Purple glazed terracotta |
+| Deck Marking: White Line | Light gray glazed terracotta |
+| Deck Marking: Yellow Line | Orange glazed terracotta |
+| Deck Marking: White Corner | Cyan glazed terracotta |
+| Deck Marking: Yellow Corner | Yellow glazed terracotta |
+| Deck Marking: White Quarter Circle | Green glazed terracotta |
+| Deck Marking: Helipad H | Lime glazed terracotta |
+| Deck Marking: Red and White Foul Line | Magenta glazed terracotta |
+| Deck Tie-down Point | Brown glazed terracotta |
+
+## Hull numbers
+
+Place a **note block** and right-click it to step through 25 characters:
+white 0-9 on haze gray, then 0-9 on navy blue, then the pennant letters R, D, F, L and P on haze gray.
+
+## Helm and engines
+
+These blocks look like the Combined Arms helm and engines. A plain one from the creative menu is only decoration;
+the working ones come from the plugin (`/ca helm give`, `/ca engine give`).
+
+| Shown as | Vanilla block |
+| --- | --- |
+| Helm | Lodestone |
+| Boiler | Blast furnace |
+| Diesel Engine | Smoker |
+| Gas Turbine | Dropper |
+| Nuclear Reactor | Beacon |
+| Piston Engine | Crafter |
+| Jet Engine | Dispenser |

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "combinedarms:block/insignia_hinomaru",
+    "up": "combinedarms:block/insignia_hinomaru",
+    "down": "combinedarms:block/insignia_hinomaru",
+    "north": "combinedarms:block/insignia_hinomaru",
+    "south": "combinedarms:block/insignia_hinomaru",
+    "east": "combinedarms:block/insignia_hinomaru",
+    "west": "combinedarms:block/insignia_hinomaru"
+  }
+}

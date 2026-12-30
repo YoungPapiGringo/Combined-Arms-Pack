@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "note=0": {
+      "model": "combinedarms:block/hull/haze_0"
+    },
+    "note=1": {
+      "model": "combinedarms:block/hull/haze_1"
+    },
+    "note=2": {
+      "model": "combinedarms:block/hull/haze_2"
+    },
+    "note=3": {
+      "model": "combinedarms:block/hull/haze_3"
+    },
+    "note=4": {
+      "model": "combinedarms:block/hull/haze_4"
+    },
+    "note=5": {
+      "model": "combinedarms:block/hull/haze_5"
+    },
+    "note=6": {
+      "model": "combinedarms:block/hull/haze_6"
+    },
+    "note=7": {
+      "model": "combinedarms:block/hull/haze_7"
+    },
+    "note=8": {
+      "model": "combinedarms:block/hull/haze_8"
+    },
+    "note=9": {
+      "model": "combinedarms:block/hull/haze_9"
+    },
+    "note=10": {
+      "model": "combinedarms:block/hull/navyblue_0"
+    },
+    "note=11": {
+      "model": "combinedarms:block/hull/navyblue_1"
+    },
+    "note=12": {
+      "model": "combinedarms:block/hull/navyblue_2"
+    },
+    "note=13": {
+      "model": "combinedarms:block/hull/navyblue_3"
+    },
+    "note=14": {
+      "model": "combinedarms:block/hull/navyblue_4"
+    },
+    "note=15": {
+      "model": "combinedarms:block/hull/navyblue_5"
+    },
+    "note=16": {
+      "model": "combinedarms:block/hull/navyblue_6"
+    },
+    "note=17": {
+      "model": "combinedarms:block/hull/navyblue_7"
+    },
+    "note=18": {
+      "model": "combinedarms:block/hull/navyblue_8"
+    },
+    "note=19": {
+      "model": "combinedarms:block/hull/navyblue_9"
+    },
+    "note=20": {
+      "model": "combinedarms:block/hull/haze_r"
+    },
+    "note=21": {
+      "model": "combinedarms:block/hull/haze_d"
+    },
+    "note=22": {
+      "model": "combinedarms:block/hull/haze_f"
+    },
+    "note=23": {
+      "model": "combinedarms:block/hull/haze_l"
+    },
+    "note=24": {
+      "model": "combinedarms:block/hull/haze_p"
+    }
+  }
+}

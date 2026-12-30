@@ -4,10 +4,11 @@ Conventions (also written to pack/models.json for the plugin):
 - 16 units = 1 block at display scale 1. Elements stay inside -16..32 on every axis (Minecraft's limit).
 - Forward (bow, muzzle, nose) is -Z, "north". Up is +Y.
 - Turrets turn about their pivot; barrels elevate about theirs. The plugin reads both from models.json.
-- Block-sized parts (helm, engines) fill the block 0..16 so they can cover the block they sit on.
+- The helm, the engines and ship fittings are vanilla blocks with a new shape: see blocks.py.
 """
 import math
 
+STEP = 0.05      # how far apart overlapping faces are kept, in model units
 FACES = ('north', 'south', 'west', 'east', 'up', 'down')
 
 
@@ -73,20 +74,56 @@ class Model:
         self.elements.append(el)
         return el
 
-    def prism(self, centre, radius, y0, y1, tex, sides=8, axis='y', faces=None):
-        """An octagonal prism made of two crossed boxes plus one turned 45 degrees: reads as round."""
-        cx, cz = centre
-        r = radius
-        w = r * math.tan(math.pi / sides) * 1.0
-        if axis == 'y':
-            self.box((cx - r, y0, cz - w), (cx + r, y1, cz + w), tex, faces)
-            self.box((cx - w, y0, cz - r), (cx + w, y1, cz + r), tex, faces)
-            self.box((cx - w, y0, cz - r), (cx + w, y1, cz + r), tex, faces, rot=('y', 45, (cx, (y0 + y1) / 2, cz)))
-        elif axis == 'z':  # centre = (x, y), y0..y1 is the z range
-            cx, cy = centre
-            self.box((cx - r, cy - w, y0), (cx + r, cy + w, y1), tex, faces)
-            self.box((cx - w, cy - r, y0), (cx + w, cy + r, y1), tex, faces)
-            self.box((cx - w, cy - r, y0), (cx + w, cy + r, y1), tex, faces, rot=('z', 45, (cx, cy, (y0 + y1) / 2)))
+    def prism(self, centre, radius, a0, a1, tex, axis='y', faces=None):
+        """A round part (an octagon) running from a0 to a1 along an axis: two crossed boxes and the same
+        pair turned 45 degrees. centre is the other two coordinates, in x, y, z order. faces gives the end
+        faces their own picture. Each box is a hair shorter than the last, so the ends never flicker."""
+        r, w = radius, radius * math.tan(math.pi / 8)
+        c0, c1 = centre
+        mid = (a0 + a1) / 2
+
+        def at(u, v, a):
+            return {'x': (a, u, v), 'y': (u, a, v), 'z': (u, v, a)}[axis]
+
+        shy = 0.0
+        for turn in (None, (axis, 45, at(c0, c1, mid))):
+            for du, dv in ((r, w), (w, r)):
+                el = self.box(at(c0 - du, c1 - dv, a0 + shy), at(c0 + du, c1 + dv, a1 - shy), tex, faces, rot=turn)
+                shy += 0.04
+                for face in faces or ():             # one picture across the whole round end
+                    lo = [8 - 8 * du / r, 8 - 8 * dv / r]
+                    hi = [8 + 8 * du / r, 8 + 8 * dv / r]
+                    u, v = (0, 1) if axis != 'x' else (1, 0)
+                    el['faces'][face]['uv'] = [round(k, 3) for k in (lo[u], lo[v], hi[u], hi[v])]
+
+    def glow(self, *textures, level=15):
+        """Makes the parts that use these textures stay bright in the dark."""
+        for e in self.elements:
+            if any(f['texture'][1:] in textures for f in e['faces'].values()):
+                e['light_emission'] = level
+
+    def settle(self):
+        """Where two parts with different pictures share a plane, the later part comes out on top, so
+        they never flicker. The step (1/20 unit) is too small to notice, but holds at a distance."""
+        axes = {'west': 0, 'east': 0, 'down': 1, 'up': 1, 'north': 2, 'south': 2}
+        for _ in range(4):                       # moving one face can meet another: a few rounds settle it
+            for j, b in enumerate(self.elements):
+                for a in self.elements[:j]:
+                    if a.get('rotation') != b.get('rotation'):
+                        continue
+                    for face, axis in axes.items():
+                        if face not in a['faces'] or face not in b['faces'] or a['faces'][face]['texture'] == b['faces'][face]['texture']:
+                            continue
+                        end, sign = ('from', -1) if face in ('west', 'down', 'north') else ('to', 1)
+                        if abs(a[end][axis] - b[end][axis]) > 0.02:
+                            continue
+                        if any(min(a['to'][k], b['to'][k]) - max(a['from'][k], b['from'][k]) <= 0.05 for k in range(3) if k != axis):
+                            continue
+                        moved = round(b[end][axis] + STEP * sign, 4)
+                        if -16 <= moved <= 32:
+                            b[end][axis] = moved
+                        else:
+                            a[end][axis] = round(a[end][axis] - STEP * sign, 4)
 
     def bounds(self):
         lo = [min(e['from'][i] for e in self.elements) for i in range(3)]
@@ -94,6 +131,7 @@ class Model:
         return lo, hi
 
     def to_json(self):
+        self.settle()
         lo, hi = self.bounds()
         extent = max(hi[i] - lo[i] for i in range(3))
         k = 16.0 / max(extent, 16.0)
@@ -130,15 +168,7 @@ T = 'combinedarms:item/'  # texture folder prefix
 def build_models():
     models = []
 
-    # ------------------------------------------------------------ vehicle control blocks
-    m = Model('control/helm', {'side': T + 'console_side', 'top': T + 'console_top', 'plate': T + 'hull_plate',
-                               'wheel': T + 'wheel', 'brass': T + 'brass'}, kind='block',
-              notes='Ship helm: a console with a wheel facing the pilot (north).')
-    m.box((0, 0, 0), (16, 16, 16), 'plate', faces={'north': 'side', 'up': 'top', 'south': 'side'})
-    m.box((1, 3, -1.0), (15, 15, -0.5), 'wheel', faces={'west': None, 'east': None, 'up': None, 'down': None})
-    m.box((7, 8, -2.0), (9, 10, 0), 'brass')
-    models.append(m)
-
+    # ------------------------------------------------------------ cockpit parts, for later
     m = Model('control/cockpit', {'panel': T + 'instruments', 'body': T + 'metal_dark', 'grip': T + 'grip',
                                   'red': T + 'red'}, kind='block',
               notes='Aircraft cockpit: instrument panel on the front, control stick on top.')
@@ -158,52 +188,6 @@ def build_models():
     for x in (3.5, 11.5):
         m.box((x, 16, 10), (x + 1, 22, 11), 'body')
         m.box((x - 0.5, 21, 9.5), (x + 1.5, 24, 11.5), 'grip')
-    models.append(m)
-
-    # ------------------------------------------------------------ engines (cover their block)
-    m = Model('engine/boiler', {'plate': T + 'hull_plate', 'door': T + 'firebox', 'pipe': T + 'pipe',
-                                'top': T + 'metal_dark'}, kind='block',
-              notes='Boiler: riveted drum casing, firebox door, steam pipes on top.')
-    m.box((0, 0, 0), (16, 14, 16), 'plate', faces={'north': 'door', 'up': 'top'})
-    for z in (3, 11):
-        m.box((0, 14, z), (16, 16, z + 2), 'pipe')
-    m.box((6, 14, 0), (10, 16, 16), 'pipe')
-    models.append(m)
-
-    m = Model('engine/diesel', {'body': T + 'engine_green', 'head': T + 'metal_dark', 'grille': T + 'grille',
-                                'pipe': T + 'pipe'}, kind='block',
-              notes='Diesel: engine block with a row of cylinder heads and an exhaust.')
-    m.box((0, 0, 0), (16, 12, 16), 'body', faces={'north': 'grille', 'south': 'grille'})
-    for z in (1, 6, 11):
-        m.box((2, 12, z), (10, 15, z + 4), 'head')
-    m.box((11, 12, 2), (15, 16, 14), 'pipe')
-    models.append(m)
-
-    m = Model('engine/turbine', {'casing': T + 'metal_light', 'fan': T + 'fan', 'band': T + 'metal_dark'},
-              kind='block', notes='Gas turbine: light casing with an intake fan on the front.')
-    m.box((0, 0, 0), (16, 16, 16), 'casing', faces={'north': 'fan'})
-    for z in (4, 10):
-        m.box((-0.25, -0.25, z), (16.25, 16.25, z + 2), 'band', skip=('north', 'south'))
-    models.append(m)
-
-    m = Model('engine/reactor', {'body': T + 'reactor_body', 'window': T + 'reactor_window', 'top': T + 'metal_dark'},
-              kind='block', notes='Nuclear reactor: shielded vessel with a glowing core window and hazard trim.')
-    m.box((0, 0, 0), (16, 16, 16), 'body', faces={'north': 'window', 'up': 'top'})
-    models.append(m)
-
-    m = Model('engine/piston', {'body': T + 'metal_dark', 'cyl': T + 'cylinder', 'hub': T + 'brass'}, kind='block',
-              notes='Aircraft piston engine: radial cylinders round a hub on the front.')
-    m.box((0, 0, 3), (16, 16, 16), 'body')
-    m.box((6, 6, 0), (10, 10, 3), 'hub')
-    for k in range(9):
-        a = 2 * math.pi * k / 9
-        cx, cy = 8 + 5.2 * math.cos(a), 8 + 5.2 * math.sin(a)
-        m.box((cx - 1.4, cy - 1.4, 0.5), (cx + 1.4, cy + 1.4, 3), 'cyl')
-    models.append(m)
-
-    m = Model('engine/jet', {'nacelle': T + 'metal_light', 'fan': T + 'fan', 'exhaust': T + 'exhaust'}, kind='block',
-              notes='Jet engine: nacelle with a fan intake on the front and an exhaust nozzle behind.')
-    m.box((0, 0, 0), (16, 16, 16), 'nacelle', faces={'north': 'fan', 'south': 'exhaust'})
     models.append(m)
 
     # ------------------------------------------------------------ the controls the pilot holds
@@ -243,8 +227,8 @@ def build_models():
               notes='Barrel for the 5-inch gun; elevates about its root (pivot), muzzle at -Z.')
     m.box((5.5, 5.5, 24), (10.5, 10.5, 32), 'dark')                    # slide at the root
     m.prism((8, 8), 1.3, -13, 24, 'barrel', axis='z')
-    m.prism((8, 8), 1.6, -15.99, -13, 'barrel', axis='z')                 # muzzle
-    m.box((7, 7, -16), (9, 9, -15.99), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
+    m.prism((8, 8), 1.6, -15.9, -13, 'barrel', axis='z')                 # muzzle
+    m.box((7, 7, -16), (9, 9, -15.9), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
     models.append(m)
 
     # ------------------------------------------------------------ WW2 twin main turret (two parts)
@@ -275,8 +259,8 @@ def build_models():
     for cx in (2, 14):
         m.prism((cx, 8), 2.6, 24, 32, 'bag', axis='z')                 # blast bags
         m.prism((cx, 8), 1.5, -13, 24, 'barrel', axis='z')
-        m.prism((cx, 8), 1.8, -15.99, -13, 'barrel', axis='z')
-        m.box((cx - 1.1, 6.9, -16), (cx + 1.1, 9.1, -15.99), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
+        m.prism((cx, 8), 1.8, -15.9, -13, 'barrel', axis='z')
+        m.box((cx - 1.1, 6.9, -16), (cx + 1.1, 9.1, -15.9), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
     models.append(m)
 
     # ------------------------------------------------------------ munitions
@@ -290,10 +274,11 @@ def build_models():
     models.append(m)
 
     m = Model('munition/torpedo', {'body': T + 'torpedo', 'nose': T + 'torpedo_nose', 'fin': T + 'metal_dark',
-                                   'prop': T + 'brass'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
+                                   'prop': T + 'brass', 'ring': T + 'yellow'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
               notes='Torpedo, about 0.6 m across and 7 m long at its default scale.')
     m.prism((8, 8), 2.5, -10, 24, 'body', axis='z')
     m.prism((8, 8), 2.0, -13, -10, 'nose', axis='z')
+    m.prism((8, 8), 2.55, 6, 7, 'ring', axis='z')
     m.prism((8, 8), 1.2, -15, -13, 'nose', axis='z')
     m.prism((8, 8), 2.0, 24, 27, 'body', axis='z')
     m.prism((8, 8), 1.2, 27, 30, 'fin', axis='z')
@@ -304,11 +289,12 @@ def build_models():
     models.append(m)
 
     m = Model('munition/missile', {'body': T + 'missile', 'nose': T + 'missile_nose', 'fin': T + 'metal_dark',
-                                   'exhaust': T + 'exhaust'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
+                                   'exhaust': T + 'exhaust', 'ring': T + 'red'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
               notes='Anti-ship or air-to-air missile; about 0.5 m across and 5.5 m long at its default scale.')
     m.prism((8, 8), 2.0, -8, 28, 'body', axis='z')
-    m.box((6.6, 6.6, 28), (9.4, 9.4, 28.01), 'exhaust', skip=('north', 'up', 'down', 'west', 'east'))
+    m.box((6.6, 6.6, 28), (9.4, 9.4, 28.06), 'exhaust', skip=('north', 'up', 'down', 'west', 'east'))
     m.prism((8, 8), 1.5, -11.5, -8, 'nose', axis='z')
+    m.prism((8, 8), 2.05, -4, -3, 'ring', axis='z')
     m.prism((8, 8), 0.8, -14, -11.5, 'nose', axis='z')
     for f, t in [((7.75, 2.5, 2), (8.25, 13.5, 6)), ((2.5, 7.75, 2), (13.5, 8.25, 6))]:  # mid wings
         m.box(f, t, 'fin')
@@ -316,19 +302,20 @@ def build_models():
         m.box(f, t, 'fin')
     models.append(m)
 
-    m = Model('munition/bomb', {'body': T + 'bomb', 'nose': T + 'bomb_nose', 'fin': T + 'olive'},
+    m = Model('munition/bomb', {'body': T + 'bomb', 'nose': T + 'bomb_nose', 'fin': T + 'olive_plain', 'ring': T + 'yellow'},
               kind='munition', scale=(0.8, 0.8, 0.8), pivot=(8, 8, 8),
               notes='WW2-style general-purpose bomb with a box tail.')
-    m.prism((8, 8), 3.4, 2, 18, 'body', axis='z')
+    m.prism((8, 8), 3.4, 2, 17, 'body', axis='z')
+    m.prism((8, 8), 3.45, 3.5, 4.5, 'ring', axis='z')
     m.prism((8, 8), 2.6, -1, 2, 'nose', axis='z')
     m.prism((8, 8), 1.5, -2.5, -1, 'nose', axis='z')
-    m.prism((8, 8), 2.6, 18, 22, 'body', axis='z')
-    m.prism((8, 8), 1.4, 22, 27, 'fin', axis='z')
-    for f, t in [((4.5, 4.5, 23), (11.5, 5, 30)), ((4.5, 11, 23), (11.5, 11.5, 30)),
-                 ((4.5, 4.5, 23), (5, 11.5, 30)), ((11, 4.5, 23), (11.5, 11.5, 30))]:  # box tail
+    m.prism((8, 8), 2.6, 17, 20, 'body', axis='z')
+    m.prism((8, 8), 1.6, 20, 24, 'body', axis='z')
+    for f, t in [((4.5, 4.5, 21), (11.5, 5, 25)), ((4.5, 11, 21), (11.5, 11.5, 25)),
+                 ((4.5, 5, 21), (5, 11, 25)), ((11, 5, 21), (11.5, 11, 25))]:  # box tail
         m.box(f, t, 'fin')
-    m.box((7.8, 5, 23), (8.2, 11, 30), 'fin')                          # tail struts
-    m.box((5, 7.8, 23), (11, 8.2, 30), 'fin')
+    m.box((7.8, 4.5, 18), (8.2, 11.5, 25), 'fin', rot=('z', 45, (8, 8, 22)))  # tail struts
+    m.box((4.5, 7.8, 18), (11.5, 8.2, 25), 'fin', rot=('z', 45, (8, 8, 22)))
     models.append(m)
 
     # ------------------------------------------------------------ aircraft gun
@@ -367,8 +354,8 @@ def build_models():
     m.box((6, 6, 26), (10, 10, 32), 'dark')
     m.prism((8, 8), 1.1, -12, 26, 'barrel', axis='z')
     m.prism((8, 8), 1.7, 2, 9, 'barrel', axis='z')                     # fume extractor
-    m.box((6.2, 6.6, -15.99), (9.8, 9.4, -12), 'dark')                    # muzzle brake
-    m.box((7.1, 7.1, -16), (8.9, 8.9, -15.99), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
+    m.box((6.2, 6.6, -15.9), (9.8, 9.4, -12), 'dark')                    # muzzle brake
+    m.box((7.1, 7.1, -16), (8.9, 8.9, -15.9), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
     models.append(m)
 
     return models

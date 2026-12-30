@@ -1,0 +1,157 @@
+"""Checks the pack for mistakes Minecraft would show as missing textures, holes or flicker.
+
+Run from the repository root:  python3 tools/check.py [path to vanilla assets/minecraft]
+With a copy of the vanilla assets it also checks that every name, block and blockstate really exists.
+"""
+import json
+import os
+import sys
+
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blocks  # noqa: E402
+import generate as gen  # noqa: E402
+
+A = os.path.join(gen.PACK, 'assets')
+# Vanilla blocks that fill their whole space and hide what's behind them: their models must fill the cube.
+SOLID = ('lodestone', 'blast_furnace', 'smoker', 'dropper', 'dispenser', 'crafter')
+# Vanilla blocks with a full bottom that hides the floor under them.
+FULL_BASE = ('stonecutter', 'daylight_detector', 'soul_campfire', 'lectern')
+VANILLA_PARENTS = ('minecraft:block/block', 'minecraft:block/cube')
+errors = []
+
+
+def err(*what):
+    errors.append(' '.join(str(w) for w in what))
+
+
+def files(*under):
+    for root, _, names in os.walk(os.path.join(A, *under)):
+        for n in names:
+            yield os.path.join(root, n)
+
+
+def split(ref):
+    return ref.split(':', 1) if ':' in ref else ('minecraft', ref)
+
+
+def model_path(ref):
+    ns, path = split(ref)
+    return os.path.join(A, ns, 'models', path + '.json')
+
+
+def check_model(path, folder):
+    data = json.load(open(path))
+    name = os.path.relpath(path, A)
+    parent = data.get('parent')
+    if parent and parent not in VANILLA_PARENTS and not os.path.exists(model_path(parent)):
+        err(name, 'parent missing:', parent)
+    textures = data.get('textures', {})
+    for var, ref in textures.items():
+        ns, tex = split(ref)
+        if not os.path.exists(os.path.join(A, ns, 'textures', tex + '.png')):
+            err(name, 'texture missing:', ref)
+        if not tex.startswith(folder + '/'):
+            err(name, 'texture', ref, 'is not in the', folder, 'atlas')
+    planes = []
+    for i, e in enumerate(data.get('elements', ())):
+        if any(v < -16 or v > 32 for v in e['from'] + e['to']):
+            err(name, 'element', i, 'outside -16..32')
+        if any(f > t for f, t in zip(e['from'], e['to'])):
+            err(name, 'element', i, 'is inside out')
+        rot = e.get('rotation')
+        if rot and rot['angle'] not in (-45, -22.5, 0, 22.5, 45):
+            err(name, 'element', i, 'angle', rot['angle'])
+        for face, spec in e['faces'].items():
+            if spec['texture'][1:] not in textures:
+                err(name, 'element', i, 'unknown texture', spec['texture'])
+            if any(v < 0 or v > 16 for v in spec.get('uv', ())):
+                err(name, 'element', i, face, 'uv outside 0..16', spec['uv'])
+            axis = {'west': 0, 'east': 0, 'down': 1, 'up': 1, 'north': 2, 'south': 2}[face]
+            at = e['from'][axis] if face in ('west', 'down', 'north') else e['to'][axis]
+            rest = [k for k in range(3) if k != axis]
+            planes.append((face, json.dumps(rot, sort_keys=True), at, [(e['from'][k], e['to'][k]) for k in rest], spec['texture'], i))
+    for n, a in enumerate(planes):               # two pictures in the same plane flicker
+        for b in planes[n + 1:]:
+            if a[0] == b[0] and a[1] == b[1] and abs(a[2] - b[2]) < 0.02 and a[4] != b[4]:
+                w, h = (min(p[1], q[1]) - max(p[0], q[0]) for p, q in zip(a[3], b[3]))
+                if w > 0.05 and h > 0.05:
+                    err(name, 'elements', a[5], 'and', b[5], 'flicker on', a[0], a[4], b[4])
+    return data
+
+
+def fills(element, base_only):
+    f, t = element['from'], element['to']
+    faces = {'down'} if base_only else {'north', 'south', 'east', 'west', 'up', 'down'}
+    whole = f[0] == f[2] == 0 and t[0] == t[2] == 16 and f[1] == 0 and (base_only or t[1] == 16)
+    return whole and 'rotation' not in element and faces <= set(element['faces'])
+
+
+def check_vanilla(root):
+    def names(sub):
+        return {f[:-5] for f in os.listdir(os.path.join(root, sub)) if f.endswith('.json')}
+    states, models, items = names('blockstates'), names('models/block'), names('items')
+    lang = json.load(open(os.path.join(root, 'lang', 'en_us.json')))
+    for key in gen.names():
+        if key not in lang:
+            err('no such vanilla name:', key)
+    for f in files('minecraft', 'textures'):
+        rel = os.path.relpath(f, os.path.join(A, 'minecraft'))
+        if not os.path.exists(os.path.join(root, rel)) and '/item/' not in f:
+            err('no such vanilla texture:', rel)
+    for f in files('minecraft'):
+        rel = os.path.relpath(f, os.path.join(A, 'minecraft'))
+        base = os.path.basename(f)[:-5]
+        for sub, known in (('blockstates/', states), ('models/block/', models), ('items/', items)):
+            if rel.startswith(sub) and base not in known:
+                err('no such vanilla file:', rel)
+        if rel.startswith('blockstates/'):       # every state must find a model
+            ours = json.load(open(f))['variants']
+            theirs = json.load(open(os.path.join(root, rel))).get('variants', {})
+            for state in theirs:
+                have = set(state.split(','))
+                if not any(k == '' or set(k.split(',')) <= have for k in ours) and base != 'note_block':
+                    err(rel, 'has no model for', state)
+
+
+def main():
+    for path in files():
+        if path.endswith('.json'):
+            json.load(open(path))
+        elif path.endswith('.png'):
+            size = Image.open(path).size
+            if size != (32, 32):
+                err(os.path.relpath(path, A), 'is', size)
+    for path in files('combinedarms', 'models', 'item'):
+        check_model(path, 'item')
+    for sub in (('combinedarms', 'models', 'block'), ('minecraft', 'models', 'block')):
+        for path in files(*sub):
+            check_model(path, 'block')
+    for path in files('combinedarms', 'items'):
+        if not os.path.exists(model_path(json.load(open(path))['model']['model'])):
+            err(path, 'points to a missing model')
+    for path in files('minecraft', 'items'):
+        model = json.load(open(path))['model']
+        for m in [model] + [c['model'] for c in model.get('cases', ())]:
+            if 'model' in m and not os.path.exists(model_path(m['model'])):
+                err(path, 'points to a missing model')
+    for path in files('minecraft', 'blockstates'):
+        for state, v in json.load(open(path))['variants'].items():
+            if not os.path.exists(model_path(v['model'])):
+                err(path, state, 'points to a missing model')
+    for group, base_only in ((SOLID, False), (FULL_BASE, True)):
+        for block in group:
+            m = json.load(open(model_path('combinedarms:block/' + blocks.SHAPES[block])))
+            if not any(fills(e, base_only) for e in m['elements']):
+                err(block, 'would leave a see-through hole: its model must', 'cover its base' if base_only else 'fill the cube')
+    if len(sys.argv) > 1:
+        check_vanilla(sys.argv[1])
+    for e in errors:
+        print('ERROR', e)
+    print(f'{len(errors)} errors')
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == '__main__':
+    main()

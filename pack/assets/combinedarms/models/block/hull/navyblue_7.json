@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "combinedarms:block/hull_navyblue_plain",
+    "up": "combinedarms:block/hull_navyblue_plain",
+    "down": "combinedarms:block/hull_navyblue_plain",
+    "north": "combinedarms:block/hull_navyblue_7",
+    "south": "combinedarms:block/hull_navyblue_7",
+    "east": "combinedarms:block/hull_navyblue_7",
+    "west": "combinedarms:block/hull_navyblue_7"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "combinedarms:block/flight_deck",
+    "up": "combinedarms:block/marking_white_line",
+    "down": "combinedarms:block/flight_deck",
+    "north": "combinedarms:block/flight_deck",
+    "south": "combinedarms:block/flight_deck",
+    "east": "combinedarms:block/flight_deck",
+    "west": "combinedarms:block/flight_deck"
+  }
+}

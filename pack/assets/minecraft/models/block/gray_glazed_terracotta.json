@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "combinedarms:block/insignia_us_star_lowvis",
+    "up": "combinedarms:block/insignia_us_star_lowvis",
+    "down": "combinedarms:block/insignia_us_star_lowvis",
+    "north": "combinedarms:block/insignia_us_star_lowvis",
+    "south": "combinedarms:block/insignia_us_star_lowvis",
+    "east": "combinedarms:block/insignia_us_star_lowvis",
+    "west": "combinedarms:block/insignia_us_star_lowvis"
+  }
+}

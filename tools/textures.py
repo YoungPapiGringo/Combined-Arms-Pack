@@ -319,50 +319,6 @@ def teak(name='teak'):
     return a
 
 
-def insignia(kind):
-    """WW2 national insignia on glazed terracotta. Original drawings of the standard shapes."""
-    if kind == 'us_star':
-        def f(d, n):
-            c = n / 2
-            d.rectangle([0, n * 0.38, n, n * 0.62], fill=(30, 50, 110, 255))
-            d.rectangle([0, n * 0.43, n, n * 0.57], fill=WHITE + (255,))
-            d.rectangle([0, n * 0.47, n, n * 0.53], fill=(190, 30, 40, 255))
-            d.ellipse([c - n * 0.33, c - n * 0.33, c + n * 0.33, c + n * 0.33], fill=(30, 50, 110, 255))
-            d.polygon(star(c, c, n * 0.30, n * 0.12), fill=WHITE + (255,))
-        bg = (150, 155, 150)
-    elif kind == 'red_star':
-        def f(d, n):
-            c = n / 2
-            d.polygon(star(c, c * 1.04, n * 0.46, n * 0.19), fill=(250, 250, 250, 255))
-            d.polygon(star(c, c * 1.04, n * 0.40, n * 0.16), fill=(200, 20, 25, 255))
-        bg = (120, 125, 110)
-    elif kind == 'roundel':
-        def f(d, n):
-            c = n / 2
-            for r, col in [(0.46, (230, 190, 30)), (0.40, (30, 45, 120)), (0.27, WHITE), (0.14, (200, 30, 35))]:
-                d.ellipse([c - n * r, c - n * r, c + n * r, c + n * r], fill=tuple(col) + (255,))
-        bg = (110, 120, 95)
-    elif kind == 'cross':
-        def f(d, n):
-            c = n / 2
-            w, t = n * 0.44, n * 0.14
-            d.rectangle([c - w, c - t * 1.9, c + w, c + t * 1.9], fill=WHITE + (255,))
-            d.rectangle([c - t * 1.9, c - w, c + t * 1.9, c + w], fill=WHITE + (255,))
-            d.rectangle([c - w + n * 0.06, c - t, c + w - n * 0.06, c + t], fill=(20, 20, 20, 255))
-            d.rectangle([c - t, c - w + n * 0.06, c + t, c + w - n * 0.06], fill=(20, 20, 20, 255))
-        bg = (110, 115, 120)
-    elif kind == 'hinomaru':
-        def f(d, n):
-            c = n / 2
-            d.ellipse([c - n * 0.42, c - n * 0.42, c + n * 0.42, c + n * 0.42], fill=WHITE + (255,))
-            d.ellipse([c - n * 0.36, c - n * 0.36, c + n * 0.36, c + n * 0.36], fill=(190, 20, 30, 255))
-        bg = (95, 110, 85)
-    else:
-        raise ValueError(kind)
-    a = solid(bg, 'insignia' + kind, 0.025, 0.01)
-    return over(a, supersampled(f))
-
-
 def star(cx, cy, r_out, r_in, points=5):
     pts = []
     for k in range(points * 2):
