@@ -10,7 +10,9 @@ Rules that keep them free of see-through holes:
 """
 import math
 
+import waxed
 from models import Model
+from parts_blocks import build_part_models
 
 B = 'combinedarms:block/'
 AGES = ('', 'exposed_', 'weathered_', 'oxidized_')
@@ -99,18 +101,19 @@ def build_block_models():
     out.append(m)
 
     # ------------------------------------------------------------ fittings
-    m = _m('fitting/deck_lamp', {'metal': 'metal_dark', 'glass': 'lamp_glass'}, 'Caged deck lamp (copper lantern).')
-    m.box((4.5, 0, 4.5), (11.5, 1.5, 11.5), 'metal')
-    m.prism((8, 8), 2.4, 1.5, 7, 'glass')
-    m.box((5, 7, 5), (11, 8, 11), 'metal')
-    out.append(m)
+    for colour, glass in (('', 'lamp_glass'), ('_red', 'lamp_red'), ('_green', 'lamp_green'), ('_blue', 'lamp_blue')):
+        m = _m(f'fitting/deck_lamp{colour}', {'metal': 'metal_dark', 'glass': glass}, 'Caged deck lamp (copper lantern).')
+        m.box((4.5, 0, 4.5), (11.5, 1.5, 11.5), 'metal')
+        m.prism((8, 8), 2.4, 1.5, 7, 'glass')
+        m.box((5, 7, 5), (11, 8, 11), 'metal')
+        out.append(m)
 
-    m = _m('fitting/deck_lamp_hanging', {'metal': 'metal_dark', 'glass': 'lamp_glass'}, 'Hanging caged lamp.')
-    m.box((7.5, 9, 7.5), (8.5, 16, 8.5), 'metal')
-    m.box((4.5, 7.5, 4.5), (11.5, 9, 11.5), 'metal')
-    m.prism((8, 8), 2.4, 2, 7.5, 'glass')
-    m.box((5.5, 1.2, 5.5), (10.5, 2, 10.5), 'metal')
-    out.append(m)
+        m = _m(f'fitting/deck_lamp{colour}_hanging', {'metal': 'metal_dark', 'glass': glass}, 'Hanging caged lamp.')
+        m.box((7.5, 9, 7.5), (8.5, 16, 8.5), 'metal')
+        m.box((4.5, 7.5, 4.5), (11.5, 9, 11.5), 'metal')
+        m.prism((8, 8), 2.4, 2, 7.5, 'glass')
+        m.box((5.5, 1.2, 5.5), (10.5, 2, 10.5), 'metal')
+        out.append(m)
 
     m = _m('fitting/whip_antenna', {'metal': 'metal_light', 'dark': 'metal_dark'},
            'Whip antenna, two blocks tall (lightning rod). Point it sideways for a yardarm.')
@@ -211,6 +214,20 @@ def build_block_models():
     m.box((9.6, 4, 12.4), (10.4, 11.4, 13.2), 'metal')         # hose
     out.append(m)
 
+    m = _m('fitting/floodlight', {'case': 'metal_dark', 'glass': 'floodlight'},
+           "Floodlight that gives light (jack o'lantern); shines toward you when you place it.")
+    _cube(m, 'case')
+    m.box((0, 0, -1), (16, 16, 0), 'case', faces={'north': 'glass'})
+    out.append(m)
+
+    for kind in ('road_wheel', 'drive_sprocket'):
+        m = _m(f'vehicle/{kind}', {'wheel': kind, 'track': 'track'}, 'Tank running gear; put a row along each side of the hull.')
+        _cube(m, 'track', north='wheel', south='wheel')
+        for face in ('up', 'down'):
+            m.elements[0]['faces'][face]['rotation'] = 90
+        out.append(m)
+
+    out += build_part_models()
     for m in out:                                              # lamps, screens and the reactor core glow
         m.glow('glass', 'lens', 'glow', 'screen')
     return out
@@ -297,6 +314,27 @@ SHAPES = {
 }
 
 
+PART_BLOCKS = {
+    'amethyst_cluster': 'vehicle/ship_propeller', 'large_amethyst_bud': 'vehicle/rudder',
+    'medium_amethyst_bud': 'vehicle/aircraft_propeller', 'small_amethyst_bud': 'vehicle/sonar_dome',
+}
+BUTTONS = {
+    'cherry_button': 'fitting/landing_gear', 'pale_oak_button': 'fitting/valve', 'bamboo_button': 'fitting/loudspeaker',
+    'crimson_button': 'fitting/alarm', 'warped_button': 'fitting/telephone', 'acacia_button': 'fitting/gauge',
+    'jungle_button': 'fitting/clock', 'mangrove_button': 'fitting/cleat',
+}
+CANDLES = {'yellow': 'cargo/shells', 'green': 'cargo/ammo_cans', 'lime': 'cargo/jerry_cans', 'white': 'cargo/mugs',
+           'red': 'cargo/fire_buckets', 'orange': 'cargo/cones'}
+BEDS = {'gray': 'bunk', 'green': 'cot'}
+SHAPES.update(PART_BLOCKS)
+SHAPES.update(BUTTONS)
+SHAPES.update({f'{c}_candle': f'{t}_4' for c, t in CANDLES.items()})
+SHAPES.update({'jack_o_lantern': 'fitting/floodlight', 'beehive': 'vehicle/road_wheel', 'bee_nest': 'vehicle/drive_sprocket',
+               'waxed_exposed_copper_lantern': 'fitting/deck_lamp_red', 'waxed_weathered_copper_lantern': 'fitting/deck_lamp_green',
+               'waxed_oxidized_copper_lantern': 'fitting/deck_lamp_blue', 'waxed_exposed_lightning_rod': 'fitting/flagpole_us',
+               'waxed_weathered_lightning_rod': 'fitting/flagpole_uk', 'waxed_oxidized_lightning_rod': 'fitting/flagpole_jp'})
+
+
 def vanilla_overrides():
     """Files to write under assets/minecraft/, as {path: json}."""
     files = {}
@@ -324,8 +362,8 @@ def vanilla_overrides():
         model(f'{age}copper_lantern', 'fitting/deck_lamp')
         model(f'{age}copper_lantern_hanging', 'fitting/deck_lamp_hanging')
         model(f'{age}lightning_rod', 'fitting/whip_antenna')
-        for wax in ('', 'waxed_'):
-            item(f'{wax}{age}copper_lantern', 'fitting/deck_lamp')
+        item(f'{age}copper_lantern', 'fitting/deck_lamp')
+    item('waxed_copper_lantern', 'fitting/deck_lamp')
     model('lightning_rod_on', 'fitting/whip_antenna')
     model('grindstone', 'fitting/searchlight')
     model('stonecutter', 'fitting/life_raft')
@@ -343,6 +381,39 @@ def vanilla_overrides():
     item('brewing_stand', 'fitting/binnacle')
     files['blockstates/soul_campfire.json'] = {'variants': {'': {'model': B + 'fitting/funnel_cap'}}}
     item('soul_campfire', 'fitting/funnel_cap')
+
+    # Vehicle parts, wall fittings, cargo and beds (parts_blocks.py).
+    for block, target in PART_BLOCKS.items():
+        model(block, target)
+        item(block, target)
+    for block, target in BUTTONS.items():
+        states = {}
+        for face, x, back in (('floor', 0, 0), ('wall', 90, 0), ('ceiling', 180, 180)):
+            for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+                v = {'model': B + target}
+                if x:
+                    v['x'] = x
+                if (y + back) % 360:
+                    v['y'] = (y + back) % 360
+                states[f'face={face},facing={facing}'] = v
+        files[f'blockstates/{block}.json'] = {'variants': states}
+        item(block, target)
+    counts = ('one_candle', 'two_candles', 'three_candles', 'four_candles')
+    for colour, target in CANDLES.items():
+        for i, count in enumerate(counts, 1):
+            for lit in ('', '_lit'):
+                model(f'{colour}_candle_{count}{lit}', f'{target}_{i}')
+        item(f'{colour}_candle', f'{target}_4')
+    for colour, target in BEDS.items():
+        for part in ('head', 'foot'):
+            model(f'{colour}_bed_{part}', f'furniture/{target}_{part}')
+    model('jack_o_lantern', 'fitting/floodlight')
+    for n in ('empty', 'honey'):
+        model(f'beehive_{n}', 'vehicle/road_wheel')
+        model(f'bee_nest_{n}', 'vehicle/drive_sprocket')
+
+    vanilla, _, _ = waxed.files()
+    files.update(vanilla)
 
     # The controls the plugin hands to a pilot: a stick that carries this name. Other sticks stay sticks.
     files['items/stick.json'] = {'model': {

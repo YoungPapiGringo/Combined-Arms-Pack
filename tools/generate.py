@@ -1,7 +1,7 @@
 """Builds the Combined Arms resource pack from code.
 
 Run from the repository root:  python3 tools/generate.py
-It rewrites pack/ (the resource pack itself), models.json (what the plugin needs to know) and MATERIALS.md.
+It rewrites pack/ (the resource pack itself), models.json (what the plugin needs to know), MATERIALS.md and MODELS.md.
 """
 import json
 import os
@@ -11,11 +11,19 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import aircraft  # noqa: E402
 import blocks  # noqa: E402
+import controls  # noqa: E402
+import effects  # noqa: E402
+import field_textures as ft  # noqa: E402
+import land  # noqa: E402
+import munitions  # noqa: E402
+import naval  # noqa: E402
+import sensors  # noqa: E402
 import ship_textures as st  # noqa: E402
+import skins  # noqa: E402
 import textures as tx  # noqa: E402
-from models import build_models  # noqa: E402
-from weapons import build_more_models  # noqa: E402
+import waxed  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.path.join(ROOT, 'pack')
@@ -37,6 +45,7 @@ FAMILIES = [
     ('sulfur_bricks', 'sulfur_brick', 'Forest Green Paint', lambda: tx.paint(st.FOREST_GREEN, 'forestgreen')),
     ('polished_sulfur', 'polished_sulfur', 'Desert Tan Paint', lambda: tx.paint(st.DESERT_TAN, 'deserttan')),
     ('crimson_planks', 'crimson', 'Camo Brown Paint', lambda: tx.paint(st.CAMO_BROWN, 'camobrown')),
+    ('polished_diorite', 'polished_diorite', 'Ghost Gray Paint', lambda: tx.paint(ft.GHOST_GRAY, 'ghostgray')),
     ('oxidized_cut_copper', 'oxidized_cut_copper', 'Zinc Chromate Primer', lambda: tx.paint(st.CHROMATE, 'chromate')),
     ('purpur_block', 'purpur', 'Bare Aluminum', lambda: st.aluminum()),
     ('tuff_bricks', 'tuff_brick', 'Deck Plate', lambda: tx.deck_plate()),
@@ -47,13 +56,19 @@ FAMILIES = [
     ('warped_planks', 'warped', 'Interior Bulkhead', lambda: st.bulkhead(st.SEAFOAM, 'bulkhead')),
     ('prismarine_bricks', 'prismarine_brick', 'Corrugated Steel', lambda: st.corrugated()),
     ('dark_prismarine', 'dark_prismarine', 'Rusted Steel', lambda: st.rust()),
+    ('polished_deepslate', 'polished_deepslate', 'Submarine Tiles', lambda: ft.anechoic()),
+    ('polished_granite', 'polished_granite', 'Bunker Concrete', lambda: ft.bunker_concrete()),
+    ('mossy_stone_bricks', 'mossy_stone_brick', 'Sandbags', lambda: ft.sandbags()),
+    ('cherry_planks', 'cherry', 'Dock Planks', lambda: ft.dock_planks()),
 ]
 
 # Single blocks: vanilla block(s), naval name, {vanilla texture: drawing}.
-_grates = [f'{w}{a}copper_grate' for w in ('', 'waxed_') for a in blocks.AGES]
-_bars = [f'{w}{a}copper_bars' for w in ('', 'waxed_') for a in blocks.AGES]
-_chains = [f'{w}{a}copper_chain' for w in ('', 'waxed_') for a in blocks.AGES]
-_bulbs = [f'{w}{a}copper_bulb' for w in ('', 'waxed_') for a in blocks.AGES]
+# Copper that ages looks the same at every age. The waxed ages have looks of their own (waxed.py).
+def _ages(block):
+    return [a + block for a in blocks.AGES] + ['waxed_' + block]
+
+
+_grates, _bars, _chains, _bulbs = (_ages(b) for b in ('copper_grate', 'copper_bars', 'copper_chain', 'copper_bulb'))
 SINGLES = [
     (['chiseled_tuff'], 'Riveted Hull Plate', {'chiseled_tuff': lambda: tx.hull_plate(),
                                                'chiseled_tuff_top': lambda: tx.hull_plate('hull_plate_top')}),
@@ -106,6 +121,11 @@ SINGLES = [
     (['warped_trapdoor'], 'Grating Hatch (opens by hand)', {'warped_trapdoor': lambda: st.grate_hatch()}),
     (_bars, 'Guard Rail', {f'{a}copper_bars': lambda: st.guard_rail() for a in blocks.AGES}),
     (_chains, 'Rigging Wire', {f'{a}copper_chain': lambda: st.rigging() for a in blocks.AGES}),
+    (['brown_stained_glass', 'brown_stained_glass_pane'], 'Bridge Window (lets light in)',
+     {'brown_stained_glass': lambda: tx.bridge_glass('bridge_pane'), 'brown_stained_glass_pane_top': lambda: tx.solid(tx.GUNMETAL, 'pane_edge', 0.03, 0.015)}),
+    (['bamboo_block'], 'Dock Piling', {'bamboo_block': lambda: ft.piling('side'), 'bamboo_block_top': lambda: ft.piling('end')}),
+    (['stripped_bamboo_block'], 'Steel Girder', {'stripped_bamboo_block': lambda: ft.girder('side'), 'stripped_bamboo_block_top': lambda: ft.girder('end')}),
+    (['cobweb'], 'Barbed Wire', {'cobweb': lambda: ft.barbed_wire()}),
     (['glow_lichen'], 'Life Ring', {'glow_lichen': lambda: st.life_ring()}),
     (['resin_clump'], 'Rust Stain', {'resin_clump': lambda: st.rust_stain()}),
     (['sculk_vein'], 'Cargo Net', {'sculk_vein': lambda: st.cargo_net()}),
@@ -113,8 +133,9 @@ SINGLES = [
 
 # Blocks that get a new shape (tools/blocks.py), with their naval names.
 SHAPED = [
-    ([f'{w}{a}lightning_rod' for w in ('', 'waxed_') for a in blocks.AGES], 'Whip Antenna'),
-    ([f'{w}{a}copper_lantern' for w in ('', 'waxed_') for a in blocks.AGES], 'Deck Lamp'),
+    (_ages('lightning_rod'), 'Whip Antenna'),
+    (_ages('copper_lantern'), 'Deck Lamp'),
+    (['jack_o_lantern'], 'Floodlight'),
     (['end_rod'], 'Strip Light'),
     (['grindstone'], 'Searchlight'),
     (['heavy_core'], 'Satellite Dome'),
@@ -126,7 +147,32 @@ SHAPED = [
     (['lectern'], 'Radar Repeater'),
     (['tripwire_hook'], 'Fire Extinguisher'),
     (['note_block'], 'Hull Number (right-click to change)'),
+    (['amethyst_cluster'], 'Ship Propeller'),
+    (['large_amethyst_bud'], 'Ship Rudder'),
+    (['small_amethyst_bud'], 'Sonar Dome'),
+    (['medium_amethyst_bud'], 'Aircraft Propeller'),
+    (['cherry_button'], 'Landing Gear'),
+    (['beehive'], 'Tank Road Wheel'),
+    (['bee_nest'], 'Tank Drive Sprocket'),
+    (['pale_oak_button'], 'Valve'),
+    (['acacia_button'], 'Pressure Gauge'),
+    (['jungle_button'], 'Ship Clock'),
+    (['bamboo_button'], 'Loudspeaker'),
+    (['crimson_button'], 'Alarm Button'),
+    (['warped_button'], 'Ship Telephone'),
+    (['mangrove_button'], 'Mooring Cleat'),
+    (['yellow_candle'], 'Gun Shells (1 to 4)'),
+    (['green_candle'], 'Ammunition Cans (1 to 4)'),
+    (['lime_candle'], 'Fuel Cans (1 to 4)'),
+    (['red_candle'], 'Fire Buckets (1 to 4)'),
+    (['orange_candle'], 'Traffic Cones (1 to 4)'),
+    (['white_candle'], 'Coffee Mugs (1 to 4)'),
+    (['gray_bed'], 'Crew Bunk'),
+    (['green_bed'], 'Field Cot'),
 ]
+
+# Storage with a new skin: real shulker boxes and copper chests.
+CHESTS = [f'{w}{a}copper_chest' for w in ('', 'waxed_') for a in blocks.AGES]
 
 # The blocks the plugin uses for the helm and engines. A plain one from the creative menu only looks
 # like an engine, so its name says so; the plugin's own items carry their own names.
@@ -152,15 +198,20 @@ FAMILY_SHAPES = {(stem, shape) for stem, shapes in {
     'red_nether_brick': 'stairs slab wall',
     'sulfur_brick': 'stairs slab wall',
     'polished_sulfur': 'stairs slab wall',
-    'crimson': 'stairs slab fence fence_gate button pressure_plate',
+    'crimson': 'stairs slab fence fence_gate pressure_plate',
     'oxidized_cut_copper': 'stairs slab',
     'purpur': 'stairs slab',
     'tuff_brick': 'stairs slab wall',
     'polished_blackstone': 'stairs slab wall button pressure_plate',
-    'mangrove': 'stairs slab fence fence_gate button pressure_plate',
+    'mangrove': 'stairs slab fence fence_gate pressure_plate',
     'cinnabar_brick': 'stairs slab wall',
     'bamboo_mosaic': 'stairs slab',
-    'warped': 'stairs slab fence fence_gate button pressure_plate',
+    'warped': 'stairs slab fence fence_gate pressure_plate',
+    'polished_diorite': 'stairs slab',
+    'polished_deepslate': 'stairs slab wall',
+    'polished_granite': 'stairs slab',
+    'mossy_stone_brick': 'stairs slab wall',
+    'cherry': 'stairs slab fence fence_gate pressure_plate',
     'prismarine_brick': 'stairs slab',
     'dark_prismarine': 'stairs slab',
 }.items() for shape in shapes.split()}
@@ -233,7 +284,31 @@ MODEL_TEXTURES = {
     'missile_gray': lambda: tx.flat((176, 184, 188), 'm_missile_gray'),
     'bomb_gray': lambda: tx.flat((112, 122, 126), 'm_bomb_gray'),
     'mine': lambda: tx.flat((48, 52, 54), 'm_mine', 0.06, 0.03),
+    # third batch
+    'orange': lambda: tx.flat((226, 104, 34), 'm_orange'),
+    'white': lambda: tx.flat((226, 228, 226), 'm_white'),
+    'boot_black': lambda: tx.flat((34, 36, 39), 'm_boot_black', 0.04, 0.02),
+    'boat_gray': lambda: tx.flat((96, 104, 108), 'm_boat', 0.03, 0.015),
+    'laser_glass': lambda: ft.laser_glass(),
+    'lens': lambda: st.lens(),
+    'nozzle': lambda: ft.nozzle(),
+    'array_face_dark': lambda: tx.solid((58, 62, 66), 'm_array_dark', 0.04, 0.06),
+    'rust_plate': lambda: st.rust('m_rust'),
+    'green': lambda: tx.metal(st.FOREST_GREEN, 'm_green'),
+    'green_plain': lambda: tx.metal(st.FOREST_GREEN, 'm_green_plain', seams=False),
+    'barrel_green': lambda: tx.metal(st.FOREST_GREEN, 'm_barrel_green', seams=False),
+    'panzer': lambda: tx.metal((92, 96, 94), 'm_panzer'),
+    'panzer_plain': lambda: tx.metal((92, 96, 94), 'm_panzer_plain', seams=False),
+    'barrel_panzer': lambda: tx.metal((92, 96, 94), 'm_barrel_panzer', seams=False),
+    'fx_wake': lambda: ft.wake(),
+    'fx_rotor_blur': lambda: ft.rotor_blur(),
 }
+# Effects that play once: one texture per frame. The flame loops, as an animation strip.
+for _name, _draw in (('explosion', ft.explosion), ('smoke', ft.smoke), ('muzzle_flash', ft.muzzle_flash), ('splash', ft.splash)):
+    for _i in range(effects.FRAMES[_name]):
+        MODEL_TEXTURES[f'fx_{_name}_{_i + 1}'] = lambda d=_draw, i=_i: d()[i]
+MODEL_TEXTURES['fx_rocket_flame'] = lambda: np.concatenate(ft.rocket_flame(), axis=0)
+ANIMATED = {'fx_rocket_flame': 2}         # texture -> ticks per frame
 
 # Textures used by the block models (assets/combinedarms/textures/block/<name>.png). Blocks and items
 # have separate texture atlases, so anything a placed block shows has to live here.
@@ -258,6 +333,76 @@ BLOCK_TEXTURES.update({
     'flight_deck': lambda: st.nonskid(),
     'hull_haze_plain': lambda: st.base_paint('haze'),
     'hull_navyblue_plain': lambda: st.base_paint('navyblue'),
+})
+BLOCK_TEXTURES.update({
+    'yellow': MODEL_TEXTURES['yellow'],
+    'olive_plain': MODEL_TEXTURES['olive_plain'],
+    'orange': lambda: tx.flat((222, 96, 30), 'b_orange'),
+    'sand': lambda: tx.flat((206, 186, 132), 'b_sand', 0.05, 0.05),
+    'shell_body': lambda: tx.flat((112, 118, 116), 'b_shell', 0.03, 0.015),
+    'can_side': lambda: ft.can(tx.OLIVE_DRAB, 'text', 'b_can'),
+    'jerry_side': lambda: ft.can(tx.OLIVE_DRAB, 'x', 'b_jerry'),
+    'bronze': lambda: ft.bronze(),
+    'hull_red_plate': lambda: tx.metal(tx.HULL_RED, 'b_hull_red'),
+    'valve_wheel': lambda: st.valve_wheel(),
+    'dial': lambda: st.dial('b_dial'),
+    'clock_face': lambda: st.dial('b_clock', clock=True),
+    'blanket_gray': lambda: ft.blanket((96, 104, 112), 'b_blanket_gray'),
+    'blanket_olive': lambda: ft.blanket((96, 100, 66), 'b_blanket_olive'),
+    'tarp': lambda: ft.camo_tarp(),
+    'lamp_red': lambda: st.lamp_glass('lamp_red', (214, 40, 34), (255, 120, 104)),
+    'lamp_green': lambda: st.lamp_glass('lamp_green', (40, 180, 84), (140, 250, 170)),
+    'lamp_blue': lambda: st.lamp_glass('lamp_blue', (52, 110, 226), (150, 196, 255)),
+    'floodlight': lambda: ft.floodlight(),
+    'track': lambda: ft.track(),
+    'road_wheel': lambda: ft.running_gear('wheel'),
+    'drive_sprocket': lambda: ft.running_gear('sprocket'),
+    'camo_woodland': lambda: ft.camo([((92, 98, 62), 1), ((60, 72, 46), 0.36), ((100, 76, 52), 0.26), ((34, 38, 32), 0.14)], 'woodland'),
+    'camo_desert': lambda: ft.camo([((194, 172, 132), 1), ((166, 138, 100), 0.34), ((138, 110, 80), 0.18), ((214, 198, 162), 0.16)], 'desert'),
+    'camo_splinter': lambda: ft.camo_splinter([(118, 124, 104), (70, 84, 62), (104, 80, 60), (150, 152, 128)], 'splinter'),
+    'camo_dazzle': lambda: ft.camo_dazzle(),
+    'camo_navy': lambda: ft.camo_digital([((88, 104, 120), 1), ((56, 70, 90), 0.36), ((128, 140, 148), 0.24), ((34, 42, 58), 0.12)], 'navy'),
+    'container_red': lambda: ft.container_wall((150, 58, 44), 'box_red'),
+    'container_blue': lambda: ft.container_wall((50, 84, 128), 'box_blue'),
+    'container_green': lambda: ft.container_wall((66, 100, 72), 'box_green'),
+    'container_gray': lambda: ft.container_wall((130, 136, 138), 'box_gray'),
+    'container_door': lambda: ft.container_door(),
+    'asphalt': lambda: ft.asphalt(),
+    'lattice': lambda: ft.lattice(),
+    'camo_netting': lambda: ft.camo_netting(),
+    'safety_grating': lambda: ft.safety_grating(),
+    'chain_link': lambda: ft.fence(),
+    'razor_fence': lambda: ft.fence(razor=True),
+    'canvas_rail': lambda: ft.canvas_rail(),
+    'anchor_chain': lambda: ft.link_chain(),
+    'rope': lambda: ft.rope(),
+    'hose': lambda: ft.rope((46, 46, 48), 'hose', 6, 0.88),
+    'scuttle': lambda: ft.scuttle(),
+    'skylight': lambda: ft.skylight(),
+    'hoist_hatch': lambda: ft.hoist_hatch(),
+    'shutter': lambda: ft.shutter(),
+})
+for _k, _c in (('red', (230, 52, 40)), ('green', (52, 206, 98)), ('blue', (72, 136, 244))):
+    BLOCK_TEXTURES[f'signal_{_k}_off'] = lambda c=_c: st.deck_light(False, False, 'signal', c)
+    BLOCK_TEXTURES[f'signal_{_k}_on'] = lambda c=_c: st.deck_light(True, False, 'signal', c)
+for _k in ('us', 'uk', 'jp'):
+    BLOCK_TEXTURES['flag_' + _k] = lambda k=_k: ft.flag(k)
+DOOR_PICTURES = {
+    'armored_door': ft.armored_door,
+    'white_door': lambda part: ft.plain_door(part, (222, 226, 226), 'white_door'),
+    'fire_door': lambda part: ft.plain_door(part, (172, 40, 34), 'fire_door', stripe=(232, 232, 226), louvre=False),
+    'hangar_door': lambda part: ft.plain_door(part, (96, 106, 112), 'hangar_door', stripe='hazard', window=False, louvre=False),
+}
+for _k, _draw in DOOR_PICTURES.items():
+    for _part in ('top', 'bottom'):
+        BLOCK_TEXTURES[f'{_k}_{_part}'] = lambda d=_draw, part=_part: d(part)
+
+# Flat inventory icons for the waxed doors, fences and chains.
+ICONS = {k: (lambda d=d: door_icon(d('top'), d('bottom'))) for k, d in DOOR_PICTURES.items()}
+ICONS.update({
+    'chain_link': BLOCK_TEXTURES['chain_link'], 'razor_fence': BLOCK_TEXTURES['razor_fence'], 'canvas_rail': BLOCK_TEXTURES['canvas_rail'],
+    'anchor_chain': lambda: ft.coil_icon((112, 116, 120), 'i_chain'), 'rope': lambda: ft.coil_icon((186, 160, 110), 'i_rope'),
+    'hose': lambda: ft.coil_icon((58, 58, 60), 'i_hose'),
 })
 for _k in ('us_star', 'us_star_lowvis', 'red_star', 'roundel', 'french_roundel', 'cross', 'hinomaru', 'star_and_bars'):
     BLOCK_TEXTURES['insignia_' + _k] = lambda k=_k: st.insignia(k)
@@ -323,10 +468,6 @@ def names():
         for shape, label in SHAPE_NAMES.items():
             if (stem, shape) in FAMILY_SHAPES:
                 add(f'{stem}_{shape}', f'{name} {label}')
-        if block == 'oxidized_cut_copper':            # the waxed block shares the texture
-            add('waxed_' + block, name)
-            for shape in ('stairs', 'slab'):
-                add(f'waxed_{stem}_{shape}', f'{name} {SHAPE_NAMES[shape]}')
     for group in (SINGLES, SHAPED):
         for entry in group:
             for block in entry[0]:
@@ -335,6 +476,13 @@ def names():
         add(block, name)
     for colour, name, _, _ in blocks.PICTURE_BLOCKS:
         add(f'{colour}_glazed_terracotta', name)
+    for block, name in waxed.names().items():
+        add(block, name)
+    for block in CHESTS:
+        add(block, 'Steel Footlocker')
+    for colour in skins.CARGO_COLOURS:
+        add(f'{colour}_shulker_box', f'Shipping Box ({colour.replace("_", " ")})')
+    out['block.minecraft.brown_stained_glass_pane'] = PREFIX + 'Bridge Window Pane'
     out['item.minecraft.resin_clump'] = out['block.minecraft.resin_clump']
     return out
 
@@ -354,7 +502,13 @@ def materials_page():
         out.append(f'| {name} | {plain(block)} | {", ".join(shapes)} |')
     out += ['', '## Single blocks', '', '| Naval name | Vanilla block |', '| --- | --- |']
     out += [f'| {name} | {plain(ids[0])}{" (every copper age)" if len(ids) > 1 else ""} |' for ids, name, _ in SINGLES]
-    out += ['', '## Ship fittings (new shapes)', '', '| Naval name | Vanilla block |', '| --- | --- |']
+    out += ['', '## Camouflage, containers, fences, doors and flags (waxed copper)', '',
+            'Waxed copper never ages, so each age has its own look. Plain copper keeps its normal look.', '',
+            '| Naval name | Vanilla block |', '| --- | --- |']
+    out += [f'| {name}{" (+ stairs, slab)" if (block, tex, name) in waxed.FAMILIES else ""} | {plain(block)} |' for block, tex, name in waxed.ALL]
+    out += ['', '## Storage', '', '| Naval name | Vanilla block |', '| --- | --- |',
+            '| Shipping Box (16 colours) | Dyed shulker boxes |', '| Steel Footlocker | Copper chest (every age) |']
+    out += ['', '## Ship fittings, vehicle parts and cargo (new shapes)', '', '| Naval name | Vanilla block |', '| --- | --- |']
     out += [f'| {name} | {plain(ids[0])}{" (every copper age)" if len(ids) > 1 else ""} |' for ids, name in SHAPED]
     out += ['', '## Insignia and deck markings', '',
             'Glazed terracotta. Insignia stand upright on all four sides; on top, the picture turns with the way you face when you place it.',
@@ -369,6 +523,28 @@ def materials_page():
             '| Shown as | Vanilla block |', '| --- | --- |']
     out += [f'| {name.split(" (")[0]} | {plain(block)} |' for block, name in MACHINES]
     with open(os.path.join(ROOT, 'MATERIALS.md'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out) + '\n')
+
+
+def models_page(manifest):
+    """MODELS.md: every item model and crew role, for whoever works on the plugin."""
+    out = ['# Models for the plugin', '',
+           'Ids are `combinedarms:<path>`, put on an item with the `item_model` component and shown with an item display.',
+           '`models.json` has each model\'s suggested scale, the point it turns about, and where parts attach.', '',
+           '*Written by `tools/generate.py`; edit the models, not this page.*']
+    titles = {'naval': 'Ship weapons, boats and deck gear', 'submarine': 'Submarines', 'sensor': 'Radars and directors', 'aircraft': 'Aircraft and helicopters',
+              'tank': 'Tank turrets and guns', 'base': 'Base defence', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls'}
+    for group, title in titles.items():
+        out += ['', f'## {title}', '', '| Path | What it is | Attach points |', '| --- | --- | --- |']
+        for mid, info in manifest['models'].items():
+            path = mid.split(':', 1)[1]
+            if path.startswith(group + '/'):
+                out.append(f'| `{path}` | {info["notes"]} | {", ".join(info["attach"])} |')
+    out += ['', '## Crew skins', '',
+            'Seventeen roles, four faces each. On a mannequin, set the profile to `{texture: "combinedarms:entity/crew/<role>_<1-4>", model: "wide"}`.',
+            '', '| Role | Who |', '| --- | --- |']
+    out += [f'| `{role}` | {name} |' for role, name in manifest['crew']['roles'].items()]
+    with open(os.path.join(ROOT, 'MODELS.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
 
 
@@ -412,12 +588,31 @@ def main():
         write_json(os.path.join(ours, 'models', 'block', m.id + '.json'), blocks.block_json(m))
     for path, data in blocks.hull_number_models().items():
         write_json(os.path.join(ours, 'models', 'block', path + '.json'), data)
+    _, waxed_models, icons = waxed.files()
+    for path, data in waxed_models.items():
+        write_json(os.path.join(ours, 'models', 'block', path + '.json'), data)
+    for name in icons:
+        write_png(os.path.join(ours, 'textures', 'item', 'icon', name + '.png'), ICONS[name]())
+        write_json(os.path.join(ours, 'models', 'item', 'icon', name + '.json'),
+                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NAMESPACE}:item/icon/{name}'}})
+
+    # Storage and crew: textures that wrap round Minecraft's own shapes.
+    for colour, rgb in skins.CARGO_COLOURS.items():
+        write_png(os.path.join(vanilla, 'textures', 'entity', 'shulker', f'shulker_{colour}.png'), skins.cargo_box(rgb, 'cargo_' + colour))
+    for age in ('', '_exposed', '_weathered', '_oxidized'):
+        for half, suffix in ((None, ''), ('left', '_left'), ('right', '_right')):
+            write_png(os.path.join(vanilla, 'textures', 'entity', 'chest', f'copper{age}{suffix}.png'), skins.locker(half))
+    crew = skins.crew()
+    for name, picture in crew.items():
+        write_png(os.path.join(ours, 'textures', 'entity', 'crew', name + '.png'), picture)
 
     # Item models: weapons, sensors, munitions and vehicle parts the plugin shows with display entities.
-    item_models = build_models() + build_more_models()
+    item_models = [m for part in (controls, naval, sensors, aircraft, land, munitions, effects) for m in part.build()]
     used = {t.split('/')[-1] for m in item_models for t in m.textures.values()}
     for name in sorted(used):
         write_png(os.path.join(ours, 'textures', 'item', name + '.png'), MODEL_TEXTURES[name]())
+        if name in ANIMATED:
+            write_json(os.path.join(ours, 'textures', 'item', name + '.png.mcmeta'), {'animation': {'frametime': ANIMATED[name]}})
     manifest = {'namespace': NAMESPACE, 'pack_format': PACK_FORMAT, 'units_per_block': 16,
                 'forward': '-Z', 'entity_origin': [8, 8, 8],
                 'about': 'An item display entity draws the model with model point entity_origin at the '
@@ -425,6 +620,7 @@ def main():
                          'turret turns or a barrel elevates about; attach names where another part sits. '
                          'materials gives the naval name of every vanilla block the pack changes, and '
                          'block_models the vanilla blocks that get a new shape.',
+                'crew': {'texture': f'{NAMESPACE}:entity/crew/<role>_<1-4>', 'model': 'wide', 'roles': {k: v[0] for k, v in skins.ROLES.items()}},
                 'models': {}, 'block_models': {f'minecraft:{b}': f'{NAMESPACE}:block/{m}' for b, m in blocks.SHAPES.items()},
                 'materials': {k.split('.', 1)[1].replace('minecraft.', 'minecraft:'): v[len(PREFIX):]
                               for k, v in language.items() if k.startswith('block.')}}
@@ -439,9 +635,10 @@ def main():
             'bounds': [lo, hi], 'notes': m.notes}
     write_json(os.path.join(ROOT, 'models.json'), manifest)
     materials_page()
+    models_page(manifest)
     print(f"pack written: {len(retextured)} vanilla textures, {len(block_models)} block models, "
           f"{len(BLOCK_TEXTURES)} block and {len(used)} item model textures, "
-          f"{len(manifest['models'])} item models, {len(language)} names")
+          f"{len(manifest['models'])} item models, {len(crew)} crew skins, {len(language)} names")
 
 
 if __name__ == '__main__':

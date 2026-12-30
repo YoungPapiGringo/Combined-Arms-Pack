@@ -1,4 +1,4 @@
-"""Box models for the Combined Arms pack.
+"""The model builder: boxes, round parts and the checks they need.
 
 Conventions (also written to pack/models.json for the plugin):
 - 16 units = 1 block at display scale 1. Elements stay inside -16..32 on every axis (Minecraft's limit).
@@ -55,7 +55,7 @@ class Model:
 
     def box(self, f, t, tex, faces=None, rot=None, skip=()):
         """Adds a box. tex: texture variable for all faces; faces: per-face overrides;
-        rot: (axis, angle, origin) with angle in -45..45 by 22.5; skip: faces to leave out."""
+        rot: (axis, angle, origin); skip: faces to leave out."""
         for v in list(f) + list(t):
             assert -16 <= v <= 32, (self.id, f, t)
         assert all(t[i] > f[i] for i in range(3)) or any(t[i] == f[i] for i in range(3)), (self.id, f, t)
@@ -69,7 +69,7 @@ class Model:
             el['faces'][face] = {'uv': auto_uv(face, f, t), 'texture': '#' + var}
         if rot:
             axis, angle, origin = rot
-            assert angle in (-45, -22.5, 0, 22.5, 45), (self.id, angle)
+            assert -90 <= angle <= 90, (self.id, angle)     # any angle since 1.21.11
             el['rotation'] = {'angle': angle, 'axis': axis, 'origin': list(origin)}
         self.elements.append(el)
         return el
@@ -161,201 +161,3 @@ HELD_DISPLAY = {
     'thirdperson_lefthand': {'rotation': [0, 90, -55], 'translation': [0, 4.0, 0.5], 'scale': [0.85, 0.85, 0.85]},
     'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.75, 0.75, 0.75]},
 }
-
-T = 'combinedarms:item/'  # texture folder prefix
-
-
-def build_models():
-    models = []
-
-    # ------------------------------------------------------------ cockpit parts, for later
-    m = Model('control/cockpit', {'panel': T + 'instruments', 'body': T + 'metal_dark', 'grip': T + 'grip',
-                                  'red': T + 'red'}, kind='block',
-              notes='Aircraft cockpit: instrument panel on the front, control stick on top.')
-    m.box((0, 0, 0), (16, 16, 16), 'body', faces={'north': 'panel'})
-    m.box((7.5, 16, 9.5), (8.5, 22, 10.5), 'body')
-    m.box((7, 21, 9), (9, 25, 11), 'grip')
-    m.box((7.5, 25, 9.5), (8.5, 25.5, 10.5), 'red')
-    m.box((12, 16, 6), (13, 20, 7), 'body')      # throttle lever
-    m.box((11.5, 19, 5.5), (13.5, 21, 7.5), 'red')
-    models.append(m)
-
-    m = Model('control/tank_controls', {'body': T + 'olive', 'glass': T + 'periscope', 'grip': T + 'grip',
-                                        'panel': T + 'instruments'}, kind='block',
-              notes='Tank driver: periscope and steering levers on top.')
-    m.box((0, 0, 0), (16, 16, 16), 'body', faces={'north': 'panel'})
-    m.box((5, 16, 3), (11, 21, 7), 'body', faces={'north': 'glass'})
-    for x in (3.5, 11.5):
-        m.box((x, 16, 10), (x + 1, 22, 11), 'body')
-        m.box((x - 0.5, 21, 9.5), (x + 1.5, 24, 11.5), 'grip')
-    models.append(m)
-
-    # ------------------------------------------------------------ the controls the pilot holds
-    m = Model('control/controls', {'base': T + 'metal_dark', 'stick': T + 'metal_light', 'grip': T + 'grip',
-                                   'red': T + 'red'}, kind='held',
-              notes='Held control stick, replacing the plain stick item.')
-    m.box((5.5, 0, 5.5), (10.5, 2, 10.5), 'base')
-    m.box((7.5, 2, 7.5), (8.5, 11, 8.5), 'stick')
-    m.box((6.75, 10, 6.75), (9.25, 16, 9.25), 'grip')
-    m.box((7.4, 16, 6.9), (8.6, 16.6, 8.1), 'red')
-    m.box((7.25, 13.5, 6.25), (8.75, 14.5, 6.75), 'red')  # trigger
-    models.append(m)
-
-    # ------------------------------------------------------------ modern 5-inch gun (two parts)
-    tex = {'house': T + 'gun_haze', 'plain': T + 'gun_haze_plain', 'dark': T + 'metal_dark',
-           'barrel': T + 'barrel', 'bore': T + 'bore', 'port': T + 'black'}
-    m = Model('naval/gun_5in_mount', tex, scale=(1.25, 1.25, 1.25), pivot=(8, 0, 8),
-              notes='Modern 5-inch gun house: faceted, low radar profile. Turns about its pivot.')
-    m.prism((8, 9), 15, 0, 3, 'dark')                                  # training ring
-    m.box((-8, 3, -12), (24, 13, 30), 'house', faces={'up': 'plain'})  # lower house
-    m.box((-8, 3, -15), (24, 13, -12), 'house', rot=('x', 22.5, (8, 3, -12)))  # sloped face, leaning back
-    m.box((-2, 13, -6), (18, 19, 28), 'house', faces={'up': 'plain'})  # upper house
-    m.box((-2, 13, -9), (18, 19, -6), 'house', rot=('x', 22.5, (8, 13, -6)))
-    # 45-degree side facets from the lower house up to the roof, with fillers underneath
-    m.box((-8, 12, -6), (0.49, 13, 28), 'house', rot=('z', 45, (-8, 13, 11)))
-    m.box((15.51, 12, -6), (24, 13, 28), 'house', rot=('z', -45, (24, 13, 11)))
-    for (a, b) in [(-7, 14), (-6, 15), (-4, 17)]:
-        m.box((a, 13, -6), (-2, b, 28), 'plain')
-        m.box((18, 13, -6), (16 - a + 2, b, 28), 'plain')
-    m.box((5, 6, -15.6), (11, 12.5, -15), 'port', rot=('x', 22.5, (8, 3, -12)))  # gun port, on the slope
-    m.box((2, 19, 16), (10, 20, 24), 'plain')                          # roof hatch
-    m.box((12, 19, 18), (14, 23, 20), 'dark')                          # small antenna post
-    m.attach['barrel'] = [8, 10, -12]
-    models.append(m)
-
-    m = Model('naval/gun_5in_barrel', tex, scale=(1.25, 1.25, 2.2), pivot=(8, 8, 32),
-              notes='Barrel for the 5-inch gun; elevates about its root (pivot), muzzle at -Z.')
-    m.box((5.5, 5.5, 24), (10.5, 10.5, 32), 'dark')                    # slide at the root
-    m.prism((8, 8), 1.3, -13, 24, 'barrel', axis='z')
-    m.prism((8, 8), 1.6, -15.9, -13, 'barrel', axis='z')                 # muzzle
-    m.box((7, 7, -16), (9, 9, -15.9), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
-    models.append(m)
-
-    # ------------------------------------------------------------ WW2 twin main turret (two parts)
-    tex = {'house': T + 'gun_ocean', 'plain': T + 'gun_ocean_plain', 'dark': T + 'metal_dark',
-           'barrel': T + 'barrel', 'bore': T + 'bore', 'bag': T + 'blast_bag', 'port': T + 'black'}
-    m = Model('naval/twin_turret_ww2', tex, scale=(1.5, 1.5, 1.5), pivot=(8, 0, 8),
-              notes='WW2 twin main-battery turret: armoured house, sloped face, rangefinder.')
-    m.prism((8, 10), 16, 0, 3, 'dark')                                 # barbette ring top
-    m.box((-10, 3, -10), (26, 19, 30), 'house', faces={'up': 'plain'})
-    m.box((-10, 3, -15), (26, 19, -10), 'house', rot=('x', 22.5, (8, 3, -10)))
-    m.box((-10.5, 19, -10.5), (26.5, 20, 30.5), 'plain')               # roof plate with a lip
-    m.box((-16, 12, 19), (32, 16, 23), 'dark')                         # rangefinder
-    m.box((-16, 11, 18), (-12, 17, 24), 'house')
-    m.box((28, 11, 18), (32, 17, 24), 'house')
-    for x in (-3, 15):                                                 # sighting hoods
-        m.box((x, 20, -7), (x + 4, 23, -1), 'plain')
-    for x in (0, 12):                                                  # gun ports, on the slope
-        m.box((x, 6, -15.6), (x + 4, 15, -15), 'port', rot=('x', 22.5, (8, 3, -10)))
-    m.box((4, 20, 21), (12, 21, 28), 'plain')                          # roof hatch
-    for z in (6, 12):                                                  # ventilators
-        m.box((-6, 20, z), (-3, 22, z + 3), 'dark')
-        m.box((19, 20, z), (22, 22, z + 3), 'dark')
-    m.attach['barrels'] = [8, 10, -11]
-    models.append(m)
-
-    m = Model('naval/twin_turret_ww2_barrels', tex, scale=(1.5, 1.5, 2.4), pivot=(8, 8, 32),
-              notes='Pair of barrels for the WW2 twin turret; elevate together about the root.')
-    for cx in (2, 14):
-        m.prism((cx, 8), 2.6, 24, 32, 'bag', axis='z')                 # blast bags
-        m.prism((cx, 8), 1.5, -13, 24, 'barrel', axis='z')
-        m.prism((cx, 8), 1.8, -15.9, -13, 'barrel', axis='z')
-        m.box((cx - 1.1, 6.9, -16), (cx + 1.1, 9.1, -15.9), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
-    models.append(m)
-
-    # ------------------------------------------------------------ munitions
-    m = Model('munition/shell', {'body': T + 'shell', 'band': T + 'copper', 'tip': T + 'metal_dark'},
-              kind='munition', scale=(1, 1, 1), pivot=(8, 8, 8),
-              notes='Gun shell in flight. Scale it per calibre (small, medium, large).')
-    m.prism((8, 8), 1.6, 4, 14, 'body', axis='z')
-    m.prism((8, 8), 1.75, 11, 12.5, 'band', axis='z')
-    m.prism((8, 8), 1.15, 1.5, 4, 'body', axis='z')
-    m.prism((8, 8), 0.6, 0, 1.5, 'tip', axis='z')
-    models.append(m)
-
-    m = Model('munition/torpedo', {'body': T + 'torpedo', 'nose': T + 'torpedo_nose', 'fin': T + 'metal_dark',
-                                   'prop': T + 'brass', 'ring': T + 'yellow'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
-              notes='Torpedo, about 0.6 m across and 7 m long at its default scale.')
-    m.prism((8, 8), 2.5, -10, 24, 'body', axis='z')
-    m.prism((8, 8), 2.0, -13, -10, 'nose', axis='z')
-    m.prism((8, 8), 2.55, 6, 7, 'ring', axis='z')
-    m.prism((8, 8), 1.2, -15, -13, 'nose', axis='z')
-    m.prism((8, 8), 2.0, 24, 27, 'body', axis='z')
-    m.prism((8, 8), 1.2, 27, 30, 'fin', axis='z')
-    m.box((7.75, 4, 26), (8.25, 12, 29.5), 'fin')                      # fins
-    m.box((4, 7.75, 26), (12, 8.25, 29.5), 'fin')
-    m.box((7.6, 5.5, 30), (8.4, 10.5, 30.6), 'prop')                   # propellers
-    m.box((5.5, 7.6, 30.6), (10.5, 8.4, 31.2), 'prop')
-    models.append(m)
-
-    m = Model('munition/missile', {'body': T + 'missile', 'nose': T + 'missile_nose', 'fin': T + 'metal_dark',
-                                   'exhaust': T + 'exhaust', 'ring': T + 'red'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
-              notes='Anti-ship or air-to-air missile; about 0.5 m across and 5.5 m long at its default scale.')
-    m.prism((8, 8), 2.0, -8, 28, 'body', axis='z')
-    m.box((6.6, 6.6, 28), (9.4, 9.4, 28.06), 'exhaust', skip=('north', 'up', 'down', 'west', 'east'))
-    m.prism((8, 8), 1.5, -11.5, -8, 'nose', axis='z')
-    m.prism((8, 8), 2.05, -4, -3, 'ring', axis='z')
-    m.prism((8, 8), 0.8, -14, -11.5, 'nose', axis='z')
-    for f, t in [((7.75, 2.5, 2), (8.25, 13.5, 6)), ((2.5, 7.75, 2), (13.5, 8.25, 6))]:  # mid wings
-        m.box(f, t, 'fin')
-    for f, t in [((7.75, 3, 22), (8.25, 13, 28)), ((3, 7.75, 22), (13, 8.25, 28))]:      # tail fins
-        m.box(f, t, 'fin')
-    models.append(m)
-
-    m = Model('munition/bomb', {'body': T + 'bomb', 'nose': T + 'bomb_nose', 'fin': T + 'olive_plain', 'ring': T + 'yellow'},
-              kind='munition', scale=(0.8, 0.8, 0.8), pivot=(8, 8, 8),
-              notes='WW2-style general-purpose bomb with a box tail.')
-    m.prism((8, 8), 3.4, 2, 17, 'body', axis='z')
-    m.prism((8, 8), 3.45, 3.5, 4.5, 'ring', axis='z')
-    m.prism((8, 8), 2.6, -1, 2, 'nose', axis='z')
-    m.prism((8, 8), 1.5, -2.5, -1, 'nose', axis='z')
-    m.prism((8, 8), 2.6, 17, 20, 'body', axis='z')
-    m.prism((8, 8), 1.6, 20, 24, 'body', axis='z')
-    for f, t in [((4.5, 4.5, 21), (11.5, 5, 25)), ((4.5, 11, 21), (11.5, 11.5, 25)),
-                 ((4.5, 5, 21), (5, 11, 25)), ((11, 5, 21), (11.5, 11, 25))]:  # box tail
-        m.box(f, t, 'fin')
-    m.box((7.8, 4.5, 18), (8.2, 11.5, 25), 'fin', rot=('z', 45, (8, 8, 22)))  # tail struts
-    m.box((4.5, 7.8, 18), (11.5, 8.2, 25), 'fin', rot=('z', 45, (8, 8, 22)))
-    models.append(m)
-
-    # ------------------------------------------------------------ aircraft gun
-    m = Model('aircraft/wing_gun', {'jacket': T + 'cooling_jacket', 'barrel': T + 'barrel', 'bore': T + 'bore',
-                                    'body': T + 'metal_dark'}, scale=(0.7, 0.7, 0.7), pivot=(8, 8, 20),
-              notes='Wing-mounted machine gun or cannon; muzzle at -Z.')
-    m.box((6.5, 6.5, 16), (9.5, 9.5, 28), 'body')
-    m.box((7, 9.5, 19), (9, 10.5, 26), 'body')                         # feed cover
-    m.prism((8, 8), 1.3, 2, 16, 'jacket', axis='z')
-    m.prism((8, 8), 0.6, -12, 2, 'barrel', axis='z')
-    m.prism((8, 8), 0.85, -14, -12, 'barrel', axis='z')
-    models.append(m)
-
-    # ------------------------------------------------------------ tank turret (two parts)
-    tex = {'hull': T + 'olive', 'plain': T + 'olive_plain', 'dark': T + 'metal_dark', 'barrel': T + 'barrel_olive',
-           'bore': T + 'bore', 'glass': T + 'periscope'}
-    m = Model('tank/turret', tex, scale=(1.25, 1.25, 1.25), pivot=(8, 0, 8),
-              notes='Medium tank turret with mantlet, cupola and bustle.')
-    m.box((-6, 0, -8), (22, 12, 24), 'hull', faces={'up': 'plain'})
-    m.box((-3, 12, -4), (19, 16, 22), 'hull', faces={'up': 'plain'})
-    m.box((-6, 0, -12), (22, 12, -8), 'hull', rot=('x', 22.5, (8, 0, -8)))
-    m.box((-3, 12, -7), (19, 16, -4), 'hull', rot=('x', 22.5, (8, 12, -4)))
-    m.box((1, 2, -16), (15, 12, -11), 'dark')                          # mantlet
-    m.box((-4, 2, 24), (20, 11, 31), 'hull')                           # bustle
-    m.prism((13, 14), 3.5, 16, 20, 'plain')                            # cupola
-    m.box((10, 18, 10), (16, 19.5, 10.6), 'glass')
-    m.box((-1, 16, 4), (4, 17, 9), 'plain')                            # loader hatch
-    for x in (-8, 22):                                                 # smoke dischargers
-        m.box((x, 6, -4), (x + 2, 9, 2), 'dark')
-    m.box((17, 16, 24), (18, 32, 25), 'dark')                          # antenna
-    m.attach['barrel'] = [8, 7, -14]
-    models.append(m)
-
-    m = Model('tank/gun', tex, scale=(1.25, 1.25, 1.7), pivot=(8, 8, 32),
-              notes='Tank main gun with muzzle brake; elevates about its root.')
-    m.box((6, 6, 26), (10, 10, 32), 'dark')
-    m.prism((8, 8), 1.1, -12, 26, 'barrel', axis='z')
-    m.prism((8, 8), 1.7, 2, 9, 'barrel', axis='z')                     # fume extractor
-    m.box((6.2, 6.6, -15.9), (9.8, 9.4, -12), 'dark')                    # muzzle brake
-    m.box((7.1, 7.1, -16), (8.9, 8.9, -15.9), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
-    models.append(m)
-
-    return models

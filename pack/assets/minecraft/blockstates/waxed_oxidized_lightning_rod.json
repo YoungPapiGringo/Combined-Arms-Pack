@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "combinedarms:block/fitting/flagpole_jp"
+    },
+    "facing=down": {
+      "model": "combinedarms:block/fitting/flagpole_jp",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "combinedarms:block/fitting/flagpole_jp",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "combinedarms:block/fitting/flagpole_jp",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "combinedarms:block/fitting/flagpole_jp",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "combinedarms:block/fitting/flagpole_jp",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

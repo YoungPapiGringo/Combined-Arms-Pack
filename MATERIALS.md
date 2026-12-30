@@ -19,17 +19,22 @@ or part of a name, such as "haze" or "deck".
 | Olive Drab Paint | Red nether bricks | stairs, slab, wall |
 | Forest Green Paint | Sulfur bricks | stairs, slab, wall |
 | Desert Tan Paint | Polished sulfur | stairs, slab, wall |
-| Camo Brown Paint | Crimson planks | stairs, slab, fence, fence gate, button, pressure plate |
+| Camo Brown Paint | Crimson planks | stairs, slab, fence, fence gate, pressure plate |
+| Ghost Gray Paint | Polished diorite | stairs, slab |
 | Zinc Chromate Primer | Oxidized cut copper | stairs, slab |
 | Bare Aluminum | Purpur block | stairs, slab |
 | Deck Plate | Tuff bricks | stairs, slab, wall |
 | Flight Deck | Polished blackstone | stairs, slab, wall, button, pressure plate |
-| Teak Deck | Mangrove planks | stairs, slab, fence, fence gate, button, pressure plate |
+| Teak Deck | Mangrove planks | stairs, slab, fence, fence gate, pressure plate |
 | Linoleum Deck | Cinnabar bricks | stairs, slab, wall |
 | Interior Deck Tile | Bamboo mosaic | stairs, slab |
-| Interior Bulkhead | Warped planks | stairs, slab, fence, fence gate, button, pressure plate |
+| Interior Bulkhead | Warped planks | stairs, slab, fence, fence gate, pressure plate |
 | Corrugated Steel | Prismarine bricks | stairs, slab |
 | Rusted Steel | Dark prismarine | stairs, slab |
+| Submarine Tiles | Polished deepslate | stairs, slab, wall |
+| Bunker Concrete | Polished granite | stairs, slab |
+| Sandbags | Mossy stone bricks | stairs, slab, wall |
+| Dock Planks | Cherry planks | stairs, slab, fence, fence gate, pressure plate |
 
 ## Single blocks
 
@@ -71,16 +76,73 @@ or part of a name, such as "haze" or "deck".
 | Grating Hatch (opens by hand) | Warped trapdoor |
 | Guard Rail | Copper bars (every copper age) |
 | Rigging Wire | Copper chain (every copper age) |
+| Bridge Window (lets light in) | Brown stained glass (every copper age) |
+| Dock Piling | Bamboo block |
+| Steel Girder | Stripped bamboo block |
+| Barbed Wire | Cobweb |
 | Life Ring | Glow lichen |
 | Rust Stain | Resin clump |
 | Cargo Net | Sculk vein |
 
-## Ship fittings (new shapes)
+## Camouflage, containers, fences, doors and flags (waxed copper)
+
+Waxed copper never ages, so each age has its own look. Plain copper keeps its normal look.
+
+| Naval name | Vanilla block |
+| --- | --- |
+| Woodland Camo (+ stairs, slab) | Waxed cut copper |
+| Desert Camo (+ stairs, slab) | Waxed exposed cut copper |
+| Splinter Camo (+ stairs, slab) | Waxed weathered cut copper |
+| Dazzle Camo (+ stairs, slab) | Waxed oxidized cut copper |
+| Navy Digital Camo | Waxed weathered chiseled copper |
+| Container Wall (red) | Waxed copper block |
+| Container Wall (blue) | Waxed exposed copper |
+| Container Wall (green) | Waxed weathered copper |
+| Container Wall (gray) | Waxed oxidized copper |
+| Container Door | Waxed chiseled copper |
+| Runway Asphalt | Waxed exposed chiseled copper |
+| Canvas Tarpaulin | Waxed oxidized chiseled copper |
+| Lattice Mast | Waxed exposed copper grate |
+| Camouflage Netting | Waxed weathered copper grate |
+| Safety Grating (yellow) | Waxed oxidized copper grate |
+| Switched Red Light | Waxed exposed copper bulb |
+| Switched Green Light | Waxed weathered copper bulb |
+| Switched Blue Light | Waxed oxidized copper bulb |
+| Port Light (red) | Waxed exposed copper lantern |
+| Starboard Light (green) | Waxed weathered copper lantern |
+| Signal Lamp (blue) | Waxed oxidized copper lantern |
+| Chain-link Fence | Waxed exposed copper bars |
+| Guard Rail (canvas) | Waxed weathered copper bars |
+| Razor-wire Fence | Waxed oxidized copper bars |
+| Anchor Chain | Waxed exposed copper chain |
+| Mooring Rope | Waxed weathered copper chain |
+| Fuel Hose | Waxed oxidized copper chain |
+| Flagpole (United States) | Waxed exposed lightning rod |
+| Flagpole (Royal Navy) | Waxed weathered lightning rod |
+| Flagpole (Japan) | Waxed oxidized lightning rod |
+| Armored Door | Waxed copper door |
+| White Cabin Door | Waxed exposed copper door |
+| Fire Door | Waxed weathered copper door |
+| Hangar Door | Waxed oxidized copper door |
+| Deck Scuttle | Waxed copper trapdoor |
+| Skylight | Waxed exposed copper trapdoor |
+| Ammunition Hoist Hatch | Waxed weathered copper trapdoor |
+| Window Shutter | Waxed oxidized copper trapdoor |
+
+## Storage
+
+| Naval name | Vanilla block |
+| --- | --- |
+| Shipping Box (16 colours) | Dyed shulker boxes |
+| Steel Footlocker | Copper chest (every age) |
+
+## Ship fittings, vehicle parts and cargo (new shapes)
 
 | Naval name | Vanilla block |
 | --- | --- |
 | Whip Antenna | Lightning rod (every copper age) |
 | Deck Lamp | Copper lantern (every copper age) |
+| Floodlight | Jack o lantern |
 | Strip Light | End rod |
 | Searchlight | Grindstone |
 | Satellite Dome | Heavy core |
@@ -92,6 +154,28 @@ or part of a name, such as "haze" or "deck".
 | Radar Repeater | Lectern |
 | Fire Extinguisher | Tripwire hook |
 | Hull Number (right-click to change) | Note block |
+| Ship Propeller | Amethyst cluster |
+| Ship Rudder | Large amethyst bud |
+| Sonar Dome | Small amethyst bud |
+| Aircraft Propeller | Medium amethyst bud |
+| Landing Gear | Cherry button |
+| Tank Road Wheel | Beehive |
+| Tank Drive Sprocket | Bee nest |
+| Valve | Pale oak button |
+| Pressure Gauge | Acacia button |
+| Ship Clock | Jungle button |
+| Loudspeaker | Bamboo button |
+| Alarm Button | Crimson button |
+| Ship Telephone | Warped button |
+| Mooring Cleat | Mangrove button |
+| Gun Shells (1 to 4) | Yellow candle |
+| Ammunition Cans (1 to 4) | Green candle |
+| Fuel Cans (1 to 4) | Lime candle |
+| Fire Buckets (1 to 4) | Red candle |
+| Traffic Cones (1 to 4) | Orange candle |
+| Coffee Mugs (1 to 4) | White candle |
+| Crew Bunk | Gray bed |
+| Field Cot | Green bed |
 
 ## Insignia and deck markings
 

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "combinedarms:block/armored_door_bottom",
+    "top": "combinedarms:block/armored_door_top"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "combinedarms:block/waxed/signal_green_off"
+    },
+    "lit=true": {
+      "model": "combinedarms:block/waxed/signal_green_on"
+    }
+  }
+}

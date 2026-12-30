@@ -6,8 +6,11 @@ Writes, in previews/:
   markings.png      insignia, deck markings and hull numbers
   fittings.png      placed helm, engines and ship fittings
   weapons.png       guns and launchers assembled, as the plugin will put them together
-  sensors.png, aircraft.png, munitions.png, vehicles.png
-  warship.png       a modern warship built from the materials, fittings and weapons
+  sensors.png, aircraft.png, munitions.png, vehicles.png, submarine_and_deck.png, effects.png
+  camouflage.png    waxed-copper camouflage, containers, fences, doors and flags
+  parts.png         placed vehicle parts, cargo and furniture
+  crew.png          one of each crew role, and the four faces
+  warship.png, harbour.png   example scenes built only from the pack
 It's a simple renderer (orthographic camera, one light, depth buffer), meant to check shapes,
 proportions and textures before testing in Minecraft.
 """
@@ -16,10 +19,12 @@ import math
 import os
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 import blocks as bk
 import generate as gen
+import skins
+import waxed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.path.join(ROOT, 'pack')
@@ -36,9 +41,14 @@ except OSError:
 
 def texture(ref):
     ns, path = ref.split(':', 1) if ':' in ref else ('minecraft', ref)
+    if ns == 'cache':
+        return _tex_cache[path]
     file = os.path.join(PACK, 'assets', ns, 'textures', path + '.png')
     if file not in _tex_cache:
-        _tex_cache[file] = Image.open(file).convert('RGBA')
+        im = Image.open(file).convert('RGBA')
+        if os.path.exists(file + '.mcmeta'):              # animated: show the first frame
+            im = im.crop((0, 0, im.width, im.width))
+        _tex_cache[file] = im
     return _tex_cache[file]
 
 
@@ -97,7 +107,7 @@ def model_faces(model, pivot=(8, 8, 8), scale=(1, 1, 1), position=(0, 0, 0), yaw
                 o = np.array(r['origin'], dtype=float)
                 p = (p - o) @ rot_matrix(r['axis'], r['angle']).T + o
             p = ((p - pv) * sc / 16.0) @ turn.T + np.array(position, dtype=float)
-            out.append((p, resolve(spec['texture']), spec.get('uv', [0, 0, 16, 16])))
+            out.append((p, resolve(spec['texture']), list(spec.get('uv', [0, 0, 16, 16])) + [spec.get('rotation', 0)]))
     return out
 
 
@@ -160,8 +170,10 @@ def render(faces, size=360, yaw=-45, pitch=30, frame=None, background=None):
         quad = list(zip(sx, sy))
         img = texture(tex_id)
         w, h = img.size
-        u0, v0, u1, v1 = uv
+        u0, v0, u1, v1 = uv[:4]
         src = [(u0 * w / 16, v0 * h / 16), (u1 * w / 16, v0 * h / 16), (u1 * w / 16, v1 * h / 16), (u0 * w / 16, v1 * h / 16)]
+        turns = (uv[4] // 90 if len(uv) > 4 else 0) % 4             # a face's picture can be turned
+        src = src[4 - turns:] + src[:4 - turns]
         if sx.max() - sx.min() < 0.5 or sy.max() - sy.min() < 0.5:
             continue
         bx0, by0 = max(0, int(math.floor(sx.min()))), max(0, int(math.floor(sy.min())))
@@ -248,7 +260,7 @@ def assembled(manifest, mount, barrel, attach_key, elevation=10.0, yaw=0.0):
 def voxel_faces(blocks):
     """Faces of a set of full blocks, leaving out faces hidden between two opaque blocks.
     blocks: {(x, y, z): texture or {face: texture}}; see-through blocks keep all faces."""
-    see_through = ('tinted_glass', 'copper_grate')
+    see_through = ('glass', 'copper_grate', 'lattice', 'netting', 'grating')
     out = []
     offsets = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1, 0, 0),
                'up': (0, 1, 0), 'down': (0, -1, 0)}
@@ -272,52 +284,113 @@ CB = 'combinedarms:block/'
 
 # (label, mount, second part, attach point, elevation)
 ASSEMBLIES = {
-    'weapons': [
+    'weapons_modern': [
         ('5-inch gun', 'naval/gun_5in_mount', 'naval/gun_5in_barrel', 'barrel', 12),
+        ('76 mm gun', 'naval/gun_76mm_mount', 'naval/gun_76mm_barrel', 'barrel', 15),
         ('CIWS', 'naval/ciws_mount', 'naval/ciws_barrels', 'barrels', 12),
+        ('30 mm gatling', 'naval/gatling_30mm_mount', 'naval/gatling_30mm_barrels', 'barrels', 12),
         ('30 mm gun', 'naval/gun_30mm_mount', 'naval/gun_30mm_barrel', 'barrel', 10),
+        ('Railgun', 'naval/railgun_mount', 'naval/railgun_barrel', 'barrel', 5),
+        ('Laser', 'naval/laser_mount', 'naval/laser_head', 'head', 20),
         ('Point-defence missiles', 'naval/sam_launcher_mount', 'naval/sam_launcher_box', 'launcher', 25),
         ('Vertical launcher (8 cells)', 'naval/vls_8cell', None, None, 0),
+        ('Twin-arm launcher', 'naval/twin_arm_mount', 'naval/twin_arm_rails', 'arms', 20),
         ('Anti-ship missile launcher', 'naval/ssm_launcher', None, None, 0),
+        ('Heavy missile tubes', 'naval/heavy_ssm_tubes', None, None, 0),
         ('Triple torpedo tubes', 'naval/torpedo_tubes_triple', None, None, 0),
+        ('Anti-submarine rockets', 'naval/asw_rocket_mount', 'naval/asw_rocket_launcher', 'launcher', 30),
+        ('Decoy launcher', 'naval/decoy_launcher', None, None, 0),
+    ],
+    'weapons_ww2': [
         ('16-inch triple turret', 'naval/triple_turret_16in', 'naval/triple_turret_16in_barrels', 'barrels', 10),
-        ('WW2 twin turret', 'naval/twin_turret_ww2', 'naval/twin_turret_ww2_barrels', 'barrels', 10),
+        ('15-inch twin turret', 'naval/twin_turret_15in', 'naval/twin_turret_15in_barrels', 'barrels', 10),
+        ('Twin turret', 'naval/twin_turret_ww2', 'naval/twin_turret_ww2_barrels', 'barrels', 10),
         ('Twin 5-inch/38', 'naval/gun_5in38_twin', 'naval/gun_5in38_twin_barrels', 'barrels', 25),
+        ('Casemate gun', 'naval/casemate_gun', None, None, 0),
         ('Quad 40 mm', 'naval/aa_40mm_quad_mount', 'naval/aa_40mm_quad_barrels', 'barrels', 30),
+        ('Eight-barrel pom-pom', 'naval/pom_pom_mount', 'naval/pom_pom_barrels', 'barrels', 30),
+        ('Quad 20 mm', 'naval/aa_20mm_quad_mount', 'naval/aa_20mm_quad_barrels', 'barrels', 30),
+        ('Triple 25 mm', 'naval/aa_25mm_triple_mount', 'naval/aa_25mm_triple_barrels', 'barrels', 35),
         ('20 mm cannon', 'naval/aa_20mm_mount', 'naval/aa_20mm_barrel', 'barrel', 25),
         ('Quintuple torpedo tubes', 'naval/torpedo_tubes_quint', None, None, 0),
+        ('Hedgehog', 'naval/hedgehog', None, None, 0),
         ('Depth-charge rack', 'naval/depth_charge_rack', None, None, 0),
         ('Depth-charge thrower', 'naval/k_gun', None, None, 0),
+        ('Aircraft catapult', 'naval/catapult', None, None, 0),
+    ],
+    'submarine_and_deck': [
+        ('Submarine deck gun', 'naval/deck_gun_mount', 'naval/deck_gun_barrel', 'barrel', 8),
+        ('Periscope', 'submarine/periscope', None, None, 0),
+        ('Snorkel', 'submarine/snorkel', None, None, 0),
+        ('Sensor mast', 'submarine/sensor_mast', None, None, 0),
+        ('Torpedo door', 'submarine/torpedo_door', None, None, 0),
+        ('Searchlight', 'naval/searchlight_mount', 'naval/searchlight_lamp', 'lamp', 15),
+        ('Inflatable boat', 'naval/rhib', None, None, 0),
+        ('Lifeboat', 'naval/lifeboat', None, None, 0),
+        ('Deck crane', 'naval/crane_mount', 'naval/crane_jib', 'jib', 30),
+        ('Anchor', 'naval/anchor', None, None, 0),
     ],
     'vehicles': [
         ('Modern tank turret', 'tank/turret_modern', 'tank/gun_modern', 'barrel', 4),
+        ('Dome turret, 125 mm', 'tank/turret_dome', 'tank/gun_125mm', 'barrel', 4),
         ('WW2 tank turret', 'tank/turret', 'tank/gun', 'barrel', 5),
+        ('Heavy WW2 turret, 88 mm', 'tank/turret_heavy_ww2', 'tank/gun_88mm', 'barrel', 4),
+        ('Fighting vehicle turret', 'tank/turret_ifv', 'tank/autocannon', 'barrel', 8),
+        ('Anti-aircraft turret', 'tank/turret_aa', 'tank/aa_guns', 'barrels', 30),
+        ('Howitzer turret', 'tank/turret_howitzer', 'tank/gun_155mm', 'barrel', 20),
         ('Roof machine gun', 'tank/roof_gun', None, None, 0),
         ('Anti-aircraft gun', 'base/flak_mount', 'base/flak_barrel', 'barrel', 40),
+        ('Quad machine guns', 'base/quad_50_mount', 'base/quad_50_guns', 'guns', 25),
         ('Howitzer', 'base/howitzer_carriage', 'base/howitzer_barrel', 'barrel', 25),
+        ('Coastal gun', 'base/coastal_gun_mount', 'base/coastal_gun_barrel', 'barrel', 10),
         ('Missile battery', 'base/sam_battery_mount', 'base/sam_battery_launcher', 'launcher', 45),
+        ('Rocket artillery', 'base/rocket_artillery_mount', 'base/rocket_artillery_pod', 'launcher', 35),
+        ('Anti-tank missile', 'base/atgm_launcher', None, None, 0),
+        ('Mortar', 'base/mortar', None, None, 0),
         ('Machine-gun nest', 'base/bunker_gun', None, None, 0),
+        ('Tank trap', 'base/tank_trap', None, None, 0),
+        ('Shell pallet', 'base/ammo_pallet', None, None, 0),
+        ('Ground radar', 'sensor/radar_trailer', None, None, 0),
     ],
     'sensors': [
         ('Air-search radar', 'sensor/radar_base', 'sensor/radar_air_search', 'antenna', 0),
+        ('Long-range radar', 'sensor/radar_base', 'sensor/radar_long_range', 'antenna', 0),
         ('Navigation radar', 'sensor/radar_base', 'sensor/radar_navigation', 'antenna', 0),
         ('WW2 radar', 'sensor/radar_base', 'sensor/radar_ww2', 'antenna', 0),
         ('Phased-array panel', 'sensor/radar_phased_array', None, None, 0),
         ('Fire-control radar', 'sensor/fire_control_modern', None, None, 0),
         ('WW2 gun director', 'sensor/gun_director_ww2', None, None, 0),
+        ('Camera turret', 'sensor/camera_turret', None, None, 0),
     ],
     'aircraft': [
-        ('Propeller', 'aircraft/propeller', None, None, 0),
+        ('Helicopter rotor', 'aircraft/main_rotor', None, None, 0),
+        ('Tail rotor', 'aircraft/tail_rotor', None, None, 0),
+        ('Propeller, 4 blades', 'aircraft/propeller', None, None, 0),
+        ('Propeller, 3 blades', 'aircraft/propeller_three_blade', None, None, 0),
+        ('Jet nozzle', 'aircraft/jet_nozzle', None, None, 0),
         ('Wing gun', 'aircraft/wing_gun', None, None, 0),
         ('Rocket pod', 'aircraft/rocket_pod', None, None, 0),
         ('Gun pod', 'aircraft/gun_pod', None, None, 0),
-        ('Ball turret', 'aircraft/ball_turret', 'aircraft/ball_turret_guns', 'guns', 0),
         ('Missile rail', 'aircraft/missile_rail', 'munition/aam', 'missile', 0),
+        ('Quad launcher', 'aircraft/quad_launcher', None, None, 0),
+        ('Bomb rack', 'aircraft/bomb_rack', None, None, 0),
+        ('Drop tank', 'aircraft/drop_tank', None, None, 0),
+        ('Targeting pod', 'aircraft/targeting_pod', None, None, 0),
+        ('Ball turret', 'aircraft/ball_turret', 'aircraft/ball_turret_guns', 'guns', 0),
+        ('Tail turret', 'aircraft/tail_turret', 'aircraft/tail_turret_guns', 'guns', 0),
+        ('Chin turret', 'aircraft/chin_turret', 'aircraft/chin_gun', 'gun', -8),
+        ('Door gun', 'aircraft/door_gun', None, None, 0),
+        ('Ejection seat', 'aircraft/ejection_seat', None, None, 0),
     ],
     'munitions': [(n.replace('_', ' '), 'munition/' + n, None, None, 0) for n in (
-        'shell', 'shell_heavy', 'tracer', 'rocket', 'torpedo', 'missile', 'cruise_missile', 'sam', 'aam', 'bomb', 'glide_bomb',
-        'depth_charge', 'naval_mine', 'flare')],
+        'shell', 'shell_heavy', 'tank_shell', 'tank_sabot', 'tracer', 'mortar_round', 'rocket', 'artillery_rocket', 'atgm', 'aam', 'sam', 'missile',
+        'missile_heavy', 'cruise_missile', 'missile_hypersonic', 'torpedo', 'torpedo_light', 'torpedo_aerial', 'asw_rocket', 'hedgehog_round',
+        'depth_charge', 'bomb', 'bomb_small', 'bomb_heavy', 'bomb_cluster', 'glide_bomb', 'drone_attack', 'drone_recon', 'naval_mine', 'land_mine',
+        'sonobuoy', 'flare')],
+    'effects': [(n.replace('_', ' '), 'effect/' + n, None, None, 0) for n in (
+        'muzzle_flash_1', 'explosion_1', 'explosion_3', 'explosion_4', 'explosion_6', 'smoke_2', 'splash_1', 'splash_3', 'rocket_flame', 'rotor_disc')],
 }
+COLUMNS = {'vehicles': 5, 'sensors': 4, 'aircraft': 6, 'munitions': 8, 'effects': 5}
 
 
 def weapon(manifest, mount, second, key, elevation, yaw=0.0):
@@ -354,7 +427,7 @@ def cube_for(textures):
 
 def materials_sheet():
     entries = [(name, vanilla, cube_faces(MB + vanilla, (0, 0, 0))) for vanilla, _, name, _ in gen.FAMILIES]
-    flat = ('door', 'trapdoor', 'copper_bars', 'copper_chain', 'glow_lichen', 'resin_clump', 'sculk_vein')
+    flat = ('door', 'trapdoor', 'copper_bars', 'copper_chain', 'glow_lichen', 'resin_clump', 'sculk_vein', 'cobweb')
     for ids, name, textures in gen.SINGLES:
         if ids[0].endswith(flat):
             entries.append((name, ids[0], list(textures)))
@@ -404,10 +477,15 @@ def fittings_sheet():
     names = {'control/helm': 'Helm', 'engine/boiler': 'Boiler', 'engine/diesel': 'Diesel engine', 'engine/turbine': 'Gas turbine',
              'engine/reactor': 'Nuclear reactor', 'engine/piston': 'Piston engine', 'engine/jet': 'Jet engine'}
     tiles = [tile(block_faces(p), n) for p, n in names.items()]
+    parts = []
     for ids, name in gen.SHAPED:
         path = bk.SHAPES.get(ids[0])
         if path:
-            tiles.append(tile(block_faces(path), name.split(' (')[0]))
+            (tiles if path.startswith('fitting/') and ids[0] not in bk.BUTTONS else parts).append(tile(block_faces(path), name.split(' (')[0]))
+    for half in (('bunk', 'Crew bunk'), ('cot', 'Field cot')):
+        bed = block_faces(f'furniture/{half[0]}_head') + block_faces(f'furniture/{half[0]}_foot', (0, 0, 1))
+        parts.append(tile(bed, half[1]))
+    sheet(parts, 6, 230).save(os.path.join(OUT, 'parts.png'))
     rail = []
     for x in range(3):                                    # guard rail, as the bars model draws it
         rail += rail_faces((x, 0, 0), ('west', 'east'))
@@ -427,6 +505,77 @@ def rail_faces(pos, arms):
             near_post_first = {'north': face == 'east', 'south': face == 'west', 'west': face == 'north', 'east': face == 'south'}[arm]
             out.append((p, MB + 'copper_bars', [8, 0, 16, 16] if near_post_first else [16, 0, 8, 16]))
     return out
+
+
+def waxed_sheet():
+    tiles = []
+    for block, tex, name in waxed.FAMILIES + waxed.CUBES:
+        side = CB + tex
+        sides = {f: side for f in ('north', 'south', 'west', 'east')}
+        sides['up'] = sides['down'] = CB + ('container_red' if tex == 'container_door' else tex)
+        tiles.append(tile(cube_faces(None, (0, 0, 0), sides), name, 190))
+    for block, colour, name in waxed.BULBS:
+        tiles.append(tile(cube_faces(f'{CB}signal_{colour}_on', (0, 0, 0)), name, 190))
+    for block, colour, name in waxed.LANTERNS:
+        tiles.append(tile(block_faces(f'fitting/deck_lamp_{colour}'), name, 190))
+    for block, country, name in waxed.RODS:
+        tiles.append(tile(block_faces(f'fitting/flagpole_{country}'), name, 190, yaw=20, pitch=10))
+    for block, tex, name in waxed.DOORS:
+        pic = Image.new('RGBA', (32, 64))
+        pic.paste(texture(f'{CB}{tex}_top'), (0, 0))
+        pic.paste(texture(f'{CB}{tex}_bottom'), (0, 32))
+        tiles.append(label(flat_tile(pic.resize((76, 152), Image.NEAREST), 190), name))
+    for _, tex, name in waxed.TRAPDOORS + waxed.BARS + waxed.CHAINS:
+        tiles.append(label(flat_tile(texture(CB + tex).resize((128, 128), Image.NEAREST), 190), name))
+    for name, colours in (('Shipping box (16 colours)', 'red'), ('Shipping box', 'cyan')):
+        tiles.append(tile(chest_faces(Image.open(os.path.join(PACK, f'assets/minecraft/textures/entity/shulker/shulker_{colours}.png'))), name, 190))
+    sheet(tiles, 7, 190).save(os.path.join(OUT, 'camouflage.png'))
+
+
+def flat_tile(pic, size):
+    out = Image.new('RGBA', (size, size), (120, 142, 156, 255))
+    out.alpha_composite(pic, ((size - pic.width) // 2, (size - 18 - pic.height) // 2))
+    return out
+
+
+def entity_box(image, rects, scale, f, t, key):
+    """Faces of an entity-model box: each side shows its own part of the skin."""
+    out = []
+    names = {'top': 'up', 'bottom': 'down', 'front': 'north', 'back': 'south', 'right': 'east', 'left': 'west'}
+    for side, (x, y, w, h) in rects.items():
+        ref = f'{key}/{side}'
+        if ref not in _tex_cache:
+            _tex_cache[ref] = image.crop((x * scale, y * scale, (x + w) * scale, (y + h) * scale)).convert('RGBA')
+        out.append((face_corners(names[side], f, t) / 16.0, 'cache:' + ref, [0, 0, 16, 16]))
+    return out
+
+
+def chest_faces(image):
+    key = image.filename.replace('/', '_')
+    return (entity_box(image, skins.faces(0, 0, 16, 12, 16), 2, (0, 4, 0), (16, 16, 16), key + 'lid')
+            + entity_box(image, skins.faces(0, 28, 16, 8, 16), 2, (0.05, 0, 0.05), (15.95, 8, 15.95), key + 'base'))
+
+
+def person_faces(name, at=(0, 0, 0)):
+    """A standing crew member, both skin layers, facing -Z."""
+    image = Image.open(os.path.join(PACK, 'assets/combinedarms/textures/entity/crew', name + '.png')).convert('RGBA')
+    boxes = {'head': (4, 24, 4), 'body': (4, 12, 6), 'right_arm': (12, 12, 6), 'left_arm': (0, 12, 6), 'right_leg': (8, 0, 6), 'left_leg': (4, 0, 6)}
+    out = []
+    for part, (x, y, z) in boxes.items():
+        for layer, grow in ((0, 0.0), (1, 0.5 if part == 'head' else 0.25)):
+            u, v, w, h, d = skins.BODY[part][layer]
+            f, t = (x - grow, y - grow, z - grow), (x + w + grow, y + h + grow, z + d + grow)
+            out += entity_box(image, skins.faces(u, v, w, h, d), 1, f, t, f'{name}/{part}{layer}')
+    return [(p + np.array(at, dtype=float), ref, uv) for p, ref, uv in out]
+
+
+def crew_sheet():
+    tiles = [tile(person_faces(f'{role}_{i % 4 + 1}'), label_.split(' (')[0] if 'deck' in role else label_, 176, yaw=-25, pitch=10) for i, (role, (label_, _)) in enumerate(skins.ROLES.items())]
+    group = []
+    for i in range(4):
+        group += person_faces(f'sailor_{i + 1}', (i * 1.25, 0, 0))
+    tiles.append(tile(group, 'Every role has four faces', 176, yaw=-12, pitch=8))
+    sheet(tiles, 6, 176).save(os.path.join(OUT, 'crew.png'))
 
 
 def warship_scene(manifest):
@@ -545,21 +694,142 @@ def warship_scene(manifest):
     return faces
 
 
+def harbour_scene(manifest):
+    """A naval base: a submarine alongside a pier, containers, a crane, a bunker and a camouflaged tank."""
+    blocks, extra = {}, []
+
+    def fill(x0, x1, y0, y1, z0, z1, block):
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                for z in range(z0, z1 + 1):
+                    if block is None:
+                        blocks.pop((x, y, z), None)
+                    else:
+                        blocks[(x, y, z)] = block
+
+    def flat(tex):
+        return CB + tex
+
+    # quay and pier
+    fill(8, 34, -2, -1, 0, 46, MB + 'polished_granite')
+    fill(8, 34, -1, -1, 0, 46, {'all': MB + 'polished_granite', 'up': flat('asphalt')})
+    fill(5, 7, -1, -1, 0, 46, {'all': MB + 'cherry_planks', 'up': MB + 'cherry_planks'})
+    for z in range(1, 47, 5):
+        fill(5, 5, -4, -2, z, z, {'all': MB + 'bamboo_block', 'up': MB + 'bamboo_block_top'})
+        extra += block_faces('fitting/bollard', (6, 0, z))
+    fill(8, 8, -1, -1, 0, 46, {'all': MB + 'polished_granite', 'up': MB + 'honeycomb_block'})
+
+    # submarine
+    tile_, red = MB + 'polished_deepslate', MB + 'resin_bricks'
+    for z in range(-2, 46):
+        t = (z + 2) / 47
+        r = 3.4 * min(1, math.sqrt(max(0.0, 1 - max(0, (0.16 - t) / 0.16) ** 2))) * (1 if t < 0.72 else max(0.18, 1 - (t - 0.72) / 0.30))
+        for x in range(-4, 5):
+            for y in range(-4, 1):
+                if math.hypot(x, (y + 1.4) * 1.15) <= r + 0.15:
+                    blocks[(x, y, z)] = red if y < -2 else tile_
+    fill(-1, 1, 1, 5, 14, 20, tile_)
+    fill(-1, 1, 5, 5, 14, 20, tile_)
+    fill(-4, 4, 3, 3, 16, 17, {'all': tile_, 'up': tile_})
+    extra += block_faces('vehicle/ship_propeller', (0, -1, 46), 180, 90)
+    fill(0, 0, 0, 2, 41, 43, tile_)
+    faces = []
+
+    def place(mount, second, key, pos, elevation=0, yaw=0):
+        for p, t, uv in weapon(manifest, mount, second, key, elevation, yaw):
+            faces.append((p + np.array(pos, dtype=float), t, uv))
+    place('submarine/periscope', None, None, (0.5, 7, 15.5))
+    place('submarine/snorkel', None, None, (0.5, 6.6, 18.5))
+    place('submarine/sensor_mast', None, None, (0.5, 6.8, 17.0))
+
+    # containers
+    for i, (x, y, z, c) in enumerate(((24, 0, 2, 'red'), (24, 0, 6, 'blue'), (24, 3, 3, 'green'), (24, 0, 10, 'gray'), (24, 3, 8, 'red'))):
+        for dx in range(9):
+            for dy in range(3):
+                for dz in range(3):
+                    blocks[(x + dx, y + dy, z + dz)] = flat('container_' + c)
+        if c == 'red':
+            for dy in range(3):
+                for dz in range(3):
+                    blocks[(x, y + dy, z + dz)] = {'all': flat('container_red'), 'west': flat('container_door')}
+
+    # lattice crane
+    for (x, z) in ((11, 6), (11, 12), (17, 6), (17, 12)):
+        fill(x, x, 0, 9, z, z, flat('lattice'))
+    fill(11, 17, 10, 10, 6, 6, MB + 'stripped_bamboo_block')
+    fill(11, 17, 10, 10, 12, 12, MB + 'stripped_bamboo_block')
+    fill(0, 20, 11, 11, 9, 9, flat('lattice'))
+    fill(14, 17, 12, 13, 8, 10, {'all': flat('container_gray')})
+    fill(14, 14, 12, 13, 8, 10, MB + 'brown_stained_glass')
+    for z in range(6, 13):
+        for x in (11, 17):
+            blocks[(x, 10, z)] = MB + 'stripped_bamboo_block'
+
+    # sandbagged gun pit with flag
+    for x in range(11, 18):
+        for z in (30, 36):
+            blocks[(x, 0, z)] = MB + 'mossy_stone_bricks'
+    for z in range(30, 37):
+        blocks[(11, 0, z)] = blocks[(17, 0, z)] = MB + 'mossy_stone_bricks'
+        if z % 2:
+            blocks[(11, 1, z)] = MB + 'mossy_stone_bricks'
+    fill(14, 14, 0, 0, 36, 36, None)
+    place('base/flak_mount', 'base/flak_barrel', 'barrel', (14.5, 0, 33.5), 35, 60)
+    extra += block_faces('fitting/flagpole_us', (10, 0, 37))
+    for pos, what in (((12, 0, 31), 'cargo/shells_4'), ((13, 0, 31), 'cargo/ammo_cans_4'), ((16, 0, 35), 'cargo/jerry_cans_3')):
+        extra += block_faces(what, pos)
+
+    # bunker
+    fill(26, 33, 0, 3, 38, 44, MB + 'polished_granite')
+    fill(26, 26, 1, 1, 39, 43, MB + 'nether_bricks')
+    fill(27, 32, 4, 4, 39, 43, flat('camo_netting'))
+
+    # tank in woodland camouflage
+    x0, z0 = 22, 20
+    fill(x0, x0 + 4, 1, 1, z0, z0 + 8, flat('camo_woodland'))
+    fill(x0 + 1, x0 + 3, 0, 0, z0, z0 + 8, flat('camo_woodland'))
+    for side in (x0 - 0, x0 + 4):
+        for z in range(z0, z0 + 9):
+            kind = 'vehicle/drive_sprocket' if z in (z0, z0 + 8) else 'vehicle/road_wheel'
+            blocks.pop((side, 0, z), None)
+            extra += block_faces(kind, (side, 0, z), 90)
+    place('tank/turret_modern', 'tank/gun_modern', 'barrel', (x0 + 2.5, 2, z0 + 4.5), 3, 25)
+
+    # crew and lamps
+    for name, at in (('sailor_1', (7, 0, 20)), ('officer_2', (8.4, 0, 21)), ('soldier_3', (19, 0, 27)), ('tanker_1', (20.4, 0, 25)), ('submariner_4', (0, 1, 24)),
+                     ('deck_yellow_2', (10, 0, 16)), ('gunner_ww2_1', (15.6, 0, 32))):
+        faces += person_faces(name, at)
+    for z in (2, 24, 45):
+        extra += block_faces('fitting/deck_lamp', (9, 0, z))
+    for z in range(0, 47):                                         # fence at the back
+        extra += [(p + np.array([34, 0, z], dtype=float), t, uv) for p, t, uv in fence_faces()]
+    return voxel_faces(blocks) + extra + faces
+
+
+def fence_faces():
+    out = []
+    for f, t, uv in (((8, 0, 0), (8, 16, 8), [8, 0, 16, 16]), ((8, 0, 8), (8, 16, 16), [16, 0, 8, 16])):
+        for face in ('west', 'east'):
+            u = uv if (face == 'east') == (f[2] == 0) else [uv[2], 0, uv[0], 16]
+            out.append((face_corners(face, f, t) / 16.0, CB + 'razor_fence', u))
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     manifest = json.load(open(os.path.join(ROOT, 'models.json')))
     count = materials_sheet()
     markings_sheet()
     fittings_sheet()
+    waxed_sheet()
+    crew_sheet()
     for name, entries in ASSEMBLIES.items():
-        tiles = [tile(weapon(manifest, *e[1:]), e[0], 260) for e in entries]
-        sheet(tiles, 5 if len(tiles) > 7 else (4 if len(tiles) > 6 else 3), 260).save(os.path.join(OUT, name + '.png'))
-    scene = warship_scene(manifest)
-    img = on_background(render(scene, 1800, yaw=-52, pitch=24))
-    from PIL import ImageChops
-    box = ImageChops.difference(img.convert('RGB'), Image.new('RGB', img.size, BG[:3])).getbbox()
-    pad = 24
-    img.convert('RGB').crop((max(0, box[0] - pad), max(0, box[1] - pad), box[2] + pad, box[3] + pad)).save(os.path.join(OUT, 'warship.png'))
+        tiles = [tile(weapon(manifest, *e[1:]), e[0], 210, yaw=140 if 'nozzle' in e[1] else -40) for e in entries]
+        sheet(tiles, COLUMNS.get(name, 5), 210).save(os.path.join(OUT, name + '.png'))
+    for name, scene, yaw, pitch in (('warship', warship_scene, -52, 24), ('harbour', harbour_scene, 52, 30)):
+        img = on_background(render(scene(manifest), 1800, yaw=yaw, pitch=pitch)).convert('RGB')
+        box = ImageChops.difference(img, Image.new('RGB', img.size, BG[:3])).getbbox()
+        img.crop((max(0, box[0] - 24), max(0, box[1] - 24), box[2] + 24, box[3] + 24)).save(os.path.join(OUT, name + '.png'))
     print('previews written:', count, 'materials,', len(manifest['models']), 'item models')
 
 

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_post_ends",
+  "textures": {
+    "bars": "combinedarms:block/razor_fence",
+    "edge": "combinedarms:block/razor_fence"
+  }
+}

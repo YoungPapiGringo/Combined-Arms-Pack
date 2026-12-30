@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_post",
+  "textures": {
+    "bars": "combinedarms:block/canvas_rail",
+    "edge": "combinedarms:block/canvas_rail"
+  }
+}

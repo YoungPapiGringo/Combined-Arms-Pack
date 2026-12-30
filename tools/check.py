@@ -15,10 +15,14 @@ import generate as gen  # noqa: E402
 
 A = os.path.join(gen.PACK, 'assets')
 # Vanilla blocks that fill their whole space and hide what's behind them: their models must fill the cube.
-SOLID = ('lodestone', 'blast_furnace', 'smoker', 'dropper', 'dispenser', 'crafter')
+SOLID = ('lodestone', 'blast_furnace', 'smoker', 'dropper', 'dispenser', 'crafter', 'jack_o_lantern', 'beehive', 'bee_nest')
 # Vanilla blocks with a full bottom that hides the floor under them.
 FULL_BASE = ('stonecutter', 'daylight_detector', 'soul_campfire', 'lectern')
-VANILLA_PARENTS = ('minecraft:block/block', 'minecraft:block/cube')
+VANILLA_PARENTS = {f'minecraft:block/{p}' for p in (
+    'block', 'cube', 'cube_all', 'stairs', 'inner_stairs', 'outer_stairs', 'slab', 'slab_top', 'template_chain',
+    *(f'template_bars_{p}' for p in ('post_ends', 'post', 'cap', 'cap_alt', 'side', 'side_alt')),
+    *(f'door_{p}_{h}{o}' for p in ('bottom', 'top') for h in ('left', 'right') for o in ('', '_open')),
+    *(f'template_trapdoor_{p}' for p in ('bottom', 'top', 'open')))} | {'minecraft:item/generated'}
 errors = []
 
 
@@ -61,7 +65,7 @@ def check_model(path, folder):
         if any(f > t for f, t in zip(e['from'], e['to'])):
             err(name, 'element', i, 'is inside out')
         rot = e.get('rotation')
-        if rot and rot['angle'] not in (-45, -22.5, 0, 22.5, 45):
+        if rot and not -90 <= rot['angle'] <= 90:
             err(name, 'element', i, 'angle', rot['angle'])
         for face, spec in e['faces'].items():
             if spec['texture'][1:] not in textures:
@@ -106,13 +110,22 @@ def check_vanilla(root):
         for sub, known in (('blockstates/', states), ('models/block/', models), ('items/', items)):
             if rel.startswith(sub) and base not in known:
                 err('no such vanilla file:', rel)
-        if rel.startswith('blockstates/'):       # every state must find a model
-            ours = json.load(open(f))['variants']
-            theirs = json.load(open(os.path.join(root, rel))).get('variants', {})
-            for state in theirs:
+        if rel.startswith('blockstates/'):       # every state must find a model, turned the way vanilla turns it
+            ours, theirs = json.load(open(f)), json.load(open(os.path.join(root, rel)))
+            if 'multipart' in ours:
+                def shape(data):
+                    return sorted(json.dumps({**p, 'apply': {k: v for k, v in p['apply'].items() if k != 'model'}}, sort_keys=True) for p in data['multipart'])
+                if shape(ours) != shape(theirs):
+                    err(rel, 'is not put together like vanilla')
+                continue
+            for state, v in theirs.get('variants', {}).items():
                 have = set(state.split(','))
-                if not any(k == '' or set(k.split(',')) <= have for k in ours) and base != 'note_block':
+                match = next((ours['variants'][k] for k in ours['variants'] if k == '' or set(k.split(',')) <= have), None)
+                if match is None and base != 'note_block':
                     err(rel, 'has no model for', state)
+                elif match and base.startswith(('waxed_', 'amethyst')) or base.endswith('_button'):
+                    if [match.get(k, 0) for k in 'xy'] != [v.get(k, 0) for k in 'xy']:
+                        err(rel, state, 'is turned differently from vanilla')
 
 
 def main():
@@ -120,9 +133,11 @@ def main():
         if path.endswith('.json'):
             json.load(open(path))
         elif path.endswith('.png'):
-            size = Image.open(path).size
-            if size != (32, 32):
-                err(os.path.relpath(path, A), 'is', size)
+            size, rel = Image.open(path).size, os.path.relpath(path, A)
+            want = (64, 64) if 'crew' in rel else (128, 128) if 'entity' in rel else (32, 32)
+            strip = os.path.exists(path + '.mcmeta') and size[0] == 32 and size[1] % 32 == 0
+            if size != want and not strip:
+                err(rel, 'is', size)
     for path in files('combinedarms', 'models', 'item'):
         check_model(path, 'item')
     for sub in (('combinedarms', 'models', 'block'), ('minecraft', 'models', 'block')):
@@ -137,9 +152,10 @@ def main():
             if 'model' in m and not os.path.exists(model_path(m['model'])):
                 err(path, 'points to a missing model')
     for path in files('minecraft', 'blockstates'):
-        for state, v in json.load(open(path))['variants'].items():
+        data = json.load(open(path))
+        for v in list(data.get('variants', {}).values()) + [part['apply'] for part in data.get('multipart', ())]:
             if not os.path.exists(model_path(v['model'])):
-                err(path, state, 'points to a missing model')
+                err(path, 'points to a missing model', v['model'])
     for group, base_only in ((SOLID, False), (FULL_BASE, True)):
         for block in group:
             m = json.load(open(model_path('combinedarms:block/' + blocks.SHAPES[block])))

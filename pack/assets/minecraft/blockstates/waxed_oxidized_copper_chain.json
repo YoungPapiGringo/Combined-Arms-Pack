@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "combinedarms:block/waxed/hose",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "combinedarms:block/waxed/hose"
+    },
+    "axis=z": {
+      "model": "combinedarms:block/waxed/hose",
+      "x": 90
+    }
+  }
+}

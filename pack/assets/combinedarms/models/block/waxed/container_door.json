@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "combinedarms:block/container_door",
+    "up": "combinedarms:block/container_red",
+    "down": "combinedarms:block/container_red",
+    "north": "combinedarms:block/container_door",
+    "south": "combinedarms:block/container_door",
+    "east": "combinedarms:block/container_door",
+    "west": "combinedarms:block/container_door"
+  }
+}

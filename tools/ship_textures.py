@@ -168,11 +168,11 @@ def light_panel(colour, name):
     return a
 
 
-def deck_light(lit, powered, name='deck_light'):
+def deck_light(lit, powered, name='deck_light', colour=None):
     """Round deck light that switches on and off (copper bulb)."""
     a = tx.hull_plate(name)
-    glass = (255, 240, 190) if lit else (92, 98, 96)
-    glow = (255, 252, 232) if lit else (120, 126, 124)
+    glass = (colour or (255, 240, 190)) if lit else tuple(int(v * 0.36) for v in colour) if colour else (92, 98, 96)
+    glow = tuple(min(255, v + 90) for v in glass) if colour else (255, 252, 232) if lit else (120, 126, 124)
 
     def lamp(d, n):
         c, r = n / 2, n * 0.34
@@ -763,10 +763,10 @@ def scope_small(name='scope_small'):
     return over(a, supersampled(rings))
 
 
-def lamp_glass(name='lamp_glass'):
+def lamp_glass(name='lamp_glass', colour=(255, 236, 176), core=(255, 250, 226)):
     """Bright caged lamp."""
-    a = solid((255, 236, 176), name, 0.02, 0.01)
-    a[8:24, 8:24, :3] = (255, 250, 226)
+    a = solid(colour, name, 0.02, 0.01)
+    a[8:24, 8:24, :3] = core
     for x in (4, 15, 27):
         a[:, x, :3] *= 0.45
     for y in (5, 26):
@@ -903,3 +903,39 @@ def rigging_icon(name='rigging_icon'):
         for r, k in ((0.40, 1.0), (0.31, 0.8), (0.22, 1.0)):
             d.ellipse([c - r * n, c - r * n, c + r * n, c + r * n], outline=tuple(int(v * k) for v in (130, 136, 140)) + (255,), width=n // 14)
     return np.asarray(supersampled(coil)).astype(np.float64)
+
+
+def valve_wheel(name='valve_wheel'):
+    """Red handwheel, seen from above."""
+    def wheel(d, n):
+        c, red, dark = n / 2, (186, 36, 30, 255), (120, 22, 20, 255)
+        for t in range(0, 180, 45):
+            dx, dy = 0.42 * n * math.cos(math.radians(t)), 0.42 * n * math.sin(math.radians(t))
+            d.line([c - dx, c - dy, c + dx, c + dy], fill=dark, width=n // 14)
+        d.ellipse([c - 0.47 * n, c - 0.47 * n, c + 0.47 * n, c + 0.47 * n], outline=red, width=n // 9)
+        d.ellipse([c - 0.12 * n, c - 0.12 * n, c + 0.12 * n, c + 0.12 * n], fill=(90, 94, 96, 255))
+    return np.asarray(supersampled(wheel)).astype(np.float64)
+
+
+def dial(name='dial', clock=False):
+    """Pressure gauge or clock face."""
+    a = solid((238, 238, 230), name, 0.01, 0.005)
+
+    def face(d, n):
+        c = n / 2
+        d.ellipse([0.02 * n, 0.02 * n, 0.98 * n, 0.98 * n], outline=(60, 60, 60, 255), width=n // 40)
+        for k in range(12):
+            t = math.radians(k * 30)
+            d.line([c + 0.36 * n * math.cos(t), c + 0.36 * n * math.sin(t), c + 0.44 * n * math.cos(t), c + 0.44 * n * math.sin(t)],
+                   fill=(30, 30, 30, 255), width=n // (28 if k % 3 == 0 else 56))
+        if clock:
+            d.line([c, c, c + 0.20 * n, c - 0.14 * n], fill=(20, 20, 20, 255), width=n // 20)
+            d.line([c, c, c - 0.06 * n, c - 0.36 * n], fill=(20, 20, 20, 255), width=n // 28)
+        else:
+            d.arc([0.10 * n, 0.10 * n, 0.90 * n, 0.90 * n], -50, 40, fill=(200, 40, 30, 255), width=n // 22)
+            d.line([c, c, c + 0.10 * n, c - 0.32 * n], fill=(190, 30, 24, 255), width=n // 24)
+        d.ellipse([c - 0.05 * n, c - 0.05 * n, c + 0.05 * n, c + 0.05 * n], fill=(40, 40, 40, 255))
+    a = over(a, supersampled(face))
+    yy, xx = np.mgrid[0:S, 0:S]
+    a[np.hypot(xx + 0.5 - S / 2, yy + 0.5 - S / 2) > S / 2, 3] = 0
+    return a

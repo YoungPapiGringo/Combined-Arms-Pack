@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "combinedarms:block/waxed/camo_desert_slab"
+    },
+    "type=double": {
+      "model": "combinedarms:block/waxed/camo_desert"
+    },
+    "type=top": {
+      "model": "combinedarms:block/waxed/camo_desert_slab_top"
+    }
+  }
+}

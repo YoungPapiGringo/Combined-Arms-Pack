@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "combinedarms:block/fitting/deck_lamp_green"
+    },
+    "hanging=true": {
+      "model": "combinedarms:block/fitting/deck_lamp_green_hanging"
+    }
+  }
+}

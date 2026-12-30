@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "combinedarms:block/camo_woodland",
+    "side": "combinedarms:block/camo_woodland",
+    "top": "combinedarms:block/camo_woodland"
+  }
+}

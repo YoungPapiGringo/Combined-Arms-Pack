@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_side",
+  "textures": {
+    "bars": "combinedarms:block/chain_link",
+    "edge": "combinedarms:block/chain_link"
+  }
+}
