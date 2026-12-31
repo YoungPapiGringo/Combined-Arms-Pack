@@ -1,0 +1,325 @@
+{
+  "textures": {
+    "crate_wood": "combinedarms:item/crate_wood",
+    "particle": "combinedarms:item/crate_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        -6.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        7.0,
+        12.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            4.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            4.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            0.0,
+            16.0,
+            13.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            0.0,
+            16.0,
+            13.0
+          ],
+          "texture": "#crate_wood"
+        }
+      }
+    },
+    {
+      "from": [
+        8.4,
+        0.0,
+        1.6
+      ],
+      "to": [
+        20.4,
+        11.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            5.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "south": {
+          "uv": [
+            4.0,
+            5.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "west": {
+          "uv": [
+            1.6,
+            5.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            5.0,
+            14.4,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "up": {
+          "uv": [
+            4.0,
+            1.6,
+            16.0,
+            13.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "down": {
+          "uv": [
+            4.0,
+            1.6,
+            16.0,
+            13.0
+          ],
+          "texture": "#crate_wood"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        12.0,
+        1.0
+      ],
+      "to": [
+        12.0,
+        23.0,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0,
+            5.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            5.0,
+            12.6,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "east": {
+          "uv": [
+            3.4000000000000004,
+            5.0,
+            15.0,
+            16.0
+          ],
+          "texture": "#crate_wood"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            1.0,
+            12.0,
+            12.6
+          ],
+          "texture": "#crate_wood"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.0,
+            12.0,
+            12.6
+          ],
+          "texture": "#crate_wood"
+        }
+      },
+      "rotation": {
+        "angle": 14.0,
+        "axis": "y",
+        "origin": [
+          6.0,
+          17.0,
+          7.0
+        ]
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -1.33,
+        0
+      ],
+      "scale": [
+        0.3788,
+        0.3788,
+        0.3788
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.1515,
+        0.1515,
+        0.1515
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.2273,
+        0.2273,
+        0.2273
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2424,
+        0.2424,
+        0.2424
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3636,
+        0.3636,
+        0.3636
+      ]
+    }
+  }
+}

@@ -37,6 +37,10 @@ or part of a name, such as "haze" or "deck".
 | Bunker Concrete | Polished granite | stairs, slab |
 | Sandbags | Mossy stone bricks | stairs, slab, wall |
 | Dock Planks | Cherry planks | stairs, slab, fence, fence gate, pressure plate |
+| White Wall Panel | Pale oak planks | stairs, slab, pressure plate |
+| Green Metal Roof | Poplar planks | stairs, slab, pressure plate |
+| Red Metal Roof | Acacia planks | stairs, slab, pressure plate |
+| Khaki Stucco | Jungle planks | stairs, slab, pressure plate |
 | Winter Camo | Deepslate tiles | stairs, slab, wall |
 | Urban Camo | Deepslate bricks | stairs, slab, wall |
 | Sea Blue Camo | Prismarine | stairs, slab, wall |
@@ -80,6 +84,12 @@ or part of a name, such as "haze" or "deck".
 | Blast Door (opens by hand) | Poplar door |
 | Flush Deck Hatch (opens by hand) | Pale oak trapdoor |
 | Launch Cell Lid (opens by hand) | Poplar trapdoor |
+| Glass Office Door (opens by hand) | Jungle door |
+| Security Door (opens by hand) | Acacia door |
+| Manhole Cover (opens by hand) | Acacia trapdoor |
+| Roof Vent (opens by hand) | Jungle trapdoor |
+| Office Ceiling Light (redstone) | Redstone lamp |
+| Supply Drum (holds items) | Barrel |
 | Watertight Hatch (redstone) | Iron trapdoor |
 | Watertight Hatch (opens by hand) | Crimson trapdoor |
 | Grating Hatch (opens by hand) | Warped trapdoor |
@@ -92,6 +102,10 @@ or part of a name, such as "haze" or "deck".
 | Hangar Window | Pink stained glass (every copper age) |
 | Gold-tinted Bridge Window | Orange stained glass (every copper age) |
 | Frameless Window | Cyan stained glass (every copper age) |
+| Bulletproof Glass | Gray stained glass (every copper age) |
+| Frosted Office Glass | White stained glass (every copper age) |
+| Curtain Wall Glass | Light blue stained glass (every copper age) |
+| One-way Glass | Black stained glass (every copper age) |
 | Dock Piling | Bamboo block |
 | Steel Girder | Stripped bamboo block |
 | Barbed Wire | Cobweb |
@@ -165,6 +179,29 @@ The mix block shows a different piece for each way it lies (up, east-west, north
 | Rubber Fender | Stripped poplar log | |
 | Red Non-skid Deck | Smooth sandstone | stairs, slab |
 | Rubber Deck Matting | Cut sandstone | slab |
+
+## Modern bases, ports and airfields
+
+| Naval name | Vanilla block | Also comes as |
+| --- | --- | --- |
+| Epoxy Floor | Emerald block | |
+| HESCO Barrier | Oak wood | |
+| Blast Wall | Stripped oak wood | |
+| Garage Door | Stripped dark oak wood | |
+| Cargo Crate | Stripped spruce wood | |
+| Military Supply Crate | Hay block | |
+| Server Rack | Birch wood | |
+| Air Conditioner | Stripped birch wood | |
+| Power Transformer | Dark oak wood | |
+| Jersey Barrier | Jungle fence | |
+| Yellow Safety Railing | Poplar fence | |
+| Steel Handrail | Pale oak fence | |
+| Bollard and Chain | Acacia fence | |
+| Road Barrier (opens by hand) | Acacia fence gate | |
+| Chain-link Gate (opens by hand) | Jungle fence gate | |
+| Yellow Railing Gate (opens by hand) | Poplar fence gate | |
+| Steel Handrail Gate (opens by hand) | Pale oak fence gate | |
+| Precast Concrete | Smooth quartz | stairs, slab |
 
 ## Containers, fences, doors and flags (waxed copper)
 

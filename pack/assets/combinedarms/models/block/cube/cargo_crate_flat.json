@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "combinedarms:block/cargo_crate",
+    "end": "combinedarms:block/cargo_crate_top"
+  }
+}

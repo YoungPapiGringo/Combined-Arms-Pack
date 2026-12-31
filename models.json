@@ -10271,6 +10271,2733 @@
       ],
       "notes": "One float; a seaplane needs two, side by side."
     },
+    "combinedarms:cargo/pallet_boxes": {
+      "kind": "part",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          16.2,
+          16.0
+        ]
+      ],
+      "notes": "Cardboard boxes strapped to a pallet."
+    },
+    "combinedarms:cargo/pallet_sacks": {
+      "kind": "part",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          13.4,
+          16.0
+        ]
+      ],
+      "notes": "Grain or cement in sacks."
+    },
+    "combinedarms:cargo/crate_large": {
+      "kind": "part",
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -6.0
+        ],
+        [
+          16.0,
+          16.0,
+          22.0
+        ]
+      ],
+      "notes": "Crate for machinery, on runners."
+    },
+    "combinedarms:cargo/crate_stack": {
+      "kind": "part",
+      "scale": [
+        1.183,
+        1.183,
+        1.183
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          0.0,
+          0.0
+        ],
+        [
+          20.4,
+          23.0,
+          13.0
+        ]
+      ],
+      "notes": "Three crates, one on top of the others."
+    },
+    "combinedarms:cargo/bulk_bag": {
+      "kind": "part",
+      "scale": [
+        1.196,
+        1.196,
+        1.196
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.2,
+          -0.05,
+          -0.05
+        ],
+        [
+          23.2,
+          16.0,
+          15.0
+        ]
+      ],
+      "notes": "Two big white bags of sand or salt."
+    },
+    "combinedarms:cargo/drums_pallet": {
+      "kind": "part",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          15.6,
+          16.0
+        ]
+      ],
+      "notes": "Four blue chemical drums."
+    },
+    "combinedarms:cargo/timber_stack": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          -16.0
+        ],
+        [
+          20.0,
+          13.9,
+          32.0
+        ]
+      ],
+      "notes": "Sawn timber on bearers."
+    },
+    "combinedarms:cargo/steel_beams": {
+      "kind": "part",
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -16.0
+        ],
+        [
+          18.0,
+          11.6,
+          32.0
+        ]
+      ],
+      "notes": "Bundle of I-beams."
+    },
+    "combinedarms:cargo/pipe_stack": {
+      "kind": "part",
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          -16.0
+        ],
+        [
+          20.0,
+          14.0,
+          32.0
+        ]
+      ],
+      "notes": "Steel pipes held by posts."
+    },
+    "combinedarms:cargo/steel_coil": {
+      "kind": "part",
+      "scale": [
+        1.362,
+        1.362,
+        1.362
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.4
+        ],
+        [
+          18.0,
+          18.8,
+          16.4
+        ]
+      ],
+      "notes": "Rolled sheet steel in its cradle."
+    },
+    "combinedarms:cargo/cable_drum": {
+      "kind": "part",
+      "scale": [
+        1.511,
+        1.511,
+        1.511
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.6,
+          0.0,
+          -2.0
+        ],
+        [
+          15.4,
+          18.0,
+          17.0
+        ]
+      ],
+      "notes": "Wooden drum of heavy cable."
+    },
+    "combinedarms:cargo/gas_cage": {
+      "kind": "part",
+      "scale": [
+        1.382,
+        1.382,
+        1.382
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          22.0,
+          16.0
+        ]
+      ],
+      "notes": "Caged bottles of welding gas."
+    },
+    "combinedarms:cargo/tank_container": {
+      "kind": "part",
+      "scale": [
+        2.033,
+        2.033,
+        2.033
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.0,
+          0.0,
+          -16.0
+        ],
+        [
+          24.0,
+          20.0,
+          32.0
+        ]
+      ],
+      "notes": "Six-metre tank in a container frame."
+    },
+    "combinedarms:cargo/reefer_container": {
+      "kind": "part",
+      "scale": [
+        2.05,
+        2.05,
+        2.05
+      ],
+      "pivot": [
+        7.8033,
+        0.0,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.9984,
+          -0.05,
+          -15.8
+        ],
+        [
+          23.6049,
+          19.5582,
+          31.8
+        ]
+      ],
+      "notes": "Six-metre cold container with its cooling unit."
+    },
+    "combinedarms:cargo/container_open": {
+      "kind": "part",
+      "scale": [
+        2.033,
+        2.033,
+        2.033
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.0,
+          0.0,
+          -16.0
+        ],
+        [
+          24.0,
+          19.0,
+          32.0
+        ]
+      ],
+      "notes": "Open-topped container full of scrap."
+    },
+    "combinedarms:cargo/tarp_load": {
+      "kind": "part",
+      "scale": [
+        1.7,
+        1.7,
+        1.7
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          0.0,
+          -8.0
+        ],
+        [
+          22.0,
+          19.4,
+          24.0
+        ]
+      ],
+      "notes": "Something big, roped down under a blue sheet."
+    },
+    "combinedarms:cargo/fruit_crates": {
+      "kind": "part",
+      "scale": [
+        1.013,
+        1.013,
+        1.013
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          1.0
+        ],
+        [
+          21.0,
+          15.0,
+          14.0
+        ]
+      ],
+      "notes": "Stacked crates of fruit."
+    },
+    "combinedarms:cargo/barrels": {
+      "kind": "part",
+      "scale": [
+        1.28,
+        1.28,
+        1.28
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          17.5,
+          16.0
+        ]
+      ],
+      "notes": "Barrels stacked on their sides."
+    },
+    "combinedarms:cargo/parcels_cage": {
+      "kind": "part",
+      "scale": [
+        1.108,
+        1.108,
+        1.108
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          26.0,
+          16.0
+        ]
+      ],
+      "notes": "Rolling cage of parcels and mail."
+    },
+    "combinedarms:cargo/ammo_stack": {
+      "kind": "part",
+      "scale": [
+        1.126,
+        1.126,
+        1.126
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.6,
+          -0.05,
+          2.0
+        ],
+        [
+          21.0,
+          17.0,
+          14.0
+        ]
+      ],
+      "notes": "Green ammunition crates with rope handles."
+    },
+    "combinedarms:cargo/missile_crate": {
+      "kind": "part",
+      "scale": [
+        1.546,
+        1.546,
+        1.546
+      ],
+      "pivot": [
+        7.8354,
+        0.0,
+        8.0979
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.7835,
+          0.0,
+          -15.8
+        ],
+        [
+          16.4543,
+          14.2996,
+          31.8
+        ]
+      ],
+      "notes": "Long sealed container for one missile."
+    },
+    "combinedarms:cargo/missile_crates": {
+      "kind": "part",
+      "scale": [
+        1.546,
+        1.546,
+        1.546
+      ],
+      "pivot": [
+        7.8841,
+        0.0,
+        8.1478
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.9565,
+          0.0,
+          -15.8
+        ],
+        [
+          18.7246,
+          17.7391,
+          31.8
+        ]
+      ],
+      "notes": "Four sealed missile containers."
+    },
+    "combinedarms:cargo/fuel_bladder": {
+      "kind": "part",
+      "scale": [
+        2.286,
+        2.286,
+        2.286
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -13.0,
+          -0.05,
+          -15.0
+        ],
+        [
+          29.0,
+          9.0,
+          31.0
+        ]
+      ],
+      "notes": "Big rubber fuel bag inside a low wall of sandbags."
+    },
+    "combinedarms:cargo/drums_olive": {
+      "kind": "part",
+      "scale": [
+        1.051,
+        1.051,
+        1.051
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          -0.2,
+          0.0
+        ],
+        [
+          21.0,
+          13.5,
+          16.0
+        ]
+      ],
+      "notes": "Olive fuel drums, some lying down."
+    },
+    "combinedarms:cargo/airdrop": {
+      "kind": "part",
+      "scale": [
+        1.322,
+        1.322,
+        1.322
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          -4.0
+        ],
+        [
+          20.0,
+          23.0,
+          20.0
+        ]
+      ],
+      "notes": "Supply crate with its parachute packed on top."
+    },
+    "combinedarms:cargo/generator": {
+      "kind": "part",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          18.0,
+          24.0
+        ]
+      ],
+      "notes": "Generator on a skid, to power a camp."
+    },
+    "combinedarms:cargo/water_trailer": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -14.0
+        ],
+        [
+          18.0,
+          17.6,
+          22.0
+        ]
+      ],
+      "notes": "Two-wheeled drinking-water trailer."
+    },
+    "combinedarms:cargo/engine_can": {
+      "kind": "part",
+      "scale": [
+        1.558,
+        1.558,
+        1.558
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -14.6
+        ],
+        [
+          17.0,
+          17.6,
+          30.6
+        ]
+      ],
+      "notes": "Steel can that ships a jet engine."
+    },
+    "combinedarms:cargo/rifle_cases": {
+      "kind": "part",
+      "scale": [
+        0.933,
+        0.933,
+        0.933
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          2.6
+        ],
+        [
+          20.0,
+          11.4,
+          13.0
+        ]
+      ],
+      "notes": "Hard cases for small arms."
+    },
+    "combinedarms:cargo/jerrycan_rack": {
+      "kind": "part",
+      "scale": [
+        0.996,
+        0.996,
+        0.996
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.05,
+          0.0,
+          1.95
+        ],
+        [
+          20.05,
+          18.0,
+          14.05
+        ]
+      ],
+      "notes": "Rack of fuel cans."
+    },
+    "combinedarms:cargo/medical_crates": {
+      "kind": "part",
+      "scale": [
+        1.067,
+        1.067,
+        1.067
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          1.0
+        ],
+        [
+          20.0,
+          15.0,
+          13.0
+        ]
+      ],
+      "notes": "White crates with a red cross."
+    },
+    "combinedarms:cargo/sling_load": {
+      "kind": "part",
+      "scale": [
+        1.407,
+        1.407,
+        1.407
+      ],
+      "pivot": [
+        8.0,
+        -4.6,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          -4.6,
+          -2.0
+        ],
+        [
+          18.0,
+          31.8,
+          18.0
+        ]
+      ],
+      "notes": "Netted load with its lifting straps."
+    },
+    "combinedarms:vehicle/jeep": {
+      "kind": "part",
+      "scale": [
+        1.347,
+        1.347,
+        1.347
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -14.0
+        ],
+        [
+          17.0,
+          15.4,
+          26.4
+        ]
+      ],
+      "notes": "Open four-wheel-drive car."
+    },
+    "combinedarms:vehicle/light_truck": {
+      "kind": "part",
+      "scale": [
+        1.712,
+        1.712,
+        1.712
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        8.6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.4,
+          0.0,
+          -15.8
+        ],
+        [
+          17.4,
+          30.0,
+          30.0
+        ]
+      ],
+      "notes": "Modern armoured patrol car with a roof gun ring."
+    },
+    "combinedarms:vehicle/cargo_truck": {
+      "kind": "part",
+      "scale": [
+        2.353,
+        2.353,
+        2.353
+      ],
+      "pivot": [
+        7.6929,
+        0.0,
+        8.6251
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.577,
+          0.0,
+          -15.8
+        ],
+        [
+          15.9628,
+          21.5402,
+          31.8
+        ]
+      ],
+      "notes": "Six-wheeled truck with a canvas cover."
+    },
+    "combinedarms:vehicle/truck_ww2": {
+      "kind": "part",
+      "scale": [
+        2.218,
+        2.218,
+        2.218
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        7.6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.4,
+          0.0,
+          -15.8
+        ],
+        [
+          16.4,
+          23.0,
+          31.8
+        ]
+      ],
+      "notes": "Six-wheeled truck of 1944 with a round bonnet."
+    },
+    "combinedarms:vehicle/fuel_truck": {
+      "kind": "part",
+      "scale": [
+        2.42,
+        2.42,
+        2.42
+      ],
+      "pivot": [
+        7.662,
+        0.0,
+        8.5268
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.9577,
+          0.0,
+          -15.8
+        ],
+        [
+          15.8986,
+          21.0704,
+          31.8
+        ]
+      ],
+      "notes": "Truck with a fuel tank, for aircraft and tanks."
+    },
+    "combinedarms:vehicle/missile_truck": {
+      "kind": "part",
+      "scale": [
+        3.17,
+        3.866,
+        3.866
+      ],
+      "pivot": [
+        7.8033,
+        0.0,
+        8.3902
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.9754,
+          0.0,
+          -15.8
+        ],
+        [
+          16.582,
+          15.4115,
+          31.8
+        ]
+      ],
+      "notes": "Eight-wheeled truck that carries long missiles."
+    },
+    "combinedarms:vehicle/tractor_trailer": {
+      "kind": "part",
+      "scale": [
+        3.193,
+        4.202,
+        4.202
+      ],
+      "pivot": [
+        7.4961,
+        0.0,
+        7.4378
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.937,
+          0.0,
+          -15.8
+        ],
+        [
+          15.9291,
+          15.9291,
+          31.8
+        ]
+      ],
+      "notes": "Heavy tractor with a low trailer for tanks."
+    },
+    "combinedarms:vehicle/ambulance_army": {
+      "kind": "part",
+      "scale": [
+        1.929,
+        1.929,
+        1.929
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.3,
+          0.0,
+          -15.5
+        ],
+        [
+          17.3,
+          22.6,
+          29.3
+        ]
+      ],
+      "notes": "Box-bodied ambulance."
+    },
+    "combinedarms:vehicle/comms_truck": {
+      "kind": "part",
+      "scale": [
+        2.42,
+        2.42,
+        2.42
+      ],
+      "pivot": [
+        7.8515,
+        -12.3649,
+        8.2454
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.8833,
+          -12.3649,
+          -15.8
+        ],
+        [
+          16.5864,
+          31.8,
+          31.8
+        ]
+      ],
+      "notes": "Truck with a command cabin, masts and a satellite dish."
+    },
+    "combinedarms:vehicle/bulldozer": {
+      "kind": "part",
+      "scale": [
+        1.908,
+        1.908,
+        1.908
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        8.8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.05,
+          -1.0,
+          -15.8
+        ],
+        [
+          21.05,
+          23.0,
+          27.8
+        ]
+      ],
+      "notes": "Tracked bulldozer for airfields and building sites."
+    },
+    "combinedarms:vehicle/semi_tractor": {
+      "kind": "part",
+      "scale": [
+        2.111,
+        2.111,
+        2.111
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        9.2
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.4,
+          0.0,
+          -15.8
+        ],
+        [
+          16.4,
+          27.0,
+          31.2
+        ]
+      ],
+      "notes": "Tractor unit for container trailers."
+    },
+    "combinedarms:vehicle/container_trailer": {
+      "kind": "part",
+      "scale": [
+        2.668,
+        4.168,
+        4.168
+      ],
+      "pivot": [
+        7.8354,
+        0.0,
+        7.7062
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -15.8
+        ],
+        [
+          15.6708,
+          14.6914,
+          31.8
+        ]
+      ],
+      "notes": "Skeletal trailer with a 12-metre container."
+    },
+    "combinedarms:vehicle/flatbed_trailer": {
+      "kind": "part",
+      "scale": [
+        2.668,
+        4.168,
+        4.168
+      ],
+      "pivot": [
+        7.9004,
+        0.0,
+        7.9012
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -15.8
+        ],
+        [
+          15.8008,
+          10.8631,
+          31.8
+        ]
+      ],
+      "notes": "Flat trailer for steel, timber or tanks."
+    },
+    "combinedarms:vehicle/reach_stacker": {
+      "kind": "part",
+      "scale": [
+        3.697,
+        3.697,
+        3.697
+      ],
+      "pivot": [
+        7.5556,
+        0.0,
+        12.5333
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.5556,
+          0.0,
+          -15.8
+        ],
+        [
+          22.6667,
+          26.4444,
+          31.8
+        ]
+      ],
+      "notes": "Big port truck that lifts containers."
+    },
+    "combinedarms:vehicle/car": {
+      "kind": "part",
+      "scale": [
+        1.843,
+        1.843,
+        1.843
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -13.6
+        ],
+        [
+          16.0,
+          13.8,
+          24.6
+        ]
+      ],
+      "notes": "Family car."
+    },
+    "combinedarms:vehicle/van": {
+      "kind": "part",
+      "scale": [
+        2.047,
+        2.047,
+        2.047
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -14.6
+        ],
+        [
+          16.0,
+          19.0,
+          27.6
+        ]
+      ],
+      "notes": "White van."
+    },
+    "combinedarms:vehicle/pickup": {
+      "kind": "part",
+      "scale": [
+        1.98,
+        1.98,
+        1.98
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -14.6
+        ],
+        [
+          16.0,
+          17.6,
+          25.8
+        ]
+      ],
+      "notes": "Yellow follow-me truck with a light bar."
+    },
+    "combinedarms:vehicle/dump_truck": {
+      "kind": "part",
+      "scale": [
+        2.487,
+        2.487,
+        2.487
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        8.8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.45,
+          0.0,
+          -15.8
+        ],
+        [
+          16.45,
+          20.0,
+          31.8
+        ]
+      ],
+      "notes": "Tipper for sand and rubble."
+    },
+    "combinedarms:vehicle/excavator": {
+      "kind": "part",
+      "scale": [
+        3.052,
+        3.052,
+        3.052
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        12.6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.2,
+          0.0,
+          -15.8
+        ],
+        [
+          18.2,
+          24.0,
+          23.0
+        ]
+      ],
+      "notes": "Tracked digger."
+    },
+    "combinedarms:vehicle/fire_engine": {
+      "kind": "part",
+      "scale": [
+        2.824,
+        2.824,
+        2.824
+      ],
+      "pivot": [
+        7.7714,
+        0.0,
+        8.1943
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.3886,
+          0.0,
+          -15.8
+        ],
+        [
+          15.9314,
+          20.7886,
+          31.8
+        ]
+      ],
+      "notes": "Large fire engine with a ladder."
+    },
+    "combinedarms:vehicle/mobile_crane": {
+      "kind": "part",
+      "scale": [
+        3.697,
+        3.697,
+        3.697
+      ],
+      "pivot": [
+        5.95,
+        -3.1563,
+        15.4375
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.025,
+          -3.1563,
+          -15.8
+        ],
+        [
+          14.925,
+          31.8,
+          31.8
+        ]
+      ],
+      "notes": "Road crane with its boom raised."
+    },
+    "combinedarms:vehicle/yard_tractor": {
+      "kind": "part",
+      "scale": [
+        2.447,
+        2.447,
+        2.447
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -13.6
+        ],
+        [
+          16.0,
+          20.6,
+          20.4
+        ]
+      ],
+      "notes": "Small tractor that pulls trailers around the docks."
+    },
+    "combinedarms:base/guard_booth": {
+      "kind": "part",
+      "scale": [
+        2.017,
+        2.017,
+        2.017
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        [
+          19.0,
+          23.0,
+          19.0
+        ]
+      ],
+      "notes": "Gatehouse for one guard."
+    },
+    "combinedarms:base/barrier_arm": {
+      "kind": "part",
+      "scale": [
+        1.905,
+        1.905,
+        1.905
+      ],
+      "pivot": [
+        7.2,
+        0.0,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.8,
+          0.0,
+          4.0
+        ],
+        [
+          31.8,
+          17.0,
+          12.0
+        ]
+      ],
+      "notes": "Red and white barrier for a gate."
+    },
+    "combinedarms:base/tent": {
+      "kind": "part",
+      "scale": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -10.0,
+          -0.05,
+          -15.0
+        ],
+        [
+          26.0,
+          23.0,
+          31.0
+        ]
+      ],
+      "notes": "Ridge tent for a squad."
+    },
+    "combinedarms:base/tent_command": {
+      "kind": "part",
+      "scale": [
+        2.353,
+        2.353,
+        2.353
+      ],
+      "pivot": [
+        6.5429,
+        0.0,
+        8.4857
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.8,
+          -0.05,
+          -15.8
+        ],
+        [
+          31.8,
+          20.7886,
+          30.8286
+        ]
+      ],
+      "notes": "Large frame tent with a door and an air conditioner."
+    },
+    "combinedarms:base/field_kitchen": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -14.0
+        ],
+        [
+          18.0,
+          28.0,
+          24.0
+        ]
+      ],
+      "notes": "Trailer kitchen with pots and a stove pipe."
+    },
+    "combinedarms:base/street_light": {
+      "kind": "part",
+      "scale": [
+        2.523,
+        2.523,
+        2.523
+      ],
+      "pivot": [
+        8.0,
+        -12.6,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.0,
+          -12.6,
+          -10.0
+        ],
+        [
+          10.0,
+          31.8,
+          10.0
+        ]
+      ],
+      "notes": "Tall light for roads and quays."
+    },
+    "combinedarms:base/light_tower": {
+      "kind": "part",
+      "scale": [
+        2.553,
+        2.553,
+        2.553
+      ],
+      "pivot": [
+        8.0,
+        -15.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          -15.2,
+          -0.4
+        ],
+        [
+          20.0,
+          31.8,
+          20.0
+        ]
+      ],
+      "notes": "Trailer mast with four floodlights."
+    },
+    "combinedarms:base/camera_pole": {
+      "kind": "part",
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.4,
+          0.0,
+          4.6
+        ],
+        [
+          14.6,
+          32.0,
+          11.4
+        ]
+      ],
+      "notes": "Two cameras on a pole."
+    },
+    "combinedarms:base/siren": {
+      "kind": "part",
+      "scale": [
+        2.139,
+        2.139,
+        2.139
+      ],
+      "pivot": [
+        8.0,
+        -5.6,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.6,
+          -5.6,
+          -2.0
+        ],
+        [
+          11.4,
+          31.8,
+          18.0
+        ]
+      ],
+      "notes": "Siren horns on a mast."
+    },
+    "combinedarms:base/road_sign": {
+      "kind": "part",
+      "scale": [
+        1.278,
+        1.278,
+        1.278
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.95,
+          0.0,
+          6.8
+        ],
+        [
+          14.05,
+          30.05,
+          8.6
+        ]
+      ],
+      "notes": "Road sign on a post."
+    },
+    "combinedarms:base/dumpster": {
+      "kind": "part",
+      "scale": [
+        1.231,
+        1.231,
+        1.231
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.4,
+          0.0,
+          -5.0
+        ],
+        [
+          17.4,
+          13.6,
+          21.0
+        ]
+      ],
+      "notes": "Rubbish skip."
+    },
+    "combinedarms:base/toilet": {
+      "kind": "part",
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -0.2
+        ],
+        [
+          16.0,
+          32.0,
+          16.0
+        ]
+      ],
+      "notes": "Blue site toilet."
+    },
+    "combinedarms:base/shooting_target": {
+      "kind": "part",
+      "scale": [
+        1.108,
+        1.108,
+        1.108
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          6.0
+        ],
+        [
+          14.0,
+          26.0,
+          10.0
+        ]
+      ],
+      "notes": "Target for a shooting range."
+    },
+    "combinedarms:base/statue_anchor": {
+      "kind": "part",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pivot": [
+        8.0,
+        -13.0,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.0,
+          -13.0,
+          -4.0
+        ],
+        [
+          24.0,
+          31.8,
+          20.0
+        ]
+      ],
+      "notes": "Ship\u2019s anchor on a stone plinth."
+    },
+    "combinedarms:airfield/windsock": {
+      "kind": "part",
+      "scale": [
+        2.319,
+        2.319,
+        2.319
+      ],
+      "pivot": [
+        8.0,
+        -9.6,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.6,
+          -9.6,
+          5.0
+        ],
+        [
+          11.4,
+          31.8,
+          31.0
+        ]
+      ],
+      "notes": "Shows pilots the wind."
+    },
+    "combinedarms:airfield/runway_light": {
+      "kind": "part",
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.0,
+          0.0,
+          4.0
+        ],
+        [
+          12.0,
+          10.0,
+          12.0
+        ]
+      ],
+      "notes": "White light for the side of a runway."
+    },
+    "combinedarms:airfield/taxiway_light": {
+      "kind": "part",
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.0,
+          0.0,
+          4.0
+        ],
+        [
+          12.0,
+          10.0,
+          12.0
+        ]
+      ],
+      "notes": "Blue light for the side of a taxiway."
+    },
+    "combinedarms:airfield/approach_lights": {
+      "kind": "part",
+      "scale": [
+        2.182,
+        2.182,
+        2.182
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.0,
+          0.0,
+          6.0
+        ],
+        [
+          30.0,
+          13.4,
+          9.0
+        ]
+      ],
+      "notes": "Row of lights on a frame, before the runway."
+    },
+    "combinedarms:airfield/papi": {
+      "kind": "part",
+      "scale": [
+        1.818,
+        1.818,
+        1.818
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.0,
+          0.0,
+          5.6
+        ],
+        [
+          30.0,
+          4.0,
+          14.0
+        ]
+      ],
+      "notes": "Four lamps beside the runway: red if you fly too low."
+    },
+    "combinedarms:airfield/sign_runway": {
+      "kind": "part",
+      "scale": [
+        1.371,
+        1.371,
+        1.371
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          0.0,
+          5.0
+        ],
+        [
+          22.0,
+          16.0,
+          11.0
+        ]
+      ],
+      "notes": "Red sign at the edge of a runway."
+    },
+    "combinedarms:airfield/sign_taxi": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          5.0
+        ],
+        [
+          16.0,
+          16.0,
+          11.0
+        ]
+      ],
+      "notes": "Yellow taxiway sign."
+    },
+    "combinedarms:airfield/airstairs": {
+      "kind": "part",
+      "scale": [
+        1.964,
+        1.964,
+        1.964
+      ],
+      "pivot": [
+        8.0,
+        -1.6,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.6,
+          -1.6,
+          -14.0
+        ],
+        [
+          16.6,
+          31.8,
+          30.0
+        ]
+      ],
+      "notes": "Wheeled steps for boarding aircraft."
+    },
+    "combinedarms:airfield/fuel_pump": {
+      "kind": "part",
+      "scale": [
+        1.108,
+        1.108,
+        1.108
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          2.0
+        ],
+        [
+          18.0,
+          26.0,
+          14.0
+        ]
+      ],
+      "notes": "Aircraft fuel pump with its hose."
+    },
+    "combinedarms:airfield/flight_line_mast": {
+      "kind": "part",
+      "scale": [
+        5.447,
+        5.447,
+        5.447
+      ],
+      "pivot": [
+        8.0,
+        -15.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -15.2,
+          0.0
+        ],
+        [
+          16.0,
+          31.8,
+          16.0
+        ]
+      ],
+      "notes": "High mast that lights an apron."
+    },
+    "combinedarms:port/container_crane": {
+      "kind": "part",
+      "scale": [
+        22.314,
+        22.314,
+        22.314
+      ],
+      "pivot": [
+        5.6,
+        0.0,
+        13.6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.54,
+          -0.05,
+          -15.8
+        ],
+        [
+          12.74,
+          31.5,
+          31.8
+        ]
+      ],
+      "notes": "Ship-to-shore gantry crane. The boom reaches out over the ship."
+    },
+    "combinedarms:port/portal_crane": {
+      "kind": "part",
+      "scale": [
+        10.745,
+        10.745,
+        10.745
+      ],
+      "pivot": [
+        7.9333,
+        -15.8,
+        15.9333
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.5617,
+          -15.85,
+          -15.8
+        ],
+        [
+          20.4283,
+          31.8,
+          29.8167
+        ]
+      ],
+      "notes": "Tall jib crane that rolls along a dry dock."
+    },
+    "combinedarms:port/keel_block": {
+      "kind": "part",
+      "scale": [
+        1.28,
+        1.28,
+        1.28
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -0.3
+        ],
+        [
+          16.0,
+          15.0,
+          16.0
+        ]
+      ],
+      "notes": "Heavy block a ship rests on in dry dock."
+    },
+    "combinedarms:port/hull_prop": {
+      "kind": "part",
+      "scale": [
+        2.118,
+        2.118,
+        2.118
+      ],
+      "pivot": [
+        8.0,
+        -2.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.0,
+          -2.2,
+          0.0
+        ],
+        [
+          10.0,
+          31.8,
+          17.6
+        ]
+      ],
+      "notes": "Wooden prop that holds a ship upright."
+    },
+    "combinedarms:port/fender_big": {
+      "kind": "part",
+      "scale": [
+        1.739,
+        1.739,
+        1.739
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.0,
+          0.0,
+          0.0
+        ],
+        [
+          31.0,
+          16.0,
+          16.0
+        ]
+      ],
+      "notes": "Big rubber fender wrapped in tyres."
+    },
+    "combinedarms:port/bollard_big": {
+      "kind": "part",
+      "scale": [
+        1.309,
+        1.309,
+        1.309
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          16.0,
+          11.0,
+          15.0
+        ]
+      ],
+      "notes": "Cast bollard for the lines of big ships."
+    },
+    "combinedarms:port/shore_power": {
+      "kind": "part",
+      "scale": [
+        1.162,
+        1.162,
+        1.162
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          3.0
+        ],
+        [
+          16.0,
+          23.4,
+          28.0
+        ]
+      ],
+      "notes": "Feeds a ship electricity while it lies alongside."
+    },
+    "combinedarms:port/scaffold": {
+      "kind": "part",
+      "scale": [
+        2.224,
+        2.224,
+        2.224
+      ],
+      "pivot": [
+        8.0,
+        -14.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.05,
+          -14.25,
+          -0.05
+        ],
+        [
+          22.05,
+          31.8,
+          16.05
+        ]
+      ],
+      "notes": "Scaffold tower with planks, for work on a hull."
+    },
+    "combinedarms:port/welding_set": {
+      "kind": "part",
+      "scale": [
+        1.179,
+        1.179,
+        1.179
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          -4.0
+        ],
+        [
+          15.0,
+          19.0,
+          19.0
+        ]
+      ],
+      "notes": "Welder, gas bottles and a mask."
+    },
+    "combinedarms:port/buoy_red": {
+      "kind": "part",
+      "scale": [
+        2.071,
+        2.071,
+        2.071
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        [
+          16.0,
+          29.0,
+          16.0
+        ]
+      ],
+      "notes": "Marks the left side of a channel as you come in from sea."
+    },
+    "combinedarms:port/buoy_green": {
+      "kind": "part",
+      "scale": [
+        2.071,
+        2.071,
+        2.071
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        [
+          16.0,
+          29.0,
+          16.0
+        ]
+      ],
+      "notes": "Marks the right side of a channel as you come in from sea."
+    },
+    "combinedarms:port/buoy_mooring": {
+      "kind": "part",
+      "scale": [
+        2.753,
+        2.753,
+        2.753
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.3,
+          -4.0,
+          -1.3
+        ],
+        [
+          17.3,
+          11.6,
+          17.3
+        ]
+      ],
+      "notes": "Drum buoy a ship ties up to."
+    },
+    "combinedarms:port/workboat": {
+      "kind": "part",
+      "scale": [
+        3.396,
+        3.396,
+        3.396
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        8.6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.8,
+          -3.0,
+          -15.8
+        ],
+        [
+          16.8,
+          28.0,
+          26.6
+        ]
+      ],
+      "notes": "Small tug that pushes ships in port."
+    },
+    "combinedarms:port/gangway_tower": {
+      "kind": "part",
+      "scale": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "pivot": [
+        8.0,
+        -13.2,
+        14.2
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.05,
+          -13.2,
+          -15.8
+        ],
+        [
+          16.05,
+          31.8,
+          22.25
+        ]
+      ],
+      "notes": "Stair tower for boarding a ship from the quay."
+    },
+    "combinedarms:office/desk_ops": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.0,
+          0.0,
+          0.0
+        ],
+        [
+          24.0,
+          18.0,
+          14.0
+        ]
+      ],
+      "notes": "Desk with three screens."
+    },
+    "combinedarms:office/chair_office": {
+      "kind": "part",
+      "scale": [
+        0.966,
+        0.966,
+        0.966
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.6,
+          3.0
+        ],
+        [
+          14.0,
+          18.0,
+          13.4
+        ]
+      ],
+      "notes": "Swivel chair."
+    },
+    "combinedarms:office/monitor_wall": {
+      "kind": "part",
+      "scale": [
+        1.739,
+        1.739,
+        1.739
+      ],
+      "pivot": [
+        8.0,
+        -2.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.0,
+          -2.2,
+          12.6
+        ],
+        [
+          31.0,
+          31.8,
+          15.0
+        ]
+      ],
+      "notes": "Wall of big screens for an operations room."
+    },
+    "combinedarms:office/map_table": {
+      "kind": "part",
+      "scale": [
+        1.111,
+        1.111,
+        1.111
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.4,
+          0.0,
+          -6.4
+        ],
+        [
+          24.4,
+          12.4,
+          22.4
+        ]
+      ],
+      "notes": "Large table with a sea chart and ship markers."
+    },
+    "combinedarms:office/desk": {
+      "kind": "part",
+      "scale": [
+        1.133,
+        1.133,
+        1.133
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          19.0,
+          12.0
+        ]
+      ],
+      "notes": "Desk with a lamp, a phone and papers."
+    },
+    "combinedarms:office/bench": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.0,
+          0.0,
+          2.0
+        ],
+        [
+          24.0,
+          17.0,
+          14.6
+        ]
+      ],
+      "notes": "Bench for a plaza or a waiting room."
+    },
+    "combinedarms:office/vending_machine": {
+      "kind": "part",
+      "scale": [
+        1.013,
+        1.013,
+        1.013
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.6
+        ],
+        [
+          16.0,
+          30.0,
+          15.0
+        ]
+      ],
+      "notes": "Drinks machine."
+    },
+    "combinedarms:office/lectern_flag": {
+      "kind": "part",
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          2.0
+        ],
+        [
+          14.0,
+          23.0,
+          13.0
+        ]
+      ],
+      "notes": "Speaker\u2019s stand with a crest."
+    },
+    "combinedarms:office/filing_cabinets": {
+      "kind": "part",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.0,
+          0.0,
+          3.0
+        ],
+        [
+          22.4,
+          24.0,
+          13.0
+        ]
+      ],
+      "notes": "Row of three filing cabinets."
+    },
     "combinedarms:munition/aam_radar": {
       "kind": "munition",
       "scale": [
@@ -11310,6 +14037,22 @@
     "minecraft:cherry_fence": "Dock Planks Fence",
     "minecraft:cherry_fence_gate": "Dock Planks Fence Gate",
     "minecraft:cherry_pressure_plate": "Dock Planks Pressure Plate",
+    "minecraft:pale_oak_planks": "White Wall Panel",
+    "minecraft:pale_oak_stairs": "White Wall Panel Stairs",
+    "minecraft:pale_oak_slab": "White Wall Panel Slab",
+    "minecraft:pale_oak_pressure_plate": "White Wall Panel Pressure Plate",
+    "minecraft:poplar_planks": "Green Metal Roof",
+    "minecraft:poplar_stairs": "Green Metal Roof Stairs",
+    "minecraft:poplar_slab": "Green Metal Roof Slab",
+    "minecraft:poplar_pressure_plate": "Green Metal Roof Pressure Plate",
+    "minecraft:acacia_planks": "Red Metal Roof",
+    "minecraft:acacia_stairs": "Red Metal Roof Stairs",
+    "minecraft:acacia_slab": "Red Metal Roof Slab",
+    "minecraft:acacia_pressure_plate": "Red Metal Roof Pressure Plate",
+    "minecraft:jungle_planks": "Khaki Stucco",
+    "minecraft:jungle_stairs": "Khaki Stucco Stairs",
+    "minecraft:jungle_slab": "Khaki Stucco Slab",
+    "minecraft:jungle_pressure_plate": "Khaki Stucco Pressure Plate",
     "minecraft:deepslate_tiles": "Winter Camo",
     "minecraft:deepslate_tile_stairs": "Winter Camo Stairs",
     "minecraft:deepslate_tile_slab": "Winter Camo Slab",
@@ -11365,6 +14108,12 @@
     "minecraft:poplar_door": "Blast Door (opens by hand)",
     "minecraft:pale_oak_trapdoor": "Flush Deck Hatch (opens by hand)",
     "minecraft:poplar_trapdoor": "Launch Cell Lid (opens by hand)",
+    "minecraft:jungle_door": "Glass Office Door (opens by hand)",
+    "minecraft:acacia_door": "Security Door (opens by hand)",
+    "minecraft:acacia_trapdoor": "Manhole Cover (opens by hand)",
+    "minecraft:jungle_trapdoor": "Roof Vent (opens by hand)",
+    "minecraft:redstone_lamp": "Office Ceiling Light (redstone)",
+    "minecraft:barrel": "Supply Drum (holds items)",
     "minecraft:iron_trapdoor": "Watertight Hatch (redstone)",
     "minecraft:crimson_trapdoor": "Watertight Hatch (opens by hand)",
     "minecraft:warped_trapdoor": "Grating Hatch (opens by hand)",
@@ -11392,6 +14141,14 @@
     "minecraft:orange_stained_glass_pane": "Gold-tinted Bridge Window Pane",
     "minecraft:cyan_stained_glass": "Frameless Window",
     "minecraft:cyan_stained_glass_pane": "Frameless Window Pane",
+    "minecraft:gray_stained_glass": "Bulletproof Glass",
+    "minecraft:gray_stained_glass_pane": "Bulletproof Glass Pane",
+    "minecraft:white_stained_glass": "Frosted Office Glass",
+    "minecraft:white_stained_glass_pane": "Frosted Office Glass Pane",
+    "minecraft:light_blue_stained_glass": "Curtain Wall Glass",
+    "minecraft:light_blue_stained_glass_pane": "Curtain Wall Glass Pane",
+    "minecraft:black_stained_glass": "One-way Glass",
+    "minecraft:black_stained_glass_pane": "One-way Glass Pane",
     "minecraft:bamboo_block": "Dock Piling",
     "minecraft:stripped_bamboo_block": "Steel Girder",
     "minecraft:cobweb": "Barbed Wire",
@@ -11569,11 +14326,31 @@
     "minecraft:stripped_poplar_wood": "Compartment Number",
     "minecraft:poplar_wood": "Galley Steel",
     "minecraft:stripped_poplar_log": "Rubber Fender",
+    "minecraft:emerald_block": "Epoxy Floor",
+    "minecraft:oak_wood": "HESCO Barrier",
+    "minecraft:stripped_oak_wood": "Blast Wall",
+    "minecraft:stripped_dark_oak_wood": "Garage Door",
+    "minecraft:stripped_spruce_wood": "Cargo Crate",
+    "minecraft:hay_block": "Military Supply Crate",
+    "minecraft:birch_wood": "Server Rack",
+    "minecraft:stripped_birch_wood": "Air Conditioner",
+    "minecraft:dark_oak_wood": "Power Transformer",
+    "minecraft:jungle_fence": "Jersey Barrier",
+    "minecraft:poplar_fence": "Yellow Safety Railing",
+    "minecraft:pale_oak_fence": "Steel Handrail",
+    "minecraft:acacia_fence": "Bollard and Chain",
+    "minecraft:acacia_fence_gate": "Road Barrier (opens by hand)",
+    "minecraft:jungle_fence_gate": "Chain-link Gate (opens by hand)",
+    "minecraft:poplar_fence_gate": "Yellow Railing Gate (opens by hand)",
+    "minecraft:pale_oak_fence_gate": "Steel Handrail Gate (opens by hand)",
     "minecraft:smooth_sandstone": "Red Non-skid Deck",
     "minecraft:smooth_sandstone_stairs": "Red Non-skid Deck Stairs",
     "minecraft:smooth_sandstone_slab": "Red Non-skid Deck Slab",
     "minecraft:cut_sandstone": "Rubber Deck Matting",
     "minecraft:cut_sandstone_slab": "Rubber Deck Matting Slab",
+    "minecraft:smooth_quartz": "Precast Concrete",
+    "minecraft:smooth_quartz_stairs": "Precast Concrete Stairs",
+    "minecraft:smooth_quartz_slab": "Precast Concrete Slab",
     "minecraft:copper_chest": "Steel Footlocker",
     "minecraft:exposed_copper_chest": "Steel Footlocker",
     "minecraft:weathered_copper_chest": "Steel Footlocker",

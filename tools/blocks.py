@@ -10,6 +10,7 @@ Rules that keep them free of see-through holes:
 """
 import math
 
+import base_blocks
 import engine_blocks
 import extra_blocks
 import waxed
@@ -47,6 +48,7 @@ def build_block_models():
     out.append(m)
 
     out += engine_blocks.build(ENGINE_NOTE, B)
+    out += base_blocks.build(_m)
 
     # ------------------------------------------------------------ fittings
     for colour, glass in (('', 'lamp_glass'), ('_red', 'lamp_red'), ('_green', 'lamp_green'), ('_blue', 'lamp_blue')):

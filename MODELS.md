@@ -282,6 +282,20 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `base/searchlight_ww2_lamp` | The lamp; it shines in the dark. | 2.0 × 2.1 × 2.2 |  |
 | `base/drone_catapult` | Rail that throws scouting drones into the air. | 1.4 × 1.6 × 5.0 |  |
 | `base/barrage_balloon` | Tethered balloon that keeps low-flying planes away. | 4.1 × 10.1 × 9.6 |  |
+| `base/guard_booth` | Gatehouse for one guard. | 2.8 × 2.9 × 2.8 |  |
+| `base/barrier_arm` | Red and white barrier for a gate. | 4.0 × 2.0 × 1.0 |  |
+| `base/tent` | Ridge tent for a squad. | 5.4 × 3.5 × 6.9 |  |
+| `base/tent_command` | Large frame tent with a door and an air conditioner. | 7.0 × 3.1 × 6.9 |  |
+| `base/field_kitchen` | Trailer kitchen with pots and a stove pipe. | 2.0 × 2.8 × 3.8 |  |
+| `base/street_light` | Tall light for roads and quays. | 0.6 × 7.0 × 3.2 |  |
+| `base/light_tower` | Trailer mast with four floodlights. | 3.8 × 7.5 × 3.3 |  |
+| `base/camera_pole` | Two cameras on a pole. | 1.6 × 4.0 × 0.9 |  |
+| `base/siren` | Siren horns on a mast. | 0.9 × 5.0 × 2.7 |  |
+| `base/road_sign` | Road sign on a post. | 1.0 × 2.4 × 0.1 |  |
+| `base/dumpster` | Rubbish skip. | 1.4 × 1.0 × 2.0 |  |
+| `base/toilet` | Blue site toilet. | 1.1 × 2.3 × 1.2 |  |
+| `base/shooting_target` | Target for a shooting range. | 0.8 × 1.8 × 0.3 |  |
+| `base/statue_anchor` | Ship’s anchor on a stone plinth. | 3.0 × 4.2 × 2.2 |  |
 
 ## Hangar bay and flight deck
 
@@ -338,6 +352,118 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `medical/oxygen_rack` | Rack of green oxygen bottles. | 1.1 × 1.4 × 0.5 |  |
 | `medical/curtain` | Curtain on a rail to screen off a bed. | 2.1 × 2.1 × 0.1 |  |
 | `medical/surgical_tray` | Wheeled tray of surgical tools. | 0.9 × 1.0 × 0.7 |  |
+
+## Cargo, civil and military
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `cargo/pallet_boxes` | Cardboard boxes strapped to a pallet. | 1.2 × 1.2 × 1.2 |  |
+| `cargo/pallet_sacks` | Grain or cement in sacks. | 1.2 × 1.0 × 1.2 |  |
+| `cargo/crate_large` | Crate for machinery, on runners. | 2.0 × 2.0 × 3.5 |  |
+| `cargo/crate_stack` | Three crates, one on top of the others. | 2.0 × 1.7 × 1.0 |  |
+| `cargo/bulk_bag` | Two big white bags of sand or salt. | 2.3 × 1.2 × 1.1 |  |
+| `cargo/drums_pallet` | Four blue chemical drums. | 1.2 × 1.2 × 1.2 |  |
+| `cargo/timber_stack` | Sawn timber on bearers. | 2.4 × 1.4 × 4.8 |  |
+| `cargo/steel_beams` | Bundle of I-beams. | 2.5 × 1.4 × 6.0 |  |
+| `cargo/pipe_stack` | Steel pipes held by posts. | 3.0 × 1.8 × 6.0 |  |
+| `cargo/steel_coil` | Rolled sheet steel in its cradle. | 1.7 × 1.6 × 1.4 |  |
+| `cargo/cable_drum` | Wooden drum of heavy cable. | 1.4 × 1.7 × 1.8 |  |
+| `cargo/gas_cage` | Caged bottles of welding gas. | 1.4 × 1.9 × 1.4 |  |
+| `cargo/tank_container` | Six-metre tank in a container frame. | 4.1 × 2.5 × 6.1 |  |
+| `cargo/reefer_container` | Six-metre cold container with its cooling unit. | 4.0 × 2.5 × 6.1 |  |
+| `cargo/container_open` | Open-topped container full of scrap. | 4.1 × 2.4 × 6.1 |  |
+| `cargo/tarp_load` | Something big, roped down under a blue sheet. | 3.0 × 2.1 × 3.4 |  |
+| `cargo/fruit_crates` | Stacked crates of fruit. | 1.6 × 0.9 × 0.8 |  |
+| `cargo/barrels` | Barrels stacked on their sides. | 1.6 × 1.4 × 1.3 |  |
+| `cargo/parcels_cage` | Rolling cage of parcels and mail. | 1.1 × 1.8 × 1.1 |  |
+| `cargo/ammo_stack` | Green ammunition crates with rope handles. | 1.8 × 1.2 × 0.8 |  |
+| `cargo/missile_crate` | Long sealed container for one missile. | 1.7 × 1.4 × 4.6 |  |
+| `cargo/missile_crates` | Four sealed missile containers. | 2.1 × 1.7 × 4.6 |  |
+| `cargo/fuel_bladder` | Big rubber fuel bag inside a low wall of sandbags. | 6.0 × 1.3 × 6.6 |  |
+| `cargo/drums_olive` | Olive fuel drums, some lying down. | 1.6 × 0.9 × 1.1 |  |
+| `cargo/airdrop` | Supply crate with its parachute packed on top. | 2.0 × 1.9 × 2.0 |  |
+| `cargo/generator` | Generator on a skid, to power a camp. | 1.5 × 1.3 × 2.4 |  |
+| `cargo/water_trailer` | Two-wheeled drinking-water trailer. | 2.0 × 1.8 × 3.6 |  |
+| `cargo/engine_can` | Steel can that ships a jet engine. | 1.8 × 1.7 × 4.4 |  |
+| `cargo/rifle_cases` | Hard cases for small arms. | 1.4 × 0.7 × 0.6 |  |
+| `cargo/jerrycan_rack` | Rack of fuel cans. | 1.5 × 1.1 × 0.8 |  |
+| `cargo/medical_crates` | White crates with a red cross. | 1.5 × 1.0 × 0.8 |  |
+| `cargo/sling_load` | Netted load with its lifting straps. | 1.8 × 3.2 × 1.8 |  |
+
+## Vehicles, military and civil
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `vehicle/jeep` | Open four-wheel-drive car. | 1.5 × 1.3 × 3.4 |  |
+| `vehicle/light_truck` | Modern armoured patrol car with a roof gun ring. | 2.0 × 3.2 × 4.9 |  |
+| `vehicle/cargo_truck` | Six-wheeled truck with a canvas cover. | 2.4 × 3.2 × 7.0 |  |
+| `vehicle/truck_ww2` | Six-wheeled truck of 1944 with a round bonnet. | 2.3 × 3.2 × 6.6 |  |
+| `vehicle/fuel_truck` | Truck with a fuel tank, for aircraft and tanks. | 2.5 × 3.2 × 7.2 |  |
+| `vehicle/missile_truck` | Eight-wheeled truck that carries long missiles. | 3.5 × 3.7 × 11.5 |  |
+| `vehicle/tractor_trailer` | Heavy tractor with a low trailer for tanks. | 3.4 × 4.2 × 12.5 |  |
+| `vehicle/ambulance_army` | Box-bodied ambulance. | 2.2 × 2.7 × 5.4 |  |
+| `vehicle/comms_truck` | Truck with a command cabin, masts and a satellite dish. | 2.6 × 6.7 × 7.2 |  |
+| `vehicle/bulldozer` | Tracked bulldozer for airfields and building sites. | 3.1 × 2.9 × 5.2 |  |
+| `vehicle/semi_tractor` | Tractor unit for container trailers. | 2.2 × 3.6 × 6.2 |  |
+| `vehicle/container_trailer` | Skeletal trailer with a 12-metre container. | 2.6 × 3.8 × 12.4 |  |
+| `vehicle/flatbed_trailer` | Flat trailer for steel, timber or tanks. | 2.6 × 2.8 × 12.4 |  |
+| `vehicle/reach_stacker` | Big port truck that lifts containers. | 7.0 × 6.1 × 11.0 |  |
+| `vehicle/car` | Family car. | 1.8 × 1.6 × 4.4 |  |
+| `vehicle/van` | White van. | 2.0 × 2.4 × 5.4 |  |
+| `vehicle/pickup` | Yellow follow-me truck with a light bar. | 2.0 × 2.2 × 5.0 |  |
+| `vehicle/dump_truck` | Tipper for sand and rubble. | 2.6 × 3.1 × 7.4 |  |
+| `vehicle/excavator` | Tracked digger. | 3.9 × 4.6 × 7.4 |  |
+| `vehicle/fire_engine` | Large fire engine with a ladder. | 2.9 × 3.7 × 8.4 |  |
+| `vehicle/mobile_crane` | Road crane with its boom raised. | 4.1 × 8.1 × 11.0 |  |
+| `vehicle/yard_tractor` | Small tractor that pulls trailers around the docks. | 2.4 × 3.2 × 5.2 |  |
+
+## Airfield
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `airfield/windsock` | Shows pilots the wind. | 1.0 × 6.0 × 3.8 |  |
+| `airfield/runway_light` | White light for the side of a runway. | 0.4 × 0.4 × 0.4 |  |
+| `airfield/taxiway_light` | Blue light for the side of a taxiway. | 0.4 × 0.4 × 0.4 |  |
+| `airfield/approach_lights` | Row of lights on a frame, before the runway. | 6.0 × 1.8 × 0.4 |  |
+| `airfield/papi` | Four lamps beside the runway: red if you fly too low. | 5.0 × 0.5 × 1.0 |  |
+| `airfield/sign_runway` | Red sign at the edge of a runway. | 2.4 × 1.4 × 0.5 |  |
+| `airfield/sign_taxi` | Yellow taxiway sign. | 1.3 × 1.3 × 0.5 |  |
+| `airfield/airstairs` | Wheeled steps for boarding aircraft. | 2.1 × 4.1 × 5.4 |  |
+| `airfield/fuel_pump` | Aircraft fuel pump with its hose. | 1.2 × 1.8 × 0.8 |  |
+| `airfield/flight_line_mast` | High mast that lights an apron. | 5.4 × 16.0 × 5.4 |  |
+
+## Port and dockyard
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `port/container_crane` | Ship-to-shore gantry crane. The boom reaches out over the ship. | 19.9 × 44.0 × 66.4 |  |
+| `port/portal_crane` | Tall jib crane that rolls along a dry dock. | 16.8 × 32.0 × 30.6 |  |
+| `port/keel_block` | Heavy block a ship rests on in dry dock. | 1.3 × 1.2 × 1.3 |  |
+| `port/hull_prop` | Wooden prop that holds a ship upright. | 0.5 × 4.5 × 2.3 |  |
+| `port/fender_big` | Big rubber fender wrapped in tyres. | 5.0 × 1.7 × 1.7 |  |
+| `port/bollard_big` | Cast bollard for the lines of big ships. | 1.3 × 0.9 × 1.1 |  |
+| `port/shore_power` | Feeds a ship electricity while it lies alongside. | 1.2 × 1.7 × 1.8 |  |
+| `port/scaffold` | Scaffold tower with planks, for work on a hull. | 3.9 × 6.4 × 2.2 |  |
+| `port/welding_set` | Welder, gas bottles and a mask. | 1.0 × 1.4 × 1.7 |  |
+| `port/buoy_red` | Marks the left side of a channel as you come in from sea. | 2.1 × 4.4 × 2.1 |  |
+| `port/buoy_green` | Marks the right side of a channel as you come in from sea. | 2.1 × 4.4 × 2.1 |  |
+| `port/buoy_mooring` | Drum buoy a ship ties up to. | 3.2 × 2.7 × 3.2 |  |
+| `port/workboat` | Small tug that pushes ships in port. | 3.7 × 6.6 × 9.0 |  |
+| `port/gangway_tower` | Stair tower for boarding a ship from the quay. | 3.2 × 9.0 × 7.6 |  |
+
+## Office and headquarters
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `office/desk_ops` | Desk with three screens. | 2.2 × 1.2 × 1.0 |  |
+| `office/chair_office` | Swivel chair. | 0.7 × 1.1 × 0.6 |  |
+| `office/monitor_wall` | Wall of big screens for an operations room. | 5.0 × 3.7 × 0.3 |  |
+| `office/map_table` | Large table with a sea chart and ship markers. | 2.3 × 0.9 × 2.0 |  |
+| `office/desk` | Desk with a lamp, a phone and papers. | 1.7 × 1.3 × 0.8 |  |
+| `office/bench` | Bench for a plaza or a waiting room. | 2.0 × 1.1 × 0.8 |  |
+| `office/vending_machine` | Drinks machine. | 1.0 × 1.9 × 0.9 |  |
+| `office/lectern_flag` | Speaker’s stand with a crest. | 0.7 × 1.3 × 0.6 |  |
+| `office/filing_cabinets` | Row of three filing cabinets. | 1.7 × 1.4 × 0.6 |  |
 
 ## Munitions
 

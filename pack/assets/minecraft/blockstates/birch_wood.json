@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "combinedarms:block/cube/server_rack"
+    },
+    "axis=x": {
+      "model": "combinedarms:block/cube/server_rack_flat",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "combinedarms:block/cube/server_rack_flat",
+      "x": 90
+    }
+  }
+}

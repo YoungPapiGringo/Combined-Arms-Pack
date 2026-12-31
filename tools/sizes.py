@@ -1,7 +1,7 @@
 """Real sizes. One block is one metre, so every model is scaled to the size of the real thing.
 
 H, W and L are the height, width and length in metres of the whole model. A part that elevates on a mount names the
-mount in `on`: it gets as thick as the mount grew, and its own length.
+mount in `on`: it gets as thick as the mount grew, and its own length. thin narrows a long vehicle without squashing its wheels.
 """
 
 SIZES = {
@@ -167,4 +167,4 @@ def apply(models):
                 along = _grown(info, 'L', size['L'])
         thick[path] = across
         s = info['scale']
-        info['scale'] = [round(s[0] * across, 3), round(s[1] * across, 3), round(s[2] * along, 3)]
+        info['scale'] = [round(s[0] * across * size.get('thin', 1), 3), round(s[1] * across, 3), round(s[2] * along, 3)]

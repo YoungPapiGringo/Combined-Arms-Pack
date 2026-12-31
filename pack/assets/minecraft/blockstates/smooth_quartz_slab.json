@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "combinedarms:block/cube/precast_slab"
+    },
+    "type=double": {
+      "model": "combinedarms:block/cube/precast"
+    },
+    "type=top": {
+      "model": "combinedarms:block/cube/precast_slab_top"
+    }
+  }
+}

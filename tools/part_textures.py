@@ -288,7 +288,188 @@ def dipoles():
     return a
 
 
+def planks(colour, name, step=8, nails=True):
+    a = solid(colour, name, 0.06, 0.035)
+    for y in range(0, S, step):
+        hline(a, y, 0.62)
+        hline(a, y + 1, 1.10)
+        if nails:
+            a[(y + step // 2) % S, (2, 29), :3] = (90, 84, 74)
+    return a
+
+
+def crate(colour, name, stencil=None):
+    """A crate side: planks in a frame, braced corner to corner, with an optional stencil."""
+    a = planks(colour, name, 5, False)
+    for i in range(S):
+        for w in range(3):
+            a[i, min(S - 1, max(0, i + w - 1)), :3] = np.array(colour) * (1.12 if w == 0 else 1.0 if w == 1 else 0.78)
+    for k in range(4):
+        for sl in ((slice(k, k + 1), slice(None)), (slice(S - 1 - k, S - k), slice(None)), (slice(None), slice(k, k + 1)), (slice(None), slice(S - 1 - k, S - k))):
+            a[sl][..., :3] = np.array(colour) * (1.16 if k == 0 else 0.70 if k == 3 else 1.04)
+    if stencil:
+        a[13:20, 8:24, :3] = np.array(colour) * 1.05
+        for i in range(3):
+            a[14 + i * 2, 9:23 - i * 3, :3] = stencil
+    return a
+
+
+def ribs(colour, name, step=4):
+    """Corrugated container steel."""
+    a = solid(colour, name, 0.03, 0.015)
+    for x in range(0, S, step):
+        for dx, k in enumerate((1.14, 1.0, 0.78, 0.90)[:step]):
+            a[:, x + dx, :3] *= k
+    a[0:2, :, :3] = np.array(colour) * 1.12
+    a[30:, :, :3] = np.array(colour) * 0.70
+    return a
+
+
+def rings(colour, name):
+    """Sawn ends of timber, or ends of bars."""
+    a = solid(tuple(int(v * 0.35) for v in colour), name, 0.05, 0.03)
+    yy, xx = np.mgrid[0:S, 0:S]
+    d = np.hypot(xx % 8 - 3.5, yy % 8 - 3.5)
+    for r, k in ((3.6, 0.8), (2.9, 1.0), (1.9, 0.84), (1.1, 1.0)):
+        a[d < r, :3] = np.array(colour) * k
+    return a
+
+
+def sacks(name='sacks'):
+    a = solid((196, 180, 142), name, 0.05, 0.03)
+    for y in range(0, S, 8):
+        off = 8 if (y // 8) % 2 else 0
+        hline(a, y, 0.55)
+        hline(a, y + 1, 1.10)
+        hline(a, y + 7, 0.80)
+        for x in (0, 16):
+            a[y:y + 8, (x + off) % S, :3] *= 0.60
+            a[y + 3:y + 5, (x + off + 5) % S:(x + off + 5) % S + 6, :3] = (92, 120, 84)
+    return a
+
+
+def cardboard(name='cardboard'):
+    a = solid((186, 148, 100), name, 0.03, 0.02)
+    for y in (0, 11, 22):
+        hline(a, y, 0.60)
+        hline(a, y + 1, 1.08)
+    for y0, xs in ((0, (0, 16)), (11, (8, 24)), (22, (0, 16))):
+        for x in xs:
+            a[y0:y0 + 11, x, :3] *= 0.64
+            a[y0 + 5:y0 + 7, x + 1:min(S, x + 15), :3] = (206, 182, 138)
+    return a
+
+
+def fruit(name='fruit'):
+    a = planks((178, 140, 92), name, 11, False)
+    r = rng(name)
+    for y0 in (2, 13, 24):
+        for x in range(1, 31, 3):
+            c = [(226, 120, 40), (206, 50, 40), (120, 168, 60), (232, 196, 60)][int(r.integers(4))]
+            a[y0:y0 + 3, x:x + 3, :3] = c
+            a[y0, x + 1, :3] = np.array(c) * 1.18
+            a[y0 + 2, x:x + 3, :3] = np.array(c) * 0.74
+    return a
+
+
+def signboard(back, fore, words, name):
+    """A sign with small letters."""
+    import ship_blocks
+    a = solid(back, name, 0.015, 0.01)
+    frame(a, 0, 0.6, 0.6)
+    a[1, 1:31, :3] = a[30, 1:31, :3] = fore
+    a[1:31, 1, :3] = a[1:31, 30, :3] = fore
+    for i, line in enumerate(words):
+        wide = len(line) * 8 - 2
+        big = np.zeros((5, len(line) * 4, 1))
+        for k, ch in enumerate(line):
+            for y, row in enumerate(ship_blocks.GLYPHS[ch]):
+                for x, on in enumerate(row):
+                    big[y, k * 4 + x] = on == '1'
+        big = big.repeat(2, 0).repeat(2, 1)[:, :wide]
+        y0 = 16 - len(words) * 6 + i * 12 + 1
+        x0 = (S - wide) // 2
+        mask = big[..., 0] > 0
+        a[y0:y0 + 10, x0:x0 + wide, :3][mask] = fore
+    return a
+
+
+def windsock(name='windsock'):
+    a = solid((232, 110, 40), name, 0.03, 0.02)
+    for x in (8, 24):
+        a[:, x:x + 8, :3] = (236, 236, 230)
+    return a
+
+
+def sea_chart(name='sea_chart'):
+    a = solid((214, 208, 184), name, 0.02, 0.01)
+    yy, xx = np.mgrid[0:S, 0:S]
+    sea = yy + 6 * np.sin(xx / 5.0) > 14
+    a[sea, :3] = (120, 164, 186)
+    for k in range(0, S, 6):
+        a[k, :, :3] *= 0.92
+        a[:, k, :3] *= 0.92
+    for x, y in ((6, 24), (12, 21), (18, 24), (24, 20)):
+        a[y:y + 2, x:x + 2, :3] = (190, 40, 36)
+    return a
+
+
+def ops_screen(name='ops_screen'):
+    a = solid((10, 20, 30), name, 0.02, 0.01)
+    frame(a, 0, 2.6, 2.0)
+    r = rng(name)
+    for y in range(3, 29, 5):
+        a[y, 3:29, :3] = (24, 60, 74)
+    for x in range(4, 28, 6):
+        a[3:29, x, :3] = (24, 60, 74)
+    for _ in range(9):
+        x, y = int(r.integers(4, 27)), int(r.integers(4, 27))
+        a[y:y + 2, x:x + 2, :3] = [(90, 230, 140), (240, 90, 70), (110, 190, 250)][int(r.integers(3))]
+    a[22:28, 18:28, :3] = (20, 46, 62)
+    for i in range(3):
+        a[23 + i * 2, 19:27 - i, :3] = (180, 220, 230)
+    return a
+
+
+def rope_dark():
+    a = rope('cable_black')
+    a[:, :, :3] *= 0.28
+    return a
+
+
 TEXTURES = {
+    'crate_wood': lambda: crate((168, 132, 86), 'crate_wood', (70, 54, 36)),
+    'crate_green': lambda: crate((92, 98, 58), 'crate_green', (214, 206, 150)),
+    'crate_red': lambda: crate((92, 98, 58), 'crate_red', (206, 70, 50)),
+    'pallet_wood': lambda: planks((176, 142, 96), 'pallet_wood', 8),
+    'barrel_wood': lambda: planks((134, 92, 56), 'barrel_wood', 4, False),
+    'cardboard': cardboard,
+    'sacks': sacks,
+    'fruit': fruit,
+    'timber': lambda: planks((196, 158, 108), 'timber', 4, False),
+    'timber_end': lambda: rings((206, 170, 120), 'timber_end'),
+    'pipe_end': lambda: rings((150, 156, 160), 'pipe_end'),
+    'ribs_white': lambda: ribs((220, 224, 224), 'ribs_white'),
+    'ribs_blue': lambda: ribs((44, 88, 138), 'ribs_blue'),
+    'ribs_red': lambda: ribs((158, 50, 40), 'ribs_red'),
+    'ribs_green': lambda: ribs((58, 104, 76), 'ribs_green'),
+    'ribs_olive': lambda: ribs((86, 92, 56), 'ribs_olive'),
+    'blue_metal': lambda: metal((48, 96, 150), 'm_blue_metal', seams=False),
+    'white_metal': lambda: metal((226, 230, 230), 'm_white_metal', seams=False),
+    'orange_metal': lambda: metal((224, 112, 36), 'm_orange_metal', seams=False),
+    'green_metal': lambda: metal((56, 116, 78), 'm_green_metal', seams=False),
+    'tarp_blue': lambda: cloth((52, 96, 146), 'tarp_blue'),
+    'cable_black': lambda: rope_dark(),
+    'sign_runway': lambda: signboard((190, 40, 34), (240, 240, 236), ('09-', '27'), 'sign_runway'),
+    'sign_taxi': lambda: signboard((236, 190, 40), (26, 26, 28), ('R4',), 'sign_taxi'),
+    'sign_stop': lambda: signboard((240, 240, 236), (190, 34, 30), ('50',), 'sign_stop'),
+    'windsock': windsock,
+    'sea_chart': sea_chart,
+    'ops_screen': ops_screen,
+    'lamp_white': lambda: flat((250, 252, 255), 'm_lamp_white', 0.01, 0.005),
+    'lamp_blue': lambda: flat((70, 130, 250), 'm_lamp_blue', 0.02, 0.01),
+    'lamp_amber': lambda: flat((255, 176, 50), 'm_lamp_amber', 0.02, 0.01),
+    'chrome': lambda: flat((206, 210, 212), 'm_chrome', 0.03, 0.02),
     'green_lamp': lambda: flat((90, 240, 140), 'm_green_lamp', 0.02, 0.01),
     'red_lamp': lambda: flat((240, 60, 50), 'm_red_lamp', 0.02, 0.01),
     'concrete_part': lambda: solid((150, 150, 144), 'm_concrete', 0.05, 0.035),

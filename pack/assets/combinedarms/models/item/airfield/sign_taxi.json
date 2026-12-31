@@ -1,0 +1,455 @@
+{
+  "textures": {
+    "concrete_part": "combinedarms:item/concrete_part",
+    "metal_dark": "combinedarms:item/metal_dark",
+    "black": "combinedarms:item/black",
+    "sign_taxi": "combinedarms:item/sign_taxi",
+    "particle": "combinedarms:item/concrete_part"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        16.0,
+        1.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#concrete_part"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#concrete_part"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            15.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#concrete_part"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            15.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#concrete_part"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            5.0,
+            16.0,
+            11.0
+          ],
+          "texture": "#concrete_part"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            5.0,
+            16.0,
+            11.0
+          ],
+          "texture": "#concrete_part"
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        1.0,
+        7.0
+      ],
+      "to": [
+        3.4,
+        4.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.6,
+            12.0,
+            14.0,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            12.0,
+            3.4,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            7.0,
+            3.4,
+            9.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            7.0,
+            3.4,
+            9.0
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        12.6,
+        1.0,
+        7.0
+      ],
+      "to": [
+        14.0,
+        4.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            12.0,
+            3.4000000000000004,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            12.6,
+            12.0,
+            14.0,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            15.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            12.6,
+            7.0,
+            14.0,
+            9.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            12.6,
+            7.0,
+            14.0,
+            9.0
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        4.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            12.0
+          ],
+          "texture": "#black"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            12.0
+          ],
+          "texture": "#black"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            12.0
+          ],
+          "texture": "#black"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            12.0
+          ],
+          "texture": "#black"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ],
+          "texture": "#black"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ],
+          "texture": "#black"
+        }
+      }
+    },
+    {
+      "from": [
+        0.6,
+        4.6,
+        5.8
+      ],
+      "to": [
+        15.4,
+        15.4,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sign_taxi"
+        },
+        "south": {
+          "uv": [
+            0.6,
+            0.6,
+            15.4,
+            11.4
+          ],
+          "texture": "#sign_taxi"
+        },
+        "west": {
+          "uv": [
+            5.8,
+            0.6,
+            6.0,
+            11.4
+          ],
+          "texture": "#sign_taxi"
+        },
+        "east": {
+          "uv": [
+            10.0,
+            0.6,
+            10.2,
+            11.4
+          ],
+          "texture": "#sign_taxi"
+        },
+        "up": {
+          "uv": [
+            0.6,
+            5.8,
+            15.4,
+            6.0
+          ],
+          "texture": "#sign_taxi"
+        },
+        "down": {
+          "uv": [
+            0.6,
+            5.8,
+            15.4,
+            6.0
+          ],
+          "texture": "#sign_taxi"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

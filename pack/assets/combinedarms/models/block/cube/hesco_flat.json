@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "combinedarms:block/hesco",
+    "end": "combinedarms:block/hesco_top"
+  }
+}

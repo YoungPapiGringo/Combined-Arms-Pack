@@ -3,6 +3,7 @@
 Camouflage comes as a cube (with stairs and slabs where the vanilla block has them) and a second block that carries the
 pattern's other three pieces, one for each way it can lie. Mixing the two at random hides the block grid.
 """
+import base_blocks
 import waxed
 
 C = 'combinedarms:block/'
@@ -79,6 +80,22 @@ SHIP_SHAPED = [
 ]
 SHIP_GLASS = ('orange', 'cyan')
 SHIP_DOORS = ('pale_oak_door', 'poplar_door', 'pale_oak_trapdoor', 'poplar_trapdoor')
+# The sixth batch, for modern bases, ports and airfields (drawn in base_blocks.py).
+BASE_CUBES = [('emerald_block', 'Epoxy Floor', {'side': 'epoxy'})]
+BASE_PILLARS = [
+    ('oak_wood', 'HESCO Barrier', 'hesco', 'hesco_top'),
+    ('stripped_oak_wood', 'Blast Wall', 'blast_wall', 'blast_wall_end'),
+    ('stripped_dark_oak_wood', 'Garage Door', 'garage_door', 'garage_door_end'),
+    ('stripped_spruce_wood', 'Cargo Crate', 'cargo_crate', 'cargo_crate_top'),
+    ('hay_block', 'Military Supply Crate', 'supply_crate', 'supply_crate_top'),
+    ('birch_wood', 'Server Rack', 'server_rack', 'server_rack_top'),
+    ('stripped_birch_wood', 'Air Conditioner', 'hvac_side', 'hvac_top'),
+    ('dark_oak_wood', 'Power Transformer', 'transformer', 'transformer_top'),
+]
+BASE_SHAPED = [('smooth_quartz', 'Precast Concrete', 'precast', ('stairs', 'slab'))]
+BASE_FAMILIES = ('pale_oak_planks', 'poplar_planks', 'acacia_planks', 'jungle_planks')
+BASE_GLASS = ('gray', 'white', 'light_blue', 'black')
+BASE_DOORS = ('jungle_door', 'acacia_door', 'acacia_trapdoor', 'jungle_trapdoor')
 TIGER_MIX = 'dead_bubble_coral_block'            # no log left over, so this pattern has two pieces
 
 
@@ -115,7 +132,7 @@ def files():
             state(stem + '_slab', {'type=bottom': {'model': C + base + '_slab'}, 'type=double': {'model': C + base}, 'type=top': {'model': C + base + '_slab_top'}})
             item(stem + '_slab', C + base + '_slab')
 
-    for block, _, texture, shapes in SHIP_SHAPED:
+    for block, _, texture, shapes in SHIP_SHAPED + BASE_SHAPED:
         whole = cube('cube/' + texture, texture)
         state(block, {'': {'model': whole}})
         item(block, whole)
@@ -136,7 +153,7 @@ def files():
             state(mix, {'axis=y': {'model': pieces[0]}, 'axis=x': {'model': pieces[1]}, 'axis=z': {'model': pieces[2]}})
         item(mix, pieces[0])
 
-    for block, _, faces in CUBES + SHIP_CUBES:
+    for block, _, faces in CUBES + SHIP_CUBES + BASE_CUBES:
         side = C + faces['side']
         path = 'cube/' + faces['side']
         if len(faces) == 1:
@@ -146,12 +163,13 @@ def files():
         state(block, {'': {'model': C + path}})
         item(block, C + path)
 
-    for block, _, side, end in PILLARS + SHIP_PILLARS:
+    for block, _, side, end in PILLARS + SHIP_PILLARS + BASE_PILLARS:
         path = 'cube/' + side
         models[path] = {'parent': M + 'cube_column', 'textures': {'side': C + side, 'end': C + end}}
         models[path + '_flat'] = {'parent': M + 'cube_column_horizontal', 'textures': {'side': C + side, 'end': C + end}}
         state(block, {'axis=y': {'model': C + path}, 'axis=x': {'model': C + path + '_flat', 'x': 90, 'y': 90}, 'axis=z': {'model': C + path + '_flat', 'x': 90}})
         item(block, C + path)
+    vanilla.update(base_blocks.files(C))
     return vanilla, models
 
 
@@ -164,9 +182,9 @@ def names():
         for shape in shapes:
             out[f'{block}_{shape}'] = f'{name} {shape.capitalize()}'
         out[mix] = name + MIX
-    for block, name, *_ in CUBES + PILLARS + SHIP_CUBES + SHIP_PILLARS:
+    for block, name, *_ in CUBES + PILLARS + SHIP_CUBES + SHIP_PILLARS + BASE_CUBES + BASE_PILLARS + base_blocks.FENCES + base_blocks.GATES:
         out[block] = name
-    for block, name, _, shapes in SHIP_SHAPED:
+    for block, name, _, shapes in SHIP_SHAPED + BASE_SHAPED:
         out[block] = name
         for shape in shapes:
             out[f'{block}_{shape}'] = f'{name} {shape.capitalize()}'

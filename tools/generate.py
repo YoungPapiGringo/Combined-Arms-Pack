@@ -12,6 +12,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aircraft  # noqa: E402
+import base_blocks as bb  # noqa: E402
 import blocks  # noqa: E402
 import camouflage  # noqa: E402
 import controls  # noqa: E402
@@ -80,6 +81,10 @@ FAMILIES = [
     ('polished_granite', 'polished_granite', 'Bunker Concrete', lambda: ft.bunker_concrete()),
     ('mossy_stone_bricks', 'mossy_stone_brick', 'Sandbags', lambda: ft.sandbags()),
     ('cherry_planks', 'cherry', 'Dock Planks', lambda: ft.dock_planks()),
+    ('pale_oak_planks', 'pale_oak', 'White Wall Panel', lambda: bb.wall_panel()),
+    ('poplar_planks', 'poplar', 'Green Metal Roof', lambda: bb.metal_roof((66, 104, 80), 'green_roof')),
+    ('acacia_planks', 'acacia', 'Red Metal Roof', lambda: bb.metal_roof((142, 56, 44), 'red_roof')),
+    ('jungle_planks', 'jungle', 'Khaki Stucco', lambda: bb.stucco()),
     ('deepslate_tiles', 'deepslate_tile', 'Winter Camo', lambda: camo_piece('winter', 0)),
     ('deepslate_bricks', 'deepslate_brick', 'Urban Camo', lambda: camo_piece('urban', 0)),
     ('prismarine', 'prismarine', 'Sea Blue Camo', lambda: camo_piece('sea_blue', 0)),
@@ -143,6 +148,12 @@ SINGLES = [
     (['poplar_door'], 'Blast Door (opens by hand)', {'poplar_door_top': lambda: sb.blast_door('top'), 'poplar_door_bottom': lambda: sb.blast_door('bottom')}),
     (['pale_oak_trapdoor'], 'Flush Deck Hatch (opens by hand)', {'pale_oak_trapdoor': lambda: sb.flush_hatch()}),
     (['poplar_trapdoor'], 'Launch Cell Lid (opens by hand)', {'poplar_trapdoor': lambda: sb.cell_lid()}),
+    (['jungle_door'], 'Glass Office Door (opens by hand)', {'jungle_door_top': lambda: bb.office_door('top'), 'jungle_door_bottom': lambda: bb.office_door('bottom')}),
+    (['acacia_door'], 'Security Door (opens by hand)', {'acacia_door_top': lambda: bb.security_door('top'), 'acacia_door_bottom': lambda: bb.security_door('bottom')}),
+    (['acacia_trapdoor'], 'Manhole Cover (opens by hand)', {'acacia_trapdoor': lambda: bb.manhole()}),
+    (['jungle_trapdoor'], 'Roof Vent (opens by hand)', {'jungle_trapdoor': lambda: bb.roof_vent()}),
+    (['redstone_lamp'], 'Office Ceiling Light (redstone)', {'redstone_lamp': lambda: bb.ceiling_light(False), 'redstone_lamp_on': lambda: bb.ceiling_light(True)}),
+    (['barrel'], 'Supply Drum (holds items)', {'barrel_side': lambda: bb.drum('side'), 'barrel_top': lambda: bb.drum('top'), 'barrel_top_open': lambda: bb.drum('open'), 'barrel_bottom': lambda: bb.drum('bottom')}),
     (['iron_trapdoor'], 'Watertight Hatch (redstone)', {'iron_trapdoor': lambda: tx.hatch()}),
     (['crimson_trapdoor'], 'Watertight Hatch (opens by hand)', {'crimson_trapdoor': lambda: st.wheel_hatch()}),
     (['warped_trapdoor'], 'Grating Hatch (opens by hand)', {'warped_trapdoor': lambda: st.grate_hatch()}),
@@ -157,7 +168,11 @@ SINGLES = [
             ('purple', 'Aircraft Canopy', lambda: plating.canopy()),
             ('pink', 'Hangar Window', lambda: plating.factory_window()),
             ('orange', 'Gold-tinted Bridge Window', lambda: sb.gold_glass()),
-            ('cyan', 'Frameless Window', lambda: sb.frameless_glass()))),
+            ('cyan', 'Frameless Window', lambda: sb.frameless_glass()),
+            ('gray', 'Bulletproof Glass', lambda: bb.bulletproof()),
+            ('white', 'Frosted Office Glass', lambda: bb.frosted()),
+            ('light_blue', 'Curtain Wall Glass', lambda: bb.curtain_wall()),
+            ('black', 'One-way Glass', lambda: bb.one_way()))),
     (['bamboo_block'], 'Dock Piling', {'bamboo_block': lambda: ft.piling('side'), 'bamboo_block_top': lambda: ft.piling('end')}),
     (['stripped_bamboo_block'], 'Steel Girder', {'stripped_bamboo_block': lambda: ft.girder('side'), 'stripped_bamboo_block_top': lambda: ft.girder('end')}),
     (['cobweb'], 'Barbed Wire', {'cobweb': lambda: ft.barbed_wire()}),
@@ -228,6 +243,7 @@ SHAPE_NAMES = {'stairs': 'Stairs', 'slab': 'Slab', 'wall': 'Wall', 'fence': 'Fen
 # Shapes each family comes in (checked against Minecraft 26.3).
 FAMILY_SHAPES = {(stem, shape) for stem, shapes in {
     'polished_andesite': 'stairs slab',
+    **{wood: 'stairs slab pressure_plate' for wood in ('pale_oak', 'poplar', 'acacia', 'jungle')},
     'polished_tuff': 'stairs slab wall',
     'end_stone_brick': 'stairs slab wall',
     'polished_blackstone_brick': 'stairs slab wall',
@@ -472,7 +488,7 @@ for _k, _draw in DOOR_PICTURES.items():
 # Flat inventory icons for the waxed doors, fences and chains.
 BLOCK_TEXTURES['gear_tyre'] = part_textures.tire
 BLOCK_TEXTURES['gear_wheel'] = lambda: part_textures.wheel((150, 156, 160))
-for _more in (engine_blocks.TEXTURES, sb.TEXTURES):
+for _more in (engine_blocks.TEXTURES, sb.TEXTURES, bb.TEXTURES):
     assert not set(_more) & set(BLOCK_TEXTURES), set(_more) & set(BLOCK_TEXTURES)
     BLOCK_TEXTURES.update(_more)
 
@@ -562,7 +578,7 @@ def names():
     for colour in skins.CARGO_COLOURS:
         add(f'{colour}_shulker_box', f'Shipping Box ({colour.replace("_", " ")})')
     out['block.minecraft.brown_stained_glass_pane'] = PREFIX + 'Bridge Window Pane'
-    for colour in ('light_gray', 'magenta', 'purple', 'pink', 'orange', 'cyan'):
+    for colour in ('light_gray', 'magenta', 'purple', 'pink', 'orange', 'cyan', 'gray', 'white', 'light_blue', 'black'):
         out[f'block.minecraft.{colour}_stained_glass_pane'] += ' Pane'
     out['item.minecraft.resin_clump'] = out['block.minecraft.resin_clump']
     return out
@@ -596,6 +612,9 @@ def materials_page():
     out += ['', '## Modern ship building', '', '| Naval name | Vanilla block | Also comes as |', '| --- | --- | --- |']
     out += [f'| {name} | {plain(block)} | |' for block, name, *_ in extra_blocks.SHIP_CUBES + extra_blocks.SHIP_PILLARS]
     out += [f'| {name} | {plain(block)} | {", ".join(shapes)} |' for block, name, _, shapes in extra_blocks.SHIP_SHAPED]
+    out += ['', '## Modern bases, ports and airfields', '', '| Naval name | Vanilla block | Also comes as |', '| --- | --- | --- |']
+    out += [f'| {name} | {plain(block)} | |' for block, name, *_ in extra_blocks.BASE_CUBES + extra_blocks.BASE_PILLARS + bb.FENCES + bb.GATES]
+    out += [f'| {name} | {plain(block)} | {", ".join(shapes)} |' for block, name, _, shapes in extra_blocks.BASE_SHAPED]
     out += ['', '## Containers, fences, doors and flags (waxed copper)', '',
             'Waxed copper never ages, so each age has its own look. Plain copper keeps its normal look.', '',
             '| Naval name | Vanilla block |', '| --- | --- |']
@@ -628,7 +647,7 @@ def models_page(manifest):
            '**An item display turns its item half round,** so a model\'s front (−Z here) points the way the entity faces. `showcase/displays.py` has the working sums for placing a mount and the part that elevates on it.', '',
            '*Written by `tools/generate.py`; edit the models, not this page.*']
     titles = {'naval': 'Ship weapons, boats and deck gear', 'submarine': 'Submarines', 'sensor': 'Radars and directors', 'aircraft': 'Aircraft and helicopters',
-              'tank': 'Tank guns', 'base': 'Base defence', 'hangar': 'Hangar bay and flight deck', 'medical': 'Medical bay', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls', 'screen': 'Radar screens'}
+              'tank': 'Tank guns', 'base': 'Base defence', 'hangar': 'Hangar bay and flight deck', 'medical': 'Medical bay', 'cargo': 'Cargo, civil and military', 'vehicle': 'Vehicles, military and civil', 'airfield': 'Airfield', 'port': 'Port and dockyard', 'office': 'Office and headquarters', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls', 'screen': 'Radar screens'}
     for group, title in titles.items():
         out += ['', f'## {title}', '', '| Path | What it is | Width × height × length, m | Attach points |', '| --- | --- | --- | --- |']
         for mid, info in manifest['models'].items():
@@ -664,7 +683,7 @@ def main():
     retextured = vanilla_textures()
     for block, make in retextured.items():
         write_png(os.path.join(vanilla, 'textures', 'block', block + '.png'), make())
-    for door, draw in (('iron_door', tx.watertight_door), ('crimson_door', st.wheel_door), ('warped_door', st.cabin_door), ('pale_oak_door', sb.modern_door), ('poplar_door', sb.blast_door)):
+    for door, draw in (('iron_door', tx.watertight_door), ('crimson_door', st.wheel_door), ('warped_door', st.cabin_door), ('pale_oak_door', sb.modern_door), ('poplar_door', sb.blast_door), ('jungle_door', bb.office_door), ('acacia_door', bb.security_door)):
         write_png(os.path.join(vanilla, 'textures', 'item', door + '.png'), door_icon(draw('top'), draw('bottom')))
     write_png(os.path.join(vanilla, 'textures', 'item', 'resin_clump.png'), st.rust_stain())
     for a in blocks.AGES:

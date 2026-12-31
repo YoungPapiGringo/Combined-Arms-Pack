@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "combinedarms:block/server_rack",
+    "end": "combinedarms:block/server_rack_top"
+  }
+}

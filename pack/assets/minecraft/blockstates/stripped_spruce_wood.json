@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "combinedarms:block/cube/cargo_crate"
+    },
+    "axis=x": {
+      "model": "combinedarms:block/cube/cargo_crate_flat",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "combinedarms:block/cube/cargo_crate_flat",
+      "x": 90
+    }
+  }
+}
