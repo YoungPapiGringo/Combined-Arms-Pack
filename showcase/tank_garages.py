@@ -1326,7 +1326,7 @@ def romney_huts(base):
     return p
 
 
-BUILDINGS = [(f.__name__, title, 'tanks', f) for f, title in (
+BUILDINGS = [(f.__name__, title, 'garages', f) for f, title in (
     (maintenance_shop, 'Drive-through repair shop'), (green_roof_garage, 'Garage under a meadow'), (wave_garage, 'Garage with a wave roof'), (brick_quadrangle, 'Barracks square with 14 garages'), (shade_yard, 'Desert shade yard, 14 bays'),
     (dome_garages, 'Nine domes on the Gulf'), (hanok_garage, 'Palace-gate garage'), (snow_country_garage, 'Snow-country garages'), (red_barns, 'Red barns of the north'), (village_garages, 'Chalets with tanks inside'),
     (simulator_center, 'Tank training center'), (range_line, 'Firing line with tower'), (wash_hall, 'Tank wash'), (rail_hall, 'Rail loading hall'), (splash_shed, 'Garage for swimming tanks'),

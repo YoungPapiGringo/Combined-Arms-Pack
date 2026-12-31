@@ -12,7 +12,7 @@ from world import join, parse
 
 TITLES = {name: words for name, words, *_ in buildings.ALL}
 SPINE = (8, 16)                                                       # the road south from spawn, west and east edge
-END = 990                                                             # where it stops
+END = 2456                                                            # where it stops
 GAP = 8                                                               # grass between two lots
 FRONT = 8                                                             # from the middle of a street to its lots
 # One street for each kind of building, off the spine road. (slug, title, east or west of the spine, where its middle runs,
@@ -33,6 +33,29 @@ STREETS = [
     ('tank_garages', 'Tank garages', 'west', 977,
      ('Modern', 'nato_tank_hall tank_warehouse armata_hall underground_park tank_bunker motor_pool'),
      ('Older', 'tank_arsenal ural_works panzer_barracks soviet_boxes ww1_shed')),
+]
+# Streets that cross the spine, for the second hundred. (slug, title, where the middle runs, (what is to the east, north side, south side), (the same to the west)); a side is (its name, its buildings)
+CROSSINGS = [
+    ('american_hangars', 'Modern American hangars', 1244,
+     (('Fighters', 'raptor_row sunport navy_spine jumpjet_hangar alert_barn frost_hangar'), ('Islands, shows and secrets', 'aloha_hangar blue_team black_hangar flight_test spaceplane')),
+     (('Bombers and drones', 'depot_line raider_shelters spirit_docks stealth_paint triton_hangar reaper_row'),
+      ('Transports and helicopters', 'globemaster tanker_pair galaxy_canopy presidential chinook_barn osprey_hangar coast_guard apache_line'))),
+    ('russian_hangars', 'Modern Russian hangars', 1487,
+     (('Fighters', 'felon_hall concrete_row light_shelters caponiers foxhound_alert desert_row'), ('The north, testing and factories', 'volcano_hangar trefoil_station air_hall display_team shell_halls cosmodrome_hall amur_line')),
+     (('Bombers and big aircraft', 'swan_hall backfire_docks bear_dock radar_plane_hall stealth_drone_den'),
+      ('Transports and helicopters', 'nose_dock ruslan_hall presidential_flight flying_boat_hall giant_rotor_hall alligator_court rescue_hall'))),
+    ('more_garages', 'More tank garages', 1808,
+     (('Garages', 'green_roof_garage wave_garage brick_quadrangle hanok_garage snow_country_garage red_barns'), ('Garages with an idea', 'village_garages shade_yard dome_garages viaduct_garages tank_tower splash_shed')),
+     (('Repair, factories and loading', 'maintenance_shop tank_rebuild_plant tank_factory modern_ural_line rail_hall wash_hall'),
+      ('Training, museums and older ones', 'simulator_center range_line round_museum timber_museum clapboard_shops romney_huts timbered_workshop'))),
+    ('headquarters', 'Headquarters, memorials and defense contractors', 2067,
+     (('Headquarters', 'admiralty twin_tower_ministry alliance_headquarters strategic_command horse_guards intelligence_headquarters space_operations'), ('Academies, clubs and churches', 'cadet_castle academy_chapel officers_club soldiers_dome')),
+     (('Memorials', 'memorial_amphitheater pillars_and_pool wall_of_names victory_obelisk memorial_gate field_of_honor naval_tower arch_of_the_missing'),
+      ('Defense contractors', 'aerospace_campus missile_works shipbuilder_headquarters wind_tunnel engine_test_house radar_works'))),
+    ('more_shipyards', 'More shipyards', 2434,
+     (('Great docks', 'puget_dock island_dock twin_build_dock three_in_a_row joined_docks pearl_dock'), ('Docks inside halls', 'refit_sheds groton_hall northern_hall hanseatic_docks dome_dock')),
+     (('Old stone', 'brooklyn_dock nelson_dock cross_dock star_docks venice_sheds cherry_dock malta_tandem'),
+      ('Our own ideas', 'ring_dock gallery_dock petal_dock tent_dock village_dock glass_sea cutter_docks'))),
 ]
 AIRFIELD = 600                                                        # the street of the modern hangars ends on the airfield
 WATER = (24, 633, 340, 763)                                           # the harbour basin
@@ -68,7 +91,8 @@ def stamp(w, plan, x0, z0, turn=0, y0=0):
         at = (x0 + x, y0 + y, z0 + z)
         if state == 'air' and w.get(*at) == 'air':
             continue
-        w.under.setdefault(at, w.blocks.get(at))
+        if at not in w.site_cells and at in w.blocks:                  # what lies under a building, where that isn't plain ground
+            w.under[at] = w.blocks[at]
         w.set(*at, turned(state) if turn else state)
         w.site_cells.add(at)
         if extra:
@@ -138,8 +162,8 @@ def lot(w, plans, name, x, z, north):
     lot_sign(w, plans, name, x + p.wide // 2, z - FRONT + 2 if north else z + FRONT - 2, 0 if north else 180)
 
 
-def street(w, plans, slug, title, side, z, *rows):
-    """A road off the spine with buildings on both sides. Returns where to go to see it."""
+def side_road(w, plans, title, side, z, *rows):
+    """A road off the spine to the east or west, with buildings on both sides."""
     a, b = SPINE
     east, far = side == 'east', 0
     for (words, names), north in zip(rows, (True, False)):
@@ -154,10 +178,29 @@ def street(w, plans, slug, title, side, z, *rows):
     road(w, x0, z - 4, x1, z + 4)
     stripes(w, x0, z - 4, x1, z + 4)
     w.text(b + 5.5 if east else a - 4.5, 8.2, z + 0.5, title, 90 if east else -90, 4.5, width=900)
+
+
+def street(w, plans, slug, title, side, z, *rows):
+    """A road off the spine on one side. Returns where to go to see it."""
+    a, b = SPINE
+    east = side == 'east'
+    side_road(w, plans, title, side, z, *rows)
     turn = ('left', 'right') if east else ('right', 'left')            # for someone who comes from spawn, and for someone on the way back
     w.text((a + b) / 2 + 0.5, 6.2, z - 7.5, f'{title}: turn {turn[0]}', 180, 1.8, width=900)
     w.text((a + b) / 2 + 0.5, 6.2, z + 8.5, f'{title}: turn {turn[1]}', 0, 1.8, width=900)
     return slug, title, b + 14 if east else a - 14, z, 270 if east else 90
+
+
+def crossing(w, plans, slug, title, z, east, west):
+    """A street that runs both ways from the spine. Returns where to go to see it."""
+    a, b = SPINE
+    side_road(w, plans, title, 'east', z, *east)
+    side_road(w, plans, title, 'west', z, *west)
+    left, right = (' and '.join(words[0].lower() + words[1:] for words, _ in side) for side in (east, west))
+    for zz, yaw, one, two in ((z - 7.5, 180, left, right), (z + 8.5, 0, right, left)):
+        w.text((a + b) / 2 + 0.5, 7.2, zz, title, yaw, 2.2, width=900)
+        w.text((a + b) / 2 + 0.5, 5.6, zz, f'Left: {one}\nRight: {two}', yaw, 1.3, 'yellow', width=900)
+    return slug, title, (a + b) // 2, z - 14, 0
 
 
 def airfield(w, plans, z):
@@ -193,6 +236,7 @@ def draw(w, plans):
     for row in STREETS:
         places.append(street(w, plans, *row))
     places.insert(2, airfield(w, plans, STREETS[0][3]))
+    crossings = [crossing(w, plans, *row) for row in CROSSINGS]
     basin(w, *WATER, ladders=((WATER[0], 'east'),))
     for name, x, z, turn in SHORE:
         p = plans[name]
@@ -203,7 +247,7 @@ def draw(w, plans):
             lot_sign(w, plans, name, x + p.wide // 2, z - 2 if turn else z + p.long, 180 if turn else 0)
     w.text(b + 3.5, 7.5, 700.5, 'Harbor: everything that stands in water', 90, 3.4, width=700)
     places.append(('harbor', 'Harbor', 20, 700, 270))
-    return places
+    return places + crossings
 
 
 # ---------------------------------------------------------------- plot sizes

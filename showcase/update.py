@@ -271,7 +271,7 @@ def steps_for(before, w, folder, code, placing):
 
     def state_of(p):
         """The current world's block, without the buildings."""
-        s = w.under[p] if p in w.site_cells else w.blocks.get(p)
+        s = w.under.get(p) if p in w.site_cells else w.blocks.get(p)
         return s if s is not None else state_text(*ground(p))
 
     stay, done = leave(steps, w, folder, before, old, ground, state_of)

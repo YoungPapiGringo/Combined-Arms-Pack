@@ -2052,7 +2052,7 @@ def radar_works(base):
     return p
 
 
-BUILDINGS = [(f.__name__, title, 'military', f) for f, title in (
+BUILDINGS = [(f.__name__, title, 'rear', f) for f, title in (
     (admiralty, 'Admiralty with a gold spire'), (twin_tower_ministry, 'Ministry of defense, twin towers'), (alliance_headquarters, 'Alliance headquarters'), (strategic_command, 'Strategic command with a deep command floor'),
     (horse_guards, 'Guards headquarters with parade ground'), (intelligence_headquarters, 'Intelligence headquarters in black glass'), (space_operations, 'Space operations center'), (cadet_castle, 'Military academy'),
     (academy_chapel, 'Naval academy chapel'), (officers_club, 'Officers’ club'), (soldiers_dome, 'Soldiers’ church with a golden dome'), (memorial_amphitheater, 'Memorial amphitheater and tomb'),
