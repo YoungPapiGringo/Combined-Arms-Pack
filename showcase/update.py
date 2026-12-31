@@ -86,12 +86,23 @@ def state_text(name, props):
     return name + ('[' + ','.join(f'{k}={v}' for k, v in sorted(props.items())) + ']' if props else '')
 
 
-class Snapshot:
-    """A box of a world as it should be, ground included, that templates.pieces can cut up. lookup(x, y, z) names the block."""
+def tagged(v, key=''):
+    """What a sign holds, read back from JSON, as the game stores it."""
+    import tags
+    if isinstance(v, dict):
+        return {k: tagged(x, k) for k, x in v.items()}
+    if isinstance(v, list):
+        return [tagged(x, key) for x in v]
+    return v if not isinstance(v, (int, float)) else tags.byte(v) if key in ('is_waxed', 'has_glowing_text', 'Slot') else tags.integer(v) if isinstance(v, int) else tags.double(v)
 
-    def __init__(self, w, box, low, high, lookup):
+
+class Snapshot:
+    """A box of a world as it should be, ground included, that templates.pieces can cut up. lookup(x, y, z) names the block; extra: what its signs say."""
+
+    def __init__(self, w, box, low, high, lookup, extra):
         x0, z0, x1, z1 = box
-        self.registry, self.wide, self.long, self.entities, self.extra = w.registry, x1 - x0 + 1, z1 - z0 + 1, [], {}
+        self.registry, self.wide, self.long, self.entities = w.registry, x1 - x0 + 1, z1 - z0 + 1, []
+        self.extra = {(x - x0, y, z - z0): v for (x, y, z), v in extra.items() if x0 <= x <= x1 and z0 <= z <= z1}
         self.low, self.high = low, high
         self.blocks = {}
         for x in range(x0, x1 + 1):
@@ -215,14 +226,15 @@ def leave(steps, w, folder, code, before, old, ground, state_of):
     for i, (area, boxes) in enumerate(together([s['box'] for s in stay])):
         f = steps.write(f'stay/{i}', [f'tag @e[tag=ca_site,{within(box)}] add {templates.MARK}' for box in boxes])
         steps.add(area, [(f, len(boxes))], (f,))
+    signs = {tuple(e[:3]): tagged(e[3]) for e in before['extra']}
     for s in gone:
         name, box = s['name'], s['box']
         x0, z0, x1, z1 = box
         on = lambda p: x0 <= p[0] <= x1 and z0 <= p[2] <= z1
         ys = [p[1] for p in old if on(p)] + [p[1] for p in w.blocks if on(p) and p not in w.site_cells]
         low, high = min(ys), max(max(ys), 1)
-        was = Snapshot(w, box, low, high, lambda x, y, z: state_text(*(old.get((x, y, z)) or ground((x, y, z)))))
-        plan = Snapshot(w, box, low, high, lambda x, y, z: state_of((x, y, z)))
+        was = Snapshot(w, box, low, high, lambda x, y, z: state_text(*(old.get((x, y, z)) or ground((x, y, z)))), signs)
+        plan = Snapshot(w, box, low, high, lambda x, y, z: state_of((x, y, z)), {p: v for p, v in w.extra.items() if p not in w.site_cells})
         cut = templates.export(folder, {f'{code}_old_{name}': was, f'{code}_new_{name}': plan})
         put = lambda kind, y: [f'place template ca:lot/{code}_{kind}_{name}_{i + 1} {x0 + a} {y + low} {z0 + c} none none 1 0 strict' for i, (a, c, _) in enumerate(cut[f'{code}_{kind}_{name}'])]
         parts = slices(box, low, high)

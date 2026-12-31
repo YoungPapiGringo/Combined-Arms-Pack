@@ -116,6 +116,7 @@ def update(kind, version, folder, pack, older):
            'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', *craft,
            'execute positioned -22 0 9 as @n[type=mannequin] run function weapon:heavy_missile_tubes', 'execute if entity @e[tag=ca_model]')
     time.sleep(3)
+    print('--- weapons placed:', next((line[-120:] for line in reversed(s.lines) if 'Test ' in line), 'no answer'))
     shutil.copy(pack, os.path.join(folder, WORLD, 'datapacks'))
     s.send('reload')
     time.sleep(20)
@@ -135,6 +136,13 @@ def update(kind, version, folder, pack, older):
     begin = len(s.lines)
     s.send('forceload query', *near)
     time.sleep(20)
+    for n in range(20):                                                # models come a while after their chunks
+        begin2 = len(s.lines)
+        s.send('execute if entity @e[tag=ca_model]')
+        time.sleep(5)
+        if any('Test passed' in line for line in s.lines[begin2:]):
+            break
+    print(f'--- the weapons were back after {20 + 5 * (n + 1)} seconds')
     print('\n'.join(line[:300] for line in s.lines[begin:begin + 2]))
     models = json.load(open(os.path.join(os.path.dirname(HERE), 'models.json')))['models']
     tall = f"{models['combinedarms:naval/ciws_mount']['scale'][1]:g}"

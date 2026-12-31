@@ -1265,7 +1265,7 @@ def village_dock(base):
         p.tree(x, z, g, 5)
     for x in range(24, 35, 2):
         for z in range(48, 52):
-            p.set(x, g - 1, z, 'farmland')
+            p.set(x, g - 1, z, 'coarse_dirt')
     for i in range(g):                                                 # a path up the bank, beside the front
         p.fill(x0 - 5, i, zz1 + 1 + (g - 1 - i), x0 - 2, i, zz1 + 1 + (g - 1 - i), stair('cobblestone', 'north')) if zz1 + 1 + (g - 1 - i) < p.long else None
         p.fill(x0 - 5, 0, zz1 + 1 + (g - 1 - i), x0 - 2, i - 1, zz1 + 1 + (g - 1 - i), DIRT) if i and zz1 + 1 + (g - 1 - i) < p.long else None
