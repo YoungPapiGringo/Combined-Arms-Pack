@@ -201,8 +201,8 @@ def draw(w, plans):
             lot_sign(w, plans, name, x + p.wide // 2, z - 2, 180, 3)
         else:
             lot_sign(w, plans, name, x + p.wide // 2, z - 2 if turn else z + p.long, 180 if turn else 0)
-    w.text(b + 3.5, 7.5, 700.5, 'Harbour: everything that stands in water', 90, 3.4, width=700)
-    places.append(('harbour', 'Harbour', 20, 700, 270))
+    w.text(b + 3.5, 7.5, 700.5, 'Harbor: everything that stands in water', 90, 3.4, width=700)
+    places.append(('harbor', 'Harbor', 20, 700, 270))
     return places
 
 

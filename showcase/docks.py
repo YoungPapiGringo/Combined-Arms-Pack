@@ -90,7 +90,7 @@ def naval_pier(base):
 
 
 def timber_wharf(base):
-    """Old wooden wharf with a net shed, a hand crane and lanterns. For fishing ports and WW2 harbours."""
+    """Old wooden wharf with a net shed, a hand crane and lanterns. For fishing ports and WW2 harbors."""
     p = Plan(base, 33, 47)
     p.floor(0, 36, 32, 46, QUAY)
     p.floor(2, 0, 30, 35, DOCK_WOOD)

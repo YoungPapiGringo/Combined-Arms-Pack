@@ -50,7 +50,7 @@ REAL = {
     'concrete_battleship': ('Fort Drum, Manila Bay (1918)', '107 x 44 m, four 14-inch guns: real size here', 'a point to capture at sea', W + 'Fort_Drum_(Philippines)'),
     'radome_station': ('RAF Fylingdales, England (1963)', 'three balls 40 m across: real size here', 'a radar station', W + 'RAF_Fylingdales'),
     'pentagon_hq': ('The Pentagon, Virginia (1943)', '281 m a side, five floors, five rings', 'the main spawn or a headquarters', W + 'The_Pentagon'),
-    'ship_memorial': ('USS Arizona Memorial, Pearl Harbor (1962)', '56 m long over the wreck: real size here', 'a memorial or a harbour spawn', W + 'USS_Arizona_Memorial'),
+    'ship_memorial': ('USS Arizona Memorial, Pearl Harbor (1962)', '56 m long over the wreck: real size here', 'a memorial or a harbor spawn', W + 'USS_Arizona_Memorial'),
     'belfast_hangar': ('the double hangar at Duxford, England (1917)', 'two spans of 30 m, 52 m long: real size here', _air('Medium bomber, WW2') + ', four times', ''),
     'blue_glass_hangar': ('Hangar 79, Ford Island, Pearl Harbor (1941)', 'some panes still have bullet holes', _hangar('HANGAR2') + '. ' + _air('Heavy bomber, WW2') + ', twice', ''),
     'arch_hangar': ('the arch hangar at Loring, Maine (1940s)', '104 x 96 m, for the B-36 bomber', _hangar('HANGAR3') + '. ' + _air('Strategic bomber'), ''),

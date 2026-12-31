@@ -34,10 +34,10 @@ def spawn_area(w):
         w.set(x, 1, z, 'copper_lantern[hanging=false]')
     w.text(0.5, 4.6, -5.5, 'Combined Arms', 0, 3.5)
     w.text(0.5, 3.6, -5.5, 'Click a sign to go straight there.\nBlocks are straight ahead and to the left. Weapons and gear are along the road to the right.\nBehind you: a street for each kind of building. First hangars, then dry docks, bases and tank garages.', 0, 1.1, width=500)
-    w.text(-14.5, 5.0, 14.5, 'Harbour: moor your ship here', 135, 2.2, width=500)
+    w.text(-14.5, 5.0, 14.5, 'Harbor: moor your ship here', 135, 2.2, width=500)
     w.text(20.5, 5.0, 14.5, 'Runway', 180, 3)
     w.text(-24.5, 4.6, -7.5, 'Blocks for bases, ports and airfields', -70, 2, width=400)
-    w.text(12.5, 4.6, 26.5, 'Hangars, harbour, dry docks, bases\nand tank garages: down this road.', 180, 1.7, width=700)
+    w.text(12.5, 4.6, 26.5, 'Hangars, harbor, dry docks, bases\nand tank garages: down this road.', 180, 1.7, width=700)
     w.text(-22.5, 4.2, 9.5, 'Open land and plot sizes: keep going west', 90, 1.6, width=500)
     tips = (('If blocks look', 'vanilla, turn on', 'the Combined', 'Arms pack'), ('Middle-click any', 'block to copy it', 'to your hotbar', ''),
             ('Place a weapon:', '/function', 'weapon:', '(then press Tab)'), ('Take the nearest', 'one away:', '/function', 'ca:remove'),
