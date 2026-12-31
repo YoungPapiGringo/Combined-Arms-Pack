@@ -49,33 +49,7 @@ def plain(block):
     return lasting(block).replace('_', ' ').capitalize()
 
 
-class Rows:
-    """Lays stands out in rows that face south, each row in front of a path."""
-
-    def __init__(self, w, x0, x1, z):
-        self.w, self.x0, self.x1, self.z, self.x = w, x0, x1, z, x0
-
-    def next_row(self, depth, title=None):
-        self.x = self.x0
-        self.z += depth
-        if title:
-            heading(self.w, (self.x0 + self.x1) / 2, 7, self.z - 3.5, title)
-
-    def room(self, width):
-        return self.x + width <= self.x1 + 1
-
-
 # ---------------------------------------------------------------- blocks
-
-# The fourth batch has a section of its own, so the first stands stay where they were.
-NEW_FAMILIES = ('cobbled_deepslate', 'deepslate_tiles', 'deepslate_bricks', 'prismarine', 'polished_andesite')
-NEW_GLASS = ('light_gray', 'magenta', 'purple', 'pink')
-
-
-def families():
-    out = [(b, s, n, [k for k in gen.SHAPE_NAMES if (s, k) in gen.FAMILY_SHAPES]) for b, s, n, _ in gen.FAMILIES if b not in NEW_FAMILIES]
-    return out + [(b, b, n, ['stairs', 'slab']) for b, _, n in waxed.FAMILIES]
-
 
 def family_bay(w, x, z, block, stem, name, shapes):
     """Six wide: a stepped wall of the material with its stairs, slab, and wall or fence."""
@@ -190,63 +164,6 @@ def single(w, x, z, block, name, vanilla=None):
     label(w, c, 0, z + 1, 'south', name, vanilla or plain(block))
 
 
-def singles():
-    """[(title, [(block, naval name)])]"""
-    pick = {}
-    for ids, name, _ in gen.SINGLES:
-        if ids[0] not in [c + '_stained_glass' for c in NEW_GLASS + extra.SHIP_GLASS] and ids[0] not in extra.SHIP_DOORS:
-            pick[ids[0]] = name
-    doors = [b for b in pick if b.endswith('door')]
-    lights = [b for b in pick if any(k in b for k in ('lantern', 'froglight', 'bulb'))]
-    hung = ['copper_bars', 'copper_chain', 'glow_lichen', 'resin_clump', 'sculk_vein']
-    port = ['bamboo_block', 'stripped_bamboo_block', 'cobweb']
-    rest = [b for b in pick if b not in doors + lights + hung + port]
-    named = {k.split('.')[-1]: v.replace('Naval ', '') for k, v in gen.names().items()}
-    small = [b for b in named if b.endswith(('_fence_gate', '_pressure_plate')) or b in ('polished_blackstone_button', 'nether_brick_fence', 'brown_stained_glass_pane')]
-    boxes = [b for b in named if b.endswith('_shulker_box')]
-    fit = [(ids[0], n) for ids, n in gen.SHAPED]
-    cut = [b for b, _ in fit].index('amethyst_cluster')
-    ship, parts = fit[:cut], fit[cut:]
-    name = lambda b: (b, pick[b])
-    return [
-        ('Hull, deck and interior blocks', [name(b) for b in rest]),
-        ('Port, base and camouflage blocks', [name(b) for b in port] + [(b, n) for b, _, n in waxed.CUBES]),
-        ('Doors and hatches', [name(b) for b in doors] + [(b, n) for b, _, n in waxed.DOORS + waxed.TRAPDOORS]),
-        ('Lights', [name(b) for b in lights] + [(b, n) for b, _, n in waxed.BULBS + waxed.LANTERNS] + [('jack_o_lantern', 'Floodlight')]),
-        ('Rails, fences, chains, wall pieces and flags', [name(b) for b in hung] + [(b, n) for b, _, n in waxed.BARS + waxed.CHAINS + waxed.RODS]),
-        ('Ship fittings', [(b, n) for b, n in ship if b != 'jack_o_lantern'] + [(b, n.split(' (')[0]) for b, n in gen.MACHINES]),
-        ('Vehicle parts, gauges, cargo and furniture', parts + [('copper_chest', 'Steel Footlocker')]),
-        ('Shipping boxes, gates, plates and panes', [(b, named[b]) for b in boxes + small]),
-        ('Insignia and deck markings', [(c + '_glazed_terracotta', n.replace('Deck Marking: ', '')) for c, n, _, _ in bk.PICTURE_BLOCKS]),
-    ]
-
-
-def block_gallery(w, x0, x1, z):
-    """Returns the z where the gallery ends (south edge)."""
-    rows = Rows(w, x0, x1, z)
-    heading(w, (x0 + x1) / 2, 8, z - 4, 'Paints, plates, decks and camouflage')
-    rows.z += 2
-    start = z - 4
-    for block, stem, name, shapes in families():
-        if not rows.room(5):
-            rows.next_row(9)
-        family_bay(w, rows.x, rows.z, block, stem, name, shapes)
-        rows.x += 6
-    for title, items in singles():
-        rows.next_row(11, title)
-        for block, name in items:
-            if not rows.room(3):
-                rows.next_row(7)
-            single(w, rows.x, rows.z, block, name)
-            rows.x += 4
-    end = rows.z + 5
-    for x in range(x0 - 3, x1 + 4):                    # paths between the rows
-        for zz in range(start, end + 1):
-            if w.get(x, 0, zz) != PLINTH:
-                w.set(x, -1, zz, PATH if x0 - 2 <= x <= x1 + 2 else 'polished_granite')
-    return end
-
-
 def camo_mix(w, pattern, x0, y0, z0, x1, y1, z1, seed=1):
     """Fills a box with a pattern's four pieces, mixed at random."""
     _, block, _, _, mix = extra.CAMO[pattern]
@@ -297,36 +214,6 @@ def pave(w, x0, x1, z0, z1):
                 w.set(x, -1, z, PATH if x0 - 2 <= x <= x1 + 2 else 'polished_granite')
 
 
-def new_blocks(w, x0, x1, z):
-    """The fourth batch: camouflage walls, see-through windows and more surfaces. Returns its south edge."""
-    start = z - 4
-    heading(w, (x0 + x1) / 2, 9, z - 4, 'New camouflage: mix the main and mix blocks at random')
-    x = x0
-    z += 2
-    for pattern in extra.CAMO:
-        if x + 8 > x1:
-            x, z = x0, z + 11
-        camo_stand(w, x, z, pattern)
-        x += 11
-    z += 13
-    heading(w, (x0 + x1) / 2, 7, z - 4, 'New windows, hull, aircraft, tank and base surfaces')
-    x = x0
-    names = {ids[0]: name for ids, name, _ in gen.SINGLES}
-    for colour in NEW_GLASS:
-        glass_stand(w, x, z, colour, names[colour + '_stained_glass'])
-        x += 6
-    family_bay(w, x, z, 'cobbled_deepslate', 'cobbled_deepslate', 'Sky Blue Paint', ['stairs', 'slab', 'wall'])
-    x += 6
-    for block, name, *_ in extra.CUBES + extra.PILLARS:
-        if x + 2 > x1:
-            x, z = x0, z + 8
-        single(w, x, z, block, name.replace(' (gives light)', ''))
-        x += 4
-    z += 5
-    pave(w, x0, x1, start, z)
-    return z
-
-
 def panel_stand(w, x, z, block, name, lies):
     """Five wide: a wall of the block. Blocks that lie like logs show an end and a sideways one in front."""
     w.fill(x, 0, z - 2, x + 4, 0, z, PLINTH)
@@ -342,40 +229,6 @@ def panel_stand(w, x, z, block, name, lies):
     label(w, x + 2, 0, z + 1, 'south', name, plain(block))
 
 
-def ship_blocks(w, x0, x1, z):
-    """The fifth batch: blocks for building modern ships, and the six engines. Returns its south edge."""
-    start = z - 4
-    heading(w, (x0 + x1) / 2, 8, z - 4, 'Blocks for building modern ships')
-    x = x0
-    z += 2
-
-    def bay(width):
-        nonlocal x, z
-        if x + width > x1:
-            x, z = x0, z + 9
-        x += width + 1
-        return x - width - 1
-
-    names = {ids[0]: name for ids, name, _ in gen.SINGLES}
-    family_bay(w, bay(5), z, 'polished_andesite', 'polished_andesite', 'Stealth Superstructure', ['stairs', 'slab'])
-    for block, name, _, shapes in extra.SHIP_SHAPED:
-        family_bay(w, bay(5), z, block, block, name, list(shapes))
-    for block, name, *_ in extra.SHIP_CUBES:
-        panel_stand(w, bay(5), z, block, name, False)
-    for block, name, *_ in extra.SHIP_PILLARS:
-        panel_stand(w, bay(5), z, block, name, True)
-    for colour in extra.SHIP_GLASS:
-        glass_stand(w, bay(5), z, colour, names[colour + '_stained_glass'])
-    for block in extra.SHIP_DOORS:
-        single(w, bay(3), z, block, names[block].split(' (')[0])
-    for block, name in gen.MACHINES:
-        if block != 'lodestone':
-            single(w, bay(3), z, block, name.split(' (')[0])
-    z += 5
-    pave(w, x0, x1, start, z)
-    return z
-
-
 # ---------------------------------------------------------------- models
 
 def model_rows(w, x0, x1, z, title, entries, gap=2.0, size=1.0, limit=None):
@@ -389,7 +242,9 @@ def model_rows(w, x0, x1, z, title, entries, gap=2.0, size=1.0, limit=None):
         reach_back = max(-e[2][2] for e in row)
         reach_front = max(e[2][3] for e in row)
         zc = z + math.ceil(reach_back) + 1
+        shift = max(0, (x1 - x0 - (x - x0)) // 2)                      # the row stands under the middle of its heading
         for (name, mount, second, key, up), cx, _ in row:
+            cx += shift
             weapon(w, mount, (cx, 0.02, zc + 0.5) if info(mount)['pivot'][1] <= 0 else (cx, 0.02 - extent(mount, second, key, up, size)[4], zc + 0.5), second, key, 0, up, size)
             front = zc + math.ceil(reach_front) + 2
             label(w, math.floor(cx), 0, front, 'south', name, wall=False)
@@ -418,22 +273,24 @@ def model_rows(w, x0, x1, z, title, entries, gap=2.0, size=1.0, limit=None):
 def table_row(w, x0, x1, z, title, entries):
     """Small things (munitions) on plinths."""
     heading(w, (x0 + x1) / 2, 7, z - 2, title)
-    x = x0
-    top = z - 4
-    longest = 0
+    top, rows, x = z - 4, [[]], x0
     for name, mid in entries:
         e = extent(mid)
-        width = max(3, math.ceil(e[1] - e[0]) + 2)
-        length = e[3] - e[2]
+        width, length = max(3, math.ceil(e[1] - e[0]) + 2), max(2, math.ceil(e[3] - e[2]))
         if x + width > x1:
-            x, z, longest = x0, z + max(13, longest + 7), 0
-        c = x + width / 2
-        w.fill(x, 0, z, x + width - 2, 0, z + max(2, math.ceil(length)), PLINTH)
-        put(w, mid, (c - 0.5, 1.15 - e[4] if 'mine' not in mid or 'naval' in mid else 1.02, z + 0.3 - e[2]), 0, glow='flare' in mid or 'tracer' in mid)
-        label(w, math.floor(c - 0.5), 0, z + max(2, math.ceil(length)) + 1, 'south', name)
+            rows.append([])
+            x = x0
+        rows[-1].append((name, mid, e, width, length))
         x += width + 1
-        longest = max(longest, math.ceil(length))
-    z += max(13, longest + 7)
+    for row in rows:
+        x = x0 + max(0, (x1 - x0 - sum(r[3] + 1 for r in row)) // 2)
+        for name, mid, e, width, length in row:
+            c = x + width / 2
+            w.fill(x, 0, z, x + width - 2, 0, z + length, PLINTH)
+            put(w, mid, (c - 0.5, 1.15 - e[4] if 'mine' not in mid or 'naval' in mid else 1.02, z + 0.3 - e[2]), 0, glow='flare' in mid or 'tracer' in mid)
+            label(w, math.floor(c - 0.5), 0, z + length + 1, 'south', name)
+            x += width + 1
+        z += max(9, max(r[4] for r in row) + 7)
     for xx in range(x0 - 3, x1 + 4):
         for zz in range(top, z):
             if w.get(xx, 0, zz) != PLINTH:
@@ -441,7 +298,9 @@ def table_row(w, x0, x1, z, title, entries):
     return z + 3
 
 
-def crew_row(w, x0, z):
+def crew_row(w, x0, x1, z):
+    left, right = x0, x1
+    x0 += (x1 - x0 - 51) // 2
     heading(w, x0 + 26, 7, z - 2, 'Crew (every role has four faces)')
     for i, (role, (name, _)) in enumerate(skins.ROLES.items()):
         x = x0 + i * 3
@@ -449,7 +308,7 @@ def crew_row(w, x0, z):
         for k in range(2):
             person(w, f'{role}_{(i + k * 2) % 4 + 1}', x + k * 1.05 + 0.45, 1, z + 0.5, 0, name)
         label(w, x, 0, z + 1, 'south', name)
-    for xx in range(x0 - 3, x0 + 54):
+    for xx in range(left - 3, right + 4):
         for zz in range(z - 4, z + 7):
             if w.get(xx, 0, zz) != PLINTH:
                 w.set(xx, -1, zz, PATH)
@@ -464,8 +323,10 @@ def person(w, skin, x, y, z, yaw=0.0, name=None, pose=None):
     w.entity('mannequin', x, y, z, data, yaw)
 
 
-def effects_row(w, x0, z):
-    heading(w, x0 + 26, 7, z - 2, 'Battle effects (one picture per moment)')
+def effects_row(w, x0, x1, z):
+    left, right = x0, x1
+    x0 += (x1 - x0 - 66) // 2
+    heading(w, (left + right) / 2, 7, z - 2, 'Battle effects (one picture per moment)')
     names = [f'explosion_{i}' for i in range(1, 7)] + [f'smoke_{i}' for i in range(1, 5)] + [f'muzzle_flash_{i}' for i in range(1, 4)] + [f'splash_{i}' for i in range(1, 5)] + ['rocket_flame', 'rotor_disc', 'propeller_disc', 'wake']
     x = x0
     for name in names:
@@ -478,41 +339,116 @@ def effects_row(w, x0, z):
         put(w, mid, (x + width // 2 + 0.5, 1.1 - e[4], z + 0.5), 0, size=size, glow=not name.startswith(('smoke', 'splash', 'wake', 'rotor', 'prop')))
         label(w, x + width // 2, 0, z + 1, 'south', name.replace('_', ' ').capitalize())
         x += width
-    for xx in range(x0 - 3, x + 3):
+    for xx in range(left - 3, right + 4):
         for zz in range(z - 4, z + 6):
             if w.get(xx, 0, zz) != PLINTH:
                 w.set(xx, -1, zz, PATH)
     return z + 10
 
 
-GROUPS = [('Modern ship weapons', 'weapons_modern'), ('WW2 ship weapons', 'weapons_ww2'), ('Submarine and deck gear', 'submarine_and_deck'),
-          ('Radars and directors', 'sensors'), ('Tank guns and base weapons', 'vehicles'), ('Aircraft and helicopter parts', 'aircraft')]
+# ---------------------------------------------------------------- the sorted columns
+
+def _names():
+    return {k.split('.')[-1]: v.replace('Naval ', '').replace('Deck Marking: ', '').replace('opens by hand', 'by hand').replace(' (decorative)', '').replace(' (gives light)', '') for k, v in gen.names().items() if k.startswith('block.')}
 
 
-def model_gallery(w, x0, x1, z):
-    for title, key in GROUPS:
-        z = model_rows(w, x0, x1, z, title, pv.ASSEMBLIES[key])
-    z = table_row(w, x0, x1, z + 2, 'Munitions', [(n.capitalize(), m) for n, m, *_ in pv.ASSEMBLIES['munitions']])
-    z = table_row(w, x0, x1, z + 2, 'Controls you hold, and small parts', [('Ship controls', 'control/controls'), ('Cockpit controls', 'control/cockpit'), ('Tank controls', 'control/tank_controls'),
-                                                                    ('Launcher hatch', 'naval/vls_hatch'), ('Smoke canister', 'munition/smoke_canister')])
-    z = effects_row(w, x0, z + 2)
-    return crew_row(w, x0, z + 2)
+def _families():
+    """{block: (stem, shapes)} of every block that has stairs or slabs."""
+    out = {b: (stem, [k for k in gen.SHAPE_NAMES if (stem, k) in gen.FAMILY_SHAPES]) for b, stem, *_ in gen.FAMILIES}
+    out.update({b: (b, ['stairs', 'slab']) for b, *_ in waxed.FAMILIES})
+    out.update({b: (b, list(shapes)) for b, _, _, shapes in extra.SHIP_SHAPED + extra.BASE_SHAPED})
+    return out
 
 
-# The fifth batch stands beside the first, so nothing that was there has to move.
-NEW_GROUPS = (
-    (('More modern ship weapons', 'weapons_new'), ('More submarine gear', 'sub_gear'), ('More deck gear', 'deck_gear'), ('More base weapons', 'base_weapons_more'), ('Base radars', 'base_radars')),
-    (('Hangar bay', 'hangar'), ('Flight deck', 'flight_deck'), ('Medical bay', 'medical')),
-)
+INSIDE = ('raw_gold_block', 'shroomlight', 'chiseled_quartz_block', 'lapis_block')           # cubes shown as furniture, not as a wall
+PANELS = {b: False for b, *_ in extra.CUBES + extra.SHIP_CUBES + extra.BASE_CUBES if b not in INSIDE}
+PANELS.update({b: True for b, *_ in extra.PILLARS + extra.SHIP_PILLARS + extra.BASE_PILLARS})
+PANELS.update({b: False for b in ('chiseled_tuff', 'netherite_block', 'cracked_polished_blackstone_bricks', 'cracked_nether_bricks', 'chiseled_resin_bricks', 'waxed_exposed_chiseled_copper', 'waxed_copper_block', 'waxed_exposed_copper', 'waxed_weathered_copper',
+                                  'waxed_oxidized_copper', 'waxed_chiseled_copper', 'waxed_oxidized_chiseled_copper', 'honeycomb_block', 'fletching_table')})
+FAMILIES = _families()
 
 
-def new_models(w, columns):
-    """columns: [(west edge, east edge, north edge)], one for each entry of NEW_GROUPS. Returns their south edges."""
-    ends = []
-    for (x0, x1, z), groups in zip(columns, NEW_GROUPS):
-        for title, key in groups:
-            z = model_rows(w, x0, x1, z, title, pv.ASSEMBLIES[key])
-            if key == 'deck_gear':
-                z = table_row(w, x0, x1, z + 2, 'More missiles, bombs, torpedoes and drones', [(n, m) for n, m, *_ in pv.ASSEMBLIES['munitions_new']])
-        ends.append(z)
-    return ends
+def stand(w, x, z, block, names):
+    """Shows one block the way that suits it."""
+    if block in FAMILIES:
+        family_bay(w, x, z, block, FAMILIES[block][0], names[block], FAMILIES[block][1])
+    elif block.endswith('_stained_glass'):
+        glass_stand(w, x, z, block[:-14], names[block])
+    elif block in PANELS:
+        panel_stand(w, x, z, block, names[block], PANELS[block])
+    else:
+        single(w, x, z, block, names[block])
+
+
+def block_section(w, x0, x1, z, title, blocks):
+    """Returns the south edge of the section."""
+    heading(w, (x0 + x1) / 2, 8, z + 1, title)
+    top, names = z, _names()
+    camo = blocks == 'camo'
+    blocks = list(extra.CAMO) if camo else blocks.split()
+    wide = {b: 9 if camo else 5 if b in FAMILIES or b in PANELS or b.endswith('_stained_glass') else 3 for b in blocks}
+    pitch = 11 if camo else 9 if max(wide.values()) > 3 else 7
+    z += 6
+    rows, x = [[]], x0
+    for b in blocks:
+        if x + wide[b] - 1 > x1:
+            rows.append([])
+            x = x0
+        rows[-1].append(b)
+        x += wide[b] + 1
+    for i, row in enumerate(rows):
+        x = x0 + (x1 - x0 + 2 - sum(wide[b] + 1 for b in row)) // 2
+        z += pitch if i else 0
+        for b in row:
+            camo_stand(w, x, z, b) if camo else stand(w, x, z, b, names)
+            x += wide[b] + 1
+    z += 5
+    pave(w, x0, x1, top, z)
+    return z
+
+
+CONTROLS = {'Ship controls': 'control/controls', 'Cockpit controls': 'control/cockpit', 'Tank controls': 'control/tank_controls', 'Launcher hatch': 'naval/vls_hatch', 'Smoke canister': 'munition/smoke_canister'}
+ENTRIES = {e[0]: tuple(e) + (None,) * (4 - len(e)) + ((0,) if len(e) < 5 else ()) for group, items in pv.ASSEMBLIES.items() if group != 'effects' for e in items}
+
+
+def model_section(w, x0, x1, z, title, *what):
+    if what[0] == 'crew':
+        return crew_row(w, x0, x1, z + 5)
+    if what[0] == 'effects':
+        return effects_row(w, x0, x1, z + 5)
+    names = [n.strip() for n in what[-1].split(';')]
+    if what[0] == 'table':
+        return table_row(w, x0, x1, z + 5, title, [(n[0].upper() + n[1:], CONTROLS.get(n) or ENTRIES[n][1]) for n in names])
+    return model_rows(w, x0, x1, z, title, [ENTRIES[n] for n in names])
+
+
+def column(w, x0, x1, south, title, sections, draw):
+    """Sections one behind the other, the first one nearest the road at the south end. Returns [(title, x, z)]: where to stand for each."""
+    height = {}
+    for s in sections:                                                 # once on paper, to know how deep each one is
+        height[s[0]] = draw(type(w)(w.registry, w.solid), x0, x1, 0, *s) + 2
+    places, z = [], south
+    for s in sections:
+        z -= height[s[0]]
+        draw(w, x0, x1, z, *s)
+        places.append((s[0], (x0 + x1) // 2, z + height[s[0]] - 2))
+    heading(w, (x0 + x1) / 2, 11, south + 0.5, title, 0, 6)
+    return places
+
+
+def covered(columns):
+    """Stops the build if a block or model of the pack stands nowhere."""
+    names, seen = _names(), set()
+    for _, blocks in columns:
+        for b in (list(extra.CAMO) if blocks == 'camo' else blocks.split()):
+            if blocks == 'camo':
+                block, mix = extra.CAMO[b][1], extra.CAMO[b][4]
+                seen |= {block, mix}
+                stem = next((stem for bb, (stem, _) in FAMILIES.items() if bb == block), block)
+                b = stem
+            seen.add(b)
+            stem = FAMILIES.get(b, (b,))[0]
+            seen |= {f'{stem}_{k}' for k in ('stairs', 'slab', 'wall', 'fence', 'pane')}
+    seen |= {f'{colour}_stained_glass_pane' for colour in ('brown',)}
+    aged = [b for b in names if any(b.startswith(p) for p in ('exposed_', 'weathered_', 'oxidized_', 'waxed_')) or b in ('nether_brick_fence',)]
+    return sorted(set(names) - seen - set(aged))

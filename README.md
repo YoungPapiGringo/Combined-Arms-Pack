@@ -21,18 +21,30 @@ When the repository goes public, the plugin will send the pack to every player a
 
 ## The showcase world
 
-`showcase/` writes a superflat world with every block and model on labelled stands, an example frigate, two tanks and two planes, a harbour, a runway and room to build.
+`showcase/` writes a superflat world with every block and model on labelled stands, sorted by use and era, an example frigate, two tanks and two planes, 38 buildings (docks, hangars, runway pieces, headquarters, a whole base), outlines of plot sizes for eleven ship classes, and room to build. Signs at spawn take you to each part, and so does `/function go:<place>`.
 
 ```
 python3 showcase/make_world.py <folder>     # writes the world; needs the game's block list and models, see showcase/view.py
 python3 showcase/pictures.py <folder>       # draws it
 ```
 
-Its data pack places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
+**Buildings.** `/function build:<name>` shows a building's outline in front of you; `build:yes` puts it there, `build:no` doesn't, `build:menu` lists them to click on. Stand where its front should be and look the way it should go. For docks, stand on the shore and look out to sea. It works in any world that has the data pack: copy `datapacks/combined-arms-models` (or the update zip) into it.
 
-`python3 showcase/update.py <repository at f125314> <repository at a3f620e> <folder>` writes a data pack that brings a world made with either version up to date without touching what its owner built.
+Its data pack also places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
 
-The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, and compares every block afterwards. Its artifact is the world already saved in the current version's format.
+`python3 showcase/update.py <folder> <repository at f125314> <at a3f620e> <at ade15fa>` writes a data pack that brings a world made with any of those versions up to date without touching what its owner built.
+
+The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, puts every building down, and compares every block afterwards.
+
+| File | What's in it |
+| --- | --- |
+| `showcase/catalogue.py` | Which section every block and model stands in. The build stops if one is missing |
+| `showcase/plan.py` | The drawing board for buildings: walls, roofs, stairs, round things, models |
+| `showcase/docks.py`, `airfields.py`, `bases.py` | The buildings. Add one by writing a function and listing it at the bottom of the file |
+| `showcase/templates.py` | Turns buildings into structure templates and writes the `build:` commands |
+| `showcase/park.py` | Where the buildings stand in the showcase, and the plot-size outlines |
+| `showcase/update.py` | The update for worlds people already build in |
+ Its artifact is the world already saved in the current version's format.
 
 ## Conventions (so new models never clash)
 
@@ -59,11 +71,11 @@ python3 tools/preview.py    # rewrites the pictures in previews/
 | `tools/textures.py`, `ship_textures.py`, `field_textures.py` | The drawings: basics, ship surfaces, and camouflage, ports, bases and effects |
 | `tools/skins.py` | Crew skins, shipping boxes and lockers |
 | `tools/blocks.py`, `engine_blocks.py`, `parts_blocks.py`, `waxed.py` | New shapes for vanilla blocks: helm and fittings; engines; vehicle parts and cargo; waxed copper |
-| `tools/camouflage.py`, `plating.py`, `ship_blocks.py`, `extra_blocks.py` | Camouflage in matching pieces; windows and more surfaces; blocks for modern ships; which vanilla blocks carry them |
+| `tools/camouflage.py`, `plating.py`, `ship_blocks.py`, `base_blocks.py`, `extra_blocks.py` | Camouflage in matching pieces; windows and more surfaces; blocks for modern ships; blocks for modern bases; which vanilla blocks carry them |
 | `tools/sizes.py` | The real size of every weapon, vehicle part and munition, in metres |
 | `tools/models.py`, `kit.py` | The model builder and shared pieces |
 | `tools/naval.py`, `sensors.py`, `aircraft.py`, `land.py`, `munitions.py`, `effects.py`, `controls.py` | The first item models, by subject |
-| `tools/ship_weapons.py`, `deck_gear.py`, `base_gear.py`, `medical.py`, `hangar.py`, `munitions_more.py` | The later ones, written in the short language `spec.py` explains; each also gives its real size and its place in the showcase |
+| `tools/ship_weapons.py`, `deck_gear.py`, `base_gear.py`, `medical.py`, `hangar.py`, `landing_gear.py`, `cargo.py`, `props.py`, `munitions_more.py` | The later ones, written in the short language `spec.py` explains; each also gives its real size and its place in the showcase |
 | `tools/part_textures.py` | Pictures for those models: cockpit and head-up display, medical, hangar and yard gear |
 
 ## Licence

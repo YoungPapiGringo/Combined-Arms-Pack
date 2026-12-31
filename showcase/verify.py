@@ -85,9 +85,15 @@ def lookup(sections, x, y, z):
 
 
 def main(world, *skip):
-    """skip: chunks 'x,z' whose blocks may differ (someone built there)."""
-    skip = {tuple(int(v) for v in s.split(',')) for s in skip}
+    """skip: chunks 'x,z' whose blocks may differ (someone built there), and 'lot:<building>' for a building that was left out."""
+    lots = [s[4:] for s in skip if s.startswith('lot:')]
+    skip = {tuple(int(v) for v in s.split(',')) for s in skip if not s.startswith('lot:')}
     built, _ = make_world.build()
+    for lot in [s for s in built.sites if s['name'] in lots]:
+        x0, z0, x1, z1 = lot['box']
+        on = lambda x, z: x0 <= x <= x1 and z0 <= z <= z1
+        built.blocks = {p: b for p, b in built.blocks.items() if not (on(p[0], p[2]) and p in built.site_cells)}
+        built.entities = [e for e in built.entities if not ('ca_site' in e['Tags'] and on(e['Pos'][0].value, e['Pos'][2].value))]
     sections, tiles = blocks(world)
     wrong, missing, same = Counter(), 0, 0
     samples = {}
@@ -145,6 +151,8 @@ def commands():
     z0, z1 = min(c[1] for c in cs), max(c[1] for c in cs)
     for x in range(x0, x1 + 1, 15):
         for z in range(z0, z1 + 1, 15):
+            if not any(x <= a < x + 15 and z <= b < z + 15 for a, b in cs):
+                continue
             print(f'forceload add {x * 16} {z * 16} {min(x + 14, x1) * 16} {min(z + 14, z1) * 16}')
 
 

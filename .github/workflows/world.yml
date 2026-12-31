@@ -17,7 +17,7 @@ jobs:
       matrix:
         server: [vanilla, paper]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -67,14 +67,14 @@ jobs:
           path: CombinedArmsShowcase.zip
 
   update:
-    # The owner builds in the world of f125314 or a3f620e. The update must bring both up to date and leave their builds alone.
+    # The owner builds in the world of f125314, a3f620e or ade15fa. The update must bring each up to date and leave their builds alone.
     strategy:
       fail-fast: false
       matrix:
         server: [vanilla, paper]
-        from: [first, second]
+        from: [first, second, third]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,9 +103,10 @@ jobs:
         run: |
           git worktree add -q ../first f125314
           git worktree add -q ../second a3f620e
+          git worktree add -q ../third ade15fa
           mkdir server
           python3 ../${{ matrix.from }}/showcase/make_world.py server/CombinedArmsShowcase
-          python3 showcase/update.py ../first ../second updated
+          python3 showcase/update.py updated ../first ../second ../third
           cd updated && zip -q -r -X ../CombinedArms-World-Update.zip .
 
       - name: Build in it, then update it
@@ -113,4 +114,4 @@ jobs:
 
       - name: Compare the result with the current world
         if: always()
-        run: python3 showcase/verify.py server/CombinedArmsShowcase -10,-4 5,-6 14,-4
+        run: python3 showcase/verify.py server/CombinedArmsShowcase 5,-6 35,-4 lot:naval_headquarters

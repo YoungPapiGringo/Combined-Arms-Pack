@@ -2,7 +2,7 @@
 
 python3 showcase/server_test.py <vanilla|paper> <version> <folder holding the world>
 python3 showcase/server_test.py convert <version> <folder holding the world>     only brings it into the version's own format
-python3 showcase/server_test.py update-<vanilla|paper> <version> <folder holding an older world> <update zip> <first|second>     which older version it is
+python3 showcase/server_test.py update-<vanilla|paper> <version> <folder holding an older world> <update zip> <first|second|third>     which older version it is
 
 Used by the "Showcase world" build on GitHub, where the servers can be downloaded.
 """
@@ -39,7 +39,7 @@ def server_jar(kind, version):
 class Server:
     def __init__(self, folder, *extra):
         self.lines = []
-        self.process = subprocess.Popen(['java', '-Xmx4G', '-jar', 'server.jar', 'nogui', *extra], cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        self.process = subprocess.Popen(['java', '-Xmx8G', '-jar', 'server.jar', 'nogui', *extra], cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=subprocess.STDOUT, text=True, bufsize=1, errors='replace')
         threading.Thread(target=self._read, daemon=True).start()
 
@@ -101,51 +101,62 @@ def update(kind, version, folder, pack, older):
     prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)
-    near = ('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 220 -70 240 -50', 'forceload add 290 -104 386 -8')
+    near = ('forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 290 -104 386 -8', 'forceload add 544 -70 575 -50', 'forceload add 24 130 100 184', 'forceload add 190 400 210 425')
     s.send(*near)
-    time.sleep(20)
-    s.send('setblock 230 0 -60 diamond_block', *(['setblock -150 0 -50 diamond_block'] if older == 'first' else []), 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',
+    time.sleep(25)
+    third = older == 'third'
+    craft = [f'execute positioned {x} 0 9 as @n[type=mannequin] run function weapon:{n}' for x, n in ((-28, 'landing_craft'), (24, 'hovercraft'))] if third else [
+        'execute positioned -14 0 9 as @n[type=mannequin] run function weapon:modern_tank_turret']
+    s.send('setblock 560 0 -60 diamond_block', 'setblock 60 0 150 diamond_block', 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',
            'execute positioned 5 0 9 as @n[type=mannequin] run function weapon:ciws', 'execute positioned 12 0 9 as @n[type=mannequin] run function weapon:missile_rail',
-           'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', 'execute positioned -14 0 9 as @n[type=mannequin] run function weapon:modern_tank_turret',
+           'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', *craft,
            'execute positioned -22 0 9 as @n[type=mannequin] run function weapon:heavy_missile_tubes', 'execute if entity @e[tag=ca_model]')
     time.sleep(3)
     shutil.copy(pack, os.path.join(folder, WORLD, 'datapacks'))
     s.send('reload')
-    time.sleep(15)
+    time.sleep(20)
     s.send('datapack list enabled', 'function ca:update')
-    for _ in range(90):
+    started = time.time()
+    for _ in range(300):
         time.sleep(3)
         begin = len(s.lines)
         s.send('scoreboard players get #updated ca_id')
         time.sleep(1)
-        if any('#updated has 3' in line for line in s.lines[begin:]):
+        if any('#updated has 4' in line for line in s.lines[begin:]):
             break
     else:
         print('\n'.join(line[:300] for line in s.lines[-60:]))
         raise SystemExit('the update never finished')
+    print(f'--- the update took {time.time() - started:.0f} seconds')
     begin = len(s.lines)
-    s.send(*near)
-    time.sleep(15)
+    s.send('forceload query', *near)
+    time.sleep(20)
+    print('\n'.join(line[:300] for line in s.lines[begin:begin + 2]))
     models = json.load(open(os.path.join(os.path.dirname(HERE), 'models.json')))['models']
     tall = f"{models['combinedarms:naval/ciws_mount']['scale'][1]:g}"
-    first = older == 'first'
-    checks = [('your block on new land', 'execute if block 230 0 -60 diamond_block', 'Test passed'),
-              ('the new stand there was left out', 'execute if block 231 -1 -60 grass_block', 'Test passed'),
+    checks = [('it knew the version', 'scoreboard players get #from ca_id', f"has {['first', 'second', 'third'].index(older) + 1} "),
+              ('your block on new land', 'execute if block 560 0 -60 diamond_block', 'Test passed'),
+              ('the new stand there was left out', 'execute if block 561 -1 -60 grass_block', 'Test passed'),
+              ('your block on a lot', 'execute if block 60 0 150 diamond_block', 'Test passed'),
+              ('that building was left out', 'execute if block 60 -1 178 grass_block', 'Test passed'),
+              ('one lot left out', 'scoreboard players get #lots ca_id', 'has 1 '),
+              ('one chunk left out', 'scoreboard players get #kept ca_id', 'has 1 '),
+              ('another building stands', 'execute if block 196 0 409 stripped_bamboo_block', 'Test passed'),
               ('your block in the gallery', 'execute if block 84 -1 -92 gold_block', 'Test passed'),
               ('your block elsewhere', 'execute if block 30 0 5 emerald_block', 'Test passed'),
-              ('chunks left out', 'scoreboard players get #kept ca_id', 'has 2 ' if first else 'has 1 '),
-              ('eight placed parts: the turret went, the tubes got a ramp', 'execute if entity @e[tag=ca_model]', 'ount: 8'),
+              ('your weapons are there, what left the pack is gone', 'execute if entity @e[tag=ca_model]', 'ount: 7' if third else 'ount: 8'),
               ('all this version\'s', 'execute if entity @e[tag=ca_model,tag=!ca_v3]', 'Test failed'),
-              ('the tank gun stayed', 'execute if entity @e[tag=ca_model,x=-14,y=0,z=9,distance=..12,nbt={item:{components:{"minecraft:item_model":"combinedarms:tank/gun_modern"}}}]', 'ount: 1'),
               ('the CIWS is 4.7 m tall', 'data get entity @n[type=item_display,tag=ca_model,x=5,y=0,z=9] transformation.scale', re.escape(tall)),
-              ('new models are up', 'execute if entity @e[type=item_display,tag=ca_show,x=290,y=-2,z=-104,dx=96,dy=20,dz=96]', 'ount: 4[0-9]'),
-              ('no old showcase models', 'execute if entity @e[type=item_display,tag=!ca_model,tag=!ca_show]', 'Test failed'),
-              ('the old name explains itself', 'function weapon:modern_tank_turret', ''),
+              ('new models are up', 'execute if entity @e[type=item_display,tag=ca_b4,x=290,y=-2,z=-104,dx=96,dy=20,dz=96]', 'ount: [2-9][0-9]'),
+              ('no old showcase models', 'execute if entity @e[tag=ca_show,tag=!ca_b4]', 'Test failed'),
+              ('nothing left without a tag', 'execute if entity @e[type=item_display,tag=!ca_model,tag=!ca_show]', 'Test failed'),
+              ('the old names explain themselves', 'function weapon:' + ('hovercraft' if third else 'modern_tank_turret'), ''),
               ('a camouflage wall', 'fill 20 0 -9 28 6 -9 waxed_cut_copper', '63 block'),
               ('mixing it', 'execute positioned 24 3 -6 run function ca:mix_camo', ''),
               ('about three quarters became mix blocks', 'fill 20 0 -9 28 6 -9 air replace crimson_hyphae', r'filled (3[2-9]|4\d|5[0-9]) block'),
               ('the rest cleared', 'fill 20 0 -9 28 6 -9 air replace waxed_cut_copper', 'block'),
-              ('the update pack is on', 'datapack list enabled', 'CombinedArms-World-Update')]
+              ('the update pack is on', 'datapack list enabled', 'CombinedArms-World-Update'),
+              ('a second time does nothing', 'function ca:update', '')]
     wrong = 0
     for what, command, expect in checks:
         begin = len(s.lines)
@@ -156,12 +167,67 @@ def update(kind, version, folder, pack, older):
         wrong += not ok
         print('ok   ' if ok else 'WRONG', what, '' if ok else [line[:300] for line in got])
     s.send('kill @e[tag=ca_model]', 'save-all flush')
-    time.sleep(20)
+    time.sleep(30)
     s.send('stop')
     s.process.wait(180)
-    for line in [line for line in s.lines if re.search(r'ERROR|Exception|Failed|Couldn.t|Unknown|Invalid', line)][:40]:
+    for line in [line for line in s.lines if re.search(r'ERROR|Exception|Failed|Couldn.t|Unknown|Invalid|not loaded', line)][:40]:
         print('   ', line[:400])
     return 1 if wrong else 0
+
+
+def buildings(s):
+    """Puts every building down on empty land with its own command, each facing another way, and compares it with the plan."""
+    import random
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools'))
+    import templates
+    import view
+    import world
+    registry = view.registry()
+    plans = templates.drawn(world.World(registry, lambda b: view.is_cube(b, registry)))
+    r, wrong = random.Random(4), []
+    for i, (name, plan) in enumerate(plans.items()):
+        face, yaw = (('north', 180), ('east', -90), ('south', 0), ('west', 90))[i % 4]
+        px, pz = 3000 + (i % 4) * 500, 3000 + (i // 4) * 500
+        spot = {'north': lambda right, ahead: (px + right, pz - ahead), 'south': lambda right, ahead: (px - right, pz + ahead),
+                'east': lambda right, ahead: (px + ahead, pz + right), 'west': lambda right, ahead: (px - ahead, pz - right)}[face]
+        s.send(f'forceload add {px} {pz}')
+        time.sleep(1.5)
+        s.send(f'summon armor_stand {px}.5 0 {pz}.5 {{Tags:["tester"],NoGravity:1b,Rotation:[{yaw}f,0f]}}')
+        time.sleep(0.3)
+        begin = len(s.lines)
+        s.send(f'execute as @e[tag=tester] at @s run function build:{name}', 'execute if entity @e[tag=ca_ghost]', 'execute as @e[tag=tester] at @s run function build:yes')
+        for _ in range(60):
+            time.sleep(1)
+            at = len(s.lines)
+            s.send('execute if entity @e[type=marker,tag=ca_site]')
+            time.sleep(0.4)
+            if any('Test failed' in line for line in s.lines[at:]):
+                break
+        cells = r.sample([(p, b) for p, b in sorted(plan.blocks.items()) if b.split('[')[0] not in ('air', 'water')], 14)
+        side, half = max(plan.wide, plan.long) + 16, plan.wide // 2 + 16
+        asks = [f'forceload add {px - side} {pz - side} {px + side} {pz + side}'] if side < 120 else [f'forceload add {min(px, spot(0, side)[0]) - half} {min(pz, spot(0, side)[1]) - half} {max(px, spot(0, side)[0]) + half} {max(pz, spot(0, side)[1]) + half}']
+        s.send(*asks)
+        time.sleep(2.5)
+        begin2 = len(s.lines)
+        for (x, y, z), block in cells:
+            a, b = spot(x - plan.wide // 2, plan.long - 1 - z + templates.AHEAD)
+            s.send(f'execute if block {a} {y} {b} {block.split("[")[0]}')
+        s.send('execute if entity @e[tag=ca_model,scores={ca_id=1..}]', 'execute if entity @e[tag=ca_new]', 'say counted')
+        s.wait('counted', 60, begin2)
+        lines = s.lines[begin2:]
+        good = sum('Test passed' in line and 'ount' not in line for line in lines)
+        count = [line for line in lines if 'ount: ' in line]
+        things = len(plan.entities)
+        ghosts = any('ount: ' in line for line in s.lines[begin:begin2])
+        fine = good == len(cells) and ghosts and (things == 0 or bool(count) and count[0].endswith(f'ount: {things}'))
+        if not fine:
+            wrong.append((name, face, f'{good} of {len(cells)} blocks', f'{things} things', [c.split(": ", 1)[-1] for c in count], [line[:200] for line in s.lines[begin:] if re.search('rror|not loaded|nknown|nvalid', line)][:4]))
+        s.send('kill @e[tag=ca_model]', 'kill @e[tag=tester]', *(a.replace(' add ', ' remove ') for a in asks), f'forceload remove {px} {pz}')
+        time.sleep(0.5)
+    print(f'--- buildings: {len(plans) - len(wrong)} of {len(plans)} go up as planned')
+    for w in wrong:
+        print('   ', w)
+    return wrong
 
 
 def main(kind, version, folder, *more):
@@ -215,10 +281,16 @@ def main(kind, version, folder, *more):
     print(f'--- data pack: {len(names) - len(failed)} of {len(names)} commands place and remove their parts')
     for f in failed[:15]:
         print('   ', f)
+    failed += buildings(s)
+    begin = len(s.lines)
+    s.send('summon armor_stand 0 0 9 {Tags:["tester"],NoGravity:1b}', *(f'execute as @e[tag=tester] run function go:{os.path.basename(p)[:-11]}' for p in sorted(glob.glob(os.path.join(base, 'go', 'function', '*.mcfunction')))),
+           'function go:spawn', 'function build:menu', 'function build:no', 'kill @e[tag=tester]')
+    time.sleep(3)
+    print('--- going places:', *(line[:200] for line in s.lines[begin:begin + 6]), sep='\n    ')
     s.send('save-all flush')
-    time.sleep(20)
+    time.sleep(40)
     s.send('stop')
-    s.process.wait(180)
+    s.process.wait(300)
     trouble = [line for line in s.lines if re.search(r'ERROR|Exception|Failed|Couldn.t|Unknown|WARN', line)]
     print(f'--- {len(trouble)} warnings and errors in the log')
     for line in trouble[:60]:

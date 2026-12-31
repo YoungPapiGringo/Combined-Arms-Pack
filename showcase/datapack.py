@@ -6,6 +6,8 @@
 /function ca:remove          takes away the nearest one
 /function ca:pick            chooses the nearest one, so it can be moved
 /function ca:up, down, north, south, east, west     moves the chosen one a quarter block
+/function go:<place>         takes you to a part of the showcase
+/function build:<name>       a building, dock or runway piece: see templates.py
 /function ca:mix_camo        mixes the camouflage blocks within 12 blocks of you, so the pattern doesn't repeat
 """
 import json
@@ -120,11 +122,12 @@ def entries():
     return out
 
 
-def build(root):
-    """Writes the pack into a folder; returns {kind: [names]}."""
+def build(root, plans, places):
+    """Writes the pack into a folder; returns {kind: [names]}, and under "pieces" how each building was cut up. plans: the buildings, from templates.drawn. places: [(name, words, x, z, yaw)] for /function go:<name>."""
+    import templates
     write(root, 'pack.mcmeta', [json.dumps({'pack': {'description': 'Combined Arms: place the pack models as scenery', 'min_format': FORMAT, 'max_format': FORMAT}}, indent=2)])
     write(root, 'data/minecraft/tags/function/load.json', [json.dumps({'values': ['ca:load']})])
-    write(root, 'data/ca/function/load.mcfunction', ['scoreboard objectives add ca_id dummy'])
+    write(root, 'data/ca/function/load.mcfunction', ['scoreboard objectives add ca_id dummy', 'scoreboard players add #next ca_id 0'])
     write(root, 'data/ca/function/pick.mcfunction', [
         'tag @e[tag=ca_last] remove ca_last',
         'scoreboard players reset #pick ca_id',
@@ -139,6 +142,10 @@ def build(root):
         names[space].append(name)
         placer(root, space, name, parts)
     mixer(root)
+    for name, words, x, z, yaw in places:
+        write(root, f'data/go/function/{name}.mcfunction', [f'# {words}', f'tp @s {x}.5 0 {z}.5 {(yaw + 180) % 360 - 180} 5'])
+    names['pieces'] = templates.export(root, plans)
+    names['build'] = list(names['pieces'])
     for role in skins.ROLES:
         for face in range(1, 5):
             name = f'{role}_{face}'

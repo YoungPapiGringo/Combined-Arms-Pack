@@ -1,7 +1,7 @@
 """Builds the showcase world: python3 showcase/make_world.py <folder to write> [--pictures <folder>]
 
-A superflat for Minecraft 26.3 with every block and model of the pack on labelled stands, an example frigate, two tanks
-and two planes, and open land and water to build on.
+A superflat for Minecraft 26.3 with every block and model of the pack on labelled stands sorted by use, an example frigate,
+two tanks and two planes, 38 buildings to copy, outlines of plot sizes, and open land and water to build on.
 """
 import os
 import shutil
@@ -9,8 +9,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), 'tools')]
+import catalogue  # noqa: E402
 import datapack  # noqa: E402
 import gallery  # noqa: E402
+import park  # noqa: E402
+import templates  # noqa: E402
 import vehicles  # noqa: E402
 import view  # noqa: E402
 import walk  # noqa: E402
@@ -21,7 +24,10 @@ NAME = 'Combined Arms Showcase'
 ASPHALT, CONCRETE, WHITE, YELLOW = 'waxed_exposed_chiseled_copper', 'polished_granite', 'quartz_bricks', 'honeycomb_block'
 BASIN = (-112, 20, -20, 192)                      # west, north, east, south (water)
 SHIP = (-28, 0, 40)
-NEW_COLUMNS = ((186, 276, -204), (292, 382, -102))      # west, east, north
+EDGE = -12                                         # the galleries end here, on the road that runs past them
+BLOCKS = (('ship_blocks', 'Blocks for ships, aircraft and tanks', -60, 60, catalogue.SHIP_BLOCKS), ('base_blocks', 'Blocks for bases, ports and airfields', -204, -72, catalogue.BASE_BLOCKS))
+MODELS = (('ship_weapons', 'Ship weapons', 80, 170, catalogue.SHIPS), ('aircraft', 'Aircraft weapons, gear and hangars', 186, 276, catalogue.AIRCRAFT), ('tanks_and_bases', 'Tank weapons, base weapons and radars', 292, 382, catalogue.GROUND),
+          ('ship_gear', 'Ship radars, submarines, deck gear and medical', 398, 488, catalogue.GEAR), ('base_and_cargo', 'Base, airfield, office, cargo and port', 504, 594, catalogue.BASES))
 PLOTS = (('SHIP1', 15, 61, 5), ('SHIP2', 13, 91, 7), ('SHIP3', 19, 141, 7), ('SHIP4', 27, 161, 9), ('SHIP5', 37, 221, 11))
 
 
@@ -31,11 +37,12 @@ def spawn_area(w):
         w.set(x, 0, z, 'polished_tuff_wall')
         w.set(x, 1, z, 'copper_lantern[hanging=false]')
     w.text(0.5, 4.6, -5.5, 'Combined Arms', 0, 3.5)
-    w.text(0.5, 3.6, -5.5, 'Blocks straight ahead, weapons to the right.\nFollow the road right for the new weapons, hangar and medical bay.\nTurn round for the frigate, tanks and planes.', 0, 1.1, width=400)
+    w.text(0.5, 3.6, -5.5, 'Click a sign to go straight there.\nBlocks are straight ahead and to the left. Weapons and gear are along the road to the right.\nBehind you: frigate, tanks, planes, then buildings, runways and docks.', 0, 1.1, width=500)
     w.text(-14.5, 5.0, 14.5, 'Frigate and harbour', 135, 3)
     w.text(20.5, 5.0, 14.5, 'Tanks, planes and runway', 180, 3)
-    w.text(-24.5, 4.6, -8.5, 'New camo and windows,\nthen ship-building blocks', -70, 2, width=400)
-    w.text(-22.5, 4.2, 9.5, 'Open land and ship size guides: keep going west', 90, 1.6, width=500)
+    w.text(-24.5, 4.6, -7.5, 'Blocks for bases, ports and airfields', -70, 2, width=400)
+    w.text(12.5, 4.6, 26.5, 'Buildings, runways and docks: down this road', 180, 2, width=600)
+    w.text(-22.5, 4.2, 9.5, 'Open land and plot sizes: keep going west', 90, 1.6, width=500)
     tips = (('If blocks look', 'vanilla, turn on', 'the Combined', 'Arms pack'), ('Middle-click any', 'block to copy it', 'to your hotbar', ''),
             ('Place a weapon:', '/function', 'weapon:', '(then press Tab)'), ('Take the nearest', 'one away:', '/function', 'ca:remove'),
             ('Helms and engines', 'here are scenery.', 'The plugin makes', 'the working ones'))
@@ -49,9 +56,8 @@ def spawn_area(w):
     w.fill(-2, -1, 7, 2, -1, 17, ASPHALT)
     w.fill(-13, -1, 13, 150, -1, 17, ASPHALT)
     w.fill(3, -1, -11, 76, -1, -9, ASPHALT)
-    w.fill(76, -1, -11, 382, -1, -9, ASPHALT)
-    w.text(181.5, 5, -10, 'More weapons, submarine and deck gear, radars', 0, 2, width=600)
-    w.text(287.5, 5, -10, 'Hangar bay, flight deck and medical bay', 0, 2, width=600)
+    w.fill(76, -1, -11, 594, -1, -9, ASPHALT)
+    w.fill(-204, -1, -11, -7, -1, -9, ASPHALT)
 
 
 def harbour(w):
@@ -175,22 +181,26 @@ def size_guides(w):
 def build():
     registry = view.registry()
     w = wd.World(registry, lambda s: view.is_cube(s, registry))
-    end = gallery.block_gallery(w, -60, 60, -128)
-    assert end <= -12, end
-    end = gallery.new_blocks(w, -204, -72, -58)
-    assert end <= -12, end
-    w.fill(-68, -1, -40, -64, -1, -36, ASPHALT)
-    end = gallery.model_gallery(w, 80, 170, -273)
-    assert end <= -10, end
-    ends = gallery.new_models(w, NEW_COLUMNS)
-    assert max(ends) <= -10, ends
-    end = gallery.ship_blocks(w, -204, -72, -112)
-    assert end <= -62, end
+    missing = gallery.covered(catalogue.SHIP_BLOCKS + catalogue.BASE_BLOCKS)
+    assert not missing, f'blocks without a stand: {missing}'
+    w.plans = templates.drawn(w)
+    places, w.sections = [], {}
+    for columns, draw in ((BLOCKS, gallery.block_section), (MODELS, gallery.model_section)):
+        for slug, title, x0, x1, sections in columns:
+            w.sections[slug] = gallery.column(w, x0, x1, EDGE, title, sections, draw)
+            places.append((slug, title, (x0 + x1) // 2, -8, 180))
     spawn_area(w)
     harbour(w)
     ship = frigate(w)
     airfield(w)
     size_guides(w)
+    places += [('frigate', 'Example frigate', BASIN[2] + 8, SHIP[2] + 56, 90), ('tanks_and_planes', 'Tanks and planes', 76, 16, 0)]
+    places += park.draw(w, w.plans) + park.plots(w)
+    w.places = places + [('spawn', 'Spawn', 0, 3, 180)]
+    park.directory(w, places)
+    for e in w.entities:
+        if templates.MARK not in e['Tags']:
+            e['Tags'] = ['ca_show', templates.MARK]
     w.connect()
     return w, ship
 
@@ -199,8 +209,8 @@ def write(w, folder):
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(folder)
     chunks = w.save(folder, NAME, (0, 0, 2), 180.0)
-    made = datapack.build(os.path.join(folder, 'datapacks', 'combined-arms-models'))
-    return chunks, {k: len(v) for k, v in made.items()}
+    made = datapack.build(os.path.join(folder, 'datapacks', 'combined-arms-models'), w.plans, w.places)
+    return chunks, {k: len(v) for k, v in made.items() if k != 'pieces'}
 
 
 ROOMS = {'bow': (0, 4, 10), 'operations room': (1, 4, 32), 'mess': (0, 4, 46), 'cabin': (-2, 8, 32), 'radio room': (1, 8, 43), 'bridge': (1, 12, 36), 'port wing': (-5, 12, 35),

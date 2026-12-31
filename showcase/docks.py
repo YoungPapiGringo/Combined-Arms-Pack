@@ -58,7 +58,7 @@ def dry_dock(base):
             p.set(x, deep, z, GRATE)
     for z in range(14, 128, 3):
         p.set(c, -12, z, CONCRETE)
-        p.set(c, -11, z, slab(DOCK_WOOD))
+        p.set(c, -11, z, DOCK_WOOD)
         if z % 6 == 2:
             for x in (c - 5, c + 5):
                 p.set(x, -12, z, f'{DOCK_WOOD}')
