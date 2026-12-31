@@ -22,7 +22,7 @@ jobs:
       - name: Regenerate the pack and check it matches what's committed
         run: |
           python3 tools/generate.py
-          git diff --stat --exit-code -- pack models.json MATERIALS.md MODELS.md || {
+          git diff --stat --exit-code -- pack models.json model-catalogue.json MATERIALS.md MODELS.md || {
             echo "::warning::pack/ differs from tools/ output; run tools/generate.py and commit the result"; }
 
       - name: Check the pack for missing files, holes and flicker

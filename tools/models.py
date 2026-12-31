@@ -8,6 +8,8 @@ Conventions (also written to pack/models.json for the plugin):
 """
 import math
 
+import numpy as np
+
 STEP = 0.05      # how far apart overlapping faces are kept, in model units
 FACES = ('north', 'south', 'west', 'east', 'up', 'down')
 
@@ -40,6 +42,18 @@ def auto_uv(face, f, t):
     u0, u1 = _span(x0, x1)
     v0, v1 = _span(z0, z1)
     return [u0, v0, u1, v1]
+
+
+def fit(elements):
+    """The display settings that show a model whole, in the middle of a menu slot, seen from the front right and above."""
+    x, y = math.radians(30), math.radians(225)
+    turn = np.array([[1, 0, 0], [0, math.cos(x), -math.sin(x)], [0, math.sin(x), math.cos(x)]]) @ np.array([[math.cos(y), 0, math.sin(y)], [0, 1, 0], [-math.sin(y), 0, math.cos(y)]])
+    p = np.array([[e[a][0], e[b][1], e[c][2]] for e in elements for a in ('from', 'to') for b in ('from', 'to') for c in ('from', 'to')], float) - 8
+    q = p @ turn.T
+    lo, hi = q.min(0), q.max(0)
+    k = min(14.6 / max(hi[0] - lo[0], hi[1] - lo[1]), 2.5)
+    c = -(lo + hi) / 2 * k
+    return {'rotation': [30, 225, 0], 'translation': [round(float(c[0]), 2) + 0.0, round(float(c[1]), 2) + 0.0, 0], 'scale': [round(float(k), 4)] * 3}
 
 
 class Model:
@@ -176,8 +190,7 @@ class Model:
         k = 16.0 / max(extent, 16.0)
         cy = (lo[1] + hi[1]) / 2
         display = {
-            'gui': {'rotation': [30, 225, 0], 'translation': [0, round(-(cy - 8) * 0.625 * k, 2), 0],
-                    'scale': [round(0.625 * k, 4)] * 3},
+            'gui': fit(self.elements),
             'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [round(0.25 * k, 4)] * 3},
             'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
             'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0],

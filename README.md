@@ -30,7 +30,7 @@ python3 showcase/pictures.py <folder>       # draws it
 
 **Buildings.** They're ideas to look at, change or copy. The clear floor of every dock, slip and hangar is exactly a plot size from `showcase/classes.py`, so change a size there and the building follows. `showcase/references.py` names the real place each one is after, what it measures and where to read about it; the signs in the world say the same.
 
-Its data pack also places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`. Wing-mounted weapons hang from the first block over your head, so stand under the wing; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
+The easy way to place models is the plugin's model kit (`/ca models`): a menu with every model and a live preview. Without the plugin, the world's data pack places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`. Wing-mounted weapons hang from the first block over your head, so stand under the wing; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
 
 `python3 showcase/update.py <folder> <repository at f125314> <at a3f620e> <at ade15fa> <at 13e8e8e>` writes a data pack that brings a world made with any of those versions up to date without touching what its owner built.
 
@@ -64,10 +64,12 @@ The build's artifact is the world, already saved in the current version's format
 Needs Python 3 with Pillow and NumPy.
 
 ```
-python3 tools/generate.py   # rewrites pack/, models.json, MATERIALS.md and MODELS.md
+python3 tools/generate.py   # rewrites pack/, models.json, model-catalogue.json, MATERIALS.md and MODELS.md
 python3 tools/check.py      # finds missing files, holes and flicker; give it a copy of the vanilla assets to check names too
 python3 tools/preview.py    # rewrites the pictures in previews/
 ```
+
+**New models in the menu.** A model turns up in the plugin's menu once it is in `ASSEMBLIES` (tools/preview.py) and in a section of `showcase/catalogue.py`. Run the generator, then copy `model-catalogue.json` to `models/src/main/resources/` in the Combined-Arms repository.
 
 | File | What's in it |
 | --- | --- |

@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "arrow": "combinedarms:item/kit/arrow",
+    "particle": "combinedarms:item/kit/arrow"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        7.9,
+        0
+      ],
+      "to": [
+        16,
+        8.1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#arrow"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#arrow"
+        }
+      }
+    }
+  ]
+}

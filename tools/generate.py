@@ -22,6 +22,7 @@ import extra_blocks  # noqa: E402
 import extra_models  # noqa: E402
 import field_textures as ft  # noqa: E402
 import land  # noqa: E402
+import model_menu  # noqa: E402
 import munitions  # noqa: E402
 import naval  # noqa: E402
 import part_textures  # noqa: E402
@@ -761,6 +762,20 @@ def main():
             'bounds': [lo, hi], 'notes': m.notes}
     sizes.apply(manifest['models'])
     write_json(os.path.join(ROOT, 'models.json'), manifest)
+
+    # The model kit: the plugin's menu, whole pictures of two-part weapons, and the placing markers.
+    model_menu.write(os.path.join(ROOT, 'model-catalogue.json'), model_menu.catalogue(manifest['models']))
+    kit = model_menu.marker_models()
+    for name, picture in model_menu.pictures().items():
+        write_png(os.path.join(ours, 'textures', 'item', 'kit', name + '.png'), np.asarray(picture, dtype=float))
+        kit.setdefault('kit/' + name, model_menu.flat(name))
+    written = {f'{NAMESPACE}:{m.id}': m for m in item_models}
+    for entry in model_menu.entries().values():
+        if entry[2]:
+            kit['kit/' + model_menu.slug(entry[0])] = model_menu.whole(manifest['models'], lambda mid: written[f'{NAMESPACE}:{mid}'].to_json(), entry)
+    for path, data in kit.items():
+        write_json(os.path.join(ours, 'models', 'item', path + '.json'), data)
+        write_json(os.path.join(ours, 'items', path + '.json'), {'model': {'type': 'minecraft:model', 'model': f'{NAMESPACE}:item/{path}'}})
     materials_page()
     models_page(manifest)
     print(f"pack written: {len(retextured)} vanilla textures, {len(block_models)} block models, "
