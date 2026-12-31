@@ -5,14 +5,14 @@ from classes import plot
 from plan import *  # noqa: F401,F403
 from plan import Plan, girder, quarter, stair
 from yard import *  # noqa: F401,F403
-from yard import BLUE_PAINT, WHITE_PAINT, YELLOW_PAINT, block, board, chamber, depth, gate, goliath, keel, marks, sea_line, shadow
+from yard import BLUE_PAINT, WHITE_PAINT, YELLOW_PAINT, block, board, chamber, dig, gate, goliath, keel, marks, sea_line, shadow
 
 
 def stepped_dock(base):
     """Granite dock of 17 × 105 with steps all the way round. After Dry Dock One, Norfolk Naval Shipyard, Virginia (1834)."""
     w, l, d = plot('Frigate')
     p = Plan(base, 55, 135)
-    c, f = 27, depth(d) - 4                                            # old docks were deep for their size
+    c, f = 27, dig('Frigate')
     p.floor(0, 0, 54, 134, QUAY)
     z0 = 5
     half = chamber(p, c, 2, z0 + l - 8, w, f, 6, QUAY, stair(CONCRETE, 'north').split('_stairs')[0], True, 3)
@@ -69,7 +69,7 @@ def goliath_dock(base):
     """Building dock of 25 × 175 under two yellow gantry cranes, with a wide assembly ground beside it. After Harland & Wolff, Belfast."""
     w, l, d = plot('Amphibious ship')
     p = Plan(base, 91, 197)
-    c, f = 28, depth(d)
+    c, f = 28, dig('Amphibious ship')
     p.floor(0, 0, 90, 196, CONCRETE)
     z0 = 6
     half = chamber(p, c, 2, z0 + l - 1, w, f, 1, CONCRETE, None, False, 3)
@@ -122,7 +122,7 @@ def carrier_dock(base):
     """Dock of 45 × 173 for carriers, spanned by a blue gantry crane that lifts whole sections. After Dry Dock 12, Newport News, Virginia. 1:2."""
     w, l, d = plot('Aircraft carrier')
     p = Plan(base, 121, 197)
-    c, f = 40, depth(d)
+    c, f = 40, dig('Aircraft carrier')
     p.floor(0, 0, 120, 196, CONCRETE)
     z0 = 7
     half = chamber(p, c, 3, z0 + l - 1, w, f, 1, CONCRETE, None, False, 3)

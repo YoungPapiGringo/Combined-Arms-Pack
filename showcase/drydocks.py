@@ -14,7 +14,7 @@ from plan import OPPOSITE, Plan, girder, slab, stair
 from references import said
 from shipyard import carrier_dock, goliath_dock, stepped_dock
 from waterfront import covered_dock
-from yard import BLUE_PAINT, COBBLE, RED_PAINT, ROCK, STONE, WHITE_PAINT, YELLOW_PAINT, block, chamber, gate, keel, marks, roof_lights, sea_line, shadow, truss
+from yard import BLUE_PAINT, COBBLE, RED_PAINT, ROCK, STONE, WHITE_PAINT, YELLOW_PAINT, block, chamber, dig, gate, keel, marks, roof_lights, sea_line, shadow, truss
 
 
 def pit(p, name, c, z0, f, altars=1, lining=CONCRETE, tread=None, paint=DECK_GRAY, gates=True, side=None, line=True):
@@ -25,12 +25,24 @@ def pit(p, name, c, z0, f, altars=1, lining=CONCRETE, tread=None, paint=DECK_GRA
     if gates:
         gate(p, c, z0 - 4, half, f, HULL_RED, 3)
         p.fill(c - half - 2, f, z0 - 6, c + half + 2, -2, z0 - 5, lining)                      # solid ground behind the gate
+    for s in (-1, 1):                                                  # rows of lamps higher up, for the deep ones
+        wall_lamps(p, c, z0 + 4, z1 - 2, f + 6, s)
     marks(p, c, z0, w, l, f)
     keel(p, c, z0 + 3, z1 - 3, f, side if side is not None else max(2, w // 4))
     shadow(p, name, c, z0 + 2, f, paint)
     if line:
         sea_line(p, c, half, z0 - 1, z1 + 1)
     return half, z1
+
+
+def wall_lamps(p, c, z0, z1, f, side, every=12):
+    """Lamps let into the wall of a dock, in rows six apart from the floor up."""
+    for z in range(z0, z1, every):
+        for y in range(f + 2, -3, 6):
+            x = c
+            while p.blocks.get((x + side, y, z), 'air') == 'air' and abs(x - c) < 60:
+                x += side
+            p.set(x + side, y, z, LAMP)
 
 
 def stairwell(p, x, z, f, lining=CONCRETE, side=1, wide=2):
@@ -84,17 +96,17 @@ def standard(name):
 
     def make(base):
         w, l, d = plot(name)
-        f = -max(7, d + 3)
-        r = w // 2 + 1 + 9                                             # the dock, a ledge, and nine blocks of quay on either side
+        f = dig(name)
+        altars = 1 if f > -13 else 2                                   # ledges down the walls
+        r = w // 2 + altars + 9                                        # the dock, its ledges, and nine blocks of quay on either side
         p = Plan(base, 2 * r + 1, l + 24)
         c, z0 = r, 8
         p.floor(0, 0, 2 * r, l + 23, CONCRETE)
         for z in range(4, l + 20, 9):                                  # joints between the slabs
             p.fill(0, -1, z, 2 * r, -1, z, PRECAST)
-        half, z1 = pit(p, name, c, z0, f)
+        half, z1 = pit(p, name, c, z0, f, altars)
         for s in (-1, 1):
-            for z in range(z0 + 4, z1 - 2, 12):                        # lamps let into the wall under the ledge
-                p.set(c + s * (w // 2 + 1), f + 2, z, LAMP)
+            wall_lamps(p, c, z0 + 4, z1 - 2, f, s)
             stairwell(p, c + s * (half + 2), z1 - 2 if s > 0 else z0 + (-1 - f) + 6, f, side=s)
             for z in range(z0 + 2, z1 + 2, 16):
                 p.lamp_post(c + s * (r - 1), z, 0, 5)
@@ -183,7 +195,7 @@ def twin_docks(base):
     """Two docks of 13 × 81 side by side for wartime destroyers, with a crane on rails between them and brick workshops behind."""
     name = 'Destroyer, WW2'
     w, l, d = plot(name)
-    f = -max(8, d + 3)
+    f = dig(name)
     p = Plan(base, 83, 117)
     c = (22, 60)
     p.floor(0, 0, 82, 116, 'cracked_stone_bricks')
@@ -220,7 +232,7 @@ def rock_dock(base):
     """A dock of 13 × 65 cut into bare rock, with a timber crane and a pump tower. After the Polhem dock in Karlskrona, Sweden (1724)."""
     name = 'Corvette'
     w, l, d = plot(name)
-    f = -9
+    f = dig('Corvette')
     p = Plan(base, 55, 93)
     c, z0, z1 = 25, 9, 9 + l - 1
     rnd = random.Random(1724)
@@ -310,7 +322,7 @@ def canopy_dock(base):
     """A dock of 25 × 185 with a great roof over its landward end and screens along its sides, to keep a secret. After the building dock of the battleship Yamato, Kure, Japan (1937)."""
     name = 'Battleship'
     w, l, d = plot(name)
-    f = depth_of(d) - 2
+    f = dig(name)
     p = Plan(base, 79, 219)
     c, z0 = 39, 9
     p.floor(0, 0, 78, 218, 'cracked_stone_bricks')
@@ -365,17 +377,13 @@ def canopy_dock(base):
     return p
 
 
-def depth_of(deep):
-    return -(deep + 3)
-
-
 # ---------------------------------------------------------------- docks inside halls
 
 def boat_dock_hall(base):
     """Three small docks of 9 × 21 side by side under one saw-tooth roof, open to the front, for PT boats and patrol craft."""
     name = 'PT boat'
     w, l, d = plot(name)
-    f = -7
+    f = dig('PT boat')
     p = Plan(base, 63, 47)
     p.floor(0, 0, 62, 46, CONCRETE)
     z0 = 10
@@ -429,7 +437,7 @@ def brick_dock_hall(base):
     """A dock of 9 × 49 inside a brick hall with tall windows and a bridge crane, for wartime submarines."""
     name = 'Submarine, WW2'
     w, l, d = plot(name)
-    f = -max(8, d + 3)
+    f = dig(name)
     p = Plan(base, 45, 77)
     c, z0 = 22, 11
     p.floor(0, 0, 44, 76, 'cracked_stone_bricks')
@@ -481,7 +489,7 @@ def glass_dock_hall(base):
     """A dock of 17 × 107 in a bright modern hall with a glass wall and doors as high as the roof. After dock hall 2 of Meyer Werft, Papenburg, Germany."""
     name = 'Destroyer, modern'
     w, l, d = plot(name)
-    f = depth_of(d) - 1
+    f = dig(name)
     p = Plan(base, 73, 141)
     c, z0 = 28, 12
     p.floor(0, 0, 72, 140, CONCRETE)
@@ -554,7 +562,7 @@ def arched_dock(base):
     from hangars import curve, end_wall, shell
     name = 'Cruiser'
     w, l, d = plot(name)
-    f = depth_of(d) - 1
+    f = dig(name)
     p = Plan(base, 61, 151)
     c, z0 = 30, 11
     p.floor(0, 0, 60, 150, CONCRETE)
@@ -616,7 +624,7 @@ def sliding_roof_dock(base):
     from hangars import curve, shell
     name = 'Submarine, modern'
     w, l, d = plot(name)
-    f = depth_of(d) - 1
+    f = dig(name)
     p = Plan(base, 47, 109)
     c, z0 = 23, 10
     p.floor(0, 0, 46, 108, CONCRETE)

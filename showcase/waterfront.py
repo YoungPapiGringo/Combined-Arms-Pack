@@ -2,14 +2,14 @@
 from classes import plot
 from plan import *  # noqa: F401,F403
 from plan import Plan, girder, stair
-from yard import BLUE_PAINT, YELLOW_PAINT, block, board, chamber, gate, keel, marks, roof_lights, shadow, truss
+from yard import BLUE_PAINT, YELLOW_PAINT, block, board, chamber, dig, gate, keel, marks, roof_lights, shadow, truss
 
 
 def covered_dock(base):
     """A dock of 17 × 105 inside a hall 40 high, for submarines and frigates. After the Trident Refit Facility, Kings Bay, Georgia. 1:2."""
     w, l, d = plot('Frigate')
     p = Plan(base, 61, 143)
-    c, f = 30, -14
+    c, f = 30, dig('Submarine, modern')
     p.floor(0, 0, 60, 142, CONCRETE)
     z0 = 6
     half = chamber(p, c, 2, z0 + l - 1, w, f, 1, CONCRETE, None, False, 3)

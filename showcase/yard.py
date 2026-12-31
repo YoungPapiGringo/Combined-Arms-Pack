@@ -1,7 +1,7 @@
 """Parts that docks and building halls share: chambers, gates, keel blocks, staging, trusses and the big cranes."""
 import math
 
-from classes import hull, outline, plot
+from classes import DOCK_DEPTH, hull, outline, plot
 from references import said
 from plan import *  # noqa: F401,F403
 from plan import OPPOSITE, girder, slab, stair
@@ -10,10 +10,10 @@ BLUE_PAINT, YELLOW_PAINT, RED_PAINT, WHITE_PAINT, GREEN_PAINT, ORANGE_PAINT = (c
 STONE, ROCK, COBBLE = 'stone', 'andesite', 'cobblestone'
 
 
-def depth(deep):
-    """The floor block of a dock for a ship that needs `deep` blocks of water: a keel block and a little room under it.
+def dig(name, more=0):
+    """The floor block of a dry dock for a class, as deep as a real one (classes.DOCK_DEPTH).
     Ground level is sea level: the topmost block of ground (y = -1) is the topmost block of water."""
-    return -(deep + 3)
+    return -(DOCK_DEPTH[name] + 1 + more)
 
 
 def sea_line(p, c, half, z0, z1):
