@@ -201,7 +201,8 @@ def hammerhead_quay(base):
     p.fill(0, -1, 38, 44, -1, 39, HAZARD)
     for x in range(2, 44, 8):
         p.fill(x, -5, 37, x, -1, 37, 'stripped_poplar_log[axis=y]')
-        p.put('port/bollard_big', x + 3, 0, 42, 0)
+        if x < 40:
+            p.put('port/bollard_big', x + 3, 0, 42, 0)
     cx, cz = 22, 52
     p.fill(cx - 7, 0, cz - 7, cx + 7, 0, cz + 7, CONCRETE)
     hammerhead(p, cx, cz, 38, 45, 27, 11, girder('y'), way='-z')

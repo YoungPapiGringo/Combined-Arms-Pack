@@ -12,6 +12,7 @@ from datapack import SIZES
 from world import CHUNK_VERSION, parse
 
 PIECE = 48
+FRESH = {name for part in (buildings.shipyard, buildings.hangars, buildings.waterfront, buildings.strongholds) for name, *_ in part.BUILDINGS}
 MARK = 'ca_b5'                              # buildings that belong to the showcase
 
 
@@ -20,9 +21,16 @@ def drawn(base):
     out = {}
     for name, *_ in buildings.ALL:
         out[name] = plan = buildings.make(name, base)
+        out_of_lot = [p for p in plan.blocks if not (0 <= p[0] < plan.wide and 0 <= p[2] < plan.long)]
+        assert not out_of_lot, (name, out_of_lot[:3])
         for (x, y, z), state in list(plan.blocks.items()):             # grass turns to dirt under a solid block, so it starts out that way
-            if state == 'grass_block' and plan.solid(plan.blocks.get((x, y + 1, z), 'air')):
+            if state not in ('grass_block', 'dirt'):
+                continue
+            over = plan.blocks.get((x, y + 1, z), 'air')
+            if state == 'grass_block' and (plan.solid(over) or name in FRESH and ('half=bottom' in over or 'type=bottom' in over)):
                 plan.blocks[(x, y, z)] = 'dirt'
+            elif state == 'dirt' and name in FRESH and over == 'air':  # and bare dirt next to grass grows over
+                plan.blocks[(x, y, z)] = 'grass_block'
         plan.connect()
     return out
 

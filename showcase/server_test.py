@@ -101,7 +101,7 @@ def update(kind, version, folder, pack, older):
     prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)
-    near = ('forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 290 -104 386 -8', 'forceload add 544 -70 575 -50', 'forceload add 24 130 100 184', 'forceload add 190 400 210 425', 'forceload add 168 760 224 830', 'forceload add -416 704 -384 736')
+    near = ('forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 290 -104 386 -8', 'forceload add 544 -70 575 -50', 'forceload add 24 130 100 184', 'forceload add 190 400 210 425', 'forceload add 168 760 224 830', 'forceload add -416 704 -384 736', 'forceload add 48 848 64 864')
     s.send(*near)
     time.sleep(25)
     third, fourth = older == 'third', older == 'fourth'

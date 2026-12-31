@@ -837,7 +837,7 @@ def mountain_command(base):
 
 def pentagon_hq(base):
     """A five-sided headquarters with three rings of offices, light wells and a garden in the middle. After the Pentagon, Virginia (1943). About 1:3.5; the real one has five rings."""
-    p = Plan(base, 133, 127)
+    p = Plan(base, 133, 131)
     cx, cz, outer, court = 66, 69, 56, 21
     turn = [math.radians(90 + 72 * k + 36) for k in range(5)]          # one flat side faces south
 
@@ -849,7 +849,7 @@ def pentagon_hq(base):
     turn = [math.radians(-90 + 72 * k) for k in range(5)]
     where = {}
     for x in range(133):
-        for z in range(127):
+        for z in range(131):
             d, s, k = reach(x, z)
             if d <= outer + 9:
                 where[(x, z)] = (d, s, k)
@@ -904,7 +904,7 @@ def pentagon_hq(base):
     p.fill(cx - 12, high + 1, south + 1, cx + 12, high + 1, south + 4, slab(HAZE))
     for x in range(cx - 12, cx + 13, 4):
         p.fill(x, 0, south + 4, x, high - 1, south + 4, 'smooth_quartz')
-    p.fill(cx - 12, -1, south, cx + 12, -1, min(126, south + 6), CONCRETE)
+    p.fill(cx - 12, -1, south, cx + 12, -1, min(130, south + 6), CONCRETE)
     p.door(cx, 0, south, OFFICE_DOOR, 'south')
     for x in (cx - 1, cx + 1):
         p.fill(x, 0, south, x, 2, south, CURTAIN_GLASS)
@@ -929,7 +929,7 @@ def pentagon_hq(base):
         if p.get(x, -1, z) == GRASS:
             p.tree(x, z, 0, 5)
     for x in (cx - 20, cx + 20):
-        p.fill(x, 0, min(125, south + 1), x, 13, min(125, south + 1), 'stripped_birch_wood[axis=y]')
+        p.fill(x, 0, south + 3, x, 13, south + 3, 'stripped_birch_wood[axis=y]')
     return p
 
 

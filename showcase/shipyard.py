@@ -622,8 +622,8 @@ def battleship_lock(base):
     c, f = 35, depth(d)
     p.floor(0, 0, 70, 222, QUAY)
     z0, z1 = 12, 12 + l - 1
-    half = chamber(p, c, 0, 222, w, f, 3, CONCRETE, None, False, 3)
-    for a, b in ((0, 4), (z1 + 9, 222)):                               # water outside both gates
+    half = chamber(p, c, 0, 219, w, f, 3, CONCRETE, None, False, 3)
+    for a, b in ((0, 4), (z1 + 9, 219)):                               # water outside both gates
         sea(p, c, a, b, half, f)
         for y in range(f + 1, -1):
             i = min(3, (y - f - 1) * 4 // (-1 - f))

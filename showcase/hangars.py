@@ -151,10 +151,10 @@ def type_c_hangar(base):
         p.fill(x, 0, z0 - 2, x, high - 1, z0 - 2, girder('y'))
     p.fill(x0 - 2, -1, z0 - 2, x1 + 2, -1, z0 - 2, girder('x'))
     p.clear(x0 + 1, 0, z0 - 1, x1 - 1, high - 1, z0 - 1)
-    for x in (x0 - 4, x0 - 1, x1 + 1, x1 + 4):                         # gantries that carry the open doors past the walls
+    for x in (x0 - 3, x0 - 1, x1 + 1, x1 + 3):                         # gantries that carry the open doors past the walls
         for zz in (z1 + 1, z1 + 3):
             p.fill(x, 0, zz, x, high, zz, girder('y'))
-    for a, b in ((x0 - 4, x0 - 1), (x1 + 1, x1 + 4)):
+    for a, b in ((x0 - 3, x0 - 1), (x1 + 1, x1 + 3)):
         for zz in (z1 + 1, z1 + 3):
             p.fill(a, high, zz, b, high, zz, girder('x'))
     # offices along the east side, two floors
