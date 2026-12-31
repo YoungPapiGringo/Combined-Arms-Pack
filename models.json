@@ -10271,6 +10271,876 @@
       ],
       "notes": "One float; a seaplane needs two, side by side."
     },
+    "combinedarms:aircraft/pylon_wing": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {
+        "store": [
+          8.0,
+          9.0,
+          9.0
+        ]
+      },
+      "bounds": [
+        [
+          6.8,
+          10.5,
+          -5.6
+        ],
+        [
+          9.2,
+          16.0,
+          21.6
+        ]
+      ],
+      "notes": "Bare pylon. Hang any bomb, missile, pod or tank under it."
+    },
+    "combinedarms:aircraft/pylon_missile_radar": {
+      "kind": "part",
+      "scale": [
+        1.23,
+        1.23,
+        1.23
+      ],
+      "pivot": [
+        6.669,
+        13.338,
+        7.5415
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.6676,
+          3.8347,
+          -15.8
+        ],
+        [
+          10.6704,
+          13.338,
+          31.8
+        ]
+      ],
+      "notes": "One medium-range missile on its launcher."
+    },
+    "combinedarms:aircraft/rail_twin_short": {
+      "kind": "part",
+      "scale": [
+        1.019,
+        1.019,
+        1.019
+      ],
+      "pivot": [
+        8.0,
+        16.0,
+        7.7
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.6,
+          5.6,
+          -15.3
+        ],
+        [
+          16.6,
+          16.0,
+          31.8
+        ]
+      ],
+      "notes": "A pylon with a rail on either side."
+    },
+    "combinedarms:aircraft/rail_twin_radar": {
+      "kind": "part",
+      "scale": [
+        1.23,
+        1.23,
+        1.23
+      ],
+      "pivot": [
+        6.669,
+        13.338,
+        7.5415
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.5005,
+          4.0848,
+          -15.8
+        ],
+        [
+          14.8385,
+          13.338,
+          31.8
+        ]
+      ],
+      "notes": "Two medium-range missiles side by side."
+    },
+    "combinedarms:aircraft/rail_wingtip": {
+      "kind": "part",
+      "scale": [
+        1.019,
+        1.019,
+        1.019
+      ],
+      "pivot": [
+        8.0,
+        16.0,
+        7.7
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.4,
+          7.0,
+          -15.3
+        ],
+        [
+          12.6,
+          16.2,
+          31.8
+        ]
+      ],
+      "notes": "Goes on the very end of a wing. Its pivot is the inner side."
+    },
+    "combinedarms:aircraft/pylon_bomb": {
+      "kind": "part",
+      "scale": [
+        1.023,
+        1.023,
+        1.023
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.81,
+          6.11,
+          -7.9
+        ],
+        [
+          11.19,
+          16.0,
+          26.5
+        ]
+      ],
+      "notes": "One general-purpose bomb."
+    },
+    "combinedarms:aircraft/rack_triple_bombs": {
+      "kind": "part",
+      "scale": [
+        1.023,
+        1.023,
+        1.023
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.01,
+          4.01,
+          -7.9
+        ],
+        [
+          14.99,
+          16.0,
+          26.5
+        ]
+      ],
+      "notes": "One below, one on either side."
+    },
+    "combinedarms:aircraft/rack_six_bombs": {
+      "kind": "part",
+      "scale": [
+        1.513,
+        1.513,
+        1.513
+      ],
+      "pivot": [
+        5.2524,
+        10.5048,
+        7.8359
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.6631,
+          2.6328,
+          -15.8
+        ],
+        [
+          9.8417,
+          10.5048,
+          31.8
+        ]
+      ],
+      "notes": "Two groups of three, one behind the other."
+    },
+    "combinedarms:aircraft/pylon_bomb_guided": {
+      "kind": "part",
+      "scale": [
+        1.311,
+        1.311,
+        1.311
+      ],
+      "pivot": [
+        6.3467,
+        12.6933,
+        7.2067
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.622,
+          0.0127,
+          -15.8
+        ],
+        [
+          13.3153,
+          13.95,
+          31.8
+        ]
+      ],
+      "notes": "Heavy bomb with strakes and a guided tail."
+    },
+    "combinedarms:aircraft/pylon_bomb_laser": {
+      "kind": "part",
+      "scale": [
+        1.275,
+        1.275,
+        1.275
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.52,
+          1.82,
+          -14.9
+        ],
+        [
+          15.48,
+          16.78,
+          26.5
+        ]
+      ],
+      "notes": "Seeker on the nose, big wings on the tail."
+    },
+    "combinedarms:aircraft/rack_small_bombs": {
+      "kind": "part",
+      "scale": [
+        0.867,
+        0.867,
+        0.867
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.6,
+          6.2,
+          -10.0
+        ],
+        [
+          14.4,
+          16.0,
+          26.0
+        ]
+      ],
+      "notes": "Lets one pylon hit four targets."
+    },
+    "combinedarms:aircraft/pylon_cluster": {
+      "kind": "part",
+      "scale": [
+        1.021,
+        1.021,
+        1.021
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.4,
+          4.4,
+          -9.5
+        ],
+        [
+          12.6,
+          16.0,
+          27.0
+        ]
+      ],
+      "notes": "Opens in the air and scatters bomblets."
+    },
+    "combinedarms:aircraft/pylon_antiship": {
+      "kind": "part",
+      "scale": [
+        1.294,
+        1.294,
+        1.294
+      ],
+      "pivot": [
+        6.5542,
+        13.1084,
+        7.959
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.4916,
+          1.6386,
+          -15.8
+        ],
+        [
+          12.6169,
+          13.7639,
+          31.8
+        ]
+      ],
+      "notes": "Sea-skimming missile with folded-out wings."
+    },
+    "combinedarms:aircraft/pylon_antiradar": {
+      "kind": "part",
+      "scale": [
+        1.402,
+        1.402,
+        1.402
+      ],
+      "pivot": [
+        5.8495,
+        11.6989,
+        8.329
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.7312,
+          -0.1462,
+          -15.8
+        ],
+        [
+          12.4301,
+          13.0151,
+          31.8
+        ]
+      ],
+      "notes": "Flies down the beam of an enemy radar."
+    },
+    "combinedarms:aircraft/pylon_cruise": {
+      "kind": "part",
+      "scale": [
+        1.714,
+        1.714,
+        1.714
+      ],
+      "pivot": [
+        5.2164,
+        10.4329,
+        10.2822
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.9129,
+          3.9123,
+          -15.8
+        ],
+        [
+          9.52,
+          11.0849,
+          31.8
+        ]
+      ],
+      "notes": "Stealthy long-range missile, wings folded."
+    },
+    "combinedarms:aircraft/launcher_tv_triple": {
+      "kind": "part",
+      "scale": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.8,
+          1.6,
+          -11.6
+        ],
+        [
+          19.8,
+          16.0,
+          28.0
+        ]
+      ],
+      "notes": "One pylon, three short, stout missiles."
+    },
+    "combinedarms:aircraft/launcher_light_triple": {
+      "kind": "part",
+      "scale": [
+        1.029,
+        1.029,
+        1.029
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.6,
+          6.2,
+          -5.6
+        ],
+        [
+          15.4,
+          16.0,
+          21.6
+        ]
+      ],
+      "notes": "Small laser-guided missiles for tanks and boats."
+    },
+    "combinedarms:aircraft/pods_rocket_twin": {
+      "kind": "part",
+      "scale": [
+        1.035,
+        1.035,
+        1.035
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.1,
+          5.5,
+          -8.05
+        ],
+        [
+          16.1,
+          16.0,
+          24.4
+        ]
+      ],
+      "notes": "Thirty-eight unguided rockets."
+    },
+    "combinedarms:aircraft/pod_jammer": {
+      "kind": "part",
+      "scale": [
+        1.58,
+        1.58,
+        1.58
+      ],
+      "pivot": [
+        5.6836,
+        11.3672,
+        6.2239
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.8063,
+          2.4155,
+          -15.8
+        ],
+        [
+          8.5609,
+          11.3672,
+          31.8
+        ]
+      ],
+      "notes": "Blinds radars. The little propeller makes its power."
+    },
+    "combinedarms:aircraft/pod_refuel": {
+      "kind": "part",
+      "scale": [
+        1.882,
+        1.882,
+        1.882
+      ],
+      "pivot": [
+        4.2787,
+        8.5573,
+        3.4539
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.8987,
+          2.1126,
+          -15.8
+        ],
+        [
+          6.6587,
+          8.5573,
+          31.8
+        ]
+      ],
+      "notes": "Trails a hose with a basket to fill other aircraft."
+    },
+    "combinedarms:aircraft/pylon_torpedo": {
+      "kind": "part",
+      "scale": [
+        0.996,
+        0.996,
+        0.996
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.6,
+          6.4,
+          -13.0
+        ],
+        [
+          11.4,
+          16.0,
+          32.0
+        ]
+      ],
+      "notes": "With its parachute pack on the tail."
+    },
+    "combinedarms:aircraft/launcher_rotary": {
+      "kind": "part",
+      "scale": [
+        1.782,
+        1.782,
+        1.782
+      ],
+      "pivot": [
+        4.5333,
+        9.0667,
+        9.1333
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.255,
+          -0.255,
+          -15.8
+        ],
+        [
+          9.3217,
+          9.3217,
+          31.8
+        ]
+      ],
+      "notes": "Turns inside a bomber\u2019s bomb bay and drops them one by one."
+    },
+    "combinedarms:aircraft/rack_bomb_ww2": {
+      "kind": "part",
+      "scale": [
+        0.976,
+        0.976,
+        0.976
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.013,
+          7.013,
+          -3.6
+        ],
+        [
+          10.987,
+          16.0,
+          21.0
+        ]
+      ],
+      "notes": "For fighters and fighter-bombers."
+    },
+    "combinedarms:aircraft/rack_bomb_heavy_ww2": {
+      "kind": "part",
+      "scale": [
+        0.966,
+        0.966,
+        0.966
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.086,
+          6.286,
+          -6.0
+        ],
+        [
+          11.914,
+          16.0,
+          23.0
+        ]
+      ],
+      "notes": "With the arm that swings it clear of the propeller."
+    },
+    "combinedarms:aircraft/rack_four_small_ww2": {
+      "kind": "part",
+      "scale": [
+        0.967,
+        0.967,
+        0.967
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.0,
+          9.352,
+          -0.4
+        ],
+        [
+          24.0,
+          16.0,
+          17.8
+        ]
+      ],
+      "notes": "Under-wing rack of 50 kg bombs."
+    },
+    "combinedarms:aircraft/rockets_four_ww2": {
+      "kind": "part",
+      "scale": [
+        0.989,
+        0.989,
+        0.989
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.0,
+          9.0,
+          -5.0
+        ],
+        [
+          23.0,
+          16.0,
+          23.0
+        ]
+      ],
+      "notes": "On short stubs, so they hardly slow the aircraft."
+    },
+    "combinedarms:aircraft/tubes_rocket_ww2": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.4,
+          7.7,
+          -16.0
+        ],
+        [
+          12.6,
+          16.0,
+          32.0
+        ]
+      ],
+      "notes": "Cluster of infantry rocket tubes under a wing."
+    },
+    "combinedarms:aircraft/rocket_big_ww2": {
+      "kind": "part",
+      "scale": [
+        1.042,
+        1.042,
+        1.042
+      ],
+      "pivot": [
+        7.7714,
+        15.5429,
+        7.5143
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.5543,
+          3.4971,
+          -15.8
+        ],
+        [
+          13.9886,
+          15.9314,
+          31.8
+        ]
+      ],
+      "notes": "Twelve-inch rocket that sinks ships."
+    },
+    "combinedarms:aircraft/torpedo_crutch_ww2": {
+      "kind": "part",
+      "scale": [
+        1.378,
+        1.378,
+        1.378
+      ],
+      "pivot": [
+        5.8585,
+        11.7169,
+        7.6338
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.7575,
+          3.3686,
+          -15.8
+        ],
+        [
+          9.9594,
+          11.7169,
+          31.8
+        ]
+      ],
+      "notes": "Goes under the belly of a torpedo bomber. The wooden tail breaks off in the water."
+    },
+    "combinedarms:aircraft/cannon_gondola_ww2": {
+      "kind": "part",
+      "scale": [
+        1.277,
+        1.277,
+        1.277
+      ],
+      "pivot": [
+        5.95,
+        11.9,
+        18.4125
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.9338,
+          6.588,
+          -15.8
+        ],
+        [
+          9.9663,
+          11.9,
+          31.8
+        ]
+      ],
+      "notes": "Long 37 mm gun in its own pod."
+    },
+    "combinedarms:aircraft/tank_drop_ww2": {
+      "kind": "part",
+      "scale": [
+        1.109,
+        1.109,
+        1.109
+      ],
+      "pivot": [
+        7.616,
+        15.232,
+        7.048
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.6628,
+          5.236,
+          -15.8
+        ],
+        [
+          11.5692,
+          15.232,
+          31.8
+        ]
+      ],
+      "notes": "Fuel for the long way there. Dropped before the fight."
+    },
+    "combinedarms:aircraft/rack_bomb_bay_ww2": {
+      "kind": "part",
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.013,
+          -16.0,
+          -3.6
+        ],
+        [
+          14.987,
+          16.0,
+          21.0
+        ]
+      ],
+      "notes": "Two ladders of 500 lb bombs. Fill a bomber\u2019s bay with a few of them."
+    },
     "combinedarms:cargo/pallet_boxes": {
       "kind": "part",
       "scale": [

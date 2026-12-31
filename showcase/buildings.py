@@ -2,9 +2,11 @@
 import airfields
 import bases
 import docks
+import hangars
+import shipyard
 
-GROUPS = [('docks', 'Docks and dry docks'), ('airfield', 'Airfield'), ('spawn', 'Spawn and headquarters'), ('base', 'Base')]
-ALL = docks.BUILDINGS + airfields.BUILDINGS + bases.BUILDINGS                         # (name, what it's called, group, function that draws it)
+GROUPS = [('shipyard', 'Shipyard, one plot for every class'), ('hangars', 'Hangars, by plot size'), ('docks', 'Docks and dry docks'), ('airfield', 'Airfield'), ('spawn', 'Spawn and headquarters'), ('base', 'Base')]
+ALL = shipyard.BUILDINGS + hangars.BUILDINGS + docks.BUILDINGS + airfields.BUILDINGS + bases.BUILDINGS
 
 
 def make(name, base):

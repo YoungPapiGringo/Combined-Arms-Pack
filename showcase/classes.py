@@ -1,0 +1,57 @@
+"""Plot sizes for every class of ship and aircraft. The docks and hangars are drawn from these numbers, so they always fit."""
+import math
+
+# class, an example, its real length and beam in metres, and how deep it sits
+SHIPS = [
+    ('PT boat', 'Elco 80 ft', 24, 6, 2), ('Submarine, WW2', 'U-boat Type VII', 67, 6, 5), ('Submarine, modern', 'Virginia class', 115, 10, 9), ('Corvette', 'Visby to Sa’ar 6', 90, 13, 4),
+    ('Destroyer, WW2', 'Fletcher class', 115, 12, 5), ('Frigate', 'Constellation class', 151, 20, 6), ('Destroyer, modern', 'Arleigh Burke class', 155, 20, 7), ('Cruiser', 'Ticonderoga class', 173, 17, 7),
+    ('Amphibious ship', 'Wasp class', 257, 32, 8), ('Battleship', 'Iowa class', 270, 33, 11), ('Aircraft carrier', 'Nimitz class', 333, 77, 12),
+]
+PICK = 1.5                                                             # the scale proposed for every class but one
+CARRIER = 2.0
+# class, an example, wingspan (or rotor) and length in metres. Aircraft are 1:1.
+AIRCRAFT = [
+    ('Fighter, WW2', 'P-51 Mustang', 11.3, 9.8), ('Torpedo bomber, WW2', 'TBF Avenger', 16.5, 12.5), ('Medium bomber, WW2', 'B-25 Mitchell', 20.6, 16.1), ('Heavy bomber, WW2', 'B-17', 31.6, 22.7),
+    ('Jet fighter', 'F/A-18E', 13.6, 18.3), ('Large jet fighter', 'F-14', 19.5, 19.1), ('Attack helicopter', 'AH-64', 14.6, 17.7), ('Naval helicopter', 'SH-60', 16.4, 19.8),
+    ('Patrol aircraft', 'P-8', 37.6, 39.5), ('Transport', 'C-130J', 40.4, 29.8), ('Heavy transport', 'C-17', 51.7, 53.0), ('Strategic bomber', 'B-52', 56.4, 48.5),
+]
+HANGARS = {'HANGAR1': (47, 47), 'HANGAR2': (69, 81), 'HANGAR3': (77, 81)}          # your NBZ hangar plots, made odd
+
+
+def odd(v):
+    return 2 * round((v - 1) / 2) + 1
+
+
+def sizes(ship, scale):
+    """(hull width, hull length, plot width, plot length, blocks below the water), all sides odd."""
+    _, _, long, wide, deep = ship
+    b, l = max(3, odd(wide / scale)), odd(long / scale)
+    margin = 2 if b < 23 else 3 if b < 45 else 4
+    return b, l, b + 2 * margin, l + 2 * margin, max(2, math.ceil(deep / scale))
+
+
+def plot(name):
+    """(plot width, plot length, blocks below the water) of a ship class at the proposed scale."""
+    ship = next(s for s in SHIPS if s[0] == name)
+    _, _, w, l, d = sizes(ship, CARRIER if 'carrier' in name else PICK)
+    return w, l, d
+
+
+def hull(name):
+    ship = next(s for s in SHIPS if s[0] == name)
+    return sizes(ship, CARRIER if 'carrier' in name else PICK)[:2]
+
+
+def air_plot(name):
+    """(width, length) of an aircraft's parking space at 1:1."""
+    _, _, span, long = next(a for a in AIRCRAFT if a[0] == name)
+    s, l = odd(span), odd(long)
+    m = 2 if s < 21 else 3
+    return s + 2 * m, l + 2 * m
+
+
+def outline(t, wide, carrier=False):
+    """Half the width of a hull at t (0 bow, 1 stern)."""
+    if carrier:
+        return wide / 2 * (0.42 + 0.58 * min(1, t / 0.28) if t < 0.28 else 1 if t < 0.86 else 0.72)
+    return wide / 2 * (math.sin(math.pi / 2 * min(1, (t + 0.015) / 0.36)) ** 0.75 if t < 0.36 else 1 if t < 0.8 else 1 - (t - 0.8) * 0.8)

@@ -219,6 +219,38 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `aircraft/gear_helicopter` | Short sprung leg with one wheel. | 0.5 × 1.0 × 0.7 |  |
 | `aircraft/gear_skids` | Pair of skids with their cross tubes. Goes under the middle of a light helicopter. | 3.0 × 1.0 × 3.6 |  |
 | `aircraft/gear_float` | One float; a seaplane needs two, side by side. | 1.6 × 3.7 × 7.5 |  |
+| `aircraft/pylon_wing` | Bare pylon. Hang any bomb, missile, pod or tank under it. | 0.1 × 0.3 × 1.7 | store |
+| `aircraft/pylon_missile_radar` | One medium-range missile on its launcher. | 0.6 × 0.7 × 3.7 |  |
+| `aircraft/rail_twin_short` | A pylon with a rail on either side. | 1.1 × 0.7 × 3.0 |  |
+| `aircraft/rail_twin_radar` | Two medium-range missiles side by side. | 1.3 × 0.7 × 3.7 |  |
+| `aircraft/rail_wingtip` | Goes on the very end of a wing. Its pivot is the inner side. | 0.6 × 0.6 × 3.0 |  |
+| `aircraft/pylon_bomb` | One general-purpose bomb. | 0.4 × 0.6 × 2.2 |  |
+| `aircraft/rack_triple_bombs` | One below, one on either side. | 0.9 × 0.8 × 2.2 |  |
+| `aircraft/rack_six_bombs` | Two groups of three, one behind the other. | 0.9 × 0.7 × 4.5 |  |
+| `aircraft/pylon_bomb_guided` | Heavy bomb with strakes and a guided tail. | 1.1 × 1.1 × 3.9 |  |
+| `aircraft/pylon_bomb_laser` | Seeker on the nose, big wings on the tail. | 1.2 × 1.2 × 3.3 |  |
+| `aircraft/rack_small_bombs` | Lets one pylon hit four targets. | 0.7 × 0.5 × 2.0 |  |
+| `aircraft/pylon_cluster` | Opens in the air and scatters bomblets. | 0.6 × 0.7 × 2.3 |  |
+| `aircraft/pylon_antiship` | Sea-skimming missile with folded-out wings. | 1.0 × 1.0 × 3.8 |  |
+| `aircraft/pylon_antiradar` | Flies down the beam of an enemy radar. | 1.2 × 1.2 × 4.2 |  |
+| `aircraft/pylon_cruise` | Stealthy long-range missile, wings folded. | 0.9 × 0.8 × 5.1 |  |
+| `aircraft/launcher_tv_triple` | One pylon, three short, stout missiles. | 1.5 × 0.9 × 2.5 |  |
+| `aircraft/launcher_light_triple` | Small laser-guided missiles for tanks and boats. | 1.0 × 0.6 × 1.7 |  |
+| `aircraft/pods_rocket_twin` | Thirty-eight unguided rockets. | 1.0 × 0.7 × 2.1 |  |
+| `aircraft/pod_jammer` | Blinds radars. The little propeller makes its power. | 0.6 × 0.9 × 4.7 |  |
+| `aircraft/pod_refuel` | Trails a hose with a basket to fill other aircraft. | 0.6 × 0.8 × 5.6 |  |
+| `aircraft/pylon_torpedo` | With its parachute pack on the tail. | 0.4 × 0.6 × 2.8 |  |
+| `aircraft/launcher_rotary` | Turns inside a bomber’s bomb bay and drops them one by one. | 1.1 × 1.1 × 5.3 |  |
+| `aircraft/rack_bomb_ww2` | For fighters and fighter-bombers. | 0.4 × 0.5 × 1.5 |  |
+| `aircraft/rack_bomb_heavy_ww2` | With the arm that swings it clear of the propeller. | 0.5 × 0.6 × 1.8 |  |
+| `aircraft/rack_four_small_ww2` | Under-wing rack of 50 kg bombs. | 1.9 × 0.4 × 1.1 |  |
+| `aircraft/rockets_four_ww2` | On short stubs, so they hardly slow the aircraft. | 1.9 × 0.4 × 1.7 |  |
+| `aircraft/tubes_rocket_ww2` | Cluster of infantry rocket tubes under a wing. | 0.6 × 0.5 × 3.0 |  |
+| `aircraft/rocket_big_ww2` | Twelve-inch rocket that sinks ships. | 0.8 × 0.8 × 3.1 |  |
+| `aircraft/torpedo_crutch_ww2` | Goes under the belly of a torpedo bomber. The wooden tail breaks off in the water. | 0.7 × 0.7 × 4.1 |  |
+| `aircraft/cannon_gondola_ww2` | Long 37 mm gun in its own pod. | 0.6 × 0.4 × 3.8 |  |
+| `aircraft/tank_drop_ww2` | Fuel for the long way there. Dropped before the fight. | 0.5 × 0.7 × 3.3 |  |
+| `aircraft/rack_bomb_bay_ww2` | Two ladders of 500 lb bombs. Fill a bomber’s bay with a few of them. | 0.9 × 2.1 × 1.6 |  |
 
 ## Tank guns
 
