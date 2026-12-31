@@ -647,7 +647,7 @@ def models_page(manifest):
            '**An item display turns its item half round,** so a model\'s front (−Z here) points the way the entity faces. `showcase/displays.py` has the working sums for placing a mount and the part that elevates on it.', '',
            '*Written by `tools/generate.py`; edit the models, not this page.*']
     titles = {'naval': 'Ship weapons, boats and deck gear', 'submarine': 'Submarines', 'sensor': 'Radars and directors', 'aircraft': 'Aircraft and helicopters',
-              'tank': 'Tank guns', 'base': 'Base defence', 'hangar': 'Hangar bay and flight deck', 'medical': 'Medical bay', 'cargo': 'Cargo, civil and military', 'vehicle': 'Vehicles, military and civil', 'airfield': 'Airfield', 'port': 'Port and dockyard', 'office': 'Office and headquarters', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls', 'screen': 'Radar screens'}
+              'tank': 'Tank guns', 'base': 'Base defence', 'hangar': 'Hangar bay and flight deck', 'medical': 'Medical bay', 'cargo': 'Cargo, civil and military', 'airfield': 'Airfield', 'port': 'Port and dockyard', 'office': 'Office and headquarters', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls', 'screen': 'Radar screens'}
     for group, title in titles.items():
         out += ['', f'## {title}', '', '| Path | What it is | Width × height × length, m | Attach points |', '| --- | --- | --- | --- |']
         for mid, info in manifest['models'].items():

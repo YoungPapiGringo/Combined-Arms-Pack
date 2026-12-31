@@ -390,33 +390,6 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `cargo/medical_crates` | White crates with a red cross. | 1.5 × 1.0 × 0.8 |  |
 | `cargo/sling_load` | Netted load with its lifting straps. | 1.8 × 3.2 × 1.8 |  |
 
-## Vehicles, military and civil
-
-| Path | What it is | Width × height × length, m | Attach points |
-| --- | --- | --- | --- |
-| `vehicle/jeep` | Open four-wheel-drive car. | 1.5 × 1.3 × 3.4 |  |
-| `vehicle/light_truck` | Modern armoured patrol car with a roof gun ring. | 2.0 × 3.2 × 4.9 |  |
-| `vehicle/cargo_truck` | Six-wheeled truck with a canvas cover. | 2.4 × 3.2 × 7.0 |  |
-| `vehicle/truck_ww2` | Six-wheeled truck of 1944 with a round bonnet. | 2.3 × 3.2 × 6.6 |  |
-| `vehicle/fuel_truck` | Truck with a fuel tank, for aircraft and tanks. | 2.5 × 3.2 × 7.2 |  |
-| `vehicle/missile_truck` | Eight-wheeled truck that carries long missiles. | 3.5 × 3.7 × 11.5 |  |
-| `vehicle/tractor_trailer` | Heavy tractor with a low trailer for tanks. | 3.4 × 4.2 × 12.5 |  |
-| `vehicle/ambulance_army` | Box-bodied ambulance. | 2.2 × 2.7 × 5.4 |  |
-| `vehicle/comms_truck` | Truck with a command cabin, masts and a satellite dish. | 2.6 × 6.7 × 7.2 |  |
-| `vehicle/bulldozer` | Tracked bulldozer for airfields and building sites. | 3.1 × 2.9 × 5.2 |  |
-| `vehicle/semi_tractor` | Tractor unit for container trailers. | 2.2 × 3.6 × 6.2 |  |
-| `vehicle/container_trailer` | Skeletal trailer with a 12-metre container. | 2.6 × 3.8 × 12.4 |  |
-| `vehicle/flatbed_trailer` | Flat trailer for steel, timber or tanks. | 2.6 × 2.8 × 12.4 |  |
-| `vehicle/reach_stacker` | Big port truck that lifts containers. | 7.0 × 6.1 × 11.0 |  |
-| `vehicle/car` | Family car. | 1.8 × 1.6 × 4.4 |  |
-| `vehicle/van` | White van. | 2.0 × 2.4 × 5.4 |  |
-| `vehicle/pickup` | Yellow follow-me truck with a light bar. | 2.0 × 2.2 × 5.0 |  |
-| `vehicle/dump_truck` | Tipper for sand and rubble. | 2.6 × 3.1 × 7.4 |  |
-| `vehicle/excavator` | Tracked digger. | 3.9 × 4.6 × 7.4 |  |
-| `vehicle/fire_engine` | Large fire engine with a ladder. | 2.9 × 3.7 × 8.4 |  |
-| `vehicle/mobile_crane` | Road crane with its boom raised. | 4.1 × 8.1 × 11.0 |  |
-| `vehicle/yard_tractor` | Small tractor that pulls trailers around the docks. | 2.4 × 3.2 × 5.2 |  |
-
 ## Airfield
 
 | Path | What it is | Width × height × length, m | Attach points |
