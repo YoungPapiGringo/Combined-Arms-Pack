@@ -99,9 +99,10 @@ def submarine_tunnel(base):
     c, f, wide = 26, -9, 13
     ground = hill(p, 0, 22, 74, 156, 30, 11, 'north')
     # the canal: open at the mouth, then an arched tunnel with a quay along its east side
-    p.fill(0, -11, 0, 74, -2, 17, CONCRETE)
-    p.clear(1, -1, 0, 73, 0, 17)
-    p.fill(1, -10, 0, 73, -2, 17, 'water')
+    p.fill(0, -11, 0, 74, -11, 17, CONCRETE)
+    p.clear(0, -1, 0, 74, 0, 17)
+    p.fill(0, -10, 0, 74, -2, 17, 'water')
+    p.fill(0, -11, 18, 74, -2, 18, CONCRETE)
     p.floor(0, 18, 74, 22, QUAY)
     bore(p, c - 8, 18, c + 14, 138, 12, 5, floor=None)
     p.fill(c - 9, f, 18, c + 15, -2, 140, CONCRETE)

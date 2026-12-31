@@ -6,7 +6,7 @@ import math
 
 from classes import hull, plot
 from plan import *  # noqa: F401,F403
-from plan import Plan, girder, slab, stair
+from plan import Plan, girder, quarter, slab, stair
 from yard import *  # noqa: F401,F403
 from yard import (BLUE_PAINT, WHITE_PAINT, YELLOW_PAINT, block, board, chamber, depth, gate, goliath, hammerhead, keel, marks, roof_lights, sea, shadow, staging, stair_tower, tower, truss)
 
@@ -798,7 +798,7 @@ def sectional_dock(base):
     p.put('port/welding_set', c + 9, 0, 40, 200)
     p.put('port/scaffold', c - 10, 0, 90, 270)
     p.words(f'BATTLESHIP DOCK\n{w} x {l}', c + 0.5, 0.05, 0.4, 180, 2)
-    return p
+    return quarter(p)                                                  # it lies along the yard, bow to the east
 
 
 BUILDINGS = [

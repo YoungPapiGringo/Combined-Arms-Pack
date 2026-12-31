@@ -1,7 +1,7 @@
 """Builds the showcase world: python3 showcase/make_world.py <folder to write> [--pictures <folder>]
 
-A superflat for Minecraft 26.3 with every block and model of the pack on labelled stands sorted by use, an example frigate,
-two tanks and two planes, 38 buildings to copy, outlines of plot sizes, and open land and water to build on.
+A superflat for Minecraft 26.3 with every block and model of the pack on labelled stands sorted by use, a shipyard with a
+plot for every class of ship, hangars, forts and bases after real ones, outlines of plot sizes, and open land and water.
 """
 import os
 import shutil
@@ -14,16 +14,12 @@ import datapack  # noqa: E402
 import gallery  # noqa: E402
 import park  # noqa: E402
 import templates  # noqa: E402
-import vehicles  # noqa: E402
 import view  # noqa: E402
-import walk  # noqa: E402
 import world as wd  # noqa: E402
-from ship import Ship  # noqa: E402
 
 NAME = 'Combined Arms Showcase'
 ASPHALT, CONCRETE, WHITE, YELLOW = 'waxed_exposed_chiseled_copper', 'polished_granite', 'quartz_bricks', 'honeycomb_block'
 BASIN = (-112, 20, -20, 192)                      # west, north, east, south (water)
-SHIP = (-28, 0, 40)
 EDGE = -12                                         # the galleries end here, on the road that runs past them
 BLOCKS = (('ship_blocks', 'Blocks for ships, aircraft and tanks', -60, 60, catalogue.SHIP_BLOCKS), ('base_blocks', 'Blocks for bases, ports and airfields', -204, -72, catalogue.BASE_BLOCKS))
 MODELS = (('ship_weapons', 'Ship weapons', 80, 170, catalogue.SHIPS), ('aircraft', 'Aircraft weapons, gear and hangars', 186, 276, catalogue.AIRCRAFT), ('tanks_and_bases', 'Tank weapons, base weapons and radars', 292, 382, catalogue.GROUND),
@@ -37,11 +33,11 @@ def spawn_area(w):
         w.set(x, 0, z, 'polished_tuff_wall')
         w.set(x, 1, z, 'copper_lantern[hanging=false]')
     w.text(0.5, 4.6, -5.5, 'Combined Arms', 0, 3.5)
-    w.text(0.5, 3.6, -5.5, 'Click a sign to go straight there.\nBlocks are straight ahead and to the left. Weapons and gear are along the road to the right.\nBehind you: frigate, tanks, planes, then buildings, runways and docks.', 0, 1.1, width=500)
-    w.text(-14.5, 5.0, 14.5, 'Frigate and harbour', 135, 3)
-    w.text(20.5, 5.0, 14.5, 'Tanks, planes and runway', 180, 3)
+    w.text(0.5, 3.6, -5.5, 'Click a sign to go straight there.\nBlocks are straight ahead and to the left. Weapons and gear are along the road to the right.\nBehind you: harbour and runway, then buildings, hangars, forts and the shipyard.', 0, 1.1, width=500)
+    w.text(-14.5, 5.0, 14.5, 'Harbour: moor your ship here', 135, 2.2, width=500)
+    w.text(20.5, 5.0, 14.5, 'Free apron and runway', 180, 3)
     w.text(-24.5, 4.6, -7.5, 'Blocks for bases, ports and airfields', -70, 2, width=400)
-    w.text(12.5, 4.6, 26.5, 'Buildings, runways and docks: down this road', 180, 2, width=600)
+    w.text(12.5, 4.6, 26.5, 'Buildings, harbours and the shipyard: down this road.\nHangars, forts and headquarters: turn left at the end of the runway road.', 180, 1.7, width=700)
     w.text(-22.5, 4.2, 9.5, 'Open land and plot sizes: keep going west', 90, 1.6, width=500)
     tips = (('If blocks look', 'vanilla, turn on', 'the Combined', 'Arms pack'), ('Middle-click any', 'block to copy it', 'to your hotbar', ''),
             ('Place a weapon:', '/function', 'weapon:', '(then press Tab)'), ('Take the nearest', 'one away:', '/function', 'ca:remove'),
@@ -92,26 +88,6 @@ def harbour(w):
     gallery.weapon(w, 'naval/crane_mount', (-14.5, 0, 137.5), 'naval/crane_jib', 'jib', 90, 35, 1.4)
 
 
-def frigate(w):
-    ship = Ship(w, SHIP)
-    ship.build()
-    # gangway from the quay: four steps up to the main deck
-    zs = [SHIP[2] + 53, SHIP[2] + 54]
-    for z in zs:
-        for i in range(4):
-            w.set(BASIN[2] + 3 - i, i, z, 'polished_tuff_stairs[facing=west,half=bottom]')
-            if i:
-                w.set(BASIN[2] + 3 - i, i - 1, z, 'polished_tuff_stairs[facing=east,half=top]')
-        w.set(BASIN[2] - 1, 3, z, 'polished_tuff_slab[type=top]')
-        w.set(SHIP[0] + 6, 4, z, 'air')
-    x = BASIN[2] + 5
-    w.set(x, 0, SHIP[2] + 52, 'polished_tuff')
-    w.sign(x + 1, 0, SHIP[2] + 52, 'east', [('Example frigate', 'black'), ('13 x 91 blocks', 'black'), ('7 below water', 'black'), ('Come aboard!', 'dark_blue')], True)
-    w.text(BASIN[2] + 6.5, 4.5, SHIP[2] + 55.5, 'Frigate 72', -90, 3)
-    gallery.person(w, 'sailor_3', BASIN[2] + 3.5, 0, SHIP[2] + 55.7, 250)
-    return ship
-
-
 def airfield(w):
     w.fill(28, -1, 18, 150, -1, 60, ASPHALT)
     w.fill(28, -1, 66, 210, -1, 84, ASPHALT)                          # runway
@@ -133,24 +109,12 @@ def airfield(w):
     for z in range(61, 66):
         for x in (74, 144):
             w.set(x, -1, z, 'orange_glazed_terracotta[facing=south]')
-    spots = ((40, 32, vehicles.modern_tank, 'Modern tank', 9, 13), (56, 32, vehicles.ww2_tank, 'WW2 tank', 9, 12),
-             (84, 36, vehicles.jet, 'Twin-engine jet', 19, 23), (112, 34, vehicles.ww2_fighter, 'WW2 fighter', 17, 15))
-    for x, z, make, name, wide, long in spots:
-        a, b = wide // 2, long // 2
-        for xx in range(x - a, x + a + 1):
-            for zz in (z - b, z + b):
-                w.set(xx, -1, zz, WHITE)
-        for zz in range(z - b, z + b + 1):
-            for xx in (x - a, x + a):
-                w.set(xx, -1, zz, WHITE)
-        make(w, (x, 0, z))
-        w.text(x + 0.5, 6.5, z - b - 1, name, 180, 2.5)
     for x, z in ((68, 24), (68, 44), (98, 24), (98, 46), (126, 24), (126, 46)):
         w.set(x, 0, z, 'orange_candle[candles=1]')
     w.fill(128, 0, 50, 131, 1, 53, 'fletching_table')
     w.fill(134, 0, 50, 136, 0, 52, 'barrel[facing=up]')
     gallery.put(w, 'munition/bomb_heavy', (124.0, 0.95, 51.5), 180)
-    w.text(118.5, 5, 60, 'Free apron: park yours here', 180, 2)
+    w.text(90.5, 5, 60, 'Free apron: park yours here', 180, 2)
 
 
 def names():
@@ -191,10 +155,9 @@ def build():
             places.append((slug, title, (x0 + x1) // 2, -8, 180))
     spawn_area(w)
     harbour(w)
-    ship = frigate(w)
     airfield(w)
     size_guides(w)
-    places += [('frigate', 'Example frigate', BASIN[2] + 8, SHIP[2] + 56, 90), ('tanks_and_planes', 'Tanks and planes', 76, 16, 0)]
+    places.append(('apron', 'Free apron and runway', 76, 16, 0))
     places += park.draw(w, w.plans) + park.plots(w)
     w.places = places + [('spawn', 'Spawn', 0, 3, 180)]
     park.directory(w, places)
@@ -202,7 +165,7 @@ def build():
         if templates.MARK not in e['Tags']:
             e['Tags'] = ['ca_show', templates.MARK]
     w.connect()
-    return w, ship
+    return w, None
 
 
 def write(w, folder):
@@ -213,19 +176,6 @@ def write(w, folder):
     return chunks, {k: len(v) for k, v in made.items() if k != 'pieces'}
 
 
-ROOMS = {'bow': (0, 4, 10), 'operations room': (1, 4, 32), 'mess': (0, 4, 46), 'cabin': (-2, 8, 32), 'radio room': (1, 8, 43), 'bridge': (1, 12, 36), 'port wing': (-5, 12, 35),
-         'mast deck': (2, 16, 33), 'berths': (0, 0, 20), 'stores': (0, 0, 32), 'engine room': (0, -4, 55), 'steering gear': (0, 0, 79), 'hangar': (1, 4, 70), 'hangar roof': (2, 10, 69), 'flight deck': (3, 4, 80)}
-
-
-def check(w):
-    """Every room of the ship can be reached on foot from the quay."""
-    x, y, z = SHIP
-    got = walk.walk(w, (BASIN[2] + 6, 0, z + 50), (x - 9, y - 8, z - 2, BASIN[2] + 9, y + 24, z + 95))
-    missed = [n for n, p in ROOMS.items() if (p[0] + x, p[1] + y, p[2] + z) not in got]
-    assert not missed, missed
-
-
 if __name__ == '__main__':
     built, _ = build()
-    check(built)
     print(write(built, sys.argv[1]), len(built.blocks), 'blocks', len(built.entities), 'entities')

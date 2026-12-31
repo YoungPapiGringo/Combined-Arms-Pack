@@ -1,4 +1,4 @@
-"""Every building that can be put down with /function build:<name>, by group."""
+"""Every building of the showcase, by group. They are ideas to look at, copy or change."""
 import airfields
 import bases
 import docks
@@ -7,7 +7,8 @@ import shipyard
 import strongholds
 import waterfront
 
-GROUPS = [('shipyard', 'Shipyard, one plot for every class'), ('hangars', 'Hangars, by plot size'), ('docks', 'Docks and dry docks'), ('airfield', 'Airfield'), ('spawn', 'Spawn and headquarters'), ('forts', 'Forts and radar stations'), ('base', 'Base')]
+GROUPS = [('shipyard', 'Shipyard, one plot for every class'), ('hangars', 'Hangars, by plot size'), ('docks', 'Harbours and docks'), ('airfield', 'Airfield'), ('spawn', 'Spawn and headquarters'),
+          ('forts', 'Forts and radar stations'), ('base', 'Base')]
 ALL = shipyard.BUILDINGS + hangars.BUILDINGS + waterfront.BUILDINGS + docks.BUILDINGS + airfields.BUILDINGS + strongholds.BUILDINGS + bases.BUILDINGS
 
 

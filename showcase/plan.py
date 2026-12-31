@@ -8,7 +8,8 @@ import math
 
 import displays
 from displays import extent, info
-from world import DIRS, LEFT, OPPOSITE, World  # noqa: F401
+from tags import double, single
+from world import DIRS, LEFT, OPPOSITE, World, join, parse  # noqa: F401
 
 RIGHT = {v: k for k, v in LEFT.items()}
 YAW = {'south': 0, 'west': 90, 'north': 180, 'east': 270}
@@ -238,3 +239,29 @@ class Plan(World):
     def bounds(self):
         ys = [p[1] for p in self.blocks]
         return min(ys), max(ys)
+
+
+def quarter(plan):
+    """The same building turned a quarter to the right."""
+    turn = {'north': 'east', 'east': 'south', 'south': 'west', 'west': 'north'}
+    out = Plan(plan, plan.long, plan.wide)
+    out.groups = plan.groups
+    known = {}
+    for (x, y, z), state in plan.blocks.items():
+        if state not in known:
+            name, props = parse(state)
+            props = {turn.get(k, k): turn.get(v, v) for k, v in props.items()}
+            if 'axis' in props:
+                props['axis'] = {'x': 'z', 'z': 'x'}.get(props['axis'], props['axis'])
+            if 'rotation' in props:
+                props['rotation'] = str((int(props['rotation']) + 4) % 16)
+            known[state] = join(name, props)
+        at = (plan.long - 1 - z, y, x)
+        out.blocks[at] = known[state]
+        if (x, y, z) in plan.extra:
+            out.extra[at] = plan.extra[(x, y, z)]
+    for e in plan.entities:
+        x, y, z = (v.value for v in e['Pos'])
+        yaw, pitch = (v.value for v in e['Rotation'])
+        out.entities.append({**e, 'Pos': [double(plan.long - z), double(y), double(x)], 'Rotation': [single((yaw + 90) % 360), single(pitch)]})
+    return out

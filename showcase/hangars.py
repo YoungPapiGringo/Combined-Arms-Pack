@@ -348,8 +348,8 @@ def seaplane_hangar(base):
     p.floor(x0, z0, x1, z1, SHOP_FLOOR)
     # ramps down into the water, one for each bay
     p.fill(0, -8, 0, p.wide - 1, -2, 18, CONCRETE)
-    p.clear(1, -1, 0, p.wide - 2, 0, 17)
-    p.fill(1, -7, 0, p.wide - 2, -2, 17, 'water')
+    p.clear(0, -1, 0, p.wide - 1, 0, 17)
+    p.fill(0, -7, 0, p.wide - 1, -2, 17, 'water')
     for i in range(3):
         c = x0 + 1 + i * bay + bay // 2
         for k, z in enumerate(range(26, -1, -1)):

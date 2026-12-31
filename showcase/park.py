@@ -1,47 +1,46 @@
-"""The south of the showcase: every building on its own lot beside a road, a harbour basin for the docks, and outlines of plot sizes."""
+"""The south of the showcase: every building on its own lot beside a road, two harbour basins, and outlines of plot sizes."""
 import math
 
 import buildings
 import gallery
+from classes import SHIPS, outline, sizes
 from plan import ASPHALT, CONCRETE, DECK_GRAY, HAZARD, HAZE, LIGHT_GRAY, NAVY, QUAY, WHITE
+from references import REAL
 from tags import double, ints, single
 from templates import MARK
 from world import join, parse
 
 TITLES = {name: words for name, words, *_ in buildings.ALL}
 SPINE = (8, 16)                                                       # the road south from spawn, west and east edge
-ROWS = [                                                              # (front of the lots, the buildings from west to east)
-    (180, 'naval_headquarters parade_plaza air_terminal command_bunker lighthouse'),
-    (260, 'operations_center main_gate barracks base_hospital motor_pool'),
-    (338, 'warehouse fuel_depot ammo_bunker power_station radar_site'),
-    (420, 'desert_outpost coastal_battery pillbox watchtower'),
-    (512, 'maintenance_hangar hardened_shelter ww2_hangar helicopter_base control_tower flight_line'),
+END = 1038                                                            # where it stops
+# Rows of lots beside the spine road and in the east: (slug, title, west edge, front, the buildings from west to east).
+# Lots never move once a showcase is out: name:85 keeps a lot 85 wide for a building that is smaller than the one before it.
+ROWS = [
+    ('headquarters', 'Headquarters and spawn', 24, 180, 'naval_headquarters parade_plaza air_terminal command_bunker lighthouse'),
+    ('base_buildings', 'Base buildings', 24, 260, 'operations_center main_gate barracks base_hospital motor_pool'),
+    ('depots', 'Stores, fuel and power', 24, 338, 'warehouse fuel_depot ammo_bunker power_station radar_site'),
+    ('outposts', 'Outposts', 24, 420, 'desert_outpost coastal_battery pillbox watchtower'),
+    ('airfield_buildings', 'Hangars and flight line', 24, 512, 'lattice_hangar:65 hardened_shelter bellman_hangar:47 helicopter_base control_tower flight_line'),
+    ('hangars', 'More hangars', 512, 190, 'type_c_hangar quonset_camp blister_pen alert_hangar bomber_shelter'),
+    ('big_hangars', 'Big hangars and radar stations', 512, 330, 'patrol_hangar mountain_airbase phased_radar radome_station'),
+    ('forts', 'Airship hangar and forts', 512, 560, 'airship_hangar star_fort flak_tower gun_casemates'),
+    ('big_headquarters', 'Big headquarters', 512, 730, 'pentagon_hq mountain_command'),
 ]
+EAST_ROAD = (500, 508)
 RUNWAY = (436, 100)                                                   # north-west corner of the joined runway pieces
-WATER = (24, 633, 340, 763)                                           # the basin for the docks
-SHORE = [('submarine_pen', 40, 526, 180), ('container_terminal', 124, 538, 180), ('dry_dock', 30, 764, 0), ('ship_hall', 108, 764, 0), ('slipway', 178, 764, 0), ('naval_pier', 224, 637, 0),
-         ('timber_wharf', 262, 728, 0), ('floating_dock', 298, 645, 0)]
+WATER = (24, 633, 340, 763)                                           # the old basin
+YARD = (-720, 640, -10, 800)                                          # the shipyard basin, west of the spine road
+SHORE = [('container_terminal', 124, 538, 180), ('naval_pier', 224, 637, 0), ('timber_wharf', 262, 728, 0),          # (building, x, z, turned)
+         ('escape_tower', 44, 590, 0), ('seaplane_hangar', 30, 746, 0), ('canal_lock', 170, 764, 0),
+         ('sea_forts', 36, 641, 0), ('texas_tower', 157, 676, 0), ('concrete_battleship', 295, 640, 0),
+         ('sectional_dock', -716, 646, 0), ('mulberry_harbour', -716, 709, 0), ('ship_memorial', -592, 722, 0)]
+AFLOAT = {'sea_forts', 'texas_tower', 'concrete_battleship', 'sectional_dock', 'ship_memorial'}
+# the shipyard from the spine road going west: (building, rows of the plan that stand in the water)
+NORTH = [('pt_boat_shop', 0), ('covered_slip', 0), ('uboat_pens', 0), ('destroyer_ways', 0), ('submarine_hall', 0), ('covered_dock', 0), ('submarine_tunnel', 18), ('hammerhead_quay', 38)]
+SOUTH = [('stepped_dock', 0), ('land_level_yard', 116), ('gantry_slip', 0), ('goliath_dock', 0), ('battleship_lock', 0), ('carrier_dock', 0)]
+NORTH_ROAD, GAP = 428, 8
 FLIP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
-
-# class, an example, its real length and beam in metres, and how deep it sits
-SHIPS = [
-    ('PT boat', 'Elco 80 ft', 24, 6, 2), ('Submarine, WW2', 'U-boat Type VII', 67, 6, 5), ('Submarine, modern', 'Virginia class', 115, 10, 9), ('Corvette', 'Visby to Sa’ar 6', 90, 13, 4),
-    ('Destroyer, WW2', 'Fletcher class', 115, 12, 5), ('Frigate', 'Constellation class', 151, 20, 6), ('Destroyer, modern', 'Arleigh Burke class', 155, 20, 7), ('Cruiser', 'Ticonderoga class', 173, 17, 7),
-    ('Amphibious ship', 'Wasp class', 257, 32, 8), ('Battleship', 'Iowa class', 270, 33, 11), ('Aircraft carrier', 'Nimitz class', 333, 77, 12),
-]
 SCALES = ((1.0, '1:1', WHITE, LIGHT_GRAY), (1.5, '1:1.5', HAZARD, HAZE), (2.0, '1:2', NAVY, DECK_GRAY))
-
-
-def odd(v):
-    return 2 * round((v - 1) / 2) + 1
-
-
-def sizes(ship, scale):
-    """(hull width, hull length, plot width, plot length, blocks below the water), all sides odd."""
-    _, _, long, wide, deep = ship
-    b, l = max(3, odd(wide / scale)), odd(long / scale)
-    margin = 2 if b < 23 else 3 if b < 45 else 4
-    return b, l, b + 2 * margin, l + 2 * margin, max(2, math.ceil(deep / scale))
 
 
 # ---------------------------------------------------------------- putting plans into the world
@@ -93,14 +92,40 @@ def site(w, plans, parts):
     w.sites.append({'name': name, 'parts': parts, 'box': (x, z, x + plans[name].wide - 1, z + plans[name].long - 1)})
 
 
-def lot_sign(w, plans, name, x, z, yaw, also=''):
+def lot_sign(w, plans, name, x, z, yaw, y=0):
+    """The name, the real place it's after, and which plots fit."""
     p = plans[name]
-    w.text(x + 0.5, 4.2, z + 0.5, TITLES[name], yaw, 2.6, width=600)
-    w.text(x + 0.5, 3.3, z + 0.5, f'{p.wide} x {p.long} blocks     /function build:{name}{also}', yaw, 1.2, 'yellow', width=900)
+    rows = []
+    if name in REAL:
+        real, size, fits, _ = REAL[name]
+        rows = [f'After {real}: {size}', fits[0].upper() + fits[1:]]
+    w.text(x + 0.5, y + 4.4 + (0.45 if rows else 0), z + 0.5, TITLES[name], yaw, 2.6, width=600)
+    w.text(x + 0.5, y + 3.3 - (0.35 if rows else 0), z + 0.5, '\n'.join([*rows, f'{p.wide} x {p.long} blocks']), yaw, 1.2, 'yellow', width=900)
 
 
 def road(w, x0, z0, x1, z1):
     w.fill(x0, -1, z0, x1, -1, z1, ASPHALT)
+
+
+def stripes(w, x0, z0, x1, z1):
+    """A broken white line down the middle of a road."""
+    along_x = x1 - x0 > z1 - z0
+    for k in range((x0 if along_x else z0) + 4, (x1 if along_x else z1) - 3, 6):
+        a, b, c, d = (k, (z0 + z1) // 2, k + 2, (z0 + z1) // 2) if along_x else ((x0 + x1) // 2, k, (x0 + x1) // 2, k + 2)
+        w.fill(a, -1, b, c, -1, d, WHITE)
+
+
+def basin(w, x0, z0, x1, z1, ladders=()):
+    w.fill(x0 - 1, -12, z0 - 1, x1 + 1, -12, z1 + 1, CONCRETE)
+    w.fill(x0, -11, z0, x1, -2, z1, 'water')
+    w.fill(x0, -1, z0, x1, -1, z1, 'air')
+    for c, d, e, f in ((x0 - 1, z0 - 1, x1 + 1, z0 - 1), (x0 - 1, z1 + 1, x1 + 1, z1 + 1), (x0 - 1, z0, x0 - 1, z1), (x1 + 1, z0, x1 + 1, z1)):
+        w.fill(c, -11, d, e, -2, f, CONCRETE)
+        w.fill(c, -1, d, e, -1, f, QUAY)
+    for x, face in ladders:
+        for z in range(z0 + 15, z1, 25):
+            for y in range(-4, 0):
+                w.set(x, y, z, f'ladder[facing={face}' + (',waterlogged=true]' if y < -1 else ']'))
 
 
 def draw(w, plans):
@@ -108,66 +133,78 @@ def draw(w, plans):
     w.sites, w.site_cells = [], set()
     places = []
     a, b = SPINE
-    road(w, a, 18, b, 777)
-    for z in range(24, 776, 6):
+    road(w, a, 18, b, END)
+    for z in range(24, END - 2, 6):
         w.fill((a + b) // 2, -1, z, (a + b) // 2, -1, z + 2, WHITE)
-    slugs = ('headquarters', 'base_buildings', 'depots', 'outposts', 'airfield_buildings')
-    words = ('Headquarters and spawn', 'Base buildings', 'Stores, fuel and power', 'Outposts', 'Hangars and flight line')
-    for (front, names), slug, title in zip(ROWS, slugs, words):
-        x = 24
-        for name in names.split():
+    c, d = EAST_ROAD
+    road(w, c, -8, d, 741)
+    stripes(w, c, 0, d, 741)
+    for slug, title, x, front, names in ROWS:
+        far, start = x, x
+        for entry in names.split():
+            name, _, slot = entry.partition(':')
             p = plans[name]
-            site(w, plans, [(name, x, 0, front - p.long + 1, 0)])
-            lot_sign(w, plans, name, x + p.wide // 2, front + 1, 0)
-            x += p.wide + 8
-        road(w, b + 1, front + 3, max(x, 434), front + 11)
-        w.text(b + 3.5, 6.5, front + 1.5, title, 0, 4, width=600)
-        places.append((slug, title, 60, front + 8, 180))
+            slot = int(slot or p.wide)
+            at = far + (slot - p.wide) // 2
+            site(w, plans, [(name, at, 0, front - p.long + 1, 0)])
+            lot_sign(w, plans, name, at + p.wide // 2, front + 1, 0)
+            far += slot + GAP
+        if start == 24:
+            road(w, b + 1, front + 3, max(far, 434), front + 11)
+            w.text(b + 3.5, 6.5, front + 1.5, title, 0, 4, width=600)
+        else:
+            road(w, d + 1, front + 3, far, front + 11)
+            stripes(w, d + 1, front + 3, far, front + 11)
+            w.text(d + 8.5, 8.5, front + 7.5, title, -90, 4, width=600)
+        places.append((slug, title, start + 36, front + 8, 180))
     # the runway: three pieces joined
     x, z = RUNWAY
     for name in ('taxiway_junction', 'runway_middle', 'runway_end'):
         site(w, plans, [(name, x, 0, z, 0)])
-        w.text(x - 1.5, 3.8, z + plans[name].long / 2, TITLES[name], 90, 2.4, width=600)
-        w.text(x - 1.5, 3.0, z + plans[name].long / 2, f'/function build:{name}', 90, 1.2, 'yellow', width=600)
+        w.text(x - 1.5, 3.6, z + plans[name].long / 2, TITLES[name], 90, 2.4, width=600)
         z += plans[name].long
     p = plans['grass_strip']
     site(w, plans, [('grass_strip', x, 0, z + 8, 0)])
     lot_sign(w, plans, 'grass_strip', x + p.wide // 2, z + 8 + p.long, 0)
     places.append(('runways', 'Runways', x + 18, z + 3, 180))
-    # the docks
-    x0, z0, x1, z1 = WATER
-    w.fill(x0 - 1, -12, z0 - 1, x1 + 1, -12, z1 + 1, CONCRETE)
-    w.fill(x0, -11, z0, x1, -2, z1, 'water')
-    w.fill(x0, -1, z0, x1, -1, z1, 'air')
-    for c, d, e, f in ((x0 - 1, z0 - 1, x1 + 1, z0 - 1), (x0 - 1, z1 + 1, x1 + 1, z1 + 1), (x0 - 1, z0, x0 - 1, z1), (x1 + 1, z0, x1 + 1, z1)):
-        w.fill(c, -11, d, e, -2, f, CONCRETE)
-        w.fill(c, -1, d, e, -1, f, QUAY)
-    for z in range(z0 + 15, z1, 25):
-        for y in range(-4, 0):
-            w.set(x0, y, z, 'ladder[facing=east' + (',waterlogged=true]' if y < -1 else ']'))
+    # the harbours
+    basin(w, *WATER, ladders=((WATER[0], 'east'),))
+    basin(w, *YARD, ladders=((YARD[2], 'west'), (YARD[0], 'east')))
     for name, x, z, turn in SHORE:
         p = plans[name]
-        parts = [(name, x, 0, z, turn)]
-        if name == 'dry_dock':
-            parts.append(('half_built_ship', x + 25, -10, z + 22, 0))
-        site(w, plans, parts)
-        if name == 'floating_dock':
-            w.text(x + 20.5, 6.5, z - 1.5, TITLES[name], 180, 3)
-            w.text(x + 20.5, 5.5, z - 1.5, f'41 x 101 blocks     /function build:{name}', 180, 1.3, 'yellow', width=900)
-            continue
-        lot_sign(w, plans, name, x + p.wide // 2, z - 2 if turn else z + p.long, 180 if turn else 0, '     and build:half_built_ship' if name == 'dry_dock' else '')
-    places += [('docks', 'Docks and dry docks', 20, 700, 270), ('dry_dock', 'Dry dock', 62, 908, 180), ('submarine_pen', 'Submarine pen and container terminal', 114, 521, 0)]
+        site(w, plans, [(name, x, 0, z, turn)])
+        if name in AFLOAT:
+            lot_sign(w, plans, name, x + p.wide // 2, z - 2, 180, 3)
+        else:
+            lot_sign(w, plans, name, x + p.wide // 2, z - 2 if turn else z + p.long, 180 if turn else 0)
+    # the shipyard: small ships on the north shore, big ones on the south shore
+    x0, z0, x1, z1 = YARD
+    for lots, north in ((NORTH, True), (SOUTH, False)):
+        right = x1
+        for name, wet in lots:
+            p = plans[name]
+            x = right - p.wide + 1
+            z = z0 - p.long + wet if north else z1 + 1 - wet
+            site(w, plans, [(name, x, 0, z, 180 if north else 0)])
+            c = x + p.wide // 2
+            lot_sign(w, plans, name, c, z - 2 if north else z + p.long, 180 if north else 0)
+            if north:
+                road(w, c - 1, NORTH_ROAD + 5, c + 1, z - 4)           # a path from the road to its land side
+            else:
+                road(w, c - 1, z + p.long + 2, c + 1, END - 9)
+            right = x - GAP - 1
+        zz = NORTH_ROAD if north else END - 4
+        road(w, right, zz - 4, a - 1, zz + 4)
+        stripes(w, right, zz - 4, a - 1, zz + 4)
+        w.text(3.5, 7.5, zz + 0.5, 'Shipyard: ' + ('PT boats to submarines' if north else 'frigates to carriers'), -90, 3, width=600)
+    w.text(5.5, 7.5, 720.5, 'Shipyard: a plot for every class of ship', -90, 3.4, width=700)
+    w.text(19.5, 7.5, 700.5, 'Harbour and forts at sea', 90, 3.4, width=700)
+    places += [('docks', 'Harbour and forts at sea', 20, 700, 270), ('shipyard_small', 'Shipyard: PT boats to submarines', -60, NORTH_ROAD, 0), ('shipyard_big', 'Shipyard: frigates to carriers', -60, END - 4, 180),
+               ('shipyard_water', 'Shipyard from the water side', 4, 720, 90)]
     return places
 
 
 # ---------------------------------------------------------------- plot sizes
-
-def _half(t, wide, carrier):
-    """Half the width of a hull at t (0 bow, 1 stern)."""
-    if carrier:
-        return wide / 2 * (0.42 + 0.58 * min(1, t / 0.28) if t < 0.28 else 1 if t < 0.86 else 0.72)
-    return wide / 2 * (math.sin(math.pi / 2 * min(1, (t + 0.015) / 0.36)) ** 0.75 if t < 0.36 else 1 if t < 0.8 else 1 - (t - 0.8) * 0.8)
-
 
 def plots(w):
     """For every class: how much ground a plot takes at three scales, one inside the other, with the ship's outline."""
@@ -181,7 +218,7 @@ def plots(w):
             b, l, pw, pl, _ = sizes(ship, scale)
             m = (pl - l) // 2
             for i in range(l):
-                h = _half((i + 0.5) / l, b, 'carrier' in ship[0])
+                h = outline((i + 0.5) / l, b, 'carrier' in ship[0])
                 for k in range(-(b // 2), b // 2 + 1):
                     if abs(k) <= max(0.4, h):
                         w.set(c + k, -1, top + m + i, hull)
@@ -203,7 +240,7 @@ def plots(w):
 
 def directory(w, places):
     """Signs round the spawn platform that take you there when you click them."""
-    spots = [(side, z, y) for side in (-6, 6) for y in (1, 0) for z in (-4, -2, 0, 2, 4)]
+    spots = [(side, z, y) for side in (-6, 6) for y in (1, 0) for z in (-5, -3, -1, 1, 3, 5)]
     assert len(places) <= len(spots), len(places)
     for (x, z, y), (slug, words, *_) in zip(spots, places):
         w.fill(x, 0, z, x, 1, z, 'polished_tuff')

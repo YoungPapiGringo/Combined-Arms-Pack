@@ -185,133 +185,6 @@ def hardened_shelter(base):
     return p
 
 
-def maintenance_hangar(base):
-    """Modern hangar with a clear floor 51 × 41, doors on rails, a crane, workshops and offices along the back."""
-    p = Plan(base, 65, 69)
-    c, top = 32, 17
-    p.floor(0, 0, 64, 68, CONCRETE)
-    x0, x1, z0, z1 = 4, 60, 3, 58
-    p.room(x0, 0, z0, x1, top, z1, PANEL, EPOXY)
-    p.walls(x0, 0, z0, x1, 1, z1, HAZE)
-    p.walls(x0, 12, z0, x1, 14, z1, CURTAIN_GLASS)
-    p.walls(x0, 16, z0, x1, 17, z1, NAVY)
-    for z in range(z0, z1 + 1, 11):
-        for x in (x0, x1):
-            p.fill(x, 0, z, x, top, z, girder('y'))
-    p.gable(x0, z0, x1, z1, top + 1, CORRUGATED, 'z', 1, PANEL, step=6)
-    for z in range(z0 + 11, z1, 11):
-        p.fill(x0 + 1, top, z, x1 - 1, top, z, girder('x'))
-        for x in range(x0 + 6, x1 - 2, 9):
-            p.set(x, top - 1, z, LAMP)
-    # the doors: six tall leaves, the middle four slid to the sides
-    p.clear(x0 + 1, 0, z1, x1 - 1, 14, z1)
-    p.fill(x0 + 1, 15, z1, x1 - 1, 15, z1, HAZE)
-    for i, (a, b) in enumerate(((x0 + 1, x0 + 9), (x0 + 3, x0 + 11), (x1 - 9, x1 - 1), (x1 - 11, x1 - 3))):
-        z = z1 + (i % 2)
-        p.fill(a, 0, z, b, 14, z, 'waxed_oxidized_copper')
-        p.fill(a, 0, z, b, 0, z, HAZARD)
-        p.fill(a + 1, 9, z, b - 1, 11, z, HANGAR_GLASS)
-    for z in (z1, z1 + 1):
-        p.fill(x0 - 2, -1, z, x1 + 2, -1, z, girder('x'))
-        p.fill(x0, 15, z, x1, 15, z, HAZE)
-    p.words('HANGAR 2', c + 0.5, 15.9, z1 + 2.05, 0, 6)
-    p.set(c - 12, 16, z1 + 1, 'gray_glazed_terracotta[facing=south]')
-    p.set(c + 12, 16, z1 + 1, 'gray_glazed_terracotta[facing=south]')
-    # floor markings
-    p.fill(c, -1, z0 + 14, c, -1, 68, f'{YELLOW_LINE}[facing=south]')
-    p.frame(x0 + 3, z0 + 13, x1 - 3, z1 - 2, -1, HAZARD)
-    # crane bridge
-    for x in (x0 + 1, x1 - 1):
-        p.fill(x, 14, z0 + 12, x, 14, z1 - 1, girder('z'))
-    p.fill(x0 + 1, 15, 36, x1 - 1, 15, 37, HAZARD)
-    p.fill(c - 9, 9, 36, c - 9, 14, 36, 'copper_chain[axis=y]')
-    p.set(c - 9, 8, 36, 'netherite_block')
-    # two floors of shops and offices at the back
-    zf = z0 + 10
-    p.fill(x0 + 1, 0, zf, x1 - 1, 8, zf, PANEL)
-    p.floor(x0 + 1, z0 + 1, x1 - 1, zf - 1, TILE, 4)
-    p.floor(x0 + 1, z0 + 1, x1 - 1, zf, HAZE, 9)
-    p.fill(x0 + 1, 10, zf, x1 - 1, 10, zf, HANDRAIL)
-    for x in range(x0 + 14, x1 - 2, 14):
-        p.fill(x, 0, z0 + 1, x, 8, zf, PANEL)
-    for i, x in enumerate(range(x0 + 1, x1 - 8, 14)):
-        p.fill(x + 3, 1, zf, x + 6, 2, zf, CURTAIN_GLASS)
-        p.fill(x + 2, 6, zf, x + 10, 7, zf, CURTAIN_GLASS)
-        p.door(x + 9, 0, zf, OFFICE_DOOR if i % 2 else SECURITY_DOOR, 'south')
-        for y in (3, 8):
-            p.set(x + 5, y, z0 + 5, 'sea_lantern')
-        if x + 14 < x1 - 2:
-            p.door(x + 13, 5, zf - 3, OFFICE_DOOR, 'east')
-        p.put('office/desk', x + 3, 5, z0 + 3, 0)
-        p.put('office/desk', x + 8, 5, z0 + 3, 0)
-        p.fill(x + 1, 0, z0 + 1, x + 5, 0, z0 + 1, 'smithing_table' if i % 2 == 0 else 'lapis_block')
-    for i in range(10):                                                # stairs from the hangar floor to the roof of the offices
-        p.set(x1 - 1, i, zf + 11 - i, stair(PLATE, 'north'))
-        if i:
-            p.set(x1 - 1, i - 1, zf + 11 - i, stair(PLATE, 'south', 'top'))
-    p.set(x1 - 1, 10, zf, 'air')
-    p.set(x1 - 1, 9, zf + 1, PLATE)
-    p.ladder(x0 + 2, 0, 9, z0 + 2, 'south')
-    p.set(x0 + 2, 9, z0 + 2, 'ladder[facing=south]')
-    # tools round the sides
-    for z, mid in ((20, 'hangar/tool_chest'), (26, 'hangar/work_stand'), (34, 'hangar/engine_stand'), (42, 'hangar/tool_chest'), (50, 'hangar/drop_tank_rack')):
-        p.put(mid, x0 + 3, 0, z, 270 if 'chest' in mid else 0)
-    for z, mid in ((32, 'hangar/hoist'), (40, 'hangar/fuel_cart'), (46, 'hangar/tow_tractor'), (52, 'hangar/aircraft_jack')):
-        p.put(mid, x1 - 3, 0, z, 0)
-    for z in (22, 44):
-        p.set(x0 + 1, 1, z, 'chiseled_cinnabar')
-        p.set(x1 - 1, 1, z, 'chiseled_cinnabar')
-    for x in (x0 + 8, c, x1 - 8):
-        p.set(x, top + 3 if x != c else top + 6, 20, 'stripped_birch_wood[axis=y]')
-    p.floor(0, 60, 64, 68, ASPHALT)
-    p.fill(c, -1, 60, c, -1, 68, f'{YELLOW_LINE}[facing=south]')
-    return p
-
-
-def ww2_hangar(base):
-    """Barrel-roofed wartime hangar in dark green with big glazed ends. Clear floor 37 × 33."""
-    p = Plan(base, 47, 45)
-    c = 23
-    p.floor(0, 0, 46, 44, CONCRETE)
-    x0, x1, z0, z1 = 3, 43, 3, 38
-    p.room(x0, 0, z0, x1, 7, z1, FOREST, SHOP_FLOOR)
-    p.walls(x0, 0, z0, x1, 1, z1, OLIVE)
-    p.vault(x0 - 1, x1 + 1, z0 - 1, z1 + 1, 8, 8, CORRUGATED, 1)
-    for y in range(8, 17):                                             # ends of the vault
-        for x in range(x0, x1 + 1):
-            for z in (z0, z1):
-                if p.blocks.get((x, y, z)) == 'air':
-                    p.set(x, y, z, HANGAR_GLASS if y < 12 and (x - c) % 4 else FOREST)
-    for z in range(z0 + 7, z1, 7):
-        p.fill(x0 + 1, 8, z, x1 - 1, 8, z, girder('x'))
-        for x in (c - 10, c, c + 10):
-            p.set(x, 7, z, 'copper_lantern[hanging=true]')
-        for x in (x0, x1):
-            p.fill(x, 0, z, x, 7, z, 'crimson_planks')
-    for z in range(z0 + 3, z1 - 2, 7):
-        for x in (x0, x1):
-            p.fill(x, 3, z, x, 5, z + 2, HANGAR_GLASS)
-    p.clear(x0 + 5, 0, z1, x1 - 5, 7, z1)                              # doors, folded
-    for a, b in ((x0 + 5, x0 + 9), (x1 - 9, x1 - 5)):
-        p.fill(a, 0, z1, b, 6, z1, OLIVE)
-        p.fill(a + 1, 3, z1, b - 1, 4, z1, HANGAR_GLASS)
-    p.fill(x0 + 5, 7, z1, x1 - 5, 7, z1, 'crimson_planks')
-    p.set(c, 11, z1, 'white_glazed_terracotta[facing=south]')
-    p.words('SQUADRON 14', c + 0.5, 7.15, z1 + 1.05, 0, 4)
-    # lean-to workshop on the side is left out: the tools stand along the walls
-    p.fill(x0 + 1, 0, z0 + 1, x0 + 7, 0, z0 + 1, 'smithing_table')
-    p.fill(x1 - 6, 0, z0 + 1, x1 - 1, 0, z0 + 1, 'lapis_block')
-    p.put('hangar/aircraft_jack', x0 + 4, 0, z0 + 10, 0)
-    p.put('hangar/work_stand', x1 - 3, 0, z0 + 12, 0)
-    p.put('hangar/bomb_rack_cart', x0 + 3, 0, z0 + 24, 0)
-    p.put('hangar/hoist', x1 - 4, 0, z0 + 22, 0)
-    p.fill(x0 + 1, 0, z0 + 28, x0 + 2, 1, z0 + 30, 'stripped_cherry_log[axis=y]')
-    for x, z in ((1, 40), (45, 40)):
-        p.set(x, 0, z, 'red_candle[candles=3]')
-    p.fill(c - 8, -1, 40, c + 8, -1, 44, MAT)
-    return p
-
-
 def helicopter_base(base):
     """Two lit pads in front of a hangar with two bays, each 17 wide and 25 deep, and a ready room between them."""
     p = Plan(base, 61, 71)
@@ -603,8 +476,7 @@ def grass_strip(base):
 
 
 BUILDINGS = [
-    ('maintenance_hangar', 'Maintenance hangar', 'airfield', maintenance_hangar), ('hardened_shelter', 'Hardened jet shelter', 'airfield', hardened_shelter), ('ww2_hangar', 'WW2 hangar', 'airfield', ww2_hangar),
-    ('helicopter_base', 'Helicopter base', 'airfield', helicopter_base), ('control_tower', 'Control tower', 'airfield', control_tower), ('flight_line', 'Flight line, five spots', 'airfield', flight_line),
+    ('hardened_shelter', 'Hardened jet shelter', 'airfield', hardened_shelter), ('helicopter_base', 'Helicopter base', 'airfield', helicopter_base), ('control_tower', 'Control tower', 'airfield', control_tower), ('flight_line', 'Flight line, five spots', 'airfield', flight_line),
     ('runway_end', 'Runway end', 'airfield', runway_end), ('runway_middle', 'Runway middle (repeat it)', 'airfield', runway_middle), ('taxiway_junction', 'Runway with taxiway', 'airfield', taxiway_junction),
     ('grass_strip', 'WW2 landing strip', 'airfield', grass_strip), ('air_terminal', 'Air terminal', 'spawn', air_terminal),
 ]
