@@ -170,9 +170,9 @@ def size_guides(w):
 def build():
     registry = view.registry()
     w = wd.World(registry, lambda s: view.is_cube(s, registry))
-    end = gallery.block_gallery(w, -60, 60, -116)
+    end = gallery.block_gallery(w, -60, 60, -128)
     assert end <= -12, end
-    end = gallery.model_gallery(w, 80, 170, -211)
+    end = gallery.model_gallery(w, 80, 170, -229)
     assert end <= -10, end
     spawn_area(w)
     harbour(w)

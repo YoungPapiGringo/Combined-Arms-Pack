@@ -98,6 +98,8 @@ def main(world):
         found, have = entry(got)
         if found in built.registry:                      # states left out are at their defaults
             have = dict(built.registry[found][1], **have)
+        if name == 'daylight_detector':                  # follows the sun
+            want.pop('power')
         if found == name and all(have.get(k) == str(v) for k, v in want.items()):
             same += 1
         else:

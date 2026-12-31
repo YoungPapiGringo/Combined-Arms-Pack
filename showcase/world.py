@@ -40,6 +40,14 @@ def join(name, props):
     return name + ('[' + ','.join(f'{k}={v}' for k, v in sorted(props.items())) + ']' if props else '')
 
 
+# Copper that would slowly age gets its waxed version, which looks the same in the pack and never changes.
+AGES = ('copper_bars', 'copper_bulb', 'copper_chain', 'copper_chest', 'copper_grate', 'copper_lantern', 'lightning_rod')
+
+
+def lasting(state):
+    return 'waxed_' + state if state.split('[')[0] in AGES else state
+
+
 class World:
     def __init__(self, registry, solid):
         self.blocks = {}
@@ -52,6 +60,7 @@ class World:
 
     # ------------------------------------------------------------ blocks
     def set(self, x, y, z, state):
+        state = lasting(state)
         name, props = parse(state)
         assert name in self.registry, f'no such block: {name}'
         allowed, _ = self.registry[name]

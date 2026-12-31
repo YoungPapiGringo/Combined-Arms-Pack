@@ -11,6 +11,7 @@ import skins  # noqa: E402
 import waxed  # noqa: E402
 from displays import extent, info, put, weapon  # noqa: E402
 from tags import byte  # noqa: E402
+from world import lasting  # noqa: E402
 
 PLINTH, PATH, EDGE = 'polished_granite', 'waxed_exposed_chiseled_copper', 'polished_tuff'
 
@@ -43,7 +44,7 @@ def heading(w, x, y, z, words, yaw=0.0, scale=4.0):
 
 
 def plain(block):
-    return block.replace('_', ' ').capitalize()
+    return lasting(block).replace('_', ' ').capitalize()
 
 
 class Rows:
@@ -94,7 +95,7 @@ STAND = {   # fittings that need a wall, water or a special spot: block -> how t
     'glow_lichen': 'glow_lichen[north=true]', 'resin_clump': 'resin_clump[north=true]', 'sculk_vein': 'sculk_vein[north=true]',
     'tripwire_hook': 'tripwire_hook[facing=south]',
 }
-WALL_BUTTONS = ('pale_oak_button', 'acacia_button', 'jungle_button', 'bamboo_button', 'crimson_button', 'warped_button')
+WALL_BUTTONS = ('polished_blackstone_button', 'pale_oak_button', 'acacia_button', 'jungle_button', 'bamboo_button', 'crimson_button', 'warped_button')
 FACING = ('beehive', 'bee_nest', 'jack_o_lantern', 'loom', 'lectern', 'blast_furnace', 'smoker', 'dropper', 'dispenser', 'stonecutter')
 
 
@@ -116,7 +117,7 @@ def single(w, x, z, block, name, vanilla=None):
         w.set(c, 1, z - 1, back)
         w.set(c, 2, z - 1, back)
         w.set(c, 2, z, f'{block}[facing=south,half=bottom,open=true]')
-    elif block.endswith(('_bars', '_pane')):
+    elif block.endswith(('_bars', '_pane', '_fence')):
         for dx in range(3):
             w.set(x + dx, 1, z - 1, block)
     elif block.endswith('_chain'):
@@ -157,6 +158,8 @@ def single(w, x, z, block, name, vanilla=None):
         w.set(x + 2, 1, z - 1, f'{block}[lit=true]')
     elif block.endswith('copper_chest') or block in FACING:
         w.set(c, 1, z, f'{block}[facing=south]')
+    elif block.endswith('_fence_gate'):
+        w.set(c, 1, z, f'{block}[facing=south]')
     elif block in ('crafter',):
         w.set(c, 1, z, 'crafter[orientation=south_up]')
     elif block in ('purpur_pillar', 'bone_block', 'bamboo_block', 'stripped_bamboo_block'):
@@ -172,7 +175,7 @@ def single(w, x, z, block, name, vanilla=None):
         w.set(x, 1, z - 1, f'{block}[facing=south]')
         w.set(c, 1, z, f'{block}[facing=south]')
         w.set(x + 2, 1, z - 1, f'{block}[facing=east]')
-    elif block in ('daylight_detector', 'heavy_core', 'flower_pot', 'brewing_stand', 'cobweb', 'lodestone', 'beacon') or block.endswith('_shulker_box'):
+    elif block in ('daylight_detector', 'heavy_core', 'flower_pot', 'brewing_stand', 'cobweb', 'lodestone', 'beacon') or block.endswith(('_shulker_box', '_pressure_plate')):
         w.set(c, 1, z, block)
     else:
         w.fill(x, 1, z - 1, x + 2, 1, z - 1, block)
@@ -190,6 +193,9 @@ def singles():
     hung = ['copper_bars', 'copper_chain', 'glow_lichen', 'resin_clump', 'sculk_vein']
     port = ['bamboo_block', 'stripped_bamboo_block', 'cobweb']
     rest = [b for b in pick if b not in doors + lights + hung + port]
+    named = {k.split('.')[-1]: v.replace('Naval ', '') for k, v in gen.names().items()}
+    small = [b for b in named if b.endswith(('_fence_gate', '_pressure_plate')) or b in ('polished_blackstone_button', 'nether_brick_fence', 'brown_stained_glass_pane')]
+    boxes = [b for b in named if b.endswith('_shulker_box')]
     fit = [(ids[0], n) for ids, n in gen.SHAPED]
     cut = [b for b, _ in fit].index('amethyst_cluster')
     ship, parts = fit[:cut], fit[cut:]
@@ -201,7 +207,8 @@ def singles():
         ('Lights', [name(b) for b in lights] + [(b, n) for b, _, n in waxed.BULBS + waxed.LANTERNS] + [('jack_o_lantern', 'Floodlight')]),
         ('Rails, fences, chains, wall pieces and flags', [name(b) for b in hung] + [(b, n) for b, _, n in waxed.BARS + waxed.CHAINS + waxed.RODS]),
         ('Ship fittings', [(b, n) for b, n in ship if b != 'jack_o_lantern'] + [(b, n.split(' (')[0]) for b, n in gen.MACHINES]),
-        ('Vehicle parts, gauges, cargo and furniture', parts + [('copper_chest', 'Steel Footlocker'), ('red_shulker_box', 'Shipping Box (16 colours)')]),
+        ('Vehicle parts, gauges, cargo and furniture', parts + [('copper_chest', 'Steel Footlocker')]),
+        ('Shipping boxes, gates, plates and panes', [(b, named[b]) for b in boxes + small]),
         ('Insignia and deck markings', [(c + '_glazed_terracotta', n.replace('Deck Marking: ', '')) for c, n, _, _ in bk.PICTURE_BLOCKS]),
     ]
 
@@ -222,7 +229,7 @@ def block_gallery(w, x0, x1, z):
         for block, name in items:
             if not rows.room(3):
                 rows.next_row(7)
-            single(w, rows.x, rows.z, block, name, 'Dyed shulker box' if 'shulker' in block else None)
+            single(w, rows.x, rows.z, block, name)
             rows.x += 4
     end = rows.z + 5
     for x in range(x0 - 3, x1 + 4):                    # paths between the rows
@@ -347,5 +354,7 @@ def model_gallery(w, x0, x1, z):
     for title, key in GROUPS:
         z = model_rows(w, x0, x1, z, title, pv.ASSEMBLIES[key])
     z = table_row(w, x0, x1, z + 2, 'Munitions', [(n.capitalize(), m) for n, m, *_ in pv.ASSEMBLIES['munitions']])
+    z = table_row(w, x0, x1, z + 2, 'Controls you hold, and small parts', [('Ship controls', 'control/controls'), ('Cockpit controls', 'control/cockpit'), ('Tank controls', 'control/tank_controls'),
+                                                                    ('Launcher hatch', 'naval/vls_hatch'), ('Smoke canister', 'munition/smoke_canister')])
     z = effects_row(w, x0, z + 2)
     return crew_row(w, x0, z + 2)
