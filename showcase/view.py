@@ -39,6 +39,10 @@ def texture(ref):
         a = np.asarray(im).astype(float)
         a[:, :, :3] *= np.array(TINT['grass_block']) / 255
         im = Image.fromarray(a.astype(np.uint8), 'RGBA')
+    elif path.endswith('oak_leaves'):
+        a = np.asarray(im).astype(float)
+        a[:, :, :3] *= np.array(TINT['oak_leaves']) / 255
+        im = Image.fromarray(a.astype(np.uint8), 'RGBA')
     pv._tex_cache[ref] = im
     return im
 
