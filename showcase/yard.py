@@ -2,6 +2,7 @@
 import math
 
 from classes import hull, outline, plot
+from references import said
 from plan import *  # noqa: F401,F403
 from plan import OPPOSITE, girder, slab, stair
 
@@ -85,7 +86,7 @@ def board(p, name, x, z, yaw=0, note=''):
         p.fill(x + dx, 0, z, x + dx, 2, z, girder('y'))
     p.fill(x - 3, 3, z, x + 3, 4, z, NAVY)
     s = 1 if yaw == 0 else -1
-    p.words(f'{name.upper()}\n{w} x {l} blocks, {d} below water{note}', x + 0.5, 3.15, z + 0.5 + s * 0.56, yaw, 1.15)
+    p.words(f'{said(name).upper()}\n{w} x {l} blocks, {d} below water{note}', x + 0.5, 3.15, z + 0.5 + s * 0.56, yaw, 1.15)
 
 
 def staging(p, x, z0, z1, y0, levels, side):

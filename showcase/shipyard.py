@@ -12,7 +12,7 @@ from yard import (BLUE_PAINT, WHITE_PAINT, YELLOW_PAINT, block, board, chamber, 
 
 
 def pt_boat_shop(base):
-    """Three berths of 9 × 21 under one glazed roof, and rails down into the water. After Elco's boat works at Bayonne, New Jersey."""
+    """Three berths of 9 × 21 under one glazed roof, and rails down into the water. After the Elco works at Bayonne, New Jersey."""
     w, l, _ = plot('PT boat')
     p = Plan(base, 45, 57)
     p.floor(0, 18, 44, 56, QUAY)
