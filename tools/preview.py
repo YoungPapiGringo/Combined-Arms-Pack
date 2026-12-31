@@ -24,6 +24,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 import blocks as bk
 import generate as gen
 import skins
+import extra_blocks
 import waxed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -507,6 +508,58 @@ def rail_faces(pos, arms):
     return out
 
 
+def _wall(pieces, wide, high, seed):
+    r = np.random.default_rng(seed)
+    out = Image.new('RGB', (32 * wide, 32 * high))
+    for x in range(wide):
+        for y in range(high):
+            out.paste(pieces[r.integers(len(pieces))].convert('RGB'), (x * 32, y * 32))
+    return out
+
+
+def _labelled(cells, columns, cell_w, cell_h, file):
+    font = ImageFont.load_default(size=19)
+    rows = -(-len(cells) // columns)
+    page = Image.new('RGB', (columns * (cell_w + 14) + 14, rows * (cell_h + 40) + 10), BG[:3])
+    d = ImageDraw.Draw(page)
+    for i, (picture, words) in enumerate(cells):
+        x, y = 14 + (i % columns) * (cell_w + 14), 12 + (i // columns) * (cell_h + 40)
+        page.paste(picture, (x, y), picture if picture.mode == 'RGBA' else None)
+        d.text((x, y + cell_h + 5), words, fill=(30, 36, 42), font=font)
+    page.save(os.path.join(OUT, file))
+
+
+def fourth_batch():
+    """camouflage_walls.png: each pattern on a wall 9 blocks wide. surfaces.png: the other new blocks, 3 by 2."""
+    ours = os.path.join(PACK, 'assets/combinedarms/textures/block')
+    load = lambda name: Image.open(os.path.join(ours, name + '.png')).convert('RGBA')
+    cells = []
+    for pattern, (name, _, _, _, mix) in extra_blocks.CAMO.items():
+        count = 2 if mix == extra_blocks.TIGER_MIX else 4
+        wall = _wall([load(extra_blocks.camo_texture(pattern, k)) for k in range(count)], 9, 6, 5)
+        cells.append((wall.resize((486, 324), Image.LANCZOS), name))
+    _labelled(cells, 4, 486, 324, 'camouflage_walls.png')
+    cells = []
+    vanilla = os.path.join(PACK, 'assets/minecraft/textures/block')
+    view = Image.new('RGB', (96, 64))                              # something to see through the glass
+    d = ImageDraw.Draw(view)
+    for y in range(64):
+        d.line([(0, y), (96, y)], fill=(126 + y, 170 + y // 2, 214) if y < 40 else (52, 96 + (y - 40), 138))
+    for colour, name in (('light_gray', 'Porthole'), ('magenta', 'White Porthole'), ('purple', 'Aircraft Canopy'), ('pink', 'Hangar Window')):
+        glass = Image.open(os.path.join(vanilla, colour + '_stained_glass.png')).convert('RGBA')
+        pane = view.convert('RGBA')
+        for x in range(3):
+            for y in range(2):
+                pane.alpha_composite(glass, (x * 32, y * 32))
+        cells.append((pane.convert('RGB').resize((288, 192), Image.NEAREST), name))
+    cells.append((_wall([Image.open(os.path.join(vanilla, 'cobbled_deepslate.png'))], 3, 2, 1).resize((288, 192), Image.NEAREST), 'Sky Blue Paint'))
+    for _, name, faces in extra_blocks.CUBES:
+        cells.append((_wall([load(faces['side'])], 3, 2, 1).resize((288, 192), Image.NEAREST), name))
+    for _, name, side, _ in extra_blocks.PILLARS:
+        cells.append((_wall([load(side)], 3, 2, 1).resize((288, 192), Image.NEAREST), name))
+    _labelled(cells, 6, 288, 192, 'surfaces.png')
+
+
 def waxed_sheet():
     tiles = []
     for block, tex, name in waxed.FAMILIES + waxed.CUBES:
@@ -822,6 +875,7 @@ def main():
     markings_sheet()
     fittings_sheet()
     waxed_sheet()
+    fourth_batch()
     crew_sheet()
     for name, entries in ASSEMBLIES.items():
         tiles = [tile(weapon(manifest, *e[1:]), e[0], 210, yaw=140 if 'nozzle' in e[1] else -40) for e in entries]

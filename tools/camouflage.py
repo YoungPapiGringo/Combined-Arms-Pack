@@ -19,12 +19,36 @@ def _field(name, size, stretch=1.0):
     return (field - field.mean()) / field.std()
 
 
-def _inner(margin):
-    """0 at the block's edges, 1 in the middle."""
+def _inner(margin, name):
+    """0 at the block's edges, 1 in the middle, with a ragged border between, so no square shows."""
     d = np.minimum(np.arange(S) + 0.5, S - np.arange(S) - 0.5)
     d = np.minimum.outer(d, d)
-    t = np.clip((d - 0.5) / margin, 0, 1)
+    ragged = np.exp(0.75 * _field(name + 'ragged', 8.0))
+    t = np.clip((d - 0.5) * ragged / margin, 0, 1)
     return t * t * (3 - 2 * t)
+
+
+def _without_specks(mask, smallest=46):
+    """Takes out patches too small to be camouflage, unless they run on into the next block."""
+    mask = mask.copy()
+    seen = np.zeros_like(mask)
+    for start in zip(*np.nonzero(mask)):
+        if seen[start]:
+            continue
+        patch, todo, edge = [], [start], False
+        seen[start] = True
+        while todo:
+            y, x = todo.pop()
+            patch.append((y, x))
+            edge |= x in (0, S - 1) or y in (0, S - 1)
+            for q in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= q[0] < S and 0 <= q[1] < S and mask[q] and not seen[q]:
+                    seen[q] = True
+                    todo.append(q)
+        if not edge and len(patch) < smallest:
+            for q in patch:
+                mask[q] = False
+    return mask
 
 
 def _pieces(name, size, stretch, margin, lean=(0, 0, 0, 0)):
@@ -33,9 +57,9 @@ def _pieces(name, size, stretch, margin, lean=(0, 0, 0, 0)):
     lean makes a piece carry more (below 0) or less (above 0) of the colour, so patches larger than a block form.
     """
     edge = _field(name + 'edge', min(size, 7.0), stretch)
-    w = _inner(margin)
     out = []
     for k in range(PIECES):
+        w = _inner(margin, f'{name}{k}')
         own = _field(f'{name}piece{k}', size, stretch) + lean[k]
         out.append(((1 - w) * edge + w * own) / np.sqrt(w ** 2 + (1 - w) ** 2))
     return np.array(out)
@@ -65,7 +89,7 @@ def blotches(name, colours, shares, size=12.0, stretch=1.0, margin=4.5, leans=LE
     layers = []
     for i, share in enumerate(shares):
         f = _pieces(name + str(i), size, stretch, margin, leans[i])
-        layers.append(f < np.quantile(f, share))
+        layers.append([_without_specks(m) for m in f < np.quantile(f, share)])
     return _paint(colours, layers, 0.018, name)
 
 
