@@ -14,6 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), 'tools')]
+GROUND = '#ca:ground'             # grass turns to dirt under a stand, so either counts as untouched
 PART = 9000                       # commands in one function; Minecraft stops a function after 65,536
 SKY = 200                         # empty air to compare untouched land with
 
@@ -109,17 +110,19 @@ def main(repo, folder):
             continue
         chunk = (p[0] >> 4, p[2] >> 4)
         fresh = chunk not in built_on
+        was = GROUND if a[0] == 'grass_block' else a[0]
         if text is None:
-            (land.setdefault(chunk, ({}, []))[0] if fresh else edits)[p] = (a[0], state_text(*b))
+            (land.setdefault(chunk, ({}, []))[0] if fresh else edits)[p] = (was, state_text(*b))
             continue
         at, sign = f'{p[0]} {p[1]} {p[2]}', state_text(*b) + snbt({k: v for k, v in text.items() if k != 'id'})
-        lines = [f'execute if block {at} {a[0]} run setblock {at} {sign} strict']
+        lines = [f'execute if block {at} {was} run setblock {at} {sign} strict']
         if a[0] == b[0]:                                              # the same kind of sign with other words
             lines = [f'execute if block {at} {a[0]} run setblock {at} air strict', f'execute if block {at} air run setblock {at} {sign} strict']
         (land.setdefault(chunk, ({}, []))[1] if fresh else signs).extend(lines)
 
     commands = fills(edits) + signs
     base = 'data/ca/function/'
+    write(folder, 'data/ca/tags/block/ground.json', [json.dumps({'values': ['minecraft:grass_block', 'minecraft:dirt']})])
     stages = []
     for i in range(0, len(commands), PART):
         write(folder, f'{base}update/blocks_{i // PART + 1}.mcfunction', commands[i:i + PART])
