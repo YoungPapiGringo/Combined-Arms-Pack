@@ -320,11 +320,10 @@ def flak_tower(base):
     for s, z in ((1, x0 + 5), (-1, x1 - 6 - rise)):                    # stair wells in two corners
         x = x0 + 4 if s > 0 else x1 - 7
         wall = x + 4 if s > 0 else x - 1
-        for k in range(4):
-            y = k * rise
-            p.fill(wall, y, z, wall, y + rise - 3, z + rise + 1, HAZE)
+        for low in range(0, 4 * rise, rise):
+            p.fill(wall, low, z, wall, low + rise - 3, z + rise + 1, HAZE)
             for zz in (z, z + rise + 1):
-                p.clear(wall, y, zz, wall, y + 2, zz)
+                p.clear(wall, low, zz, wall, low + 2, zz)
         flights(p, x, z, 0, 4, rise)
         a, b = min(x, wall), max(x + 3, wall)
         p.fill(a - 1, high + 1, z - 1, b + 1, high + 4, z + rise + 2, CONCRETE)     # a house over it on the gun deck
