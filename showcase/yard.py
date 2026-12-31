@@ -175,7 +175,7 @@ def hammerhead(p, cx, cz, high, front, back, base=7, colour=None, way='x'):
     tower(p, cx - r, cz - r, cx + r, cz + r, 0, high - 1, colour)
     p.disc(cx, cz, r + 1, high, PLATE)
     p.disc(cx, cz, r, high + 1, HAZARD)
-    put = (lambda a, y, b, s: p.set(cx + a, y, cz + b, s)) if way == 'x' else (lambda a, y, b, s: p.set(cx + b, y, cz + a, s))
+    put = {'x': lambda a, y, b, s: p.set(cx + a, y, cz + b, s), 'z': lambda a, y, b, s: p.set(cx + b, y, cz + a, s), '-z': lambda a, y, b, s: p.set(cx + b, y, cz - a, s)}[way]
     y = high + 2
     for a in range(-back, front + 1):
         tall = 5 if a < front * 0.45 else 4 if a < front * 0.75 else 3
