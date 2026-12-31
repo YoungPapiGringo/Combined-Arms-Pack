@@ -164,8 +164,8 @@ def is_cube(state, registry, vanilla_shape=False):
     return ok
 
 
-def block_faces(world, box, skip=()):
-    """Every visible face in a box (x0, y0, z0, x1, y1, z1)."""
+def block_faces(world, box, skip=(), cut=False):
+    """Every visible face in a box (x0, y0, z0, x1, y1, z1). cut: the box slices through a build, so show the cut."""
     x0, y0, z0, x1, y1, z1 = box
     out = []
     cells = {p: s for p, s in world.blocks.items() if x0 <= p[0] <= x1 and y0 <= p[1] <= y1 and z0 <= p[2] <= z1}
@@ -182,7 +182,7 @@ def block_faces(world, box, skip=()):
             if hide:
                 q = (x + hide[0], y + hide[1], z + hide[2])
                 o = world.get(*q)
-                if q in cells or world.solid(o):
+                if q in cells or not cut and world.solid(o):
                     if is_cube(o, world.registry) or (parse(o)[0] == name and ('glass' in name or 'grate' in name)):
                         continue
             out.append((p + np.array([x, y, z], dtype=float), t, uv))
@@ -226,8 +226,8 @@ def quat(q):
                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
 
 
-def picture(world, box, file, yaw=-45, pitch=28, size=1700, skip=(), crop=True, entities=True):
-    f = block_faces(world, box, skip) + (display_faces(world, box) if entities else [])
+def picture(world, box, file, yaw=-45, pitch=28, size=1700, skip=(), crop=True, entities=True, cut=False):
+    f = block_faces(world, box, skip, cut) + (display_faces(world, box) if entities else [])
     img = pv.on_background(pv.render(f, size, yaw=yaw, pitch=pitch)).convert('RGB')
     if crop:
         from PIL import ImageChops

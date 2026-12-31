@@ -19,6 +19,19 @@ While this repository is private, players can't download the pack automatically.
 
 When the repository goes public, the plugin will send the pack to every player and make it required.
 
+## The showcase world
+
+`showcase/` writes a superflat world with every block and model on labelled stands, an example frigate, two tanks and two planes, a harbour, a runway and room to build.
+
+```
+python3 showcase/make_world.py <folder>     # writes the world; needs the game's block list and models, see showcase/view.py
+python3 showcase/pictures.py <folder>       # draws it
+```
+
+Its data pack places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block.
+
+The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, and compares every block afterwards. Its artifact is the world already saved in the current version's format.
+
 ## Conventions (so new models never clash)
 
 - Forward (bow, muzzle, nose) is −Z; up is +Y; 16 model units = 1 block at scale 1.

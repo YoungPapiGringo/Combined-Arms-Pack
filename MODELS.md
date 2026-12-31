@@ -3,6 +3,8 @@
 Ids are `combinedarms:<path>`, put on an item with the `item_model` component and shown with an item display.
 `models.json` has each model's suggested scale, the point it turns about, and where parts attach.
 
+**An item display turns its item half round,** so a model's front (−Z here) points the way the entity faces. `showcase/displays.py` has the working sums for placing a mount and the part that elevates on it.
+
 *Written by `tools/generate.py`; edit the models, not this page.*
 
 ## Ship weapons, boats and deck gear
