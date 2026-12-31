@@ -1,0 +1,60 @@
+name: Showcase world
+
+# Builds the showcase world, opens it in real Minecraft servers, and compares every block afterwards.
+on:
+  push:
+    branches: [main]
+    paths: ['showcase/**', 'tools/**', '.github/workflows/world.yml']
+  workflow_dispatch:
+
+env:
+  MINECRAFT: '26.3'
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [vanilla, paper]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Get the game's block list and model files
+        run: |
+          pip install pillow numpy
+          git clone -q --depth 1 -b $MINECRAFT-summary --filter=blob:none --no-checkout https://github.com/misode/mcmeta summary
+          git -C summary show HEAD:blocks/data.json > blocks.json
+          git clone -q --depth 1 -b $MINECRAFT-assets --filter=blob:none --sparse https://github.com/misode/mcmeta vanilla
+          git -C vanilla sparse-checkout set assets/minecraft/blockstates assets/minecraft/models
+          echo "BLOCKS=$PWD/blocks.json" >> $GITHUB_ENV
+          echo "VANILLA=$PWD/vanilla/assets/minecraft" >> $GITHUB_ENV
+
+      - name: Build the world
+        run: |
+          mkdir server
+          python3 showcase/make_world.py server/CombinedArmsShowcase
+          cd server && zip -q -r -X ../CombinedArmsShowcase.zip CombinedArmsShowcase
+
+      - name: Open it in a ${{ matrix.server }} server and try the commands
+        run: python3 showcase/server_test.py ${{ matrix.server }} $MINECRAFT server
+
+      - name: Compare what the server saved with what was built
+        if: always()
+        run: python3 showcase/verify.py server/CombinedArmsShowcase
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.server == 'vanilla'
+        with:
+          name: CombinedArmsShowcase
+          path: CombinedArmsShowcase.zip

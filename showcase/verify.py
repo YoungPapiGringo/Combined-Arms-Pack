@@ -1,0 +1,126 @@
+"""Compares a world a real server has opened and saved with what make_world.py put in it.
+
+python3 showcase/verify.py <world folder after the server saved it>
+"""
+import glob
+import math
+import os
+import struct
+import sys
+import zlib
+from collections import Counter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import make_world  # noqa: E402
+import tags  # noqa: E402
+from world import parse  # noqa: E402
+
+
+def region_chunks(path):
+    raw = open(path, 'rb').read()
+    for i in range(1024):
+        where = struct.unpack_from('>I', raw, i * 4)[0]
+        if where:
+            at = (where >> 8) * 4096
+            size, kind = struct.unpack_from('>ib', raw, at)
+            body = raw[at + 5:at + 4 + size]
+            if kind == 2:
+                yield tags.load(zlib.decompress(body))
+            elif kind == 1:
+                yield tags.load(body)
+            else:
+                raise SystemExit(f'{path}: compression type {kind}')
+
+
+def folder(world, kind):
+    for place in ('dimensions/minecraft/overworld/' + kind, kind):
+        found = glob.glob(os.path.join(world, place, '*.mca'))
+        if found:
+            print(f'{kind}: {place}')
+            return found
+    raise SystemExit(f'no {kind} files under {world}')
+
+
+def blocks(world):
+    """{(chunk x, section y, chunk z): (palette, packed data)}"""
+    out, versions = {}, Counter()
+    for path in folder(world, 'region'):
+        for chunk in region_chunks(path):
+            versions[(chunk.get('DataVersion'), chunk.get('Status'))] += 1
+            for s in chunk.get('sections', []):
+                states = s.get('block_states')
+                if states:
+                    out[(chunk['xPos'], s['Y'], chunk['zPos'])] = (states['palette'], states.get('data'))
+    print('chunks by version and status:', dict(versions))
+    return out
+
+
+def lookup(sections, x, y, z):
+    s = sections.get((x >> 4, y >> 4, z >> 4))
+    if s is None:
+        return None
+    palette, data = s
+    if len(palette) == 1 or not data:
+        return palette[0]
+    bits = max(4, (len(palette) - 1).bit_length())
+    per = 64 // bits
+    i = (y & 15) << 8 | (z & 15) << 4 | (x & 15)
+    return palette[(data[i // per] >> (i % per * bits)) & ((1 << bits) - 1)]
+
+
+def main(world):
+    built, _ = make_world.build()
+    sections = blocks(world)
+    wrong, missing, same = Counter(), 0, 0
+    samples = {}
+    for (x, y, z), state in built.blocks.items():
+        got = lookup(sections, x, y, z)
+        if got is None:
+            missing += 1
+            continue
+        name, props = parse(state)
+        want = dict(built.registry[name][1], **props)
+        have = got.get('Properties', {})
+        if got['Name'].removeprefix('minecraft:') == name and all(have.get(k) == str(v) for k, v in want.items()):
+            same += 1
+        else:
+            key = (state, got['Name'].removeprefix('minecraft:') + str({k: v for k, v in have.items() if str(want.get(k)) != v}))
+            wrong[key] += 1
+            samples.setdefault(key, (x, y, z))
+    print(f'blocks: {same} the same, {sum(wrong.values())} different, {missing} in chunks that were not saved')
+    for key, n in wrong.most_common(40):
+        print('  ', n, 'x', key[0], '->', key[1], 'at', samples[key])
+    print('bedrock at the bottom:', lookup(sections, 0, -64, 0), 'grass:', lookup(sections, 12, -1, 10))
+    kinds, models = Counter(), Counter()
+    for path in folder(world, 'entities'):
+        for chunk in region_chunks(path):
+            for e in chunk.get('Entities', []):
+                kinds[e['id']] += 1
+                if e['id'].endswith('item_display'):
+                    models[e.get('item', {}).get('components', {}).get('minecraft:item_model')] += 1
+    put = Counter(e['id'] for e in built.entities)
+    print('entities put in :', dict(put))
+    print('entities saved  :', dict(kinds))
+    lost = Counter(e['item']['components']['minecraft:item_model'] for e in built.entities if e['id'].endswith('item_display')) - models
+    print('models lost:', dict(lost))
+    bad = sum(wrong.values()) + missing + len(lost)
+    sys.exit(1 if bad else 0)
+
+
+def commands():
+    """Console commands for the test server: load everything, then try the data pack."""
+    built, _ = make_world.build()
+    cs = sorted({(x >> 4, z >> 4) for x, _, z in built.blocks} | {(math.floor(e['Pos'][0].value) >> 4, math.floor(e['Pos'][2].value) >> 4) for e in built.entities})
+    x0, x1 = min(c[0] for c in cs), max(c[0] for c in cs)
+    z0, z1 = min(c[1] for c in cs), max(c[1] for c in cs)
+    for x in range(x0, x1 + 1, 15):
+        for z in range(z0, z1 + 1, 15):
+            print(f'forceload add {x * 16} {z * 16} {min(x + 14, x1) * 16} {min(z + 14, z1) * 16}')
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == '--commands':
+        commands()
+    else:
+        main(sys.argv[1])
