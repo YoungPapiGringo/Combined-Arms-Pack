@@ -44,17 +44,18 @@ def folder(world, kind):
 
 def blocks(world):
     """{(chunk x, section y, chunk z): (palette, packed data)}"""
-    out, versions = {}, Counter()
+    out, versions, tiles = {}, Counter(), set()
     for path in folder(world, 'region'):
         for chunk in region_chunks(path):
             versions[(chunk.get('DataVersion'), chunk.get('Status'))] += 1
+            tiles |= {(t['x'], t['y'], t['z'], t['id']) for t in chunk.get('block_entities', [])}
             for s in chunk.get('sections', []):
                 states = s.get('block_states')
                 if states:
                     out[(chunk['xPos'], s['Y'], chunk['zPos'])] = (states['palette'], states.get('data'))
     print('chunks by version and status:', dict(versions))
     print('a palette:', str(next(p for p, d in out.values() if len(p) > 5))[:700])
-    return out
+    return out, tiles
 
 
 def entry(e):
@@ -85,7 +86,7 @@ def lookup(sections, x, y, z):
 
 def main(world):
     built, _ = make_world.build()
-    sections = blocks(world)
+    sections, tiles = blocks(world)
     wrong, missing, same = Counter(), 0, 0
     samples = {}
     for (x, y, z), state in built.blocks.items():
@@ -110,6 +111,9 @@ def main(world):
     for key, n in wrong.most_common(40):
         print('  ', n, 'x', key[0], '->', key[1], 'at', samples[key])
     print('bedrock at the bottom:', lookup(sections, 0, -64, 0), 'grass:', lookup(sections, 12, -1, 10))
+    boxes = {p: 'minecraft:' + ('shulker_box' if 'shulker' in b else 'chest' if 'chest' in b else 'sign') for p, b in built.blocks.items() if parse(b)[0].endswith(('_shulker_box', '_chest', '_sign'))}
+    gone = [p for p, kind in boxes.items() if (*p, kind) not in tiles]
+    print(f'signs, chests and boxes with their contents record: {len(boxes) - len(gone)} of {len(boxes)}', gone[:5])
     kinds, models = Counter(), Counter()
     for path in folder(world, 'entities'):
         for chunk in region_chunks(path):
@@ -122,7 +126,7 @@ def main(world):
     print('entities saved  :', dict(kinds))
     lost = Counter(e['item']['components']['minecraft:item_model'] for e in built.entities if e['id'].endswith('item_display')) - models
     print('models lost:', dict(lost))
-    bad = sum(wrong.values()) + missing + len(lost)
+    bad = sum(wrong.values()) + missing + len(lost) + len(gone)
     sys.exit(1 if bad else 0)
 
 
