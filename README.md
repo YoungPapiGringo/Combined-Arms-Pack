@@ -8,16 +8,11 @@ The resource pack for the Combined Arms server (Minecraft Java 26.3, pack format
 
 Everything is drawn by code in `tools/`. Nothing is copied from another pack.
 
-## Testing it in your own game
+## How players get it
 
-While this repository is private, players can't download the pack automatically.
+By themselves: the Combined Arms plugin sends the newest version to everyone who joins the server. Each push to `main` builds the pack, and if anything in it changed, the **Build pack** run puts out a new [release](https://github.com/YoungPapiGringo/Combined-Arms-Pack/releases) with `CombinedArms-Pack.zip` and a small `pack.json` that says where it is. The plugin looks at that file every ten minutes (`resource-pack` in its config.yml), and `/ca pack` loads the newest version right away.
 
-1. Download the pack zip: Actions → the latest **Build pack** run → Artifacts → `CombinedArms-Pack`. Unzip it once; inside is `CombinedArms-Pack.zip`.
-2. Put `CombinedArms-Pack.zip` in your Minecraft `resourcepacks` folder, replacing the old one. In the launcher, choose Installations → your 26.3 installation → the folder icon, then open `resourcepacks`.
-3. In game, go to Options → Resource Packs and move **Combined Arms** to the right. If it was already on, press F3 + T to reload it.
-4. In creative, search for **naval**.
-
-When the repository goes public, the plugin will send the pack to every player and make it required.
+To use it without the server, download `CombinedArms-Pack.zip` from the [latest release](https://github.com/YoungPapiGringo/Combined-Arms-Pack/releases/latest), put it in your Minecraft `resourcepacks` folder and turn it on under Options → Resource Packs. In creative, search for **naval**.
 
 ## The showcase world
 
@@ -84,6 +79,6 @@ python3 tools/preview.py    # rewrites the pictures in previews/
 | `tools/ship_weapons.py`, `deck_gear.py`, `base_gear.py`, `medical.py`, `hangar.py`, `landing_gear.py`, `transport.py`, `wing_weapons.py`, `cargo.py`, `props.py`, `munitions_more.py` | The later ones, written in the short language `spec.py` explains; each also gives its real size and its place in the showcase |
 | `tools/part_textures.py` | Pictures for those models: cockpit and head-up display, medical, hangar and yard gear |
 
-## Licence
+## License
 
-Private, all rights reserved, like the plugin.
+All rights reserved; see [LICENSE](LICENSE). Anyone can read this repository, but nobody may reuse what is in it.
