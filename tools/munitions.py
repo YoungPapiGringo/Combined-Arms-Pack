@@ -21,7 +21,7 @@ def build():
 
     m = Model('munition/torpedo', {'body': T + 'torpedo', 'nose': T + 'torpedo_nose', 'fin': T + 'metal_dark',
                                    'prop': T + 'brass', 'ring': T + 'yellow'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
-              notes='Torpedo, about 0.6 m across and 7 m long at its default scale.')
+              notes='Heavyweight torpedo.')
     m.prism((8, 8), 2.5, -10, 24, 'body', axis='z')
     m.prism((8, 8), 2.0, -13, -10, 'nose', axis='z')
     m.prism((8, 8), 2.55, 6, 7, 'ring', axis='z')
@@ -36,7 +36,7 @@ def build():
 
     m = Model('munition/missile', {'body': T + 'missile', 'nose': T + 'missile_nose', 'fin': T + 'metal_dark',
                                    'exhaust': T + 'exhaust', 'ring': T + 'red'}, kind='munition', scale=(2, 2, 2), pivot=(8, 8, 8),
-              notes='Anti-ship or air-to-air missile; about 0.5 m across and 5.5 m long at its default scale.')
+              notes='Anti-ship missile.')
     m.prism((8, 8), 2.0, -8, 28, 'body', axis='z')
     m.box((6.6, 6.6, 28), (9.4, 9.4, 28.06), 'exhaust', skip=('north', 'up', 'down', 'west', 'east'))
     m.prism((8, 8), 1.5, -11.5, -8, 'nose', axis='z')

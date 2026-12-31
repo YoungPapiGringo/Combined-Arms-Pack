@@ -33,6 +33,7 @@ def spawn_area(w):
     w.text(0.5, 3.6, -5.5, 'Blocks straight ahead, weapons to the right.\nTurn round for the frigate, tanks and planes.', 0, 1.1, width=400)
     w.text(-14.5, 5.0, 14.5, 'Frigate and harbour', 135, 3)
     w.text(20.5, 5.0, 14.5, 'Tanks, planes and runway', 180, 3)
+    w.text(-24.5, 4.6, -8.5, 'New camo, windows and blocks', -70, 2, width=400)
     w.text(-22.5, 4.2, 9.5, 'Open land and ship size guides: keep going west', 90, 1.6, width=500)
     tips = (('If blocks look', 'vanilla, turn on', 'the Combined', 'Arms pack'), ('Middle-click any', 'block to copy it', 'to your hotbar', ''),
             ('Place a weapon:', '/function', 'weapon:', '(then press Tab)'), ('Take the nearest', 'one away:', '/function', 'ca:remove'),
@@ -78,7 +79,7 @@ def harbour(w):
     w.fill(-13, 6, 143, -13, 6, 148, 'waxed_oxidized_chiseled_copper')
     for x, z, b in ((-15, 171, 'barrel[facing=up]'), (-15, 172, 'barrel[facing=up]'), (-14, 173, 'fletching_table'), (-15, 173, 'fletching_table'), (-15, 174, 'orange_candle[candles=1]'), (-12, 174, 'orange_candle[candles=1]')):
         w.set(x, 0, z, b)
-    gallery.weapon(w, 'naval/crane_mount', (-14.5, 0, 137.5), 'naval/crane_jib', 'jib', 90, 35, 2.0)
+    gallery.weapon(w, 'naval/crane_mount', (-14.5, 0, 137.5), 'naval/crane_jib', 'jib', 90, 35, 1.4)
 
 
 def frigate(w):
@@ -138,7 +139,7 @@ def airfield(w):
         w.set(x, 0, z, 'orange_candle[candles=1]')
     w.fill(128, 0, 50, 131, 1, 53, 'fletching_table')
     w.fill(134, 0, 50, 136, 0, 52, 'barrel[facing=up]')
-    gallery.put(w, 'munition/bomb_heavy', (124.5, 0.75, 51.5), 180)
+    gallery.put(w, 'munition/bomb_heavy', (124.0, 0.95, 51.5), 180)
     w.text(118.5, 5, 60, 'Free apron: park yours here', 180, 2)
 
 
@@ -172,7 +173,10 @@ def build():
     w = wd.World(registry, lambda s: view.is_cube(s, registry))
     end = gallery.block_gallery(w, -60, 60, -128)
     assert end <= -12, end
-    end = gallery.model_gallery(w, 80, 170, -229)
+    end = gallery.new_blocks(w, -204, -72, -58)
+    assert end <= -12, end
+    w.fill(-68, -1, -40, -64, -1, -36, ASPHALT)
+    end = gallery.model_gallery(w, 80, 170, -273)
     assert end <= -10, end
     spawn_area(w)
     harbour(w)

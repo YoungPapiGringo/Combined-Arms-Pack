@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "combinedarms:block/computer_bank",
+    "top": "combinedarms:block/computer_bank_top",
+    "bottom": "combinedarms:block/computer_bank_top"
+  }
+}

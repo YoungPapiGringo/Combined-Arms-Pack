@@ -10,6 +10,7 @@ Rules that keep them free of see-through holes:
 """
 import math
 
+import extra_blocks
 import waxed
 from models import Model
 from parts_blocks import build_part_models
@@ -413,6 +414,8 @@ def vanilla_overrides():
         model(f'bee_nest_{n}', 'vehicle/drive_sprocket')
 
     vanilla, _, _ = waxed.files()
+    files.update(vanilla)
+    vanilla, _ = extra_blocks.files()
     files.update(vanilla)
 
     # The controls the plugin hands to a pilot: a stick that carries this name. Other sticks stay sticks.

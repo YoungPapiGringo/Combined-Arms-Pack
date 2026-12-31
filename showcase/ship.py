@@ -134,7 +134,7 @@ class Ship:
             self.s(_half(21, 1), 1, 22 - i, f'note_block[note={note}]')
             self.s(-1 + 2 * i, 1, 90, f'note_block[note={note}]')
         for z in (27, 30, 33, 36):
-            self.two(_half(z, 1), 1, z, 'chiseled_polished_blackstone')
+            self.two(_half(z, 1), 1, z, 'light_gray_stained_glass')
         for z in (54, 55, 58, 59):
             self.two(6, 1, z, 'chiseled_tuff_bricks')
 
@@ -208,7 +208,7 @@ class Ship:
         self.two(5, 5, 41, 'tripwire_hook[facing=west]')
         self.two(5, 5, 46, 'glow_lichen[east=true]')
         for z in (33, 36, 40, 43):
-            self.two(4, 9, z, 'chiseled_polished_blackstone')
+            self.two(4, 9, z, 'light_gray_stained_glass')
         # upper decks: rails, life rafts, domes
         self.rails(12, -4, 41, 4, 46, front=False)
         for z in (42, 44):
@@ -223,10 +223,10 @@ class Ship:
         for x in (-3, 3):
             put(self.w, 'naval/decoy_launcher', self.p(x + 0.5, 8, 48.6), 180)
         for x in (-1.75, 2.75):                                   # flat radar panels, front and sides
-            put(self.w, 'sensor/radar_phased_array', self.p(x, 9.6, 30.0), 180, size=0.78)
+            put(self.w, 'sensor/radar_phased_array', self.p(x, 9.6, 30.0), 180, size=0.7)
         for x, yaw in ((-4.0, 90), (5.0, 270)):
-            put(self.w, 'sensor/radar_phased_array', self.p(x, 9.6, 38.0 if x < 0 else 38.0), yaw, size=0.78)
-        weapon(self.w, 'naval/ciws_mount', self.p(0.5, 16, 34.0), 'naval/ciws_barrels', 'barrels', 180, 6)
+            put(self.w, 'sensor/radar_phased_array', self.p(x, 9.6, 38.0), yaw, size=0.7)
+        weapon(self.w, 'naval/ciws_mount', self.p(0.5, 16, 33.55), 'naval/ciws_barrels', 'barrels', 180, 6)
 
     def mast(self):
         for y in (16, 17, 18):
@@ -246,12 +246,12 @@ class Ship:
         self.s(0, 22, 37, 'copper_lantern')
         self.s(0, 20, 38, 'end_rod[facing=south]')
         weapon(self.w, 'sensor/radar_base', self.p(0.5, 19.5, 35.9), 'sensor/radar_navigation', 'antenna', 200, size=0.8)
-        weapon(self.w, 'sensor/radar_base', self.p(0.5, 12, 43.5), 'sensor/radar_air_search', 'antenna', 215, size=0.95)
+        weapon(self.w, 'sensor/radar_base', self.p(0.5, 12, 43.5), 'sensor/radar_air_search', 'antenna', 215, size=0.9)
 
     def amidships(self):
         # anti-ship missiles, one pair to each side
-        put(self.w, 'naval/ssm_launcher', self.p(0.7, 4, 52.6), 90, size=0.85)
-        put(self.w, 'naval/ssm_launcher', self.p(0.3, 4, 55.0), 270, size=0.85)
+        put(self.w, 'naval/ssm_launcher', self.p(0.7, 4, 52.5), 90)
+        put(self.w, 'naval/ssm_launcher', self.p(0.3, 4, 55.3), 270)
         # funnel
         self.house(3, 4, 8, 57, 63)
         self.door(0, 4, 57, 'crimson_door', 'north')
@@ -278,8 +278,8 @@ class Ship:
         for z in (58, 60, 62):
             self.two(3, 5, z, 'chiseled_tuff_bricks')
         for x, yaw in ((-4.7, 90), (5.7, 270)):
-            put(self.w, 'naval/torpedo_tubes_triple', self.p(x, 4, 60.5), yaw + (35 if x < 0 else -35), size=0.85)
-        put(self.w, 'naval/rhib', self.p(5.7, 4.9, 47.4), 180, size=0.72)
+            put(self.w, 'naval/torpedo_tubes_triple', self.p(x, 4, 60.5), yaw + (35 if x < 0 else -35))
+        put(self.w, 'naval/rhib', self.p(5.7, 4.9, 47.4), 180, size=0.75)
         self.s(5, 4, 44, 'air')
 
     def hangar(self):
@@ -308,7 +308,7 @@ class Ship:
         self.s(-4, 4, 69, 'red_candle[candles=2]')
         for z in (66, 69, 72):
             self.s(0, 8, z, 'end_rod[facing=down]') if self.g(0, 9, z) != 'air' else None
-        put(self.w, 'munition/drone_recon', self.p(0.5, 5.2, 68.5), 0, size=0.7)
+        put(self.w, 'munition/drone_recon', self.p(0.5, 5.2, 68.5), 0, size=0.32)
 
     def flight_deck(self):
         for (x, z) in self.deck:
@@ -368,11 +368,11 @@ class Ship:
             if dz < 2:
                 self.s(x + dx, y, z + dz, 'cherry_button[face=ceiling,facing=north]')
         self.s(x, y + 0, z + 1, 'cherry_button[face=ceiling,facing=north]')
-        put(self.w, 'aircraft/main_rotor', self.p(x + 0.5, y + 4.75, z + 0.5), 20, size=0.62)
-        put(self.w, 'aircraft/tail_rotor', self.p(x + 1.15, y + 3.2, z + 5.6), 0, size=0.75)
+        put(self.w, 'aircraft/main_rotor', self.p(x + 0.5, y + 4.75, z + 0.5), 20, size=0.6)
+        put(self.w, 'aircraft/tail_rotor', self.p(x + 1.15, y + 3.2, z + 5.6), 0, size=0.6)
         put(self.w, 'sensor/camera_turret', self.p(x + 0.5, y + 1.5, z - 1.6), 180, size=0.8)
         for sx, yaw in ((-1.45, 180), (2.45, 180)):
-            put(self.w, 'munition/torpedo_light', self.p(x + sx, y + 1.15, z + 0.7), yaw, size=0.75)
+            put(self.w, 'munition/torpedo_light', self.p(x + sx, y + 1.15, z + 0.7), yaw, size=0.85)
 
     def finish_deck(self):
         """Guard rails round the main deck, and small gear."""

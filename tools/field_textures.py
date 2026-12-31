@@ -26,67 +26,6 @@ def smooth_field(name, size=5.0):
     return order / (S * S - 1.0)
 
 
-# ---------------------------------------------------------------- camouflage
-
-def camo(colours, name, size=5.0):
-    """Blobs of colour. colours: [(colour, share of the surface)], listed from the back to the front."""
-    a = np.zeros((S, S, 4))
-    a[:, :, 3] = 255
-    a[:, :, :3] = colours[0][0]
-    for i, (colour, share) in enumerate(colours[1:]):
-        a[smooth_field(name + str(i), size) < share, :3] = colour
-    a[:, :, :3] *= noise(name + 'grain', 0.02, 0.012)[..., None]
-    return a
-
-
-def camo_digital(colours, name, cell=2):
-    """Pixel camouflage in square steps."""
-    a = np.zeros((S, S, 4))
-    a[:, :, 3] = 255
-    a[:, :, :3] = colours[0][0]
-    for i, (colour, share) in enumerate(colours[1:]):
-        f = smooth_field(name + str(i), 6.0) * 0.75 + rng(name + 'j' + str(i)).uniform(0, 1, (S, S)) * 0.25
-        f = f.reshape(S // cell, cell, S // cell, cell).mean((1, 3)).repeat(cell, 0).repeat(cell, 1)
-        a[f < np.quantile(f, share), :3] = colour
-    a[:, :, :3] *= noise(name + 'grain', 0.015, 0.01)[..., None]
-    return a
-
-
-def camo_splinter(colours, name):
-    """Sharp angular shards that wrap round the block's edges."""
-    r = rng(name)
-    k = 4
-    n = S * k
-    im = Image.new('RGB', (n, n), colours[0])
-    d = ImageDraw.Draw(im)
-    for i in range(13):
-        colour = colours[1 + i % (len(colours) - 1)]
-        cx, cy, t = r.uniform(0, n), r.uniform(0, n), r.uniform(0, math.pi)
-        long, wide = r.uniform(0.22, 0.42) * n, r.uniform(0.05, 0.13) * n
-        pts = [(long, 0), (r.uniform(-0.2, 0.4) * long, wide), (-long, r.uniform(-0.5, 0.5) * wide), (r.uniform(-0.4, 0.2) * long, -wide)]
-        pts = [(cx + x * math.cos(t) - y * math.sin(t), cy + x * math.sin(t) + y * math.cos(t)) for x, y in pts]
-        for ox in (-n, 0, n):
-            for oy in (-n, 0, n):
-                d.polygon([(x + ox, y + oy) for x, y in pts], fill=colour)
-    a = np.zeros((S, S, 4))
-    a[:, :, :3] = np.asarray(im.resize((S, S), Image.BOX)).astype(float) * noise(name + 'grain', 0.02, 0.01)[..., None]
-    a[:, :, 3] = 255
-    return a
-
-
-def camo_dazzle(name='dazzle'):
-    """WW1 and WW2 dazzle: bold slanted bands. They run on from block to block."""
-    a = np.zeros((S, S, 4))
-    a[:, :, 3] = 255
-    white, black, blue = (206, 210, 210), (38, 42, 46), (70, 98, 122)
-    for y in range(S):
-        for x in range(S):
-            band = ((x + y) // 4) % 8 if y < 16 else ((x - y) // 4) % 8
-            a[y, x, :3] = (white, white, black, blue, blue, white, black, black)[band]
-    a[:, :, :3] *= noise(name + 'grain', 0.02, 0.012)[..., None]
-    return a
-
-
 # ---------------------------------------------------------------- submarine, port, airfield and base surfaces
 
 def anechoic(name='anechoic'):

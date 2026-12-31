@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "combinedarms:block/camo/desert_digital_2"
+    },
+    "axis=x": {
+      "model": "combinedarms:block/camo/desert_digital_3"
+    },
+    "axis=z": {
+      "model": "combinedarms:block/camo/desert_digital_4"
+    }
+  }
+}

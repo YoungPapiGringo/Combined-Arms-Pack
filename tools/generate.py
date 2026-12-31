@@ -13,15 +13,19 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aircraft  # noqa: E402
 import blocks  # noqa: E402
+import camouflage  # noqa: E402
 import controls  # noqa: E402
 import effects  # noqa: E402
+import extra_blocks  # noqa: E402
 import field_textures as ft  # noqa: E402
 import land  # noqa: E402
 import munitions  # noqa: E402
 import naval  # noqa: E402
+import plating  # noqa: E402
 import sensors  # noqa: E402
 import ship_textures as st  # noqa: E402
 import skins  # noqa: E402
+import sizes  # noqa: E402
 import textures as tx  # noqa: E402
 import waxed  # noqa: E402
 
@@ -29,6 +33,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.path.join(ROOT, 'pack')
 PACK_FORMAT = 97          # Minecraft Java 26.3
 NAMESPACE = 'combinedarms'
+
+_camo = {}
+
+
+def camo_piece(pattern, piece):
+    if pattern not in _camo:
+        _camo[pattern] = camouflage.draw(pattern)
+    return _camo[pattern][piece]
+
 
 # Material families: vanilla block, its shapes' name stem (None = no shapes), naval name, texture.
 # Rarely used, mostly crafted-only blocks, so the normal building blocks (concrete, wool, terracotta,
@@ -44,8 +57,9 @@ FAMILIES = [
     ('red_nether_bricks', 'red_nether_brick', 'Olive Drab Paint', lambda: tx.paint(tx.OLIVE_DRAB, 'olivedrab')),
     ('sulfur_bricks', 'sulfur_brick', 'Forest Green Paint', lambda: tx.paint(st.FOREST_GREEN, 'forestgreen')),
     ('polished_sulfur', 'polished_sulfur', 'Desert Tan Paint', lambda: tx.paint(st.DESERT_TAN, 'deserttan')),
-    ('crimson_planks', 'crimson', 'Camo Brown Paint', lambda: tx.paint(st.CAMO_BROWN, 'camobrown')),
+    ('crimson_planks', 'crimson', 'Earth Brown Paint', lambda: tx.paint(st.CAMO_BROWN, 'camobrown')),
     ('polished_diorite', 'polished_diorite', 'Ghost Gray Paint', lambda: tx.paint(ft.GHOST_GRAY, 'ghostgray')),
+    ('cobbled_deepslate', 'cobbled_deepslate', 'Sky Blue Paint', lambda: tx.paint(plating.SKY, 'skyblue')),
     ('oxidized_cut_copper', 'oxidized_cut_copper', 'Zinc Chromate Primer', lambda: tx.paint(st.CHROMATE, 'chromate')),
     ('purpur_block', 'purpur', 'Bare Aluminum', lambda: st.aluminum()),
     ('tuff_bricks', 'tuff_brick', 'Deck Plate', lambda: tx.deck_plate()),
@@ -60,6 +74,9 @@ FAMILIES = [
     ('polished_granite', 'polished_granite', 'Bunker Concrete', lambda: ft.bunker_concrete()),
     ('mossy_stone_bricks', 'mossy_stone_brick', 'Sandbags', lambda: ft.sandbags()),
     ('cherry_planks', 'cherry', 'Dock Planks', lambda: ft.dock_planks()),
+    ('deepslate_tiles', 'deepslate_tile', 'Winter Camo', lambda: camo_piece('winter', 0)),
+    ('deepslate_bricks', 'deepslate_brick', 'Urban Camo', lambda: camo_piece('urban', 0)),
+    ('prismarine', 'prismarine', 'Sea Blue Camo', lambda: camo_piece('sea_blue', 0)),
 ]
 
 # Single blocks: vanilla block(s), naval name, {vanilla texture: drawing}.
@@ -77,7 +94,7 @@ SINGLES = [
      {'cracked_polished_blackstone_bricks': lambda: st.rust_streaks(tx.HAZE_GRAY, 'haze')}),
     (['cracked_nether_bricks'], 'Weathered Black Hull', {'cracked_nether_bricks': lambda: st.rust_streaks(tx.BOOT_BLACK, 'bootblack')}),
     (['chiseled_resin_bricks'], 'Weathered Hull Red', {'chiseled_resin_bricks': lambda: st.rust_streaks(tx.HULL_RED, 'hullred')}),
-    (['chiseled_polished_blackstone'], 'Porthole', {'chiseled_polished_blackstone': lambda: tx.porthole()}),
+    (['chiseled_polished_blackstone'], 'Porthole (cover closed)', {'chiseled_polished_blackstone': lambda: plating.porthole_closed()}),
     (['tinted_glass'], 'Bridge Window', {'tinted_glass': lambda: tx.bridge_glass()}),
     (['chiseled_tuff_bricks'], 'Ventilation Grille', {'chiseled_tuff_bricks': lambda: tx.vent(),
                                                       'chiseled_tuff_bricks_top': lambda: tx.vent('vent_top')}),
@@ -123,6 +140,12 @@ SINGLES = [
     (_chains, 'Rigging Wire', {f'{a}copper_chain': lambda: st.rigging() for a in blocks.AGES}),
     (['brown_stained_glass', 'brown_stained_glass_pane'], 'Bridge Window (lets light in)',
      {'brown_stained_glass': lambda: tx.bridge_glass('bridge_pane'), 'brown_stained_glass_pane_top': lambda: tx.solid(tx.GUNMETAL, 'pane_edge', 0.03, 0.015)}),
+    *((([f'{c}_stained_glass', f'{c}_stained_glass_pane'], name,
+        {f'{c}_stained_glass': draw, f'{c}_stained_glass_pane_top': plating.glass_edge})) for c, name, draw in (
+            ('light_gray', 'Porthole', lambda: plating.porthole_open()),
+            ('magenta', 'White Porthole', lambda: plating.porthole_open((222, 226, 226), 'white')),
+            ('purple', 'Aircraft Canopy', lambda: plating.canopy()),
+            ('pink', 'Hangar Window', lambda: plating.factory_window()))),
     (['bamboo_block'], 'Dock Piling', {'bamboo_block': lambda: ft.piling('side'), 'bamboo_block_top': lambda: ft.piling('end')}),
     (['stripped_bamboo_block'], 'Steel Girder', {'stripped_bamboo_block': lambda: ft.girder('side'), 'stripped_bamboo_block_top': lambda: ft.girder('end')}),
     (['cobweb'], 'Barbed Wire', {'cobweb': lambda: ft.barbed_wire()}),
@@ -214,6 +237,10 @@ FAMILY_SHAPES = {(stem, shape) for stem, shapes in {
     'cherry': 'stairs slab fence fence_gate pressure_plate',
     'prismarine_brick': 'stairs slab',
     'dark_prismarine': 'stairs slab',
+    'cobbled_deepslate': 'stairs slab wall',
+    'deepslate_tile': 'stairs slab wall',
+    'deepslate_brick': 'stairs slab wall',
+    'prismarine': 'stairs slab wall',
 }.items() for shape in shapes.split()}
 
 LANGUAGES = ('en_us', 'en_gb', 'en_ca', 'en_au', 'en_nz')
@@ -357,11 +384,6 @@ BLOCK_TEXTURES.update({
     'track': lambda: ft.track(),
     'road_wheel': lambda: ft.running_gear('wheel'),
     'drive_sprocket': lambda: ft.running_gear('sprocket'),
-    'camo_woodland': lambda: ft.camo([((92, 98, 62), 1), ((60, 72, 46), 0.36), ((100, 76, 52), 0.26), ((34, 38, 32), 0.14)], 'woodland'),
-    'camo_desert': lambda: ft.camo([((194, 172, 132), 1), ((166, 138, 100), 0.34), ((138, 110, 80), 0.18), ((214, 198, 162), 0.16)], 'desert'),
-    'camo_splinter': lambda: ft.camo_splinter([(118, 124, 104), (70, 84, 62), (104, 80, 60), (150, 152, 128)], 'splinter'),
-    'camo_dazzle': lambda: ft.camo_dazzle(),
-    'camo_navy': lambda: ft.camo_digital([((88, 104, 120), 1), ((56, 70, 90), 0.36), ((128, 140, 148), 0.24), ((34, 42, 58), 0.12)], 'navy'),
     'container_red': lambda: ft.container_wall((150, 58, 44), 'box_red'),
     'container_blue': lambda: ft.container_wall((50, 84, 128), 'box_blue'),
     'container_green': lambda: ft.container_wall((66, 100, 72), 'box_green'),
@@ -381,6 +403,37 @@ BLOCK_TEXTURES.update({
     'skylight': lambda: ft.skylight(),
     'hoist_hatch': lambda: ft.hoist_hatch(),
     'shutter': lambda: ft.shutter(),
+})
+for _k, (_, _, _, _, _mix) in extra_blocks.CAMO.items():
+    for _i in range(2 if _mix == extra_blocks.TIGER_MIX else 4):
+        BLOCK_TEXTURES[extra_blocks.camo_texture(_k, _i)] = lambda k=_k, i=_i: camo_piece(k, i)
+BLOCK_TEXTURES.update({
+    'welded_hull': lambda: plating.welded_hull(),
+    'waterline': lambda: plating.waterline(),
+    'waterline_top': lambda: tx.paint(tx.HAZE_GRAY, 'haze'),
+    'waterline_bottom': lambda: tx.paint(tx.BOOT_BLACK, 'bootblack'),
+    'worn_flight_deck': lambda: plating.worn_flight_deck(),
+    'worn_deck': lambda: plating.worn_deck(),
+    'insulation': lambda: plating.insulation(),
+    'reactive_armor': lambda: plating.reactive_armor(),
+    'zimmerit': lambda: plating.zimmerit(),
+    'aircraft_panels': lambda: plating.aircraft_panels(),
+    'stealth': lambda: plating.stealth(),
+    'computer_bank': lambda: plating.computer_bank('side'),
+    'computer_bank_top': lambda: plating.computer_bank('top'),
+    'tactical_display': lambda: plating.tactical_display('side'),
+    'tactical_display_top': lambda: plating.tactical_display('top'),
+    'marston_mat': lambda: plating.marston_mat(),
+    'stained_concrete': lambda: plating.stained_concrete(),
+    'quay_stone': lambda: plating.quay_stone(),
+    'first_aid': lambda: plating.first_aid(),
+    'first_aid_top': lambda: st.panel_white(),
+    'lockers': lambda: plating.lockers(),
+    'lockers_top': lambda: tx.flat((116, 128, 134), 'b_lockers_top', 0.03, 0.015),
+    'boat_planking': lambda: plating.boat_planking('side'),
+    'boat_planking_end': lambda: plating.boat_planking('end'),
+    'oil_drum': lambda: plating.oil_drum('side'),
+    'oil_drum_end': lambda: plating.oil_drum('end'),
 })
 for _k, _c in (('red', (230, 52, 40)), ('green', (52, 206, 98)), ('blue', (72, 136, 244))):
     BLOCK_TEXTURES[f'signal_{_k}_off'] = lambda c=_c: st.deck_light(False, False, 'signal', c)
@@ -476,13 +529,16 @@ def names():
         add(block, name)
     for colour, name, _, _ in blocks.PICTURE_BLOCKS:
         add(f'{colour}_glazed_terracotta', name)
-    for block, name in waxed.names().items():
+    for block, name in {**waxed.names(), **extra_blocks.names()}.items():
+        assert f'block.minecraft.{block}' not in out, block
         add(block, name)
     for block in CHESTS:
         add(block, 'Steel Footlocker')
     for colour in skins.CARGO_COLOURS:
         add(f'{colour}_shulker_box', f'Shipping Box ({colour.replace("_", " ")})')
     out['block.minecraft.brown_stained_glass_pane'] = PREFIX + 'Bridge Window Pane'
+    for colour in ('light_gray', 'magenta', 'purple', 'pink'):
+        out[f'block.minecraft.{colour}_stained_glass_pane'] += ' Pane'
     out['item.minecraft.resin_clump'] = out['block.minecraft.resin_clump']
     return out
 
@@ -502,7 +558,17 @@ def materials_page():
         out.append(f'| {name} | {plain(block)} | {", ".join(shapes)} |')
     out += ['', '## Single blocks', '', '| Naval name | Vanilla block |', '| --- | --- |']
     out += [f'| {name} | {plain(ids[0])}{" (every copper age)" if len(ids) > 1 else ""} |' for ids, name, _ in SINGLES]
-    out += ['', '## Camouflage, containers, fences, doors and flags (waxed copper)', '',
+    out += ['', '## Camouflage', '',
+            'Each pattern has a main block and a **mix** block. Mix the two at random and the shapes run on from block to block.',
+            'The mix block shows a different piece for each way it lies (up, east-west, north-south), so place it against different sides.', '',
+            '| Pattern | Main block | Also comes as | Mix block |', '| --- | --- | --- | --- |']
+    stems = {block: stem for block, stem, _, _ in FAMILIES}
+    for pattern, (name, block, own, shapes, mix) in extra_blocks.CAMO.items():
+        also = shapes if own else [s for s in ('stairs', 'slab', 'wall') if (stems.get(block), s) in FAMILY_SHAPES] or (['stairs', 'slab'] if any(block == f[0] for f in waxed.FAMILIES) else [])
+        out.append(f'| {name} | {plain(block)} | {", ".join(also)} | {plain(mix)} |')
+    out += ['', '## More hull, deck, aircraft, tank and base surfaces', '', '| Naval name | Vanilla block |', '| --- | --- |']
+    out += [f'| {name} | {plain(block)} |' for block, name, *_ in extra_blocks.CUBES + extra_blocks.PILLARS]
+    out += ['', '## Containers, fences, doors and flags (waxed copper)', '',
             'Waxed copper never ages, so each age has its own look. Plain copper keeps its normal look.', '',
             '| Naval name | Vanilla block |', '| --- | --- |']
     out += [f'| {name}{" (+ stairs, slab)" if (block, tex, name) in waxed.FAMILIES else ""} | {plain(block)} |' for block, tex, name in waxed.ALL]
@@ -530,17 +596,19 @@ def models_page(manifest):
     """MODELS.md: every item model and crew role, for whoever works on the plugin."""
     out = ['# Models for the plugin', '',
            'Ids are `combinedarms:<path>`, put on an item with the `item_model` component and shown with an item display.',
-           '`models.json` has each model\'s suggested scale, the point it turns about, and where parts attach.', '',
+           '`models.json` has each model\'s scale (life size: one block is one metre, from `tools/sizes.py`), the point it turns about, and where parts attach.', '',
            '**An item display turns its item half round,** so a model\'s front (−Z here) points the way the entity faces. `showcase/displays.py` has the working sums for placing a mount and the part that elevates on it.', '',
            '*Written by `tools/generate.py`; edit the models, not this page.*']
     titles = {'naval': 'Ship weapons, boats and deck gear', 'submarine': 'Submarines', 'sensor': 'Radars and directors', 'aircraft': 'Aircraft and helicopters',
               'tank': 'Tank turrets and guns', 'base': 'Base defence', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls'}
     for group, title in titles.items():
-        out += ['', f'## {title}', '', '| Path | What it is | Attach points |', '| --- | --- | --- |']
+        out += ['', f'## {title}', '', '| Path | What it is | Width × height × length, m | Attach points |', '| --- | --- | --- | --- |']
         for mid, info in manifest['models'].items():
             path = mid.split(':', 1)[1]
             if path.startswith(group + '/'):
-                out.append(f'| `{path}` | {info["notes"]} | {", ".join(info["attach"])} |')
+                lo, hi = info['bounds']
+                size = ' × '.join(f'{(hi[i] - lo[i]) * info["scale"][i] / 16:.1f}' for i in range(3))
+                out.append(f'| `{path}` | {info["notes"]} | {size} | {", ".join(info["attach"])} |')
     out += ['', '## Crew skins', '',
             'Seventeen roles, four faces each. On a mannequin, set the profile to `{texture: "combinedarms:entity/crew/<role>_<1-4>", model: "wide"}`.',
             '', '| Role | Who |', '| --- | --- |']
@@ -590,7 +658,7 @@ def main():
     for path, data in blocks.hull_number_models().items():
         write_json(os.path.join(ours, 'models', 'block', path + '.json'), data)
     _, waxed_models, icons = waxed.files()
-    for path, data in waxed_models.items():
+    for path, data in {**waxed_models, **extra_blocks.files()[1]}.items():
         write_json(os.path.join(ours, 'models', 'block', path + '.json'), data)
     for name in icons:
         write_png(os.path.join(ours, 'textures', 'item', 'icon', name + '.png'), ICONS[name]())
@@ -634,6 +702,7 @@ def main():
         manifest['models'][f'{NAMESPACE}:{m.id}'] = {
             'kind': m.kind, 'scale': list(m.scale), 'pivot': list(m.pivot), 'attach': m.attach,
             'bounds': [lo, hi], 'notes': m.notes}
+    sizes.apply(manifest['models'])
     write_json(os.path.join(ROOT, 'models.json'), manifest)
     materials_page()
     models_page(manifest)

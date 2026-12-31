@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "combinedarms:block/camo/three_tone_slab"
+    },
+    "type=double": {
+      "model": "combinedarms:block/camo/three_tone"
+    },
+    "type=top": {
+      "model": "combinedarms:block/camo/three_tone_slab_top"
+    }
+  }
+}

@@ -19,8 +19,9 @@ or part of a name, such as "haze" or "deck".
 | Olive Drab Paint | Red nether bricks | stairs, slab, wall |
 | Forest Green Paint | Sulfur bricks | stairs, slab, wall |
 | Desert Tan Paint | Polished sulfur | stairs, slab, wall |
-| Camo Brown Paint | Crimson planks | stairs, slab, fence, fence gate, pressure plate |
+| Earth Brown Paint | Crimson planks | stairs, slab, fence, fence gate, pressure plate |
 | Ghost Gray Paint | Polished diorite | stairs, slab |
+| Sky Blue Paint | Cobbled deepslate | stairs, slab, wall |
 | Zinc Chromate Primer | Oxidized cut copper | stairs, slab |
 | Bare Aluminum | Purpur block | stairs, slab |
 | Deck Plate | Tuff bricks | stairs, slab, wall |
@@ -35,6 +36,9 @@ or part of a name, such as "haze" or "deck".
 | Bunker Concrete | Polished granite | stairs, slab |
 | Sandbags | Mossy stone bricks | stairs, slab, wall |
 | Dock Planks | Cherry planks | stairs, slab, fence, fence gate, pressure plate |
+| Winter Camo | Deepslate tiles | stairs, slab, wall |
+| Urban Camo | Deepslate bricks | stairs, slab, wall |
+| Sea Blue Camo | Prismarine | stairs, slab, wall |
 
 ## Single blocks
 
@@ -45,7 +49,7 @@ or part of a name, such as "haze" or "deck".
 | Weathered Haze Gray | Cracked polished blackstone bricks |
 | Weathered Black Hull | Cracked nether bricks |
 | Weathered Hull Red | Chiseled resin bricks |
-| Porthole | Chiseled polished blackstone |
+| Porthole (cover closed) | Chiseled polished blackstone |
 | Bridge Window | Tinted glass |
 | Ventilation Grille | Chiseled tuff bricks |
 | Deck Grating | Copper grate (every copper age) |
@@ -77,6 +81,10 @@ or part of a name, such as "haze" or "deck".
 | Guard Rail | Copper bars (every copper age) |
 | Rigging Wire | Copper chain (every copper age) |
 | Bridge Window (lets light in) | Brown stained glass (every copper age) |
+| Porthole | Light gray stained glass (every copper age) |
+| White Porthole | Magenta stained glass (every copper age) |
+| Aircraft Canopy | Purple stained glass (every copper age) |
+| Hangar Window | Pink stained glass (every copper age) |
 | Dock Piling | Bamboo block |
 | Steel Girder | Stripped bamboo block |
 | Barbed Wire | Cobweb |
@@ -84,7 +92,50 @@ or part of a name, such as "haze" or "deck".
 | Rust Stain | Resin clump |
 | Cargo Net | Sculk vein |
 
-## Camouflage, containers, fences, doors and flags (waxed copper)
+## Camouflage
+
+Each pattern has a main block and a **mix** block. Mix the two at random and the shapes run on from block to block.
+The mix block shows a different piece for each way it lies (up, east-west, north-south), so place it against different sides.
+
+| Pattern | Main block | Also comes as | Mix block |
+| --- | --- | --- | --- |
+| Woodland Camo | Waxed cut copper | stairs, slab | Crimson hyphae |
+| Desert Camo | Waxed exposed cut copper | stairs, slab | Stripped crimson hyphae |
+| Splinter Camo | Waxed weathered cut copper | stairs, slab | Stripped crimson stem |
+| Dazzle Camo | Waxed oxidized cut copper | stairs, slab | Warped hyphae |
+| Navy Digital Camo | Waxed weathered chiseled copper |  | Stripped warped hyphae |
+| Winter Camo | Deepslate tiles | stairs, slab, wall | Stripped warped stem |
+| Three-tone Camo | Smooth red sandstone | stairs, slab | Polished basalt |
+| Sea Blue Camo | Prismarine | stairs, slab, wall | Mangrove wood |
+| Urban Camo | Deepslate bricks | stairs, slab, wall | Stripped mangrove wood |
+| Woodland Digital Camo | Chiseled deepslate |  | Cherry wood |
+| Desert Digital Camo | Cut red sandstone | slab | Stripped cherry wood |
+| Tiger Stripe Camo | Cracked deepslate tiles |  | Dead bubble coral block |
+
+## More hull, deck, aircraft, tank and base surfaces
+
+| Naval name | Vanilla block |
+| --- | --- |
+| Welded Hull Plate | Dead tube coral block |
+| Waterline Stripe | Dead brain coral block |
+| Worn Flight Deck | Dead fire coral block |
+| Hull Insulation | Dead horn coral block |
+| Reactive Armor | Cracked deepslate bricks |
+| Zimmerit Armor | Chiseled red sandstone |
+| Aircraft Panels | Raw iron block |
+| Stealth Coating | Raw copper block |
+| Computer Bank | Raw gold block |
+| Tactical Display (gives light) | Shroomlight |
+| Marston Mat | Packed mud |
+| Hangar Floor | Smooth basalt |
+| Quay Stone | Chiseled stone bricks |
+| First Aid Station | Chiseled quartz block |
+| Worn Deck Gray | Cracked stone bricks |
+| Locker Bank | Lapis block |
+| Boat Planking | Stripped mangrove log |
+| Oil Drum | Stripped cherry log |
+
+## Containers, fences, doors and flags (waxed copper)
 
 Waxed copper never ages, so each age has its own look. Plain copper keeps its normal look.
 

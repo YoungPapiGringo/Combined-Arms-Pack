@@ -70,7 +70,7 @@ def build():
     m.attach['missile'] = [8, 4, 6]
 
     # ------------------------------------------------------------ rotors and propellers
-    m = add(Model('aircraft/main_rotor', paints(blade='metal_dark', hub='metal_light', tip='yellow'), scale=(5, 2, 5), pivot=(8, 8, 8), notes='Five-bladed helicopter rotor, about 14 blocks across. Spin it about Y.'))
+    m = add(Model('aircraft/main_rotor', paints(blade='metal_dark', hub='metal_light', tip='yellow'), scale=(5, 2, 5), pivot=(8, 8, 8), notes='Five-bladed helicopter rotor. Spin it about Y.'))
     m.prism((8, 8), 1.0, 5, 8, 'hub')
     m.prism((8, 8), 1.6, 8, 9.4, 'hub')
     for k in range(5):

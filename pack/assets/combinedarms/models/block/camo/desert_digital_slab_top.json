@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "combinedarms:block/camo_desert_digital",
+    "side": "combinedarms:block/camo_desert_digital",
+    "top": "combinedarms:block/camo_desert_digital"
+  }
+}

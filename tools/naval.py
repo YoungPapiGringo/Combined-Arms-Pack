@@ -173,7 +173,7 @@ def build():
     out.append(m)
 
     m = add(Model('naval/triple_turret_16in', OCEAN, scale=(3.2, 3.2, 3.2),
-                  notes='Battleship triple turret. About 9 blocks wide at its default scale.'))
+                  notes='Battleship triple turret.'))
     m.prism((8, 10), 15.5, 0, 2.5, 'dark')
     m.box((-14, 2.5, -8), (30, 13, 30), 'house', faces={'up': 'plain'})
     m.box((-14, 2.5, -12), (30, 13, -8), 'house', rot=('x', 22.5, (8, 2.5, -8)))
@@ -529,7 +529,7 @@ def build():
     m.attach['aircraft'] = [8, 7.4, 21]
 
     # ------------------------------------------------------------ boats and deck gear
-    m = add(Model('naval/rhib', paints(tubes='boat_gray', deck='metal_dark', orange='orange', engine='black'), scale=(2.2, 2.2, 2.2), notes='Rigid inflatable boat, about 6 blocks long.'))
+    m = add(Model('naval/rhib', paints(tubes='boat_gray', deck='metal_dark', orange='orange', engine='black'), scale=(2.2, 2.2, 2.2), notes='Rigid inflatable boat.'))
     for x in (1.2, 14.8):
         m.prism((x, 4), 2.2, -6, 28, 'tubes', axis='z')
     m.box((-0.6, 2, -13), (3, 6, -4), 'tubes', rot=('y', -35, (1.2, 4, -5)))
@@ -541,7 +541,7 @@ def build():
         m.box((5.5, 3, z), (10.5, 6, z + 3), 'engine')
     m.box((5.5, 2, 27), (10.5, 9, 31), 'engine')
 
-    m = add(Model('naval/lifeboat', paints(hull='orange', cover='orange', white='missile', dark='black'), scale=(2.6, 2.6, 2.6), notes='Covered orange lifeboat, about 7 blocks long.'))
+    m = add(Model('naval/lifeboat', paints(hull='orange', cover='orange', white='missile', dark='black'), scale=(2.6, 2.6, 2.6), notes='Covered orange lifeboat.'))
     m.box((2, 0, -8), (14, 3, 24), 'hull')
     m.box((0, 3, -10), (16, 7, 26), 'hull')
     m.box((3, 1.5, -13), (13, 6.5, -10), 'hull')

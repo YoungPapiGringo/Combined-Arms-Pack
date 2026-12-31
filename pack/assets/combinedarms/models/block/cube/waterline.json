@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "combinedarms:block/waterline",
+    "top": "combinedarms:block/waterline_top",
+    "bottom": "combinedarms:block/waterline_bottom"
+  }
+}

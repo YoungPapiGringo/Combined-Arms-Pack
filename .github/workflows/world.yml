@@ -65,3 +65,50 @@ jobs:
         with:
           name: CombinedArmsShowcase
           path: CombinedArmsShowcase.zip
+
+  update:
+    # The owner builds in the world of f125314. The update must bring it up to date and leave their builds alone.
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [vanilla, paper]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Get the game's block list and model files
+        run: |
+          pip install pillow numpy
+          git clone -q --depth 1 -b $MINECRAFT-summary --filter=blob:none --no-checkout https://github.com/misode/mcmeta summary
+          git -C summary show HEAD:blocks/data.json > blocks.json
+          git clone -q --depth 1 -b $MINECRAFT-assets --filter=blob:none --sparse https://github.com/misode/mcmeta vanilla
+          git -C vanilla sparse-checkout set assets/minecraft/blockstates assets/minecraft/models
+          echo "BLOCKS=$PWD/blocks.json" >> $GITHUB_ENV
+          echo "VANILLA=$PWD/vanilla/assets/minecraft" >> $GITHUB_ENV
+
+      - name: Build the owner's world and the update
+        run: |
+          git worktree add -q ../older f125314
+          mkdir server
+          python3 ../older/showcase/make_world.py server/CombinedArmsShowcase
+          python3 showcase/update.py ../older updated
+          cd updated && zip -q -r -X ../CombinedArms-World-Update.zip .
+
+      - name: Build in it, then update it
+        run: python3 showcase/server_test.py update-${{ matrix.server }} $MINECRAFT server CombinedArms-World-Update.zip
+
+      - name: Compare the result with the current world
+        if: always()
+        run: python3 showcase/verify.py server/CombinedArmsShowcase -10,-4 5,-6

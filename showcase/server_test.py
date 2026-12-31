@@ -2,6 +2,7 @@
 
 python3 showcase/server_test.py <vanilla|paper> <version> <folder holding the world>
 python3 showcase/server_test.py convert <version> <folder holding the world>     only brings it into the version's own format
+python3 showcase/server_test.py update-<vanilla|paper> <version> <folder holding an older world> <update zip>
 
 Used by the "Showcase world" build on GitHub, where the servers can be downloaded.
 """
@@ -94,9 +95,72 @@ def convert(version, folder):
     return 0
 
 
-def main(kind, version, folder):
+def update(kind, version, folder, pack):
+    """Plays someone who has already built in an older showcase world, then runs the update over it."""
+    import shutil
+    prepare(kind, version, folder)
+    s = Server(folder)
+    s.wait(r'Done \(', 600)
+    s.send('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80')
+    time.sleep(20)
+    s.send('setblock -150 0 -50 diamond_block', 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',
+           'execute positioned 5 0 9 as @n[type=mannequin] run function weapon:ciws', 'execute positioned 12 0 9 as @n[type=mannequin] run function weapon:missile_rail',
+           'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', 'execute if entity @e[tag=ca_model]')
+    time.sleep(3)
+    shutil.copy(pack, os.path.join(folder, WORLD, 'datapacks'))
+    s.send('reload')
+    time.sleep(15)
+    s.send('datapack list enabled', 'function ca:update')
+    for _ in range(60):
+        time.sleep(3)
+        begin = len(s.lines)
+        s.send('scoreboard players get #updated ca_id')
+        time.sleep(1)
+        if any('#updated has 1' in line for line in s.lines[begin:]):
+            break
+    else:
+        print('\n'.join(line[:300] for line in s.lines[-60:]))
+        raise SystemExit('the update never finished')
+    begin = len(s.lines)
+    s.send('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80')
+    time.sleep(15)
+    checks = [('your block on new land', 'execute if block -150 0 -50 diamond_block', 'Test passed'),
+              ('the new stand there was left out', 'execute if block -150 0 -51 air', 'Test passed'),
+              ('your block in the gallery', 'execute if block 84 -1 -92 gold_block', 'Test passed'),
+              ('your block elsewhere', 'execute if block 30 0 5 emerald_block', 'Test passed'),
+              ('chunks left out', 'scoreboard players get #kept ca_id', 'has 1 '),
+              ('five placed parts, still five', 'execute if entity @e[tag=ca_model]', 'ount: 5'),
+              ('all at life size', 'execute if entity @e[tag=ca_model,tag=!ca_v2]', 'Test failed'),
+              ('the CIWS is 4.7 m tall', 'data get entity @n[type=item_display,tag=ca_model,x=5,y=0,z=9] transformation.scale', '2.35'),
+              ('no old showcase models', 'execute if entity @e[type=item_display,tag=!ca_model,tag=!ca_show]', 'Test failed'),
+              ('a camouflage wall', 'fill 20 0 -9 28 6 -9 waxed_cut_copper', '63 block'),
+              ('mixing it', 'execute positioned 24 3 -6 run function ca:mix_camo', ''),
+              ('about three quarters became mix blocks', 'fill 20 0 -9 28 6 -9 air replace crimson_hyphae', r'filled (3[2-9]|4\d|5[0-9]) block'),
+              ('the rest cleared', 'fill 20 0 -9 28 6 -9 air replace waxed_cut_copper', 'block'),
+              ('the update pack is on', 'datapack list enabled', 'CombinedArms-World-Update')]
+    wrong = 0
+    for what, command, expect in checks:
+        begin = len(s.lines)
+        s.send(command)
+        time.sleep(1.5)
+        got = [line for line in s.lines[begin:]]
+        ok = not expect or any(re.search(expect, line) for line in got)
+        wrong += not ok
+        print('ok   ' if ok else 'WRONG', what, '' if ok else [line[:300] for line in got])
+    s.send('kill @e[tag=ca_model]', 'save-all flush')
+    time.sleep(20)
+    s.send('stop')
+    s.process.wait(180)
+    for line in [line for line in s.lines if re.search(r'ERROR|Exception|Failed|Couldn.t|Unknown|Invalid', line)][:40]:
+        print('   ', line[:400])
+    return 1 if wrong else 0
+
+
+def main(kind, version, folder, *more):
     if kind == 'convert':
         return convert(version, folder)
+    if kind.startswith('update-'):
+        return update(kind[7:], version, folder, more[0])
     prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)
@@ -137,6 +201,7 @@ def main(kind, version, folder):
         if os.path.exists(put):
             parts = len(open(put).read().split('\n')) - 1
         got = seen.get(f'{space}:{name}', [])
+        got = got[:2] if len(got) == 3 else got
         if len(got) != 2 or not got[0].endswith(f'ount: {parts}') or 'failed' not in got[1]:
             failed.append((space, name, parts, got))
     print(f'--- data pack: {len(names) - len(failed)} of {len(names)} commands place and remove their parts')
@@ -159,4 +224,4 @@ def main(kind, version, folder):
 
 
 if __name__ == '__main__':
-    sys.exit(main(*sys.argv[1:4]))
+    sys.exit(main(*sys.argv[1:]))

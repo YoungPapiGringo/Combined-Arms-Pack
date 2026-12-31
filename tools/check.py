@@ -19,7 +19,7 @@ SOLID = ('lodestone', 'blast_furnace', 'smoker', 'dropper', 'dispenser', 'crafte
 # Vanilla blocks with a full bottom that hides the floor under them.
 FULL_BASE = ('stonecutter', 'daylight_detector', 'soul_campfire', 'lectern')
 VANILLA_PARENTS = {f'minecraft:block/{p}' for p in (
-    'block', 'cube', 'cube_all', 'stairs', 'inner_stairs', 'outer_stairs', 'slab', 'slab_top', 'template_chain',
+    'block', 'cube', 'cube_all', 'cube_bottom_top', 'cube_column', 'cube_column_horizontal', 'stairs', 'inner_stairs', 'outer_stairs', 'slab', 'slab_top', 'template_chain',
     *(f'template_bars_{p}' for p in ('post_ends', 'post', 'cap', 'cap_alt', 'side', 'side_alt')),
     *(f'door_{p}_{h}{o}' for p in ('bottom', 'top') for h in ('left', 'right') for o in ('', '_open')),
     *(f'template_trapdoor_{p}' for p in ('bottom', 'top', 'open')))} | {'minecraft:item/generated'}
@@ -85,6 +85,25 @@ def check_model(path, folder):
     return data
 
 
+def check_opaque():
+    """A block that hides its neighbours must not have holes in its picture, or players see through the world."""
+    ours = {f[0] for f in gen.FAMILIES} | {c[1] for c in gen.extra_blocks.CAMO.values()} | {c[4] for c in gen.extra_blocks.CAMO.values()}
+    ours |= {c[0] for c in gen.extra_blocks.CUBES + gen.extra_blocks.PILLARS} | {'chiseled_polished_blackstone'}
+    for block in sorted(ours):
+        path = os.path.join(A, 'minecraft', 'blockstates', block + '.json')
+        if os.path.exists(path):
+            refs = {t for v in json.load(open(path))['variants'].values() for t in json.load(open(model_path(v['model'])))['textures'].values()}
+        else:
+            refs = {'minecraft:block/' + block}
+        for ref in refs:
+            ns, tex = split(ref)
+            picture = os.path.join(A, ns, 'textures', tex + '.png')
+            if not os.path.exists(picture):
+                err(block, 'texture missing:', ref)
+            elif Image.open(picture).convert('RGBA').getextrema()[3][0] < 255:
+                err(block, 'has holes in', ref, 'and would show through the world')
+
+
 def fills(element, base_only):
     f, t = element['from'], element['to']
     faces = {'down'} if base_only else {'north', 'south', 'east', 'west', 'up', 'down'}
@@ -123,7 +142,7 @@ def check_vanilla(root):
                 match = next((ours['variants'][k] for k in ours['variants'] if k == '' or set(k.split(',')) <= have), None)
                 if match is None and base != 'note_block':
                     err(rel, 'has no model for', state)
-                elif match and base.startswith(('waxed_', 'amethyst')) or base.endswith('_button'):
+                elif match and base.startswith(('waxed_', 'amethyst', 'smooth_red', 'cut_red')) or base.endswith('_button'):
                     if [match.get(k, 0) for k in 'xy'] != [v.get(k, 0) for k in 'xy']:
                         err(rel, state, 'is turned differently from vanilla')
 
@@ -161,6 +180,7 @@ def main():
             m = json.load(open(model_path('combinedarms:block/' + blocks.SHAPES[block])))
             if not any(fills(e, base_only) for e in m['elements']):
                 err(block, 'would leave a see-through hole: its model must', 'cover its base' if base_only else 'fill the cube')
+    check_opaque()
     if len(sys.argv) > 1:
         check_vanilla(sys.argv[1])
     for e in errors:

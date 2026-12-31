@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "combinedarms:block/camo/desert_digital_slab"
+    },
+    "type=double": {
+      "model": "combinedarms:block/camo/desert_digital"
+    },
+    "type=top": {
+      "model": "combinedarms:block/camo/desert_digital_slab_top"
+    }
+  }
+}

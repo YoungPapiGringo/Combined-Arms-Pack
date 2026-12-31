@@ -84,12 +84,16 @@ def lookup(sections, x, y, z):
     return palette[(data[i // per] >> (i % per * bits)) & ((1 << bits) - 1)]
 
 
-def main(world):
+def main(world, *skip):
+    """skip: chunks 'x,z' whose blocks may differ (someone built there)."""
+    skip = {tuple(int(v) for v in s.split(',')) for s in skip}
     built, _ = make_world.build()
     sections, tiles = blocks(world)
     wrong, missing, same = Counter(), 0, 0
     samples = {}
     for (x, y, z), state in built.blocks.items():
+        if (x >> 4, z >> 4) in skip:
+            continue
         got = lookup(sections, x, y, z)
         if got is None:
             missing += 1
@@ -114,6 +118,7 @@ def main(world):
     boxes = {p: 'minecraft:' + ('shulker_box' if 'shulker' in b else 'chest' if 'chest' in b else 'sign') for p, b in built.blocks.items() if parse(b)[0].endswith(('_shulker_box', '_chest', '_sign'))}
     gone = [p for p, kind in boxes.items() if (*p, kind) not in tiles]
     print(f'signs, chests and boxes with their contents record: {len(boxes) - len(gone)} of {len(boxes)}', gone[:5])
+    gone = [p for p in gone if (p[0] >> 4, p[2] >> 4) not in skip]
     kinds, models = Counter(), Counter()
     for path in folder(world, 'entities'):
         for chunk in region_chunks(path):
@@ -126,7 +131,9 @@ def main(world):
     print('entities saved  :', dict(kinds))
     lost = Counter(e['item']['components']['minecraft:item_model'] for e in built.entities if e['id'].endswith('item_display')) - models
     print('models lost:', dict(lost))
-    bad = sum(wrong.values()) + missing + len(lost) + len(gone)
+    extra = models - Counter(e['item']['components']['minecraft:item_model'] for e in built.entities if e['id'].endswith('item_display'))
+    print('models too many:', dict(extra))
+    bad = sum(wrong.values()) + missing + len(lost) + len(gone) + len(extra)
     sys.exit(1 if bad else 0)
 
 
@@ -145,4 +152,4 @@ if __name__ == '__main__':
     if sys.argv[1] == '--commands':
         commands()
     else:
-        main(sys.argv[1])
+        main(*sys.argv[1:])

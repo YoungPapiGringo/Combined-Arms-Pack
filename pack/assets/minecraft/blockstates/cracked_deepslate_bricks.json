@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "combinedarms:block/cube/reactive_armor"
+    }
+  }
+}

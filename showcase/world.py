@@ -111,7 +111,7 @@ class World:
         u = uuid.UUID(int=self.r.getrandbits(128), version=4).int
         parts = [(u >> s) & 0xFFFFFFFF for s in (96, 64, 32, 0)]
         e = {'id': 'minecraft:' + kind, 'Pos': [n.double(v) for v in (x, y, z)], 'Rotation': [n.single(yaw), n.single(pitch)],
-             'Motion': [n.double(0)] * 3, 'UUID': n.ints([p - (1 << 32) if p >> 31 else p for p in parts])}
+             'Motion': [n.double(0)] * 3, 'Tags': ['ca_show'], 'UUID': n.ints([p - (1 << 32) if p >> 31 else p for p in parts])}
         e.update(data)
         self.entities.append(e)
         self.touched.add((math.floor(x) >> 4, math.floor(z) >> 4))

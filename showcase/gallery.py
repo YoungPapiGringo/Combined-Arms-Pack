@@ -1,10 +1,12 @@
 """The showcase: every block, fitting and model of the pack on labelled stands."""
 import math
 import os
+import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
 import blocks as bk  # noqa: E402
+import extra_blocks as extra  # noqa: E402
 import generate as gen  # noqa: E402
 import preview as pv  # noqa: E402
 import skins  # noqa: E402
@@ -65,8 +67,13 @@ class Rows:
 
 # ---------------------------------------------------------------- blocks
 
+# The fourth batch has a section of its own, so the first stands stay where they were.
+NEW_FAMILIES = ('cobbled_deepslate', 'deepslate_tiles', 'deepslate_bricks', 'prismarine')
+NEW_GLASS = ('light_gray', 'magenta', 'purple', 'pink')
+
+
 def families():
-    out = [(b, s, n, [k for k in gen.SHAPE_NAMES if (s, k) in gen.FAMILY_SHAPES]) for b, s, n, _ in gen.FAMILIES]
+    out = [(b, s, n, [k for k in gen.SHAPE_NAMES if (s, k) in gen.FAMILY_SHAPES]) for b, s, n, _ in gen.FAMILIES if b not in NEW_FAMILIES]
     return out + [(b, b, n, ['stairs', 'slab']) for b, _, n in waxed.FAMILIES]
 
 
@@ -162,7 +169,7 @@ def single(w, x, z, block, name, vanilla=None):
         w.set(c, 1, z, f'{block}[facing=south]')
     elif block in ('crafter',):
         w.set(c, 1, z, 'crafter[orientation=south_up]')
-    elif block in ('purpur_pillar', 'bone_block', 'bamboo_block', 'stripped_bamboo_block'):
+    elif block in ('purpur_pillar', 'bone_block', 'bamboo_block', 'stripped_bamboo_block', 'stripped_mangrove_log', 'stripped_cherry_log'):
         w.fill(c, 1, z - 1, c, 3, z - 1, f'{block}[axis=y]')
         w.set(x, 1, z - 1, f'{block}[axis=x]')
     elif block in ('lightning_rod', 'end_rod') or block.endswith('_lightning_rod'):
@@ -187,7 +194,8 @@ def singles():
     """[(title, [(block, naval name)])]"""
     pick = {}
     for ids, name, _ in gen.SINGLES:
-        pick[ids[0]] = name
+        if ids[0] not in [c + '_stained_glass' for c in NEW_GLASS]:
+            pick[ids[0]] = name
     doors = [b for b in pick if b.endswith('door')]
     lights = [b for b in pick if any(k in b for k in ('lantern', 'froglight', 'bulb'))]
     hung = ['copper_bars', 'copper_chain', 'glow_lichen', 'resin_clump', 'sculk_vein']
@@ -239,6 +247,86 @@ def block_gallery(w, x0, x1, z):
     return end
 
 
+def camo_mix(w, pattern, x0, y0, z0, x1, y1, z1, seed=1):
+    """Fills a box with a pattern's four pieces, mixed at random."""
+    _, block, _, _, mix = extra.CAMO[pattern]
+    pieces = [block, mix] if mix == extra.TIGER_MIX else [block] + [f'{mix}[axis={a}]' for a in 'xyz']
+    r = random.Random(f'{pattern}{seed}')
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            for z in range(z0, z1 + 1):
+                w.set(x, y, z, r.choice(pieces))
+
+
+def camo_stand(w, x, z, pattern):
+    """Nine wide: a wall of the pattern with its two blocks mixed, and steps of it in front."""
+    name, block, _, shapes, mix = extra.CAMO[pattern]
+    w.fill(x, 0, z - 2, x + 8, 0, z, PLINTH)
+    camo_mix(w, pattern, x, 1, z - 2, x + 8, 5, z - 2)
+    stem = {'deepslate_tiles': 'deepslate_tile', 'deepslate_bricks': 'deepslate_brick'}.get(block, block)
+    if stem + '_stairs' in w.registry:
+        for k in range(3):
+            w.set(x + k, 1, z - 1, f'{stem}_stairs[facing=north,half=bottom]')
+    if stem + '_slab' in w.registry:
+        w.set(x + 3, 1, z - 1, f'{stem}_slab[type=bottom]')
+        w.set(x + 4, 1, z - 1, f'{stem}_slab[type=bottom]')
+    w.set(x + 6, 1, z - 1, block)
+    w.set(x + 7, 1, z - 1, mix)
+    label(w, x + 2, 0, z + 1, 'south', name, 'Mix both blocks at random')
+    label(w, x + 6, 0, z + 1, 'south', 'Main block', plain(block))
+    label(w, x + 7, 0, z + 1, 'south', 'Mix block', plain(mix))
+
+
+def glass_stand(w, x, z, colour, name):
+    w.fill(x, 0, z - 1, x + 4, 0, z, PLINTH)
+    glass = colour + '_stained_glass'
+    around = {'magenta': 'quartz_bricks', 'purple': 'polished_diorite', 'pink': 'prismarine_bricks'}.get(colour, 'polished_tuff')
+    w.fill(x, 1, z - 1, x + 2, 3, z - 1, around)
+    w.fill(x, 2, z - 1, x + 2, 2, z - 1, glass)
+    for dx in (3, 4):
+        w.set(x + dx, 1, z - 1, glass + '_pane')
+        w.set(x + dx, 2, z - 1, glass + '_pane')
+    label(w, x + 1, 0, z + 1, 'south', name, plain(glass))
+    label(w, x + 3, 0, z + 1, 'south', name + ' Pane', plain(glass + '_pane'))
+
+
+def pave(w, x0, x1, z0, z1):
+    for x in range(x0 - 3, x1 + 4):
+        for z in range(z0, z1 + 1):
+            if w.get(x, 0, z) != PLINTH:
+                w.set(x, -1, z, PATH if x0 - 2 <= x <= x1 + 2 else 'polished_granite')
+
+
+def new_blocks(w, x0, x1, z):
+    """The fourth batch: camouflage walls, see-through windows and more surfaces. Returns its south edge."""
+    start = z - 4
+    heading(w, (x0 + x1) / 2, 9, z - 4, 'New camouflage: mix the main and mix blocks at random')
+    x = x0
+    z += 2
+    for pattern in extra.CAMO:
+        if x + 8 > x1:
+            x, z = x0, z + 11
+        camo_stand(w, x, z, pattern)
+        x += 11
+    z += 13
+    heading(w, (x0 + x1) / 2, 7, z - 4, 'New windows, hull, aircraft, tank and base surfaces')
+    x = x0
+    names = {ids[0]: name for ids, name, _ in gen.SINGLES}
+    for colour in NEW_GLASS:
+        glass_stand(w, x, z, colour, names[colour + '_stained_glass'])
+        x += 6
+    family_bay(w, x, z, 'cobbled_deepslate', 'cobbled_deepslate', 'Sky Blue Paint', ['stairs', 'slab', 'wall'])
+    x += 6
+    for block, name, *_ in extra.CUBES + extra.PILLARS:
+        if x + 2 > x1:
+            x, z = x0, z + 8
+        single(w, x, z, block, name.replace(' (gives light)', ''))
+        x += 4
+    z += 5
+    pave(w, x0, x1, start, z)
+    return z
+
+
 # ---------------------------------------------------------------- models
 
 def model_rows(w, x0, x1, z, title, entries, gap=2.0, size=1.0, limit=None):
@@ -283,18 +371,20 @@ def table_row(w, x0, x1, z, title, entries):
     heading(w, (x0 + x1) / 2, 7, z - 2, title)
     x = x0
     top = z - 4
+    longest = 0
     for name, mid in entries:
         e = extent(mid)
         width = max(3, math.ceil(e[1] - e[0]) + 2)
         length = e[3] - e[2]
         if x + width > x1:
-            x, z = x0, z + 13
+            x, z, longest = x0, z + max(13, longest + 7), 0
         c = x + width / 2
         w.fill(x, 0, z, x + width - 2, 0, z + max(2, math.ceil(length)), PLINTH)
         put(w, mid, (c - 0.5, 1.15 - e[4] if 'mine' not in mid or 'naval' in mid else 1.02, z + 0.3 - e[2]), 0, glow='flare' in mid or 'tracer' in mid)
         label(w, math.floor(c - 0.5), 0, z + max(2, math.ceil(length)) + 1, 'south', name)
         x += width + 1
-    z += 13
+        longest = max(longest, math.ceil(length))
+    z += max(13, longest + 7)
     for xx in range(x0 - 3, x1 + 4):
         for zz in range(top, z):
             if w.get(xx, 0, zz) != PLINTH:
@@ -318,7 +408,7 @@ def crew_row(w, x0, z):
 
 
 def person(w, skin, x, y, z, yaw=0.0, name=None, pose=None):
-    data = {'profile': {'texture': 'combinedarms:entity/crew/' + skin, 'model': 'wide'}, 'immovable': byte(1), 'hide_description': byte(1),
+    data = {'Tags': ['ca_show'], 'profile': {'texture': 'combinedarms:entity/crew/' + skin, 'model': 'wide'}, 'immovable': byte(1), 'hide_description': byte(1),
             'Invulnerable': byte(1), 'Silent': byte(1), 'NoGravity': byte(1)}
     if pose:
         data['pose'] = pose

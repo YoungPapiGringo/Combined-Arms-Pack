@@ -2,6 +2,9 @@
 
 Each is built with its front to the north (-z). at = the middle block of the vehicle, at ground level.
 """
+import random
+
+import gallery
 from displays import attached, put, weapon
 from gallery import person
 
@@ -32,6 +35,17 @@ def _running_gear(b, z0, z1):
         b.two(2, 0, z, f'{"bee_nest" if z in (z0, z1) else "beehive"}[facing=west]')
 
 
+def _mix_camo(b, pattern, box):
+    """Swaps some of a camouflage's main blocks for its mix blocks, so the pattern runs on from block to block."""
+    _, block, _, _, mix = gallery.extra.CAMO[pattern]
+    r = random.Random(pattern)
+    for x in range(box[0], box[3] + 1):
+        for y in range(box[1], box[4] + 1):
+            for z in range(box[2], box[5] + 1):
+                if b.w.get(b.at[0] + x, b.at[1] + y, b.at[2] + z) == block:
+                    b.s(x, y, z, r.choice([block] + [f'{mix}[axis={a}]' for a in 'xyz']))
+
+
 def modern_tank(w, at):
     """5 wide, 10 long, desert camouflage, 120 mm gun."""
     b = Build(w, at)
@@ -53,6 +67,7 @@ def modern_tank(w, at):
     b.two(1, 1, 5, 'crimson_button[face=wall,facing=south]')
     b.s(0, 1, -5, 'air')
     b.two(1, 1, -5, 'air')
+    _mix_camo(b, 'desert', (-2, 0, -5, 2, 1, 5))
     turret = b.p(0, 2, 0.1)
     weapon(w, 'tank/turret_modern', turret, 'tank/gun_modern', 'barrel', 180, 2)
     attached(w, 'tank/turret_modern', 'roof_gun', 'tank/roof_gun', turret, 180)
@@ -141,7 +156,7 @@ def jet(w, at):
     b.two(1, 0, 3, 'cherry_button[face=ceiling,facing=north]')
     # stores
     for side in (-1, 1):
-        put(w, 'aircraft/drop_tank', b.p(3.0 * side, 1.5, 2.2), 180, size=0.85)
+        put(w, 'aircraft/drop_tank', b.p(3.0 * side, 1.5, 2.4), 180, size=0.8)
         for x, z in ((5.0, 3.4),):
             put(w, 'aircraft/missile_rail', b.p(x * side, 1.5, z), 180)
             attached(w, 'aircraft/missile_rail', 'missile', 'munition/aam', b.p(x * side, 1.5, z), 180)
@@ -162,7 +177,7 @@ def ww2_fighter(w, at):
         b.two(1, 1, z, f'{step}[facing=east,half=top]')
         b.two(1, 2, z, f'{step}[facing=east,half=bottom]')
     b.f(0, 1, -5, 0, 2, -5, 'chiseled_tuff_bricks')
-    put(w, 'aircraft/propeller_three_blade', b.p(0, 2.0, -5.75), 180, size=0.8)
+    put(w, 'aircraft/propeller_three_blade', b.p(0, 2.0, -5.75), 180, size=0.95)
     for z in range(-2, 3):
         b.s(0, 1, z, skin)
         b.s(0, 2, z, skin)
@@ -193,6 +208,6 @@ def ww2_fighter(w, at):
         for x in (3.0, 3.6, 4.2):
             put(w, 'aircraft/wing_gun', b.p(x * side, 1.25, -1.2), 180, size=0.9)
         put(w, 'munition/rocket', b.p(4.9 * side, 0.78, -0.4), 180, size=0.8)
-    put(w, 'aircraft/drop_tank', b.p(0, 1.0, -1.4), 180, size=0.75)
+    put(w, 'aircraft/drop_tank', b.p(0, 1.0, -1.4), 180, size=0.6)
     person(w, 'pilot_ww2_4', *b.p(-2.6, 0, 1.6), 160)
     person(w, 'deck_yellow_2', *b.p(3.0, 0, -5.4), 140)

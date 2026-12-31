@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "combinedarms:block/camo/winter_2"
+    },
+    "axis=x": {
+      "model": "combinedarms:block/camo/winter_3"
+    },
+    "axis=z": {
+      "model": "combinedarms:block/camo/winter_4"
+    }
+  }
+}

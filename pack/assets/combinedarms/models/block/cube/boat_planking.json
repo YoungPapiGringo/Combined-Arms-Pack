@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "combinedarms:block/boat_planking",
+    "end": "combinedarms:block/boat_planking_end"
+  }
+}

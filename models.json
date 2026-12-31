@@ -117,9 +117,9 @@
     "combinedarms:naval/gun_5in_mount": {
       "kind": "part",
       "scale": [
-        1.25,
-        1.25,
-        1.25
+        2.017,
+        2.017,
+        2.017
       ],
       "pivot": [
         8,
@@ -150,9 +150,9 @@
     "combinedarms:naval/gun_5in_barrel": {
       "kind": "part",
       "scale": [
-        1.25,
-        1.25,
-        2.2
+        2.017,
+        2.017,
+        2.333
       ],
       "pivot": [
         8,
@@ -177,9 +177,9 @@
     "combinedarms:naval/ciws_mount": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        2.35,
+        2.35,
+        2.35
       ],
       "pivot": [
         8,
@@ -210,9 +210,9 @@
     "combinedarms:naval/ciws_barrels": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        2.35,
+        2.35,
+        1.882
       ],
       "pivot": [
         8,
@@ -237,9 +237,9 @@
     "combinedarms:naval/vls_8cell": {
       "kind": "part",
       "scale": [
-        1.5,
-        1.5,
-        1.5
+        1.56,
+        1.56,
+        1.56
       ],
       "pivot": [
         8,
@@ -305,9 +305,9 @@
     "combinedarms:naval/vls_hatch": {
       "kind": "part",
       "scale": [
-        1.5,
-        1.5,
-        1.5
+        1.56,
+        1.56,
+        1.56
       ],
       "pivot": [
         8,
@@ -332,9 +332,9 @@
     "combinedarms:naval/ssm_launcher": {
       "kind": "part",
       "scale": [
-        1.6,
-        1.6,
-        1.6
+        1.911,
+        1.911,
+        1.911
       ],
       "pivot": [
         8,
@@ -380,9 +380,9 @@
     "combinedarms:naval/torpedo_tubes_triple": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.232,
+        1.232,
+        1.232
       ],
       "pivot": [
         8,
@@ -423,9 +423,9 @@
     "combinedarms:naval/gun_30mm_mount": {
       "kind": "part",
       "scale": [
-        0.9,
-        0.9,
-        0.9
+        1.76,
+        1.76,
+        1.76
       ],
       "pivot": [
         8,
@@ -456,9 +456,9 @@
     "combinedarms:naval/gun_30mm_barrel": {
       "kind": "part",
       "scale": [
-        0.9,
-        0.9,
-        0.9
+        1.76,
+        1.76,
+        1.296
       ],
       "pivot": [
         8,
@@ -483,9 +483,9 @@
     "combinedarms:naval/sam_launcher_mount": {
       "kind": "part",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        2.044,
+        2.044,
+        2.044
       ],
       "pivot": [
         8,
@@ -516,9 +516,9 @@
     "combinedarms:naval/sam_launcher_box": {
       "kind": "part",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        2.044,
+        2.044,
+        1.79
       ],
       "pivot": [
         8,
@@ -589,9 +589,9 @@
     "combinedarms:naval/twin_turret_ww2": {
       "kind": "part",
       "scale": [
-        1.5,
-        1.5,
-        1.5
+        2.0,
+        2.0,
+        2.0
       ],
       "pivot": [
         8,
@@ -622,9 +622,9 @@
     "combinedarms:naval/twin_turret_ww2_barrels": {
       "kind": "part",
       "scale": [
-        1.5,
-        1.5,
-        2.4
+        2.0,
+        2.0,
+        2.867
       ],
       "pivot": [
         8,
@@ -649,9 +649,9 @@
     "combinedarms:naval/triple_turret_16in": {
       "kind": "part",
       "scale": [
-        3.2,
-        3.2,
-        3.2
+        3.867,
+        3.867,
+        3.867
       ],
       "pivot": [
         8,
@@ -677,14 +677,14 @@
           30.4
         ]
       ],
-      "notes": "Battleship triple turret. About 9 blocks wide at its default scale."
+      "notes": "Battleship triple turret."
     },
     "combinedarms:naval/triple_turret_16in_barrels": {
       "kind": "part",
       "scale": [
-        3.2,
-        3.2,
-        4.4
+        3.867,
+        3.867,
+        5.334
       ],
       "pivot": [
         8,
@@ -709,9 +709,9 @@
     "combinedarms:naval/gun_5in38_twin": {
       "kind": "part",
       "scale": [
-        1.35,
-        1.35,
-        1.35
+        2.111,
+        2.111,
+        2.111
       ],
       "pivot": [
         8,
@@ -742,9 +742,9 @@
     "combinedarms:naval/gun_5in38_twin_barrels": {
       "kind": "part",
       "scale": [
-        1.35,
-        1.35,
-        1.8
+        2.111,
+        2.111,
+        1.917
       ],
       "pivot": [
         8,
@@ -769,9 +769,9 @@
     "combinedarms:naval/aa_40mm_quad_mount": {
       "kind": "part",
       "scale": [
-        1.15,
-        1.15,
-        1.15
+        1.92,
+        1.92,
+        1.92
       ],
       "pivot": [
         8,
@@ -802,9 +802,9 @@
     "combinedarms:naval/aa_40mm_quad_barrels": {
       "kind": "part",
       "scale": [
-        1.15,
-        1.15,
-        1.35
+        1.92,
+        1.92,
+        1.641
       ],
       "pivot": [
         8,
@@ -829,9 +829,9 @@
     "combinedarms:naval/aa_20mm_mount": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.216,
+        1.216,
+        1.216
       ],
       "pivot": [
         8,
@@ -862,9 +862,9 @@
     "combinedarms:naval/aa_20mm_barrel": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1.15
+        1.216,
+        1.216,
+        0.93
       ],
       "pivot": [
         8,
@@ -889,9 +889,9 @@
     "combinedarms:naval/torpedo_tubes_quint": {
       "kind": "part",
       "scale": [
-        2,
-        2,
-        2
+        2.714,
+        2.714,
+        2.714
       ],
       "pivot": [
         8,
@@ -942,9 +942,9 @@
     "combinedarms:naval/depth_charge_rack": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.6,
+        1.6,
+        1.6
       ],
       "pivot": [
         8,
@@ -1008,9 +1008,9 @@
     "combinedarms:naval/gun_76mm_mount": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        2.165,
+        2.165,
+        2.165
       ],
       "pivot": [
         8,
@@ -1041,9 +1041,9 @@
     "combinedarms:naval/gun_76mm_barrel": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.8
+        2.165,
+        2.165,
+        1.877
       ],
       "pivot": [
         8,
@@ -1068,9 +1068,9 @@
     "combinedarms:naval/gatling_30mm_mount": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        2.114,
+        2.114,
+        2.114
       ],
       "pivot": [
         8,
@@ -1101,9 +1101,9 @@
     "combinedarms:naval/gatling_30mm_barrels": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        2.114,
+        2.114,
+        1.668
       ],
       "pivot": [
         8,
@@ -1128,9 +1128,9 @@
     "combinedarms:naval/laser_mount": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        2.08,
+        2.08,
+        2.08
       ],
       "pivot": [
         8,
@@ -1161,9 +1161,9 @@
     "combinedarms:naval/laser_head": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        2.08,
+        2.08,
+        2.08
       ],
       "pivot": [
         8,
@@ -1188,9 +1188,9 @@
     "combinedarms:naval/railgun_mount": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        2.42,
+        2.42,
+        2.42
       ],
       "pivot": [
         8,
@@ -1221,9 +1221,9 @@
     "combinedarms:naval/railgun_barrel": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        2.4
+        2.42,
+        2.42,
+        3.336
       ],
       "pivot": [
         8,
@@ -1248,9 +1248,9 @@
     "combinedarms:naval/decoy_launcher": {
       "kind": "part",
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        1.318,
+        1.318,
+        1.318
       ],
       "pivot": [
         8,
@@ -1306,9 +1306,9 @@
     "combinedarms:naval/asw_rocket_mount": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.8,
+        1.8,
+        1.8
       ],
       "pivot": [
         8,
@@ -1339,9 +1339,9 @@
     "combinedarms:naval/asw_rocket_launcher": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.8,
+        1.8,
+        1.367
       ],
       "pivot": [
         8,
@@ -1427,9 +1427,9 @@
     "combinedarms:naval/twin_arm_mount": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        2.56,
+        2.56,
+        2.56
       ],
       "pivot": [
         8,
@@ -1460,9 +1460,9 @@
     "combinedarms:naval/twin_arm_rails": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        2.56,
+        2.56,
+        2.708
       ],
       "pivot": [
         8,
@@ -1498,9 +1498,9 @@
     "combinedarms:naval/heavy_ssm_tubes": {
       "kind": "part",
       "scale": [
-        2.6,
-        2.6,
-        2.6
+        4.173,
+        4.173,
+        4.173
       ],
       "pivot": [
         8,
@@ -1536,9 +1536,9 @@
     "combinedarms:naval/twin_turret_15in": {
       "kind": "part",
       "scale": [
-        3,
-        3,
-        3
+        3.491,
+        3.491,
+        3.491
       ],
       "pivot": [
         8,
@@ -1569,9 +1569,9 @@
     "combinedarms:naval/twin_turret_15in_barrels": {
       "kind": "part",
       "scale": [
-        3,
-        3,
-        4.6
+        3.491,
+        3.491,
+        4.837
       ],
       "pivot": [
         8,
@@ -1596,9 +1596,9 @@
     "combinedarms:naval/casemate_gun": {
       "kind": "part",
       "scale": [
-        1.5,
-        1.5,
-        1.5
+        2.4,
+        2.4,
+        2.4
       ],
       "pivot": [
         8,
@@ -1623,9 +1623,9 @@
     "combinedarms:naval/aa_25mm_triple_mount": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.6,
+        1.6,
+        1.6
       ],
       "pivot": [
         8,
@@ -1656,9 +1656,9 @@
     "combinedarms:naval/aa_25mm_triple_barrels": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1.2
+        1.6,
+        1.6,
+        1.124
       ],
       "pivot": [
         8,
@@ -1683,9 +1683,9 @@
     "combinedarms:naval/aa_20mm_quad_mount": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.448,
+        1.448,
+        1.448
       ],
       "pivot": [
         8,
@@ -1716,9 +1716,9 @@
     "combinedarms:naval/aa_20mm_quad_barrels": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.25
+        1.448,
+        1.448,
+        1.211
       ],
       "pivot": [
         8,
@@ -1743,9 +1743,9 @@
     "combinedarms:naval/pom_pom_mount": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        2.013,
+        2.013,
+        2.013
       ],
       "pivot": [
         8,
@@ -1776,9 +1776,9 @@
     "combinedarms:naval/pom_pom_barrels": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        2.013,
+        2.013,
+        1.703
       ],
       "pivot": [
         8,
@@ -1803,9 +1803,9 @@
     "combinedarms:naval/deck_gun_mount": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.4,
+        1.4,
+        1.4
       ],
       "pivot": [
         8,
@@ -1836,9 +1836,9 @@
     "combinedarms:naval/deck_gun_barrel": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1.5
+        1.4,
+        1.4,
+        1.559
       ],
       "pivot": [
         8,
@@ -1863,9 +1863,9 @@
     "combinedarms:naval/hedgehog": {
       "kind": "part",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        1.6,
+        1.6,
+        1.6
       ],
       "pivot": [
         8,
@@ -1896,9 +1896,9 @@
     "combinedarms:naval/searchlight_mount": {
       "kind": "part",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        2.027,
+        2.027,
+        2.027
       ],
       "pivot": [
         8,
@@ -1929,9 +1929,9 @@
     "combinedarms:naval/searchlight_lamp": {
       "kind": "part",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        2.027,
+        2.027,
+        2.027
       ],
       "pivot": [
         8,
@@ -1956,9 +1956,9 @@
     "combinedarms:naval/catapult": {
       "kind": "part",
       "scale": [
-        2.6,
-        2.6,
-        2.6
+        3.84,
+        3.84,
+        6.333
       ],
       "pivot": [
         8,
@@ -1989,9 +1989,9 @@
     "combinedarms:naval/rhib": {
       "kind": "part",
       "scale": [
-        2.2,
-        2.2,
-        2.2
+        2.618,
+        2.618,
+        2.618
       ],
       "pivot": [
         8,
@@ -2011,14 +2011,14 @@
           31
         ]
       ],
-      "notes": "Rigid inflatable boat, about 6 blocks long."
+      "notes": "Rigid inflatable boat."
     },
     "combinedarms:naval/lifeboat": {
       "kind": "part",
       "scale": [
-        2.6,
-        2.6,
-        2.6
+        3.364,
+        3.364,
+        3.364
       ],
       "pivot": [
         8,
@@ -2038,14 +2038,14 @@
           26
         ]
       ],
-      "notes": "Covered orange lifeboat, about 7 blocks long."
+      "notes": "Covered orange lifeboat."
     },
     "combinedarms:naval/anchor": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        2.347,
+        2.347,
+        2.347
       ],
       "pivot": [
         8,
@@ -2070,9 +2070,9 @@
     "combinedarms:naval/crane_mount": {
       "kind": "part",
       "scale": [
-        1.8,
-        1.8,
-        1.8
+        2.648,
+        2.648,
+        2.648
       ],
       "pivot": [
         8,
@@ -2103,9 +2103,9 @@
     "combinedarms:naval/crane_jib": {
       "kind": "part",
       "scale": [
-        1.8,
-        1.8,
-        2.8
+        2.648,
+        2.648,
+        4.008
       ],
       "pivot": [
         8,
@@ -2136,9 +2136,9 @@
     "combinedarms:submarine/periscope": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.467,
+        1.467,
+        1.467
       ],
       "pivot": [
         8,
@@ -2163,9 +2163,9 @@
     "combinedarms:submarine/snorkel": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.6,
+        1.6,
+        1.6
       ],
       "pivot": [
         8,
@@ -2190,9 +2190,9 @@
     "combinedarms:submarine/sensor_mast": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.527,
+        1.527,
+        1.527
       ],
       "pivot": [
         8,
@@ -2250,9 +2250,9 @@
     "combinedarms:sensor/radar_base": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.333,
+        1.333,
+        1.333
       ],
       "pivot": [
         8,
@@ -2283,9 +2283,9 @@
     "combinedarms:sensor/radar_air_search": {
       "kind": "part",
       "scale": [
-        1.8,
-        1.8,
-        1.8
+        2.863,
+        2.863,
+        2.863
       ],
       "pivot": [
         8,
@@ -2310,9 +2310,9 @@
     "combinedarms:sensor/radar_navigation": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.429,
+        1.429,
+        1.429
       ],
       "pivot": [
         8,
@@ -2337,9 +2337,9 @@
     "combinedarms:sensor/radar_phased_array": {
       "kind": "part",
       "scale": [
-        2,
-        2,
-        2
+        2.691,
+        2.691,
+        2.691
       ],
       "pivot": [
         8,
@@ -2364,9 +2364,9 @@
     "combinedarms:sensor/radar_ww2": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        3.137,
+        3.137,
+        3.137
       ],
       "pivot": [
         8,
@@ -2391,9 +2391,9 @@
     "combinedarms:sensor/gun_director_ww2": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        2.103,
+        2.103,
+        2.103
       ],
       "pivot": [
         8,
@@ -2418,9 +2418,9 @@
     "combinedarms:sensor/fire_control_modern": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        2.438,
+        2.438,
+        2.438
       ],
       "pivot": [
         8,
@@ -2445,9 +2445,9 @@
     "combinedarms:sensor/radar_long_range": {
       "kind": "part",
       "scale": [
-        2,
-        2,
-        2
+        2.982,
+        2.982,
+        2.982
       ],
       "pivot": [
         8,
@@ -2472,9 +2472,9 @@
     "combinedarms:sensor/camera_turret": {
       "kind": "part",
       "scale": [
-        0.7,
-        0.7,
-        0.7
+        0.8,
+        0.8,
+        0.8
       ],
       "pivot": [
         8,
@@ -2499,9 +2499,9 @@
     "combinedarms:sensor/radar_trailer": {
       "kind": "part",
       "scale": [
-        1.8,
-        1.8,
-        1.8
+        2.869,
+        2.869,
+        2.869
       ],
       "pivot": [
         8,
@@ -2613,9 +2613,9 @@
     "combinedarms:aircraft/gun_pod": {
       "kind": "part",
       "scale": [
-        0.9,
-        0.9,
-        0.9
+        1.294,
+        1.294,
+        1.44
       ],
       "pivot": [
         8,
@@ -2640,9 +2640,9 @@
     "combinedarms:aircraft/ball_turret": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        1.44,
+        1.44,
+        1.44
       ],
       "pivot": [
         8,
@@ -2673,9 +2673,9 @@
     "combinedarms:aircraft/ball_turret_guns": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        1.44,
+        1.44,
+        1.322
       ],
       "pivot": [
         8,
@@ -2733,9 +2733,9 @@
     "combinedarms:aircraft/main_rotor": {
       "kind": "part",
       "scale": [
-        5,
-        2,
-        5
+        5.6,
+        2.24,
+        5.6
       ],
       "pivot": [
         8,
@@ -2755,14 +2755,14 @@
           31.4
         ]
       ],
-      "notes": "Five-bladed helicopter rotor, about 14 blocks across. Spin it about Y."
+      "notes": "Five-bladed helicopter rotor. Spin it about Y."
     },
     "combinedarms:aircraft/tail_rotor": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.787,
+        1.787,
+        1.787
       ],
       "pivot": [
         8,
@@ -2787,9 +2787,9 @@
     "combinedarms:aircraft/propeller_three_blade": {
       "kind": "part",
       "scale": [
-        1.6,
-        1.6,
-        1.6
+        1.328,
+        1.328,
+        1.328
       ],
       "pivot": [
         8,
@@ -2814,9 +2814,9 @@
     "combinedarms:aircraft/drop_tank": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.36,
+        1.36,
+        2.049
       ],
       "pivot": [
         8,
@@ -2841,9 +2841,9 @@
     "combinedarms:aircraft/targeting_pod": {
       "kind": "part",
       "scale": [
-        0.9,
-        0.9,
-        0.9
+        1.015,
+        1.015,
+        1.239
       ],
       "pivot": [
         8,
@@ -2868,9 +2868,9 @@
     "combinedarms:aircraft/bomb_rack": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.267,
+        1.267,
+        1.267
       ],
       "pivot": [
         8,
@@ -2911,9 +2911,9 @@
     "combinedarms:aircraft/quad_launcher": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.28,
+        1.28,
+        1.28
       ],
       "pivot": [
         8,
@@ -2959,9 +2959,9 @@
     "combinedarms:aircraft/tail_turret": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.714,
+        1.714,
+        1.714
       ],
       "pivot": [
         8,
@@ -2992,9 +2992,9 @@
     "combinedarms:aircraft/tail_turret_guns": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.714,
+        1.714,
+        1.448
       ],
       "pivot": [
         8,
@@ -3019,9 +3019,9 @@
     "combinedarms:aircraft/chin_turret": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.44,
+        1.44,
+        1.44
       ],
       "pivot": [
         8,
@@ -3052,9 +3052,9 @@
     "combinedarms:aircraft/chin_gun": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1.2
+        0.65,
+        0.65,
+        0.779
       ],
       "pivot": [
         8,
@@ -3201,7 +3201,7 @@
       "scale": [
         1.25,
         1.25,
-        1.7
+        1.4
       ],
       "pivot": [
         8,
@@ -3226,9 +3226,9 @@
     "combinedarms:tank/turret_modern": {
       "kind": "part",
       "scale": [
-        1.45,
-        1.45,
-        1.45
+        1.718,
+        1.718,
+        1.718
       ],
       "pivot": [
         8,
@@ -3264,9 +3264,9 @@
     "combinedarms:tank/gun_modern": {
       "kind": "part",
       "scale": [
-        1.45,
-        1.45,
-        2.0
+        1.718,
+        1.718,
+        1.9
       ],
       "pivot": [
         8,
@@ -3318,9 +3318,9 @@
     "combinedarms:base/flak_mount": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.669,
+        1.669,
+        1.669
       ],
       "pivot": [
         8,
@@ -3351,9 +3351,9 @@
     "combinedarms:base/flak_barrel": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.9
+        1.669,
+        1.669,
+        1.928
       ],
       "pivot": [
         8,
@@ -3378,9 +3378,9 @@
     "combinedarms:base/howitzer_carriage": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        1.558,
+        1.558,
+        1.558
       ],
       "pivot": [
         8,
@@ -3411,9 +3411,9 @@
     "combinedarms:base/howitzer_barrel": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.6
+        1.558,
+        1.558,
+        1.884
       ],
       "pivot": [
         8,
@@ -3438,9 +3438,9 @@
     "combinedarms:base/sam_battery_mount": {
       "kind": "part",
       "scale": [
-        1.6,
-        1.6,
-        1.6
+        2.16,
+        2.16,
+        2.16
       ],
       "pivot": [
         8,
@@ -3471,9 +3471,9 @@
     "combinedarms:base/sam_battery_launcher": {
       "kind": "part",
       "scale": [
-        1.6,
-        1.6,
-        1.6
+        2.16,
+        2.16,
+        2.182
       ],
       "pivot": [
         8,
@@ -3519,9 +3519,9 @@
     "combinedarms:base/bunker_gun": {
       "kind": "part",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.3,
+        1.3,
+        1.3
       ],
       "pivot": [
         8,
@@ -3546,9 +3546,9 @@
     "combinedarms:tank/turret_dome": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.657,
+        1.657,
+        1.657
       ],
       "pivot": [
         8,
@@ -3584,9 +3584,9 @@
     "combinedarms:tank/gun_125mm": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
-        2.1
+        1.657,
+        1.657,
+        1.935
       ],
       "pivot": [
         8,
@@ -3646,7 +3646,7 @@
       "scale": [
         1.4,
         1.4,
-        2.0
+        1.802
       ],
       "pivot": [
         8,
@@ -3671,9 +3671,9 @@
     "combinedarms:tank/turret_ifv": {
       "kind": "part",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        1.467,
+        1.467,
+        1.467
       ],
       "pivot": [
         8,
@@ -3709,9 +3709,9 @@
     "combinedarms:tank/autocannon": {
       "kind": "part",
       "scale": [
-        1.2,
-        1.2,
-        1.7
+        1.467,
+        1.467,
+        1.198
       ],
       "pivot": [
         8,
@@ -3736,9 +3736,9 @@
     "combinedarms:tank/turret_aa": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.3
+        1.739,
+        1.739,
+        1.739
       ],
       "pivot": [
         8,
@@ -3769,9 +3769,9 @@
     "combinedarms:tank/aa_guns": {
       "kind": "part",
       "scale": [
-        1.3,
-        1.3,
-        1.6
+        1.739,
+        1.739,
+        1.85
       ],
       "pivot": [
         8,
@@ -3796,9 +3796,9 @@
     "combinedarms:tank/turret_howitzer": {
       "kind": "part",
       "scale": [
-        1.7,
-        1.7,
-        1.7
+        1.943,
+        1.943,
+        1.943
       ],
       "pivot": [
         8,
@@ -3829,9 +3829,9 @@
     "combinedarms:tank/gun_155mm": {
       "kind": "part",
       "scale": [
-        1.7,
-        1.7,
-        2.6
+        1.943,
+        1.943,
+        2.571
       ],
       "pivot": [
         8,
@@ -3856,9 +3856,9 @@
     "combinedarms:base/atgm_launcher": {
       "kind": "part",
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        0.976,
+        0.976,
+        0.976
       ],
       "pivot": [
         8,
@@ -4043,9 +4043,9 @@
     "combinedarms:base/coastal_gun_mount": {
       "kind": "part",
       "scale": [
-        2.2,
-        2.2,
-        2.2
+        3.2,
+        3.2,
+        3.2
       ],
       "pivot": [
         8,
@@ -4076,9 +4076,9 @@
     "combinedarms:base/coastal_gun_barrel": {
       "kind": "part",
       "scale": [
-        2.2,
-        2.2,
-        3.6
+        3.2,
+        3.2,
+        3.837
       ],
       "pivot": [
         8,
@@ -4103,9 +4103,9 @@
     "combinedarms:base/quad_50_mount": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.347,
+        1.347,
+        1.347
       ],
       "pivot": [
         8,
@@ -4136,9 +4136,9 @@
     "combinedarms:base/quad_50_guns": {
       "kind": "part",
       "scale": [
-        1,
-        1,
-        1
+        1.347,
+        1.347,
+        1.05
       ],
       "pivot": [
         8,
@@ -4266,14 +4266,14 @@
           31.2
         ]
       ],
-      "notes": "Torpedo, about 0.6 m across and 7 m long at its default scale."
+      "notes": "Heavyweight torpedo."
     },
     "combinedarms:munition/missile": {
       "kind": "munition",
       "scale": [
-        2,
-        2,
-        2
+        1.786,
+        1.786,
+        1.786
       ],
       "pivot": [
         8,
@@ -4293,7 +4293,7 @@
           28.1
         ]
       ],
-      "notes": "Anti-ship or air-to-air missile; about 0.5 m across and 5.5 m long at its default scale."
+      "notes": "Anti-ship missile."
     },
     "combinedarms:munition/bomb": {
       "kind": "munition",
@@ -4325,9 +4325,9 @@
     "combinedarms:munition/shell_heavy": {
       "kind": "munition",
       "scale": [
-        2,
-        2,
-        2
+        1.558,
+        1.558,
+        1.558
       ],
       "pivot": [
         8,
@@ -4433,9 +4433,9 @@
     "combinedarms:munition/aam": {
       "kind": "munition",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        1.313,
+        1.313,
+        1.313
       ],
       "pivot": [
         8,
@@ -4460,9 +4460,9 @@
     "combinedarms:munition/cruise_missile": {
       "kind": "munition",
       "scale": [
-        2.4,
-        2.4,
-        2.4
+        2.209,
+        2.209,
+        2.209
       ],
       "pivot": [
         8,
@@ -4514,9 +4514,9 @@
     "combinedarms:munition/depth_charge": {
       "kind": "munition",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        0.96,
+        0.96,
+        0.96
       ],
       "pivot": [
         8,
@@ -4595,9 +4595,9 @@
     "combinedarms:munition/tank_sabot": {
       "kind": "munition",
       "scale": [
-        1.2,
-        1.2,
-        1.2
+        0.618,
+        0.618,
+        0.618
       ],
       "pivot": [
         8,
@@ -4649,9 +4649,9 @@
     "combinedarms:munition/atgm": {
       "kind": "munition",
       "scale": [
-        1,
-        1,
-        1
+        0.772,
+        0.772,
+        0.772
       ],
       "pivot": [
         8,
@@ -4676,9 +4676,9 @@
     "combinedarms:munition/mortar_round": {
       "kind": "munition",
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        0.473,
+        0.473,
+        0.473
       ],
       "pivot": [
         8,
@@ -4730,9 +4730,9 @@
     "combinedarms:munition/missile_heavy": {
       "kind": "munition",
       "scale": [
-        3.2,
-        3.2,
-        3.2
+        3.804,
+        3.804,
+        3.804
       ],
       "pivot": [
         8,
@@ -4784,9 +4784,9 @@
     "combinedarms:munition/torpedo_light": {
       "kind": "munition",
       "scale": [
-        1.5,
-        1.5,
-        1.5
+        1.407,
+        1.407,
+        1.407
       ],
       "pivot": [
         8,
@@ -4838,9 +4838,9 @@
     "combinedarms:munition/bomb_heavy": {
       "kind": "munition",
       "scale": [
-        1.8,
-        1.8,
-        1.8
+        2.595,
+        2.595,
+        2.595
       ],
       "pivot": [
         8,
@@ -4865,9 +4865,9 @@
     "combinedarms:munition/bomb_cluster": {
       "kind": "munition",
       "scale": [
-        1.1,
-        1.1,
-        1.1
+        1.472,
+        1.472,
+        1.472
       ],
       "pivot": [
         8,
@@ -4892,9 +4892,9 @@
     "combinedarms:munition/bomb_small": {
       "kind": "munition",
       "scale": [
-        0.6,
-        0.6,
-        0.6
+        0.889,
+        0.889,
+        0.889
       ],
       "pivot": [
         8,
@@ -4919,9 +4919,9 @@
     "combinedarms:munition/hedgehog_round": {
       "kind": "munition",
       "scale": [
-        0.9,
-        0.9,
-        0.9
+        1.051,
+        1.051,
+        1.051
       ],
       "pivot": [
         8,
@@ -4973,9 +4973,9 @@
     "combinedarms:munition/drone_attack": {
       "kind": "munition",
       "scale": [
-        1.8,
-        1.8,
-        1.8
+        2.24,
+        2.24,
+        2.24
       ],
       "pivot": [
         8,
@@ -5000,9 +5000,9 @@
     "combinedarms:munition/drone_recon": {
       "kind": "munition",
       "scale": [
-        2.4,
-        2.4,
-        2.4
+        4.87,
+        4.87,
+        4.87
       ],
       "pivot": [
         8,
@@ -5027,9 +5027,9 @@
     "combinedarms:munition/sonobuoy": {
       "kind": "munition",
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        0.669,
+        0.669,
+        0.669
       ],
       "pivot": [
         8,
@@ -5081,9 +5081,9 @@
     "combinedarms:munition/land_mine": {
       "kind": "munition",
       "scale": [
-        1,
-        1,
-        1
+        0.608,
+        0.608,
+        0.608
       ],
       "pivot": [
         8,
@@ -5763,15 +5763,19 @@
     "minecraft:polished_sulfur_stairs": "Desert Tan Paint Stairs",
     "minecraft:polished_sulfur_slab": "Desert Tan Paint Slab",
     "minecraft:polished_sulfur_wall": "Desert Tan Paint Wall",
-    "minecraft:crimson_planks": "Camo Brown Paint",
-    "minecraft:crimson_stairs": "Camo Brown Paint Stairs",
-    "minecraft:crimson_slab": "Camo Brown Paint Slab",
-    "minecraft:crimson_fence": "Camo Brown Paint Fence",
-    "minecraft:crimson_fence_gate": "Camo Brown Paint Fence Gate",
-    "minecraft:crimson_pressure_plate": "Camo Brown Paint Pressure Plate",
+    "minecraft:crimson_planks": "Earth Brown Paint",
+    "minecraft:crimson_stairs": "Earth Brown Paint Stairs",
+    "minecraft:crimson_slab": "Earth Brown Paint Slab",
+    "minecraft:crimson_fence": "Earth Brown Paint Fence",
+    "minecraft:crimson_fence_gate": "Earth Brown Paint Fence Gate",
+    "minecraft:crimson_pressure_plate": "Earth Brown Paint Pressure Plate",
     "minecraft:polished_diorite": "Ghost Gray Paint",
     "minecraft:polished_diorite_stairs": "Ghost Gray Paint Stairs",
     "minecraft:polished_diorite_slab": "Ghost Gray Paint Slab",
+    "minecraft:cobbled_deepslate": "Sky Blue Paint",
+    "minecraft:cobbled_deepslate_stairs": "Sky Blue Paint Stairs",
+    "minecraft:cobbled_deepslate_slab": "Sky Blue Paint Slab",
+    "minecraft:cobbled_deepslate_wall": "Sky Blue Paint Wall",
     "minecraft:oxidized_cut_copper": "Zinc Chromate Primer",
     "minecraft:oxidized_cut_copper_stairs": "Zinc Chromate Primer Stairs",
     "minecraft:oxidized_cut_copper_slab": "Zinc Chromate Primer Slab",
@@ -5830,12 +5834,24 @@
     "minecraft:cherry_fence": "Dock Planks Fence",
     "minecraft:cherry_fence_gate": "Dock Planks Fence Gate",
     "minecraft:cherry_pressure_plate": "Dock Planks Pressure Plate",
+    "minecraft:deepslate_tiles": "Winter Camo",
+    "minecraft:deepslate_tile_stairs": "Winter Camo Stairs",
+    "minecraft:deepslate_tile_slab": "Winter Camo Slab",
+    "minecraft:deepslate_tile_wall": "Winter Camo Wall",
+    "minecraft:deepslate_bricks": "Urban Camo",
+    "minecraft:deepslate_brick_stairs": "Urban Camo Stairs",
+    "minecraft:deepslate_brick_slab": "Urban Camo Slab",
+    "minecraft:deepslate_brick_wall": "Urban Camo Wall",
+    "minecraft:prismarine": "Sea Blue Camo",
+    "minecraft:prismarine_stairs": "Sea Blue Camo Stairs",
+    "minecraft:prismarine_slab": "Sea Blue Camo Slab",
+    "minecraft:prismarine_wall": "Sea Blue Camo Wall",
     "minecraft:chiseled_tuff": "Riveted Hull Plate",
     "minecraft:netherite_block": "Armor Plate",
     "minecraft:cracked_polished_blackstone_bricks": "Weathered Haze Gray",
     "minecraft:cracked_nether_bricks": "Weathered Black Hull",
     "minecraft:chiseled_resin_bricks": "Weathered Hull Red",
-    "minecraft:chiseled_polished_blackstone": "Porthole",
+    "minecraft:chiseled_polished_blackstone": "Porthole (cover closed)",
     "minecraft:tinted_glass": "Bridge Window",
     "minecraft:chiseled_tuff_bricks": "Ventilation Grille",
     "minecraft:copper_grate": "Deck Grating",
@@ -5884,6 +5900,14 @@
     "minecraft:waxed_copper_chain": "Rigging Wire",
     "minecraft:brown_stained_glass": "Bridge Window (lets light in)",
     "minecraft:brown_stained_glass_pane": "Bridge Window Pane",
+    "minecraft:light_gray_stained_glass": "Porthole",
+    "minecraft:light_gray_stained_glass_pane": "Porthole Pane",
+    "minecraft:magenta_stained_glass": "White Porthole",
+    "minecraft:magenta_stained_glass_pane": "White Porthole Pane",
+    "minecraft:purple_stained_glass": "Aircraft Canopy",
+    "minecraft:purple_stained_glass_pane": "Aircraft Canopy Pane",
+    "minecraft:pink_stained_glass": "Hangar Window",
+    "minecraft:pink_stained_glass_pane": "Hangar Window Pane",
     "minecraft:bamboo_block": "Dock Piling",
     "minecraft:stripped_bamboo_block": "Steel Girder",
     "minecraft:cobweb": "Barbed Wire",
@@ -6003,6 +6027,43 @@
     "minecraft:waxed_weathered_cut_copper_slab": "Splinter Camo Slab",
     "minecraft:waxed_oxidized_cut_copper_stairs": "Dazzle Camo Stairs",
     "minecraft:waxed_oxidized_cut_copper_slab": "Dazzle Camo Slab",
+    "minecraft:crimson_hyphae": "Woodland Camo (mix)",
+    "minecraft:stripped_crimson_hyphae": "Desert Camo (mix)",
+    "minecraft:stripped_crimson_stem": "Splinter Camo (mix)",
+    "minecraft:warped_hyphae": "Dazzle Camo (mix)",
+    "minecraft:stripped_warped_hyphae": "Navy Digital Camo (mix)",
+    "minecraft:stripped_warped_stem": "Winter Camo (mix)",
+    "minecraft:smooth_red_sandstone": "Three-tone Camo",
+    "minecraft:smooth_red_sandstone_stairs": "Three-tone Camo Stairs",
+    "minecraft:smooth_red_sandstone_slab": "Three-tone Camo Slab",
+    "minecraft:polished_basalt": "Three-tone Camo (mix)",
+    "minecraft:mangrove_wood": "Sea Blue Camo (mix)",
+    "minecraft:stripped_mangrove_wood": "Urban Camo (mix)",
+    "minecraft:chiseled_deepslate": "Woodland Digital Camo",
+    "minecraft:cherry_wood": "Woodland Digital Camo (mix)",
+    "minecraft:cut_red_sandstone": "Desert Digital Camo",
+    "minecraft:cut_red_sandstone_slab": "Desert Digital Camo Slab",
+    "minecraft:stripped_cherry_wood": "Desert Digital Camo (mix)",
+    "minecraft:cracked_deepslate_tiles": "Tiger Stripe Camo",
+    "minecraft:dead_bubble_coral_block": "Tiger Stripe Camo (mix)",
+    "minecraft:dead_tube_coral_block": "Welded Hull Plate",
+    "minecraft:dead_brain_coral_block": "Waterline Stripe",
+    "minecraft:dead_fire_coral_block": "Worn Flight Deck",
+    "minecraft:dead_horn_coral_block": "Hull Insulation",
+    "minecraft:cracked_deepslate_bricks": "Reactive Armor",
+    "minecraft:chiseled_red_sandstone": "Zimmerit Armor",
+    "minecraft:raw_iron_block": "Aircraft Panels",
+    "minecraft:raw_copper_block": "Stealth Coating",
+    "minecraft:raw_gold_block": "Computer Bank",
+    "minecraft:shroomlight": "Tactical Display (gives light)",
+    "minecraft:packed_mud": "Marston Mat",
+    "minecraft:smooth_basalt": "Hangar Floor",
+    "minecraft:chiseled_stone_bricks": "Quay Stone",
+    "minecraft:chiseled_quartz_block": "First Aid Station",
+    "minecraft:cracked_stone_bricks": "Worn Deck Gray",
+    "minecraft:lapis_block": "Locker Bank",
+    "minecraft:stripped_mangrove_log": "Boat Planking",
+    "minecraft:stripped_cherry_log": "Oil Drum",
     "minecraft:copper_chest": "Steel Footlocker",
     "minecraft:exposed_copper_chest": "Steel Footlocker",
     "minecraft:weathered_copper_chest": "Steel Footlocker",
