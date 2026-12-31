@@ -71,9 +71,9 @@ def covered_dock(base):
             p.set(x, 0, z, 'air')
             for i, y in enumerate(range(f + 1, 0)):
                 zz = z + (-1 - f) - 1 - i
-                p.fill(x, f + 1, zz, x, 0 if y == -1 else -1, zz, 'air')
+                p.fill(x, f + 1, zz, x, 0 if y > -4 else -1, zz, 'air')
                 p.set(x, y, zz, stair(PLATE, 'north'))
-                if y < -1:
+                if y < -3:
                     p.set(x, 0, zz, GUARD)
             e = z + (-1 - f)
             p.fill(x, f + 1, e, x, f + 3, e, 'air')
@@ -97,7 +97,7 @@ def submarine_tunnel(base):
     w, l, d = plot('Submarine, modern')
     p = Plan(base, 75, 157)
     c, f, wide = 26, -9, 13
-    ground = hill(p, 0, 18, 74, 156, 30, 11, 'north')
+    ground = hill(p, 0, 22, 74, 156, 30, 11, 'north')
     # the canal: open at the mouth, then an arched tunnel with a quay along its east side
     p.fill(0, -11, 0, 74, -2, 17, CONCRETE)
     p.clear(1, -1, 0, 73, 0, 17)
@@ -124,6 +124,7 @@ def submarine_tunnel(base):
     for x, high in ((c - 13, 15), (c + 19, 15)):
         for k in range(1, 9):
             p.fill(x, 0, 17 - k, x, max(1, high - k * 2), 17 - k, CONCRETE)
+    p.clear(c + 15, 0, 18, c + 19, 2, 20)                              # a way in from the quay outside
     # a dry dock at the end of the canal, behind its own gate
     g = long - 44
     p.fill(c - 6, f + 1, g, c + 6, -1, g + 2, HULL_RED)
@@ -203,12 +204,10 @@ def hammerhead_quay(base):
     cx, cz = 22, 52
     p.fill(cx - 7, 0, cz - 7, cx + 7, 0, cz + 7, CONCRETE)
     hammerhead(p, cx, cz, 38, 45, 27, 11, girder('y'), way='-z')
-    for y in range(1, 40):                                             # the way up
+    p.clear(cx - 1, 1, cz - 5, cx + 1, 3, cz - 5)
+    for y in range(1, 41):                                             # the way up
         p.set(cx, y, cz + 4, 'ladder[facing=north]')
         p.set(cx, y, cz + 5, girder('y'))
-    p.clear(cx, 38, cz + 4, cx, 39, cz + 4)
-    p.set(cx, 38, cz + 4, 'ladder[facing=north]')
-    p.set(cx, 39, cz + 4, 'ladder[facing=north]')
     # engine works beside the quay: a turret, boilers and shafts waiting to go aboard
     p.put('naval/triple_turret_16in', 9, 0, 60, 180, 'naval/triple_turret_16in_barrels', 'barrels', 0)
     p.put('port/hull_prop', 37, 0, 50, 0)
@@ -414,7 +413,7 @@ def escape_tower(base):
             for k in (-1, 0, 1):
                 p.fill(cx + a + (k if b else 0), y, cz + b + (k if a else 0), cx + a + (k if b else 0), y + 2, cz + b + (k if a else 0), ARMOR_GLASS)
     # stairs wind up between the tank and the wall
-    y = 0
+    y, steps = 0, []
     lanes = [((-5, -5), (1, 0), 'east'), ((5, -5), (0, 1), 'south'), ((5, 5), (-1, 0), 'west'), ((-5, 5), (0, -1), 'north')]
     k = 0
     while y <= high:
@@ -426,6 +425,7 @@ def escape_tower(base):
                 x = cx + a + dx * n + (abs(dz) * (1 if a > 0 else -1) * out)
                 z = cz + b + dz * n + (abs(dx) * (1 if b > 0 else -1) * out)
                 p.set(x, y, z, stair(PLATE, way))
+                steps.append((x, y, z))
                 p.set(x, y - 1, z, stair(PLATE, {'east': 'west', 'west': 'east', 'north': 'south', 'south': 'north'}[way], 'top')) if y and p.get(x, y - 1, z) == 'air' else None
             y += 1
         (a2, b2), _, _ = lanes[(k + 1) % 4]                            # a landing at the corner
@@ -438,13 +438,9 @@ def escape_tower(base):
     p.floor(cx - 6, cz - 6, cx + 6, cz + 6, TILE, high)
     p.disc(cx, cz, 3, high, 'water')
     p.disc(cx, cz, 4, high, HAZARD, 3)
-    (a, b), (dx, dz), way = lanes[(k - 1) % 4]
-    for n in range(-1, 10):                                            # the stair comes up through the deck
-        for out in (0, 1):
-            x = cx + a + dx * n + (abs(dz) * (1 if a > 0 else -1) * out)
-            z = cz + b + dz * n + (abs(dx) * (1 if b > 0 else -1) * out)
-            if p.get(x, high, z) == TILE and p.get(x, high - 1, z) != 'air' and 'stairs' in p.get(x, high - 1, z) or p.get(x, high - 2, z) != 'air' and 'stairs' in p.get(x, high - 2, z) and 'half=bottom' in p.get(x, high - 2, z):
-                p.set(x, high, z, 'air')
+    for x, y, z in steps:                                              # the stair comes up through the deck
+        if high - 4 < y < high:
+            p.set(x, high, z, 'air')
     p.walls(cx - 7, high + 2, cz - 7, cx + 7, high + 6, cz + 7, CURTAIN_GLASS)
     for x, z in ((-7, -7), (7, -7), (-7, 7), (7, 7)):
         p.fill(cx + x, high, cz + z, cx + x, high + 7, cz + z, WHITE)

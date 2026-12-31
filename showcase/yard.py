@@ -220,6 +220,7 @@ def stair_tower(p, x, z, y0, levels, rise=6):
             p.set(lane, y + i - 1, b, stair(PLATE, OPPOSITE[way], 'top')) if i else None
         end = z if up else z + 7
         p.fill(x + 1, y + rise - 1, end, x + 3, y + rise - 1, end, GRATE)
+        p.clear(x + 1, y + rise, end, x + 3, y + rise + 1, end)
 
 
 def block(p, x0, z0, x1, z1, floors, wall=PANEL, glass=CURTAIN_GLASS, roof=DECK_GRAY, floor=TILE, y0=0, trim=None, every=4, high=4, door=True):
@@ -240,12 +241,12 @@ def block(p, x0, z0, x1, z1, floors, wall=PANEL, glass=CURTAIN_GLASS, roof=DECK_
     top = y0 + floors * (high + 1) - 1
     p.floor(x0, z0, x1, z1, roof, top)
     p.frame(x0, z0, x1, z1, top + 1, slab(trim or wall if (trim or wall) != WHITE else PRECAST))
-    for k in range(floors - 1):                                        # stairs along the back wall, one flight a floor
-        y = y0 + k * (high + 1)
+    for k in range(floors - 1):                                        # stairs along the back wall, flights side by side
+        y, z = y0 + k * (high + 1), z0 + 1 + k % 2
         for i in range(high + 1):
             a = x1 - 2 - i if k % 2 else x1 - 2 - high + i
-            p.set(a, y + i, z0 + 1, stair(PLATE, 'west' if k % 2 else 'east'))
-            p.clear(a, max(y + high, y + i + 1), z0 + 1, a, y + i + 3, z0 + 1)
+            p.set(a, y + i, z, stair(PLATE, 'west' if k % 2 else 'east'))
+            p.clear(a, max(y + high, y + i + 1), z, a, y + i + 3, z)
     if door:
         p.fill((x0 + x1) // 2 - 1, y0, z1, (x0 + x1) // 2 + 1, y0 + 2, z1, trim or wall)
         p.door((x0 + x1) // 2, y0, z1, OFFICE_DOOR, 'south')

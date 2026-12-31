@@ -548,8 +548,10 @@ def gantry_slip(base):
         p.set(c, 13, z, 'netherite_block')
     hammerhead(p, rows[1], 72, high + 6, 18, 11, 5, way='x')           # the turning crane on the middle row
     p.clear(rows[1] - 1, high + 2, 71, rows[1] + 1, high + 5, 73)
-    for x, z in ((rows[0] - 1, 14), (rows[2] + 1, 14)):
-        stair_tower(p, x - 2 if x < 20 else x - 2, 125, 0, 6)
+    for x in (rows[0], rows[2]):                                       # stairs up between two towers, a ladder onto the top
+        stair_tower(p, x - 2, 112, 0, 6)
+        p.fill(x + 2, 35, 119, x + 2, high + 1, 119, girder('y'))
+        p.ladder(x + 1, 36, high + 1, 119, 'west')
     for c in lanes:
         staging(p, c - 9, 40, 94, 0, 2, -1)
     p.put('cargo/steel_beams', 17, 0, 134, 90)
@@ -718,9 +720,9 @@ def carrier_dock(base):
             for i, y in enumerate(range(f + 1, 0)):
                 zz = z + (-1 - f) - 1 - i
                 x = c + s * (half + 1)
-                p.fill(x, f + 1, zz, x, 0 if y == -1 else -1, zz, 'air')
+                p.fill(x, f + 1, zz, x, 0 if y > -4 else -1, zz, 'air')
                 p.set(x, y, zz, stair(PLATE, 'north'))
-                p.set(x, 0, zz, GUARD) if y < -1 else None
+                p.set(x, 0, zz, GUARD) if y < -3 else None
             p.fill(c + s * half, f + 1, z + 6, c + s * half, f + 3, z + 7, 'air')
             p.fill(a, f + 1, z + (-1 - f), a, f + 3, z + (-1 - f), 'air')
             p.fill(c + s * (w // 2 + 1), f + 1, z + (-1 - f), a, f + 3, z + (-1 - f), 'air')

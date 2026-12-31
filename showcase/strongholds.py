@@ -13,21 +13,26 @@ BRICK, GRANITE = HULL_RED, QUAY
 
 
 def flights(p, x, z, y0, levels, rise, wide=2, along='z'):
-    """Straight stairs that go back and forth between floors, `rise` up each time, in a shaft rise + 3 long. x, z is its north-west corner."""
+    """Straight stairs between floors, `rise` up each time, going back and forth in two lanes side by side.
+
+    The shaft is rise + 2 long and 2 * wide across (wide, if there is only one flight). x, z is its north-west corner.
+    """
+    lanes = wide * min(2, levels)
+    at = (lambda a, n: (x + n, z + a)) if along == 'z' else (lambda a, n: (x + a, z + n))
     for k in range(levels):
         y, up = y0 + k * rise, k % 2 == 0
-        for i in range(rise):
-            a = i + 1 if up else rise - i
-            for n in range(wide):
-                at = (x + n, z + a) if along == 'z' else (x + a, z + n)
-                way = ('south' if up else 'north') if along == 'z' else ('east' if up else 'west')
-                p.fill(at[0], y + i + 1, at[1], at[0], min(y + i + 3, y + rise + 2), at[1], 'air')
-                p.set(at[0], y + i, at[1], stair(PLATE, way))
-        for n in range(wide):                                          # step off onto the floor above
-            a = rise + 1 if up else 0
-            at = (x + n, z + a) if along == 'z' else (x + a, z + n)
-            p.fill(at[0], y + rise, at[1], at[0], y + rise + 2, at[1], 'air')
-            p.set(at[0], y + rise - 1, at[1], PLATE)
+        way = ('south' if up else 'north') if along == 'z' else ('east' if up else 'west')
+        for n in range(wide * (k % 2), wide * (k % 2) + wide):
+            u, v = at(0 if up else rise + 1, n)
+            p.set(u, y + 2, v, 'air')                                  # headroom where it starts
+            for i in range(rise):
+                u, v = at(i + 1 if up else rise - i, n)
+                p.fill(u, y + i + 1, v, u, min(y + i + 3, y + rise + 2), v, 'air')
+                p.set(u, y + i, v, stair(PLATE, way))
+        for n in range(lanes):                                         # step off onto the floor above
+            u, v = at(rise + 1 if up else 0, n)
+            p.fill(u, y + rise, v, u, y + rise + 1, v, 'air')
+            p.set(u, y + rise - 1, v, PLATE)
 
 
 def star_fort(base):
@@ -109,7 +114,7 @@ def star_fort(base):
     # ramps to the walls on both sides of the gate
     for s, way in ((-1, 'west'), (1, 'east')):
         zz = north_in - 1
-        for i in range(6):
+        for i in range(5):
             x = c + s * (6 + i)
             for k in range(3):
                 z = zz - k
@@ -223,6 +228,7 @@ def concrete_battleship(base):
     p.floor(c - 4, 86, c + 4, 94, PLATE, top + 19)
     p.room(c - 3, top + 20, 87, c + 3, top + 22, 93, HAZE, PLATE, PLATE)
     p.walls(c - 3, top + 21, 87, c + 3, top + 21, 93, BRIDGE_GLASS)
+    p.clear(c - 1, top + 1, 87, c + 1, top + 3, 87)
     for y in range(top + 1, top + 21):
         p.set(c, y, 90, 'ladder[facing=north]')
         p.set(c, y, 91, girder('y'))
@@ -234,7 +240,6 @@ def concrete_battleship(base):
             p.disc(c + s * 13, z, 3, top + 1, SANDBAGS, 2)
             p.put('base/flak_mount', c + s * 13, top + 1, z, 180, 'base/flak_barrel', 'barrel', 35)
             p.set(c + s * 13, top + 1, z + 3, 'air')
-    flights(p, c - 1, 96 - 6, 0, 0, 5, 2)
     for x in (c - 6, c + 6):
         for y in range(0, top + 1):
             p.set(x, y, 97, 'ladder[facing=north]')
@@ -283,23 +288,6 @@ def flak_tower(base):
             for x in (x0, x1):
                 p.fill(x - (0 if x == x0 else 2), y + 2, a, x + (2 if x == x0 else 0), y + 3, a + 1, 'air')
                 p.fill(x + (1 if x == x0 else -1), y + 2, a, x + (1 if x == x0 else -1), y + 3, a + 1, ARMOR_GLASS)
-    for s, z in ((1, x0 + 5), (-1, x1 - 5 - rise - 2)):                # stair wells in two corners
-        x = x0 + 4 if s > 0 else x1 - 6
-        flights(p, x, z, 0, 4, rise, 3 if False else 2)
-        for k in range(4):
-            y = k * rise
-            p.fill(x + (2 if s > 0 else -1), y, z, x + (2 if s > 0 else -1), y + rise - 3, z + rise + 1, HAZE)
-            for zz in (z, z + rise + 1):
-                p.clear(x + (2 if s > 0 else -1), y, zz, x + (2 if s > 0 else -1), y + 2, zz)
-        for xx in (x, x + 1):
-            p.set(xx, high + 1, z + 1, 'air')
-        p.fill(x - 1, high + 1, z - 1, x + 2, high + 3, z - 1, CONCRETE)
-        p.fill(x - 1, high + 4, z - 1, x + 2, high + 4, z + rise + 2, CONCRETE)
-        for xx in (x - 1, x + 2):
-            p.fill(xx, high + 1, z - 1, xx, high + 3, z + rise + 2, CONCRETE)
-        p.fill(x - 1, high + 1, z + rise + 2, x + 2, high + 3, z + rise + 2, CONCRETE)
-        p.clear(x + (2 if s > 0 else -1), high + 1, z, x + (2 if s > 0 else -1), high + 2, z + 1)
-        p.clear(x, high + 1, z, x + 1, high + 3, z + rise + 1)
     # doors: big ones south and north, up two steps of blast wall
     for z, face in ((x1, 'south'), (x0, 'north')):
         a, b = sorted((z, z - 2 if z == x1 else z + 2))
@@ -314,7 +302,6 @@ def flak_tower(base):
     p.fill(x0 - 5, y, x0 - 5, x1 + 5, y, x1 + 5, CONCRETE)
     p.fill(x0 - 5, y + 1, x0 - 5, x1 + 5, y + 1, x1 + 5, CONCRETE)
     p.clear(x0 - 4, y + 1, x0 - 4, x1 + 4, y + 1, x1 + 4)
-    p.fill(x0, 0, x0, x0 + 2, high, x1, CONCRETE) if False else None
     for yy in (y, y + 1):                                              # put back what the balcony cut through
         for x in range(x0, x1 + 1):
             for z in range(x0, x1 + 1):
@@ -330,6 +317,20 @@ def flak_tower(base):
                     p.fill(s0, y - 5 + k, a, s1, y - 1, a + 1, CONCRETE) if k == 1 else None
                     p.fill(s0, y - 5 + k, a, s1, y - 5 + k, a + 1, CONCRETE)
                     p.fill(a, y - 5 + k, s0, a + 1, y - 5 + k, s1, CONCRETE)
+    for s, z in ((1, x0 + 5), (-1, x1 - 6 - rise)):                    # stair wells in two corners
+        x = x0 + 4 if s > 0 else x1 - 7
+        wall = x + 4 if s > 0 else x - 1
+        for k in range(4):
+            y = k * rise
+            p.fill(wall, y, z, wall, y + rise - 3, z + rise + 1, HAZE)
+            for zz in (z, z + rise + 1):
+                p.clear(wall, y, zz, wall, y + 2, zz)
+        flights(p, x, z, 0, 4, rise)
+        a, b = min(x, wall), max(x + 3, wall)
+        p.fill(a - 1, high + 1, z - 1, b + 1, high + 4, z + rise + 2, CONCRETE)     # a house over it on the gun deck
+        p.clear(a, high + 1, z, b, high + 3, z + rise + 1)
+        for zz in (z, z + 1):
+            p.clear(b if s > 0 else a - 1, high + 1, zz, b + 1 if s > 0 else a, high + 2, zz)
     for a in (x0 + 8, c, x1 - 8):
         for x, z, yaw in ((a, x0 - 2, 180), (a, x1 + 2, 0), (x0 - 2, a, 90), (x1 + 2, a, 270)):
             p.put('naval/aa_20mm_quad_mount', x, y + 1, z, yaw, 'naval/aa_20mm_quad_barrels', 'barrels', 30)
@@ -345,7 +346,7 @@ def flak_tower(base):
     deck = high + 1
     p.frame(x0, x0, x1, x1, deck, CONCRETE)
     p.frame(x0, x0, x1, x1, deck + 1, 'polished_granite_slab[type=bottom]')
-    for cx, cz, yaw in ((x0 + 9, x0 + 9 + 14 if False else x1 - 9, 45), (x1 - 9, x0 + 9, 225), (x0 + 9 + 13, x0 + 9, 135), (x1 - 9 - 13, x1 - 9, 315)):
+    for cx, cz, yaw in ((x0 + 9, x1 - 9, 45), (x1 - 9, x0 + 9, 225), (x0 + 9 + 14, x0 + 9, 135), (x1 - 9 - 14, x1 - 9, 315)):
         for h in range(3):
             octagon(p, cx, cz, 6, deck + h, CONCRETE, hollow=h > 0)
             if h:
@@ -382,7 +383,7 @@ def sea_forts(base):
             for b in (-1, 1):
                 for y in range(SEA + 1, floor_y):
                     k = 2 + round((floor_y - y) / (floor_y - SEA) * 5)
-                    p.fill(x + a * k, y, z + b * k, x + a * k + (0 if a < 0 else 0), y, z + b * k, CONCRETE)
+                    p.fill(x + a * k, y, z + b * k, x + a * k, y, z + b * k, CONCRETE)
                     p.set(x + a * k, y, z + b * (k - 1), CONCRETE)
                 k = 7
                 p.fill(x + a * k - 1, SEA + 1, z + b * k - 1, x + a * k + 1, SEA + 1, z + b * k + 1, CONCRETE)
@@ -405,7 +406,6 @@ def sea_forts(base):
         p.set(x - 2, floor_y + 8, z, 'copper_lantern[hanging=true]')
         roof = floor_y + 10
         if kind == 'gun':
-            p.disc(x, z, 3, roof, CONCRETE) if False else None
             p.put('base/flak_mount', x - 1, roof, z, 180, 'base/flak_barrel', 'barrel', 40)
             for zz in (z - 3, z + 2):
                 p.bed(x - 3, floor_y + 5, zz, 'gray_bed', 'west')
@@ -429,7 +429,8 @@ def sea_forts(base):
             if steps and at[0] != steps[-1][0] and at[1] != steps[-1][1]:
                 steps.append((at[0], steps[-1][1]))
             steps.append(at)
-        run = [q for q in steps if max(abs(q[0] - c), abs(q[1] - c)) > 5 and max(abs(q[0] - x), abs(q[1] - z)) > 5]
+        within = lambda q, u, v: max(abs(q[0] - u), abs(q[1] - v)) <= 5 and abs(q[0] - u) + abs(q[1] - v) <= 8
+        run = [q for q in steps if not within(q, c, c) and not within(q, x, z)]
         deck = {(a + u, b + v) for a, b in run for u in (0, 1) for v in (0, 1)}
         for a, b in deck:
             far = p.get(a, floor_y, b) != 'air' or p.get(a, floor_y + 4, b) != 'air'
@@ -526,7 +527,7 @@ def gun_casemates(base):
         p.fill(c - 1, 0, z1 + 4 - i, c + 1, i - 1, z1 + 4 - i, CONCRETE) if i else None
     p.clear(c - 1, 4, z1 - 2, c + 1, 6, z1 + 1)
     p.fill(c - 1, 3, z1 - 1, c + 1, 3, z1 + 1, CONCRETE)
-    p.set(c, -2, z0 + 8, 'sea_lantern') if False else p.set(c, -1, z0 + 8, 'sea_lantern')
+    p.set(c, -1, z0 + 8, 'sea_lantern')
     p.fill(c - 4, -4, z0 + 6, c + 1, -4, z0 + 7, 'cartography_table')
     p.fill(c - 7, -4, z0 + 2, c + 3, -3, z0 + 2, 'lapis_block')
     p.fill(c - 1, -1, z1 + 5, c + 1, -1, 66, DOCK_WOOD)
@@ -554,9 +555,8 @@ def texas_tower(base):
         p.fill(cx - h, deck - 6, z, cx + h, deck - 1, z, 'air')
         p.fill(cx - h, deck, z, cx + h, deck, z, DECK_GRAY)
         p.fill(cx - h, deck - 3, z, cx + h, deck - 3, z, LINO)
-        p.fill(cx - h, deck - 6, z, cx + h, deck - 6, z, LINO) if False else None
         for x in (cx - h, cx - h + 1, cx + h - 1, cx + h):
-            p.fill(x, deck - 6, z, x, deck - 1, z, HAZE if z % 5 not in (2, 3) else HAZE)
+            p.fill(x, deck - 6, z, x, deck - 1, z, HAZE)
         if z % 5 in (2, 3) and h > 4:
             for x in (cx - h, cx + h):
                 p.set(x, deck - 5, z, CURTAIN_GLASS)
@@ -592,7 +592,7 @@ def texas_tower(base):
         p.set(x, deck + 7, z - 1, girder('z'))
         for y in range(deck + 1, deck + 4):                            # way in
             p.clear(x, y, z + 5, x, y, z + 8)
-        p.set(x, deck + 1, z + 7, stair(PLATE, 'north')) if False else p.set(x, deck + 1, z + 6, stair(PLATE, 'north'))
+        p.set(x, deck + 1, z + 6, stair(PLATE, 'north'))
         p.set(x, deck + 1, z + 5, PLATE)
         p.clear(x, deck + 2, z + 4, x, deck + 3, z + 6)
         p.set(x, deck + 1, z + 7, 'air')
@@ -603,8 +603,8 @@ def texas_tower(base):
     p.fill(cx - 2, deck, 49, cx + 2, deck, 49, WHITE)
     p.put('naval/crane_mount', cx + 24, deck + 1, 51, 270, 'naval/crane_jib', 'jib', 30)
     # two decks inside: stairs, rooms, lights
-    flights(p, cx - 1, 40, deck - 6, 1, 4 - 1, 2)
-    flights(p, cx + 3, 40, deck - 2, 1, 3, 2)
+    flights(p, cx - 1, 40, deck - 6, 1, 4)
+    flights(p, cx + 3, 40, deck - 2, 1, 3)
     for z in range(18, 55, 7):
         for x in range(cx - int(inner(z)) + 5, cx + int(inner(z)) - 3, 7):
             p.set(x, deck - 3, z, 'sea_lantern')
@@ -613,7 +613,6 @@ def texas_tower(base):
         if abs(x - cx) > 4:
             p.bed(x, deck - 6, 52, 'white_bed', 'south')
             p.put('office/desk', x, deck - 2, 52, 0)
-    p.fill(cx - 5, deck - 1, 16, cx + 5, deck - 1, 16, 'lapis_block') if False else None
     for y in range(-2, deck - 6):                                      # up from a boat
         p.set(cx - 22, y, 53, 'ladder[facing=south]')
     p.set(cx - 22, deck - 7, 53, 'ladder[facing=south]')
@@ -655,7 +654,7 @@ def phased_radar(base):
                         state = STEEL if r <= 10.5 and (round(side) + y) % 2 else HAZE if r <= 10.5 else NAVY if r <= 12 else WHITE
                 p.set(x, y, z, state)
     p.fill(c - 28, 0, 50, c + 28, 2, 50, NAVY)
-    for y in range(5, high - 3, 6):                                    # floors: seven of steel, offices at the back
+    for y in range(5, high - 2, 6):                                    # floors, with offices at the back
         for x in range(8, 63):
             for z in range(34, 50):
                 if solid(x, y, z) and p.get(x, y, z) == 'air':
@@ -667,7 +666,8 @@ def phased_radar(base):
                 p.set(x, y, 42, 'sea_lantern')
     for x in range(c - 21, c + 19, 8):
         p.fill(x, 1, 50, x + 3, 2, 50, CURTAIN_GLASS)
-    flights(p, c + 6, 38, 0, 5, 6, 2) if high > 30 else None
+    flights(p, c + 6, 38, 0, 5, 6)
+    flights(p, c - 4, 38, high - 2, 1, 3)
     for z in (36, 40):
         for x in range(c - 18, c + 2, 4):
             p.put('office/desk', x, 0, z, 180)
@@ -918,7 +918,7 @@ def pentagon_hq(base):
         del k
     for dx in (-8, 8):                                                 # stairs beside the entrance hall
         x = cx + dx
-        flights(p, x, south - 9, 0, 1, 5, 2)
+        flights(p, x, south - 9, 0, 1, 5)
     p.disc(cx, cz, 5, -1, CONCRETE)                                    # the garden: a round pavilion, trees, paths
     p.disc(cx, cz, 3, 0, 'polished_granite_slab[type=bottom]')
     for a in range(0, 360, 60):

@@ -140,8 +140,6 @@ def type_c_hangar(base):
                 y = min(h, high + 1 + min(x - x0 - 1, x1 - 1 - x))
                 if a + i <= z1:
                     p.set(x, y, a + i, HANGAR_GLASS if 9 < (x - x0) < w - 8 and i in (1, 2) else DECK_GRAY)
-                    if y + 1 <= h and False:
-                        p.set(x, h, a + i, DECK_GRAY)
         truss(p, x0 + 1, x1 - 1, high - 1, min(a + 7, z1), 2)
     for z in (z0 - 1, z1 + 1):                                         # an opening the full width at both ends
         p.clear(x0 + 1, 0, z, x1 - 1, high - 1, z)
@@ -235,7 +233,6 @@ def bellman_hangar(base):
 
 def blister_pen(base):
     """Two arched fighter shelters inside an earth bank shaped like an E, with a crew shelter in the middle arm. After the RAF's wartime fighter pens."""
-    w, l = air_plot('Fighter, WW2')
     p = Plan(base, 69, 41)
     c = 34
     p.floor(4, 6, 64, 40, 'cracked_stone_bricks')
@@ -281,9 +278,6 @@ def blister_pen(base):
     p.put('base/quad_50_mount', c, 4, 6, 180, 'base/quad_50_guns', 'guns', 35)
     p.put('cargo/drums_olive', c - 5, 0, 32, 0)
     p.put('hangar/bomb_rack_cart', c + 5, 0, 32, 0)
-    for i in range(4):                                                 # steps up to the gun
-        p.set(c - 5 + i if False else c + 6 + 0, i, 12 - 0, 'air') if False else None
-    del l, w
     return p
 
 
@@ -308,8 +302,7 @@ def quonset_camp(base):
         z, face = (z1, 'south') if door == 'south' else (z0, 'north')
         p.door(cx, 0, z, 'poplar_door', face)
         for s in (-2, 2):
-            if half > 3 or True:
-                p.set(cx + s, 1, z, CLEAR)
+            p.set(cx + s, 1, z, CLEAR)
     for i, cx in enumerate((6, 18, 30, 42)):
         hut(cx, 3, 4, 3, 17, 'south', CORRUGATED if i % 2 else OLIVE)
         p.fill(cx, -1, 18, cx, -1, 20, CONCRETE)
@@ -433,7 +426,7 @@ def patrol_hangar(base):
     p.floor(0, 0, p.wide - 1, p.long - 1, CONCRETE)
     p.room(x0, 0, z0 - 1, x1, top, z1 + 1, PANEL, EPOXY)
     p.walls(x0, 0, z0 - 1, x1, 3, z1 + 1, PRECAST)
-    p.walls(x0, 12, z0 - 1, x1, 15, z1 + 1, 'light_gray_stained_glass' if False else CURTAIN_GLASS)
+    p.walls(x0, 12, z0 - 1, x1, 15, z1 + 1, CURTAIN_GLASS)
     p.walls(x0, 17, z0 - 1, x1, 18, z1 + 1, NAVY)
     p.floor(x0, z0 - 1, x1, z1 + 1, 'smooth_quartz', top + 1)
     p.frame(x0, z0 - 1, x1, z1 + 1, top + 2, PANEL)
@@ -577,8 +570,8 @@ def airship_hangar(base):
             p.set((a + b) // 2, 4, z + 4, 'sea_lantern')
             p.fill(x + s * 4, 0, z + 1, x + s * 4, 0, z + 12, 'smithing_table')
     stair_tower(p, c - 22, z0 + 60, 0, 6)                              # six flights end level with the catwalk
-    p.fill(c - 18, 35, z0 + 67, c - 16, 35, z0 + 67, GRATE)
-    p.fill(c - 16, 36, z0 + 67, c - 16, 36, z0 + 67, 'air')
+    p.fill(c - 18, 35, z0 + 66, c - 16, 35, z0 + 66, GRATE)
+    p.clear(c - 18, 36, z0 + 66, c - 16, 37, z0 + 66)
     p.words('HANGAR 3   2 x 77 x 81', c + 0.5, 0.05, z1 + 18.5, 0, 6)
     return p
 
