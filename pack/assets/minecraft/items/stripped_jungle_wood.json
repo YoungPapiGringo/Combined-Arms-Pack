@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "combinedarms:block/cube/shutter"
+    "model": "combinedarms:block/cube/roller_shutter"
   }
 }

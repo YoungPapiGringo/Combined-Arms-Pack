@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=y": {
-      "model": "combinedarms:block/cube/shutter"
+      "model": "combinedarms:block/cube/roller_shutter"
     },
     "axis=x": {
-      "model": "combinedarms:block/cube/shutter_flat",
+      "model": "combinedarms:block/cube/roller_shutter_flat",
       "x": 90,
       "y": 90
     },
     "axis=z": {
-      "model": "combinedarms:block/cube/shutter_flat",
+      "model": "combinedarms:block/cube/roller_shutter_flat",
       "x": 90
     }
   }

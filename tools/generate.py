@@ -355,8 +355,6 @@ ANIMATED = {'fx_rocket_flame': 2}         # texture -> ticks per frame
 BLOCK_TEXTURES = {n: MODEL_TEXTURES[n] for n in (
     'console_side', 'console_top', 'wheel', 'brass', 'metal_dark', 'hull_plate', 'firebox', 'pipe', 'engine_green', 'grille',
     'metal_light', 'fan', 'exhaust', 'reactor_body', 'reactor_window', 'cylinder', 'red', 'black', 'dome')}
-BLOCK_TEXTURES.update(engine_blocks.TEXTURES)
-BLOCK_TEXTURES.update(sb.TEXTURES)
 BLOCK_TEXTURES.update({
     'compass': lambda: st.compass(),
     'metal_haze': lambda: tx.metal(tx.HAZE_GRAY, 'b_haze', seams=False),
@@ -466,6 +464,10 @@ for _k, _draw in DOOR_PICTURES.items():
         BLOCK_TEXTURES[f'{_k}_{_part}'] = lambda d=_draw, part=_part: d(part)
 
 # Flat inventory icons for the waxed doors, fences and chains.
+for _more in (engine_blocks.TEXTURES, sb.TEXTURES):
+    assert not set(_more) & set(BLOCK_TEXTURES), set(_more) & set(BLOCK_TEXTURES)
+    BLOCK_TEXTURES.update(_more)
+
 ICONS = {k: (lambda d=d: door_icon(d('top'), d('bottom'))) for k, d in DOOR_PICTURES.items()}
 ICONS.update({
     'chain_link': BLOCK_TEXTURES['chain_link'], 'razor_fence': BLOCK_TEXTURES['razor_fence'], 'canvas_rail': BLOCK_TEXTURES['canvas_rail'],

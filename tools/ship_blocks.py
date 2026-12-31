@@ -504,7 +504,7 @@ TEXTURES = {
     'red_oxide': red_oxide, 'antifouling': antifouling, 'rescue_orange': rescue_orange, 'funnel_soot': funnel_soot, 'red_nonskid': red_nonskid, 'rubber_mat': rubber_mat,
     'vls_cells': vls_top, 'vls_side': vls_side, 'canister_side': canister_side, 'canister_end': canister_end,
     'louvers': louvers, 'louvers_end': louvers_end, 'duct_side': duct_side, 'duct_end': duct_end, 'hull_frames': hull_frames, 'hull_frames_end': lambda: solid((158, 164, 160), 'hull_frames_end', 0.03, 0.015),
-    'shutter': shutter, 'shutter_end': shutter_end, 'lagged_side': lagged_side, 'lagged_end': lagged_end, 'passage': passage, 'passage_end': passage_end,
+    'roller_shutter': shutter, 'shutter_end': shutter_end, 'lagged_side': lagged_side, 'lagged_end': lagged_end, 'passage': passage, 'passage_end': passage_end,
     'compartment_sign': compartment_sign, 'galley': galley, 'galley_top': galley_top, 'array_tiles': array_tiles, 'antenna_panel': antenna_panel,
     'fender_side': fender_side, 'fender_end': fender_end,
 }

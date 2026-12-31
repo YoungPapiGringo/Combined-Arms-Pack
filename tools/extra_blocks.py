@@ -62,7 +62,7 @@ SHIP_PILLARS = [
     ('stripped_pale_oak_wood', 'Phased-array Tiles', 'array_tiles', 'array_tiles'),
     ('pale_oak_wood', 'Antenna Panel', 'antenna_panel', 'antenna_panel'),
     ('stripped_pale_oak_log', 'Missile Canister', 'canister_side', 'canister_end'),
-    ('stripped_jungle_wood', 'Boat Bay Shutter', 'shutter', 'shutter_end'),
+    ('stripped_jungle_wood', 'Boat Bay Shutter', 'roller_shutter', 'shutter_end'),
     ('stripped_acacia_wood', 'Intake Louvers', 'louvers', 'louvers_end'),
     ('stripped_acacia_log', 'Ventilation Duct', 'duct_side', 'duct_end'),
     ('stripped_jungle_log', 'Insulated Pipe', 'lagged_side', 'lagged_end'),
