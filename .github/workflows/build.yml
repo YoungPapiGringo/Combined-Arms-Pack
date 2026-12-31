@@ -36,8 +36,10 @@ jobs:
         run: python3 tools/check.py
 
       - name: Zip the pack
-        # Same files in, same zip out: fixed times and order, so its fingerprint changes only when the pack does.
+        # The committed files, as they were checked and looked at. Same files in, same zip out: fixed times and order, so
+        # its fingerprint changes only when the pack does.
         run: |
+          git checkout -- pack
           cd pack
           find . -exec touch -h -d '2026-01-01T00:00:00Z' {} +
           find . -type f | LC_ALL=C sort | TZ=UTC zip -q -X -D ../CombinedArms-Pack.zip -@
