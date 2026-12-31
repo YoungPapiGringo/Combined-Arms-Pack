@@ -16,6 +16,7 @@ AIRCRAFT = [
     ('Interceptor', 'MiG-31', 13.5, 22.7), ('Heavy fighter', 'Su-35', 15.3, 21.9), ('Drone', 'MQ-9 Reaper', 20.1, 11.0), ('Large drone', 'RQ-4 Global Hawk', 39.9, 14.5), ('Tiltrotor', 'V-22 Osprey', 25.8, 17.5),
     ('Heavy helicopter', 'CH-47 Chinook', 18.3, 30.1), ('Giant helicopter', 'Mi-26', 32.0, 40.0), ('Flying-wing bomber', 'B-2', 52.4, 21.0), ('Supersonic bomber', 'Tu-160', 55.7, 54.1), ('Tanker', 'KC-46', 47.6, 50.5),
     ('Airborne radar', 'A-50', 50.5, 46.6), ('Amphibian', 'Be-200', 32.8, 32.0), ('Giant transport', 'An-124', 73.3, 69.1), ('Business jet', 'C-37', 28.5, 29.4),
+    ('Swing-wing bomber', 'Tu-22M3', 34.3, 42.5), ('Naval bomber', 'Tu-142', 50.0, 53.1), ('Transport helicopter', 'Mi-8', 21.3, 25.3), ('Stealth drone', 'S-70', 20.0, 14.0), ('Long-range airliner', 'Il-96-300', 60.1, 55.3),
     ('Patrol aircraft', 'P-8', 37.6, 39.5), ('Transport', 'C-130J', 40.4, 29.8), ('Heavy transport', 'C-17', 51.7, 53.0), ('Strategic bomber', 'B-52', 56.4, 48.5),
 ]
 # How deep the dry dock for each class is, from the edge to the floor, in blocks. One block is one metre here, as in real docks:

@@ -151,7 +151,6 @@ def dock_crane(p, x, z, colour, way=1, high=11, reach=17):
     p.fill(x - 2, high + 1, z - 2, x + 2, high + 4, z + 2, colour)
     p.fill(x + way * 2, high + 2, z - 1, x + way * 2, high + 3, z + 1, BRIDGE_GLASS)
     p.fill(x - 2, high + 5, z - 2, x + 2, high + 5, z + 2, DECK_GRAY)
-    p.ladder(x, 0, high, z + 2, 'south') if False else None
     top = high + 5
     p.fill(x - way, top + 1, z, x - way, top + 5, z, girder('y'))
     for i in range(reach):                                             # the jib climbs outward
@@ -288,7 +287,6 @@ def rock_dock(base):
     for y0 in (4, 9):
         for a, b in ((5, 0), (-5, 0), (0, 5), (0, -5)):
             p.fill(x + a, y0, z + b, x + a, y0 + 2, z + b, CURTAIN_GLASS)
-    p.floor(x - 4, z - 4, x + 4, z + 4, TEAK) if False else None
     for y, r in ((15, 6), (16, 5), (17, 4), (18, 3), (19, 2), (20, 1)):
         for a in range(-r, r + 1):
             for b in range(-r, r + 1):
@@ -297,7 +295,7 @@ def rock_dock(base):
     p.fill(x, 21, z, x, 23, z, 'lightning_rod[facing=up]')
     p.floor(x - 3, z - 3, x + 3, z + 3, DOCK_WOOD)
     p.door(x, 0, z + 5, 'spruce_door' if 'spruce_door' in p.registry else 'warped_door', 'south')
-    p.set(x, 6, z, 'copper_lantern[hanging=true]') if False else p.set(x, 0, z - 3, 'copper_lantern[hanging=false]')
+    p.set(x, 0, z - 3, 'copper_lantern[hanging=false]')
     # a timber crane
     x, z = 43, 48
     for a in (-2, 2):
@@ -360,7 +358,7 @@ def canopy_dock(base):
                 p.fill(x, 20, z, x, 22, z, HANGAR_GLASS)
     p.gable(a, zz0, b, zz1, eave + 1, DECK_GRAY, 'z', 1, CORRUGATED, step=3)
     for z in range(zz0 + 6, zz1, 12):
-        roof_lights(p, (c - 14, c, c + 14), (z,), eave - 4) if False else p.fill(c - 14, eave - 2, z, c + 14, eave - 2, z, girder('x'))
+        p.fill(c - 14, eave - 2, z, c + 14, eave - 2, z, girder('x'))
         for x in (c - 14, c, c + 14):
             p.set(x, eave - 3, z, LAMP)
     p.words('BUILDING No. 1', c + 0.5, eave + 0.2, zz0 - 0.6, 180, 6)
@@ -370,7 +368,6 @@ def canopy_dock(base):
         p.fill(x + 1, -1, 4, x + 1, -1, 208, DECK_GRAY)
     for s in (-1, 1):
         dock_crane(p, c + s * 27, 60 if s < 0 else 100, HAZE, -s, 14, 21)
-    shed(p, 8, 212, 30, 217, 5, HULL_RED, DECK_GRAY, 'x', big='north', step=2) if False else None
     for x, z in ((c - 24, 200), (c + 24, 188)):
         p.put('cargo/steel_beams', x + (3 if x < c else -3), 0, z, 0)
     plate(p, name, c - 14, 214, f)
@@ -610,11 +607,10 @@ def arched_dock(base):
     p.fill(c, 8, 72, c, 17, 72, 'copper_chain[axis=y]')
     p.set(c, 7, 72, 'netherite_block')
     p.words('NORTHERN YARD', c + 0.5, 20.2, zz1 + 1.1, 0, 7)
-    truss(p, c - 21, c + 21, 18, zz1, 6, NETTING) if False else p.fill(c - 21, 19, zz1, c + 21, 19, zz1, girder('x'))
+    p.fill(c - 21, 19, zz1, c + 21, 19, zz1, girder('x'))
     for z in range(20, 130, 22):
         for x in (3, 57):
             p.lamp_post(x, z, 0, 6)
-    p.put('port/shore_power', 7, 0, 40, 270) if False else None
     plate(p, name, c, 144, f)
     return p
 

@@ -134,6 +134,9 @@ def gate(p, x0, x1, z, high, kind='slide', state=HAZE, opened=0.6, wide=8, windo
         for k in range(3):
             p.fill(x0, low, z - 1 - k, x1, high - 1, z - 1 - k, state)
             p.fill(x0, low, z - 1 - k, x1, low, z - 1 - k, HAZARD if k == 0 else state)
+    if kind == 'fabric' and not opened:                                # a small door for people
+        p.fill(x0 + 2, 0, z, x0 + 4, 2, z, frame)
+        p.door(x0 + 3, 0, z, FIRE_DOOR, 'south')
     if rail and kind in ('slide', 'glass'):
         p.fill(x0 - 2, -1, z + 1, x1 + 2, -1, z + 2, girder('x'))
     return n
