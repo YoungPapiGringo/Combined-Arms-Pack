@@ -17,7 +17,7 @@ from models import Model, fit
 NS = 'combinedarms:'
 
 # action   gun, missile, torpedo, bomb, charge (sinks and goes off under water), beam, jam, sound, decoy
-# shot     the munition model it fires
+# shot     the munition model it fires. called: its name, where that model's own name would be wrong
 # guide    missiles: air (aircraft and missiles), sea (skims the waves), cruise (flies high, then dives), point (straight at the target),
 #          drone (slow and nimble), none (a rocket: goes where it was pointed). bombs: none or point. torpedoes: none or home.
 # turn     degrees it can turn to either side; 180 is all the way round. up: how far it can look down and up.
@@ -47,19 +47,19 @@ WEAPONS = {
     '76_mm_gun': dict(action='gun', shot='shell', size=1.6, sound='gun', kick=0.4, up=(-12, 80), seat=TOP),
     'twin_130_mm_gun': dict(action='gun', shot='shell', size=2.3, sound='gun', kick=0.55, up=(-12, 75), seat=TOP, volley='all'),
     '155_mm_stealth_gun': dict(action='gun', shot='shell', size=2.6, sound='heavy', kick=0.7, up=(-5, 65), seat=TOP),
-    'railgun': dict(action='gun', shot='tank_sabot', size=2.4, sound='rail', kick=0.4, up=(-5, 45), seat=TOP),
+    'railgun': dict(action='gun', shot='tank_sabot', called='Railgun dart', size=2.4, sound='rail', kick=0.4, up=(-5, 45), seat=TOP),
     '30_mm_gun': dict(action='gun', shot='tracer', size=0.7, sound='auto', kick=0.12, up=(-15, 65), seat=TOP),
     '25_mm_deck_gun': dict(action='gun', shot='tracer', size=0.65, sound='auto', kick=0.12, up=(-15, 60), seat=TOP),
     'twin_50_machine_guns': dict(action='gun', shot='tracer', size=0.45, sound='mg', kick=0.05, up=(-20, 65), seat=(0, 0.75, -1.05)),
     'remote_machine_gun': dict(action='gun', shot='tracer', size=0.45, sound='mg', kick=0.05, up=(-20, 60), seat=TOP, split=(range(11, 21), (7, 11.8, 10))),
-    'grenade_machine_gun': dict(action='gun', shot='shell', size=0.5, sound='tube', kick=0.08, up=(-20, 60), seat=(0, 0.75, -1.3), split=(range(9, 99), (8, 15.5, 8.5))),
+    'grenade_machine_gun': dict(action='gun', shot='shell', called='Grenade', size=0.5, sound='tube', kick=0.08, up=(-20, 60), seat=(0, 0.75, -1.3), split=(range(9, 99), (8, 15.5, 8.5))),
     # ------------------------------------------------------------ modern close-in defence
     'ciws': dict(action='gun', shot='tracer', size=0.8, sound='auto', up=(-25, 85), seat=TOP, spin=(6, 8, 8.4)),
     '30_mm_close_in_gun': dict(action='gun', shot='tracer', size=0.9, sound='auto', up=(-25, 85), seat=TOP, spin=(6, 8, 8)),
     '30_mm_gatling': dict(action='gun', shot='tracer', size=0.9, sound='auto', kick=0.05, up=(-12, 85), seat=TOP),
     '35_mm_anti_air_gun': dict(action='gun', shot='tracer', size=0.8, sound='auto', kick=0.12, up=(-15, 85), seat=TOP),
     'gun_and_missile_close_in_system': dict(action='gun', shot='tracer', size=0.8, sound='auto', kick=0.05, up=(-10, 85), seat=TOP, volley='all'),
-    'missile_close_in_system': dict(action='missile', shot='shoulder_fired_missile', guide='air', size=0.8, sound='rocket', up=(-25, 80), seat=TOP,
+    'missile_close_in_system': dict(action='missile', shot='shoulder_fired_missile', called='Small air-defense missile', guide='air', size=0.8, sound='rocket', up=(-25, 80), seat=TOP,
                                     points=[(x, 10, -9) for x in (5.4, 7.1, 8.9, 10.6)] + [(x, 8, -9) for x in (6.2, 8, 9.8)] + [(x, 6, -9) for x in (5.4, 7.1, 8.9, 10.6)]),
     'laser': dict(action='beam', shot='tracer', size=0.6, sound='hum', up=(-20, 85), seat=TOP, points=[(8, 8, 0)]),
     'microwave_weapon': dict(action='jam', shot='drone_attack', size=0.6, sound='hum', up=(-15, 70), seat=TOP, points=[(8, 17, 1)]),
@@ -90,7 +90,7 @@ WEAPONS = {
     # ------------------------------------------------------------ WW2 ship guns
     '16in_triple_turret': dict(action='gun', shot='shell_heavy', size=5.0, sound='heavy', kick=1.3, up=(-5, 45), seat=TOP, volley='all'),
     '15in_twin_turret': dict(action='gun', shot='shell_heavy', size=4.6, sound='heavy', kick=1.2, up=(-5, 30), seat=TOP, volley='all'),
-    'twin_turret': dict(action='gun', shot='shell_heavy', size=3.2, sound='heavy', kick=0.8, up=(-5, 60), seat=TOP, volley='all'),
+    'twin_turret': dict(action='gun', shot='shell_heavy', called='Heavy naval shell', size=3.2, sound='heavy', kick=0.8, up=(-5, 60), seat=TOP, volley='all'),
     'twin_5in_38': dict(action='gun', shot='shell', size=2.1, sound='gun', kick=0.45, up=(-12, 80), seat=TOP, volley='all'),
     'casemate_gun': dict(action='gun', shot='shell', size=2.2, sound='gun', kick=0.4, turn=50, up=(-7, 20)),
     'submarine_deck_gun': dict(action='gun', shot='shell', size=1.6, sound='gun', kick=0.4, up=(-10, 30), seat=(0.55, 0.8, -0.9)),
@@ -144,7 +144,7 @@ WEAPONS = {
     'three_rocket_tubes_ww2': dict(action='missile', shot='rocket', guide='none', size=0.9, sound='rocket', points=[(5.4, 12.4, -16), (10.6, 12.4, -16), (8, 9.4, -16)], **FIXED),
     'big_aircraft_rocket_ww2': dict(action='missile', shot='heavy_aircraft_rocket_ww2', guide='none', size=1.3, sound='rocket', **FIXED),
     'aircraft_torpedo_on_its_crutch_ww2': dict(action='torpedo', shot='torpedo_aerial', guide='none', size=0.0, sound='drop', aim='down', **HANGS),
-    'tank_busting_cannon_under_a_wing_ww2': dict(action='gun', shot='tank_shell', size=1.0, sound='gun', **FIXED),
+    'tank_busting_cannon_under_a_wing_ww2': dict(action='gun', shot='tank_shell', called='Armor-piercing shell', size=1.0, sound='gun', **FIXED),
     # ------------------------------------------------------------ tanks
     '120_mm_tank_gun': dict(action='gun', shot='tank_sabot', size=2.0, sound='gun', kick=0.6, turn=15, up=(-10, 20)),
     '125_mm_tank_gun': dict(action='gun', shot='tank_sabot', size=2.0, sound='gun', kick=0.6, turn=15, up=(-6, 15)),
@@ -281,7 +281,11 @@ def build(models, sizes, listed):
         data = {'action': w['action'], 'shot': next(m for m in listed if m == w['shot'] or listed[m]['parts'] and listed[m]['parts'][0]['model'] == 'munition/' + w['shot']),
                 'points': [local(p, hinge) for p in given], 'size': w.get('size', 0), 'sound': w['sound'],
                 'turn': w.get('turn', 180), 'up': list(w['up']), 'body': r4([(lo[0] + hi[0]) / -2, lo[1], (lo[2] + hi[2]) / -2, hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]])}
-        for k in ('guide', 'aim', 'volley', 'kick', 'tilt', 'shrink', 'hatch', 'scatters'):
+        turns, one = data['turn'] > 0 or list(w['up']) != [0, 0], last == 0
+        # What moves when it aims: the barrel on its mount, the whole thing, only from side to side, or nothing (racks, pods, deck cells)
+        data['moves'] = 'none' if not turns or w.get('hides') or one and hinge is None and entry['sits'] == 'hang' else \
+            'barrel' if not one or hinge else 'whole' if entry['sits'] == 'wall' and wid != 'casemate_gun' else 'turns'
+        for k in ('guide', 'aim', 'volley', 'kick', 'tilt', 'shrink', 'hatch', 'scatters', 'called'):
             if k in w:
                 data[k] = w[k]
         if 'drops' in w:

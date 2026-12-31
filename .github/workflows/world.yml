@@ -45,6 +45,7 @@ jobs:
           mkdir server ready
           python3 showcase/make_world.py server/CombinedArmsShowcase
           cp -r server/CombinedArmsShowcase ready/
+          python3 showcase/fingerprint.py server/CombinedArmsShowcase
 
       - name: Save it in this version's own format, ready to play
         if: matrix.server == 'vanilla'
@@ -107,6 +108,7 @@ jobs:
           mkdir server
           python3 ../${{ matrix.from }}/showcase/make_world.py server/CombinedArmsShowcase
           python3 showcase/update.py updated ../fourth ../fifth ../sixth
+          python3 showcase/fingerprint.py updated
           cd updated && zip -q -r -X ../CombinedArms-World-Update.zip .
 
       - name: Build in it, then update it
