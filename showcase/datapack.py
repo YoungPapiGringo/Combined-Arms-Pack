@@ -97,7 +97,7 @@ def build(root):
         'scoreboard players reset #pick ca_id',
         'scoreboard players operation #pick ca_id = @n[tag=ca_model,distance=..12] ca_id',
         'execute as @e[tag=ca_model,distance=..24] if score @s ca_id = #pick ca_id run tag @s add ca_last'])
-    write(root, 'data/ca/function/remove.mcfunction', ['function ca:pick', 'kill @e[tag=ca_last]'])
+    write(root, 'data/ca/function/remove.mcfunction', ['function ca:pick', 'tag @e[tag=ca_last] remove ca_model', 'kill @e[tag=ca_last]'])
     for way, step in MOVES.items():
         write(root, f'data/ca/function/{way}.mcfunction', [f'execute as @e[tag=ca_last] at @s run tp @s {step}'])
     names = {'weapon': [], 'munition': [], 'crew': []}

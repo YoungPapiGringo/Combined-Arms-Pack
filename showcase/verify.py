@@ -53,7 +53,21 @@ def blocks(world):
                 if states:
                     out[(chunk['xPos'], s['Y'], chunk['zPos'])] = (states['palette'], states.get('data'))
     print('chunks by version and status:', dict(versions))
+    print('a palette:', str(next(p for p, d in out.values() if len(p) > 5))[:700])
     return out
+
+
+def entry(e):
+    """One palette entry as (name, properties), in the old form or the newer one that shortens default states to a name."""
+    if isinstance(e, dict) and set(e) == {''}:
+        e = e['']
+    if isinstance(e, str):
+        name, _, rest = e.partition('[')
+        return name.removeprefix('minecraft:'), dict(kv.split('=') for kv in rest.rstrip(']').split(',') if kv)
+    name = e.get('Name') or e.get('name') or e.get('id')
+    if name is None:
+        raise SystemExit(f'unknown palette entry: {e}')
+    return name.removeprefix('minecraft:'), e.get('Properties') or e.get('properties') or {}
 
 
 def lookup(sections, x, y, z):
@@ -81,11 +95,13 @@ def main(world):
             continue
         name, props = parse(state)
         want = dict(built.registry[name][1], **props)
-        have = got.get('Properties', {})
-        if got['Name'].removeprefix('minecraft:') == name and all(have.get(k) == str(v) for k, v in want.items()):
+        found, have = entry(got)
+        if found in built.registry:                      # states left out are at their defaults
+            have = dict(built.registry[found][1], **have)
+        if found == name and all(have.get(k) == str(v) for k, v in want.items()):
             same += 1
         else:
-            key = (state, got['Name'].removeprefix('minecraft:') + str({k: v for k, v in have.items() if str(want.get(k)) != v}))
+            key = (state, found + str({k: v for k, v in have.items() if str(want.get(k)) != v}))
             wrong[key] += 1
             samples.setdefault(key, (x, y, z))
     print(f'blocks: {same} the same, {sum(wrong.values())} different, {missing} in chunks that were not saved')

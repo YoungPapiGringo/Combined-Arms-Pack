@@ -1,6 +1,7 @@
 """Opens the showcase world in a real Minecraft server, tries every command of its data pack, then saves and stops.
 
 python3 showcase/server_test.py <vanilla|paper> <version> <folder holding the world>
+python3 showcase/server_test.py convert <version> <folder holding the world>     only brings it into the version's own format
 
 Used by the "Showcase world" build on GitHub, where the servers can be downloaded.
 """
@@ -15,6 +16,7 @@ import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 WORLD = 'CombinedArmsShowcase'
 AGENT = {'User-Agent': 'combined-arms-pack world test (github.com/YoungPapiGringo)'}
 
@@ -34,9 +36,9 @@ def server_jar(kind, version):
 
 
 class Server:
-    def __init__(self, folder):
+    def __init__(self, folder, *extra):
         self.lines = []
-        self.process = subprocess.Popen(['java', '-Xmx4G', '-jar', 'server.jar', 'nogui'], cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        self.process = subprocess.Popen(['java', '-Xmx4G', '-jar', 'server.jar', 'nogui', *extra], cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=subprocess.STDOUT, text=True, bufsize=1, errors='replace')
         threading.Thread(target=self._read, daemon=True).start()
 
@@ -62,20 +64,47 @@ class Server:
         raise SystemExit(f'waited for {pattern!r}, but it never came')
 
 
-def main(kind, version, folder):
+def prepare(kind, version, folder):
     with open(os.path.join(folder, 'server.jar'), 'wb') as f:
         f.write(fetch(server_jar(kind, version)))
     with open(os.path.join(folder, 'eula.txt'), 'w') as f:
         f.write('eula=true\n')
     with open(os.path.join(folder, 'server.properties'), 'w') as f:
         f.write(f'level-name={WORLD}\nonline-mode=false\ngamemode=creative\ndifficulty=peaceful\nserver-port=25599\nview-distance=4\nsimulation-distance=4\nmax-tick-time=-1\n')
+
+
+def convert(version, folder):
+    """Opens the world once so it's saved in the version's own format, and nobody has to wait for an upgrade."""
+    prepare('vanilla', version, folder)
+    s = Server(folder, '--forceUpgrade')
+    s.wait(r'Done \(', 900)
+    s.send('save-all flush')
+    time.sleep(5)
+    s.send('stop')
+    s.process.wait(180)
+    print('\n'.join(line[:200] for line in s.lines if 'pgrad' in line))
+    for name in ('session.lock', 'level.dat_old'):
+        if os.path.exists(os.path.join(folder, WORLD, name)):
+            os.remove(os.path.join(folder, WORLD, name))
+    import tags
+    print('level.dat:', str(tags.load(open(os.path.join(folder, WORLD, 'level.dat'), 'rb').read()))[:1500])
+    for path in sorted(glob.glob(os.path.join(folder, WORLD, 'data', 'minecraft', '*.dat'))):
+        if os.path.basename(path)[:-4] in ('game_rules', 'world_gen_settings', 'world_clocks', 'weather'):
+            print(os.path.basename(path), str(tags.load(open(path, 'rb').read()))[:1200])
+    return 0
+
+
+def main(kind, version, folder):
+    if kind == 'convert':
+        return convert(version, folder)
+    prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)
     print('--- the server is up')
     loads = subprocess.run([sys.executable, os.path.join(HERE, 'verify.py'), '--commands'], capture_output=True, text=True, check=True).stdout.split('\n')
     s.send(*[c for c in loads if c])
     time.sleep(60)
-    asks = ['datapack list', 'gamerule advance_time', 'gamerule spawn_mobs', 'gamerule advance_weather', 'difficulty', 'time query daytime',
+    asks = ['datapack list', 'gamerule advance_time', 'gamerule spawn_mobs', 'gamerule advance_weather', 'difficulty', 'time query day', 'time query gametime', 'time of minecraft:overworld query time',
             'data get entity @n[type=mannequin,x=0,y=0,z=0]', 'data get entity @n[type=text_display,x=0,y=0,z=0]', 'data get entity @n[type=item_display,x=80,y=0,z=-100] item',
             'data get block 0 0 -5', 'execute if block -28 12 74 lodestone']
     begin = len(s.lines)
@@ -89,16 +118,17 @@ def main(kind, version, folder):
     names = [(space, os.path.basename(p)[:-11]) for space in ('weapon', 'munition', 'crew') for p in sorted(glob.glob(os.path.join(base, space, 'function', '*.mcfunction')))]
     begin = len(s.lines)
     for space, name in names:
-        s.send('execute positioned 0 0 9 as @n[type=mannequin,tag=!ca_model] run function ' + f'{space}:{name}', f'say placed {space}:{name}', 'execute if entity @e[tag=ca_last]',
+        s.send('execute positioned 0 0 9 as @n[type=mannequin,tag=!ca_model] run function ' + f'{space}:{name}', f'scoreboard players set placed.{space}.{name} ca_id 1', 'execute if entity @e[tag=ca_last]',
                'execute positioned 0 0 9 run function ca:up', 'execute positioned 0 0 9 run function ca:remove', 'execute if entity @e[tag=ca_model]')
         time.sleep(0.02)
-    s.send('say finished')
+    s.send('scoreboard players set finished ca_id 1')
     s.wait('finished', 180, begin)
+    time.sleep(2)
     now, seen = None, {}
     for line in s.lines[begin:]:
-        m = re.search(r'placed (\w+:\w+)', line)
+        m = re.search(r'placed\.(\w+)\.(\w+)', line)
         if m:
-            now = m.group(1)
+            now = m.group(1) + ':' + m.group(2)
         elif now and 'Test' in line:
             seen.setdefault(now, []).append(line.split(': ', 1)[-1].strip())
     for space, name in names:

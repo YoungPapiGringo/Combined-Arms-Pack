@@ -42,9 +42,16 @@ jobs:
 
       - name: Build the world
         run: |
-          mkdir server
+          mkdir server ready
           python3 showcase/make_world.py server/CombinedArmsShowcase
-          cd server && zip -q -r -X ../CombinedArmsShowcase.zip CombinedArmsShowcase
+          cp -r server/CombinedArmsShowcase ready/
+
+      - name: Save it in this version's own format, ready to play
+        if: matrix.server == 'vanilla'
+        run: |
+          python3 showcase/server_test.py convert $MINECRAFT ready
+          python3 showcase/verify.py ready/CombinedArmsShowcase
+          cd ready && zip -q -r -X ../CombinedArmsShowcase.zip CombinedArmsShowcase
 
       - name: Open it in a ${{ matrix.server }} server and try the commands
         run: python3 showcase/server_test.py ${{ matrix.server }} $MINECRAFT server
@@ -54,7 +61,7 @@ jobs:
         run: python3 showcase/verify.py server/CombinedArmsShowcase
 
       - uses: actions/upload-artifact@v4
-        if: matrix.server == 'vanilla'
+        if: always() && matrix.server == 'vanilla'
         with:
           name: CombinedArmsShowcase
           path: CombinedArmsShowcase.zip
