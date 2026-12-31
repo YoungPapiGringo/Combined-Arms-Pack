@@ -71,7 +71,7 @@ def prepare(kind, version, folder):
     with open(os.path.join(folder, 'eula.txt'), 'w') as f:
         f.write('eula=true\n')
     with open(os.path.join(folder, 'server.properties'), 'w') as f:
-        f.write(f'level-name={WORLD}\nonline-mode=false\ngamemode=creative\ndifficulty=peaceful\nserver-port=25599\nview-distance=4\nsimulation-distance=4\nmax-tick-time=-1\n')
+        f.write(f'level-name={WORLD}\nonline-mode=false\ngamemode=creative\ndifficulty=peaceful\nserver-port=25599\nview-distance=4\nsimulation-distance=4\npause-when-empty-seconds=-1\nmax-tick-time=-1\n')
 
 
 def convert(version, folder):
