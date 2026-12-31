@@ -172,8 +172,8 @@ def write(w, folder):
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(folder)
     chunks = w.save(folder, NAME, (0, 0, 2), 180.0)
-    made = datapack.build(os.path.join(folder, 'datapacks', 'combined-arms-models'), w.plans, w.places)
-    return chunks, {k: len(v) for k, v in made.items() if k != 'pieces'}
+    made = datapack.build(os.path.join(folder, 'datapacks', 'combined-arms-models'), w.places)
+    return chunks, {k: len(v) for k, v in made.items()}
 
 
 if __name__ == '__main__':

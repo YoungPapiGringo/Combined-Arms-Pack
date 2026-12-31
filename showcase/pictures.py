@@ -6,11 +6,10 @@ import make_world as mw
 import view
 
 SCENES = {
-    'world_frigate': dict(box=(-60, -14, 34, -8, 26, 140), yaw=60, pitch=22, size=2400),
-    'world_frigate_cutaway': dict(box=(-28, -8, 39, -19, 26, 133), yaw=-90, pitch=10, size=2600, skip=('water', 'polished_granite', 'honeycomb_block'), cut=True),
-    'world_tanks_and_planes': dict(box=(28, -1, 18, 130, 12, 60), yaw=-35, pitch=30, size=2400),
+    'world_shipyard': dict(box=(-725, -13, 424, 20, 66, 1040), yaw=165, pitch=40, size=2600),
+    'world_harbour_forts': dict(box=(4, -13, 520, 345, 66, 955), yaw=165, pitch=40, size=2600),
+    'world_hangars_forts': dict(box=(498, -1, 120, 970, 66, 745), yaw=165, pitch=40, size=2600),
     'world_buildings': dict(box=(4, -13, 95, 500, 46, 525), yaw=165, pitch=40, size=2600),
-    'world_docks': dict(box=(4, -13, 515, 345, 60, 910), yaw=165, pitch=40, size=2600),
     'world_plot_sizes': dict(box=(-720, -1, 20, -318, 2, 370), yaw=170, pitch=60, size=2000),
 }
 for _slug, _, _x0, _x1, _ in mw.BLOCKS + mw.MODELS:

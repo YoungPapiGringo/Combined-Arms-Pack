@@ -1,13 +1,12 @@
 """The world's data pack: commands that put the pack's models down as scenery.
 
-/function weapon:<name>      a weapon, radar or part, facing the way you look
+/function weapon:<name>      a weapon, radar or part, facing the way you look. Wing-mounted ones hang from the first block above you
 /function munition:<name>    a shell, bomb, missile or drone
 /function crew:<name>        a crew member
 /function ca:remove          takes away the nearest one
 /function ca:pick            chooses the nearest one, so it can be moved
 /function ca:up, down, north, south, east, west     moves the chosen one a quarter block
 /function go:<place>         takes you to a part of the showcase
-/function build:<name>       a building, dock or runway piece: see templates.py
 /function ca:mix_camo        mixes the camouflage blocks within 12 blocks of you, so the pattern doesn't repeat
 """
 import json
@@ -68,13 +67,17 @@ def write(root, path, lines):
         f.write('\n'.join(lines) + '\n')
 
 
-def placer(root, space, name, parts):
-    """parts: [(model, offset in the weapon's own frame, elevation)]"""
+def placer(root, space, name, parts, hangs=False):
+    """parts: [(model, offset in the weapon's own frame, elevation)]. hangs: it goes under the first block over your head."""
+    where = f'ca:hang/{name}' if hangs else f'ca:put/{space}/{name}'
+    if hangs:
+        write(root, f'data/ca/function/hang/{name}.mcfunction', [f'execute unless block ~ ~{y} ~ #ca:clear run return run execute positioned ~ ~{y} ~ run function ca:put/{space}/{name}' for y in range(2, 13)]
+              + [f'execute positioned ~ ~3 ~ run function ca:put/{space}/{name}'])
     write(root, f'data/{space}/function/{name}.mcfunction', [
-        '# Puts it down where you stand, facing the way you look.',
+        '# Hangs it from the first block over your head, facing the way you look.' if hangs else '# Puts it down where you stand, facing the way you look.',
         'tag @e[tag=ca_last] remove ca_last',
         'scoreboard players add #next ca_id 1',
-        *(f'execute if entity @s[y_rotation={r}] align xyz positioned ~0.5 ~ ~0.5 rotated {yaw} 0 run function ca:put/{space}/{name}' for r, yaw in SIDES),
+        *(f'execute if entity @s[y_rotation={r}] align xyz positioned ~0.5 ~ ~0.5 rotated {yaw} 0 run function {where}' for r, yaw in SIDES),
         'scoreboard players operation @e[tag=ca_last] ca_id = #next ca_id'])
     lines = []
     for i, (mid, at, up) in enumerate(parts):
@@ -85,8 +88,8 @@ def placer(root, space, name, parts):
 
 def assembly(entry):
     _, mount, second, key, up = entry
-    lift = 0.0 if info(mount)['pivot'][1] <= 0 else -extent(mount, second, key, up)[4]
-    base = np.array([0.0, lift + 0.01, 0.0])
+    lift = 0.0 if info(mount)['pivot'][1] <= 0 or mount in HANGS else -extent(mount, second, key, up)[4]
+    base = np.array([0.0, lift + (0.0 if mount in HANGS else 0.01), 0.0])
     parts = [(mount, base, 0.0)]
     if second:
         parts.append((second, base + _local(mount, info(mount)['attach'][key]), up))
@@ -112,6 +115,9 @@ def mixer(root):
     write(root, 'data/ca/function/mix/block.mcfunction', choose)
 
 
+HANGS = {e[1] for g in ('wing_modern', 'wing_ww2') for e in pv.ASSEMBLIES[g]}               # these hang under a wing: their pivot is the wing's underside
+
+
 def entries():
     """[(space, name, parts)] of everything that can be placed."""
     out = []
@@ -122,9 +128,8 @@ def entries():
     return out
 
 
-def build(root, plans, places):
-    """Writes the pack into a folder; returns {kind: [names]}, and under "pieces" how each building was cut up. plans: the buildings, from templates.drawn. places: [(name, words, x, z, yaw)] for /function go:<name>."""
-    import templates
+def build(root, places):
+    """Writes the pack into a folder; returns {kind: [names]}. places: [(name, words, x, z, yaw)] for /function go:<name>."""
     write(root, 'pack.mcmeta', [json.dumps({'pack': {'description': 'Combined Arms: place the pack models as scenery', 'min_format': FORMAT, 'max_format': FORMAT}}, indent=2)])
     write(root, 'data/minecraft/tags/function/load.json', [json.dumps({'values': ['ca:load']})])
     write(root, 'data/ca/function/load.mcfunction', ['scoreboard objectives add ca_id dummy', 'scoreboard players add #next ca_id 0'])
@@ -136,16 +141,15 @@ def build(root, plans, places):
     write(root, 'data/ca/function/remove.mcfunction', ['function ca:pick', 'tag @e[tag=ca_last] remove ca_model', 'kill @e[tag=ca_last]'])
     for way, step in MOVES.items():
         write(root, f'data/ca/function/{way}.mcfunction', [f'execute as @e[tag=ca_last] at @s run tp @s {step}'])
+    write(root, 'data/ca/tags/block/clear.json', [json.dumps({'values': ['minecraft:air', 'minecraft:cave_air', 'minecraft:void_air', 'minecraft:water']})])
     names = {'weapon': [], 'munition': [], 'crew': []}
     for space, name, parts in entries():
         assert name not in names[space], name
         names[space].append(name)
-        placer(root, space, name, parts)
+        placer(root, space, name, parts, parts[0][0] in HANGS)
     mixer(root)
     for name, words, x, z, yaw in places:
         write(root, f'data/go/function/{name}.mcfunction', [f'# {words}', f'tp @s {x}.5 0 {z}.5 {(yaw + 180) % 360 - 180} 5'])
-    names['pieces'] = templates.export(root, plans)
-    names['build'] = list(names['pieces'])
     for role in skins.ROLES:
         for face in range(1, 5):
             name = f'{role}_{face}'

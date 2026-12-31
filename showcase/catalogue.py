@@ -56,10 +56,15 @@ SHIPS = [
 ]
 AIRCRAFT = [
     ('Modern aircraft weapons', 'Gun pod; Rocket pod; Missile rail; Quad launcher; Chin turret; Door gun; Targeting pod; Camera turret'),
+    ('Modern weapons that hang under a wing', 'wing:raw_iron_block', 'Empty wing pylon; Wingtip missile rail; Radar missile on a pylon; Two short-range missiles on a twin rail; Two radar missiles on a twin rack; 500 lb bomb on a pylon; Three 500 lb bombs on a triple rack; '
+     'Six 500 lb bombs on a long rack; 500 lb laser-guided bomb on a pylon; 2,000 lb satellite-guided bomb on a pylon; Four small winged bombs on a smart rack; Cluster bomb on a pylon; Anti-ship missile on a pylon; Anti-radar missile on a pylon; '
+     'Cruise missile on a heavy pylon; Three TV-guided missiles on a launcher; Three light missiles on a launcher; Two rocket pods on one pylon; Light torpedo on a helicopter pylon; Rotary launcher with eight missiles; Jamming pod on a pylon; Refuelling pod on a pylon'),
     ('Modern air-launched missiles, rockets and drones', 'table', 'aam; Radar air-to-air missile; Ramjet air-to-air missile; Heavy air-to-air missile; Anti-radar missile; TV-guided missile; Laser-guided light missile; Stealth cruise missile; '
      'Folding-fin rocket; drone attack; drone recon; Quadcopter drone; flare'),
     ('Modern aircraft bombs', 'table', 'Laser-guided bomb; Satellite-guided bomb; Small winged bomb; glide bomb; bomb cluster; High-drag bomb; Bunker-buster bomb; Fire bomb; Giant air-burst bomb'),
     ('WW2 aircraft guns and racks', 'Wing gun; Ball turret; Tail turret; Bomb rack'),
+    ('WW2 weapons that hang under a wing', 'wing:red_nether_bricks', '500 lb bomb on a wing rack (WW2); 1,000 lb bomb on a belly rack (WW2); Four small bombs in a row (WW2); Bomb-bay rack with eight bombs (WW2); Four 5-inch rockets under a wing (WW2); Three rocket tubes (WW2); '
+     'Big aircraft rocket (WW2); Aircraft torpedo on its crutch (WW2); Tank-busting cannon under a wing (WW2); Drop tank on a wing rack (WW2)'),
     ('WW2 aircraft bombs, rockets and torpedoes', 'table', 'bomb small; bomb; bomb heavy; Radio-guided bomb (WW2); Aerial depth bomb; rocket; Heavy aircraft rocket (WW2); torpedo aerial; Flying bomb (WW2); tracer'),
     ('Rotors, propellers and aircraft parts', 'Helicopter rotor; Tail rotor; Propeller, 4 blades; Propeller, 3 blades; Jet nozzle; Drop tank; Ejection seat'),
     ('Landing gear, small to large', 'Tail wheel; Light aircraft wheel; Helicopter wheel; Helicopter skids; WW2 fighter gear; WW2 bomber gear; Carrier nose gear; Jet fighter main gear; Large jet main gear; Four-wheel bogie; Six-wheel bogie; Seaplane float'),

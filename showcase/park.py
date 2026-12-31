@@ -68,6 +68,7 @@ def stamp(w, plan, x0, z0, turn=0, y0=0):
         at = (x0 + x, y0 + y, z0 + z)
         if state == 'air' and w.get(*at) == 'air':
             continue
+        w.under.setdefault(at, w.blocks.get(at))
         w.set(*at, turned(state) if turn else state)
         w.site_cells.add(at)
         if extra:
@@ -130,7 +131,7 @@ def basin(w, x0, z0, x1, z1, ladders=()):
 
 def draw(w, plans):
     """Returns [(short name, words, x, z, yaw)]: places to go to."""
-    w.sites, w.site_cells = [], set()
+    w.sites, w.site_cells, w.under = [], set(), {}
     places = []
     a, b = SPINE
     road(w, a, 18, b, END)

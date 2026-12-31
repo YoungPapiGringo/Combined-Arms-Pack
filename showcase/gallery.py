@@ -298,6 +298,39 @@ def table_row(w, x0, x1, z, title, entries):
     return z + 3
 
 
+def wing_rows(w, x0, x1, z, title, entries, skin):
+    """Wing-mounted weapons, hanging under pieces of wing three blocks up."""
+    heading(w, (x0 + x1) / 2, 8, z, title)
+    top, todo = z, []
+    for name, mid, *_ in entries:
+        e = extent(mid)
+        todo.append((name, mid, max(4, math.ceil(e[1] - e[0]) + 3)))
+    total = sum(t[2] for t in todo)
+    fair = total / math.ceil(total / 60)                               # rows of about the same length
+    rows = [[]]
+    for t in todo:
+        if sum(r[2] for r in rows[-1]) + t[2] / 2 > fair and rows[-1]:
+            rows.append([])
+        rows[-1].append(t)
+    z += 2
+    for row in rows:
+        total = sum(r[2] for r in row)
+        x, c = x0 + max(0, (x1 - x0 - total) // 2), z + 4
+        w.fill(x, 3, c - 1, x + total - 1, 3, c + 1, skin)             # the wing: you look up at what hangs below it
+        for post in (x, x + total - 1):
+            w.fill(post, 0, c, post, 2, c, 'polished_tuff_wall')
+        for name, mid, width in row:
+            at = x + width / 2
+            put(w, mid, (at, 3.0, c + 0.5), 0)
+            label(w, math.floor(at), 0, c + 5, 'south', name, wall=False)
+            x += width
+        z = c + 7
+    for xx in range(x0 - 3, x1 + 4):
+        for zz in range(top - 2, z):
+            w.set(xx, -1, zz, PATH if x0 - 2 <= xx <= x1 + 2 else 'polished_granite')
+    return z + 2
+
+
 def crew_row(w, x0, x1, z):
     left, right = x0, x1
     x0 += (x1 - x0 - 51) // 2
@@ -417,6 +450,8 @@ def model_section(w, x0, x1, z, title, *what):
     if what[0] == 'effects':
         return effects_row(w, x0, x1, z + 5)
     names = [n.strip() for n in what[-1].split(';')]
+    if what[0].startswith('wing:'):
+        return wing_rows(w, x0, x1, z, title, [ENTRIES[n] for n in names], what[0][5:])
     if what[0] == 'table':
         return table_row(w, x0, x1, z + 5, title, [(n[0].upper() + n[1:], CONTROLS.get(n) or ENTRIES[n][1]) for n in names])
     return model_rows(w, x0, x1, z, title, [ENTRIES[n] for n in names])

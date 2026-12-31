@@ -85,9 +85,12 @@ def lookup(sections, x, y, z):
 
 
 def main(world, *skip):
-    """skip: chunks 'x,z' whose blocks may differ (someone built there), and 'lot:<building>' for a building that was left out."""
+    """skip: chunks 'x,z' whose blocks may differ (someone built there), 'lot:<building>' for a building that was left out,
+    and 'box:west,north,east,south' for ground where an older building stayed."""
     lots = [s[4:] for s in skip if s.startswith('lot:')]
-    skip = {tuple(int(v) for v in s.split(',')) for s in skip if not s.startswith('lot:')}
+    kept = [tuple(int(v) for v in s[4:].split(',')) for s in skip if s.startswith('box:')]
+    skip = {tuple(int(v) for v in s.split(',')) for s in skip if ':' not in s}
+    out = lambda x, z: any(x0 <= x < x1 + 1 and z0 <= z < z1 + 1 for x0, z0, x1, z1 in kept)
     built, _ = make_world.build()
     for lot in [s for s in built.sites if s['name'] in lots]:
         x0, z0, x1, z1 = lot['box']
@@ -98,7 +101,7 @@ def main(world, *skip):
     wrong, missing, same = Counter(), 0, 0
     samples = {}
     for (x, y, z), state in built.blocks.items():
-        if (x >> 4, z >> 4) in skip:
+        if (x >> 4, z >> 4) in skip or out(x, z):
             continue
         got = lookup(sections, x, y, z)
         if got is None:
@@ -124,14 +127,17 @@ def main(world, *skip):
     boxes = {p: 'minecraft:' + ('shulker_box' if 'shulker' in b else 'chest' if 'chest' in b else 'sign') for p, b in built.blocks.items() if parse(b)[0].endswith(('_shulker_box', '_chest', '_sign'))}
     gone = [p for p, kind in boxes.items() if (*p, kind) not in tiles]
     print(f'signs, chests and boxes with their contents record: {len(boxes) - len(gone)} of {len(boxes)}', gone[:5])
-    gone = [p for p in gone if (p[0] >> 4, p[2] >> 4) not in skip]
+    gone = [p for p in gone if (p[0] >> 4, p[2] >> 4) not in skip and not out(p[0], p[2])]
     kinds, models = Counter(), Counter()
     for path in folder(world, 'entities'):
         for chunk in region_chunks(path):
             for e in chunk.get('Entities', []):
+                if out(e['Pos'][0], e['Pos'][2]):
+                    continue
                 kinds[e['id']] += 1
                 if e['id'].endswith('item_display'):
                     models[e.get('item', {}).get('components', {}).get('minecraft:item_model')] += 1
+    built.entities = [e for e in built.entities if not out(e['Pos'][0].value, e['Pos'][2].value)]
     put = Counter(e['id'] for e in built.entities)
     print('entities put in :', dict(put))
     print('entities saved  :', dict(kinds))

@@ -21,30 +21,34 @@ When the repository goes public, the plugin will send the pack to every player a
 
 ## The showcase world
 
-`showcase/` writes a superflat world with every block and model on labelled stands, sorted by use and era, an example frigate, two tanks and two planes, 38 buildings (docks, hangars, runway pieces, headquarters, a whole base), outlines of plot sizes for eleven ship classes, and room to build. Signs at spawn take you to each part, and so does `/function go:<place>`.
+`showcase/` writes a superflat world with every block and model on labelled stands, sorted by use and era, a shipyard with one plot for every class of ship, 70 buildings (docks, hangars, harbours, runway pieces, forts, headquarters, a whole base), outlines of plot sizes for eleven ship classes, and room to build. Signs at spawn take you to each part, and so does `/function go:<place>`.
 
 ```
 python3 showcase/make_world.py <folder>     # writes the world; needs the game's block list and models, see showcase/view.py
 python3 showcase/pictures.py <folder>       # draws it
 ```
 
-**Buildings.** `/function build:<name>` shows a building's outline in front of you; `build:yes` puts it there, `build:no` doesn't, `build:menu` lists them to click on. Stand where its front should be and look the way it should go. For docks, stand on the shore and look out to sea. It works in any world that has the data pack: copy `datapacks/combined-arms-models` (or the update zip) into it.
+**Buildings.** They're ideas to look at, change or copy. The clear floor of every dock, slip and hangar is exactly a plot size from `showcase/classes.py`, so change a size there and the building follows. `showcase/references.py` names the real place each one is after, what it measures and where to read about it; the signs in the world say the same.
 
-Its data pack also places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
+Its data pack also places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`. Wing-mounted weapons hang from the first block over your head, so stand under the wing; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
 
-`python3 showcase/update.py <folder> <repository at f125314> <at a3f620e> <at ade15fa>` writes a data pack that brings a world made with any of those versions up to date without touching what its owner built.
+`python3 showcase/update.py <folder> <repository at f125314> <at a3f620e> <at ade15fa> <at 13e8e8e>` writes a data pack that brings a world made with any of those versions up to date without touching what its owner built.
 
-The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, puts every building down, and compares every block afterwards.
+The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, updates a copy of every older version, and compares every block afterwards.
 
 | File | What's in it |
 | --- | --- |
 | `showcase/catalogue.py` | Which section every block and model stands in. The build stops if one is missing |
 | `showcase/plan.py` | The drawing board for buildings: walls, roofs, stairs, round things, models |
-| `showcase/docks.py`, `airfields.py`, `bases.py` | The buildings. Add one by writing a function and listing it at the bottom of the file |
-| `showcase/templates.py` | Turns buildings into structure templates and writes the `build:` commands |
+| `showcase/classes.py` | Plot sizes of every ship and aircraft class, and of the hangars |
+| `showcase/yard.py` | Parts that docks and halls share: chambers, gates, staging, trusses, the big cranes, hills, tunnels |
+| `showcase/shipyard.py`, `hangars.py`, `waterfront.py`, `docks.py`, `airfields.py`, `strongholds.py`, `bases.py` | The buildings. Add one by writing a function and listing it at the bottom of the file |
+| `showcase/references.py` | The real place behind each design |
+| `showcase/templates.py` | Turns buildings into structure templates for the update |
 | `showcase/park.py` | Where the buildings stand in the showcase, and the plot-size outlines |
 | `showcase/update.py` | The update for worlds people already build in |
- Its artifact is the world already saved in the current version's format.
+
+The build's artifact is the world, already saved in the current version's format.
 
 ## Conventions (so new models never clash)
 
@@ -75,7 +79,7 @@ python3 tools/preview.py    # rewrites the pictures in previews/
 | `tools/sizes.py` | The real size of every weapon, vehicle part and munition, in metres |
 | `tools/models.py`, `kit.py` | The model builder and shared pieces |
 | `tools/naval.py`, `sensors.py`, `aircraft.py`, `land.py`, `munitions.py`, `effects.py`, `controls.py` | The first item models, by subject |
-| `tools/ship_weapons.py`, `deck_gear.py`, `base_gear.py`, `medical.py`, `hangar.py`, `landing_gear.py`, `cargo.py`, `props.py`, `munitions_more.py` | The later ones, written in the short language `spec.py` explains; each also gives its real size and its place in the showcase |
+| `tools/ship_weapons.py`, `deck_gear.py`, `base_gear.py`, `medical.py`, `hangar.py`, `landing_gear.py`, `wing_weapons.py`, `cargo.py`, `props.py`, `munitions_more.py` | The later ones, written in the short language `spec.py` explains; each also gives its real size and its place in the showcase |
 | `tools/part_textures.py` | Pictures for those models: cockpit and head-up display, medical, hangar and yard gear |
 
 ## Licence
