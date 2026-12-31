@@ -25,6 +25,7 @@ import munitions  # noqa: E402
 import naval  # noqa: E402
 import part_textures  # noqa: E402
 import plating  # noqa: E402
+import radar_screen  # noqa: E402
 import sensors  # noqa: E402
 import ship_blocks as sb  # noqa: E402
 import ship_textures as st  # noqa: E402
@@ -343,6 +344,7 @@ MODEL_TEXTURES = {
     'fx_rotor_blur': lambda: ft.rotor_blur(),
 }
 MODEL_TEXTURES.update(part_textures.TEXTURES)
+MODEL_TEXTURES.update(radar_screen.TEXTURES)
 # Effects that play once: one texture per frame. The flame loops, as an animation strip.
 for _name, _draw in (('explosion', ft.explosion), ('smoke', ft.smoke), ('muzzle_flash', ft.muzzle_flash), ('splash', ft.splash)):
     for _i in range(effects.FRAMES[_name]):
@@ -620,7 +622,7 @@ def models_page(manifest):
            '**An item display turns its item half round,** so a model\'s front (−Z here) points the way the entity faces. `showcase/displays.py` has the working sums for placing a mount and the part that elevates on it.', '',
            '*Written by `tools/generate.py`; edit the models, not this page.*']
     titles = {'naval': 'Ship weapons, boats and deck gear', 'submarine': 'Submarines', 'sensor': 'Radars and directors', 'aircraft': 'Aircraft and helicopters',
-              'tank': 'Tank guns', 'base': 'Base defence', 'hangar': 'Hangar bay and flight deck', 'medical': 'Medical bay', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls'}
+              'tank': 'Tank guns', 'base': 'Base defence', 'hangar': 'Hangar bay and flight deck', 'medical': 'Medical bay', 'munition': 'Munitions', 'effect': 'Battle effects', 'control': 'Controls', 'screen': 'Radar screens'}
     for group, title in titles.items():
         out += ['', f'## {title}', '', '| Path | What it is | Width × height × length, m | Attach points |', '| --- | --- | --- | --- |']
         for mid, info in manifest['models'].items():
@@ -690,6 +692,11 @@ def main():
         write_json(os.path.join(ours, 'models', 'item', 'icon', name + '.json'),
                    {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NAMESPACE}:item/icon/{name}'}})
 
+    # The live radar's font.
+    for name, picture in radar_screen.font_pictures().items():
+        write_png(os.path.join(ours, 'textures', 'font', name + '.png'), picture)
+    write_json(os.path.join(ours, 'font', 'radar.json'), radar_screen.font())
+
     # Storage and crew: textures that wrap round Minecraft's own shapes.
     for colour, rgb in skins.CARGO_COLOURS.items():
         write_png(os.path.join(vanilla, 'textures', 'entity', 'shulker', f'shulker_{colour}.png'), skins.cargo_box(rgb, 'cargo_' + colour))
@@ -701,7 +708,7 @@ def main():
         write_png(os.path.join(ours, 'textures', 'entity', 'crew', name + '.png'), picture)
 
     # Item models: weapons, sensors, munitions and vehicle parts the plugin shows with display entities.
-    item_models = [m for part in (controls, naval, sensors, aircraft, land, munitions, effects, extra_models) for m in part.build()]
+    item_models = [m for part in (controls, naval, sensors, aircraft, land, munitions, effects, extra_models, radar_screen) for m in part.build()]
     used = {t.split('/')[-1] for m in item_models for t in m.textures.values()}
     for name in sorted(used):
         write_png(os.path.join(ours, 'textures', 'item', name + '.png'), MODEL_TEXTURES[name]())

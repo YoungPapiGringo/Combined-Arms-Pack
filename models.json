@@ -10816,6 +10816,60 @@
         ]
       ],
       "notes": "Small camera or grenade drone."
+    },
+    "combinedarms:screen/radar_scope": {
+      "kind": "screen",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          8
+        ],
+        [
+          16,
+          16,
+          8
+        ]
+      ],
+      "notes": "Live radar: the scope behind everything. The plugin shows it on radar consoles and repeaters."
+    },
+    "combinedarms:screen/radar_sweep": {
+      "kind": "screen",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0,
+          0,
+          8
+        ],
+        [
+          16,
+          16,
+          8
+        ]
+      ],
+      "notes": "Live radar: the turning beam. Turn it about its middle."
     }
   },
   "block_models": {

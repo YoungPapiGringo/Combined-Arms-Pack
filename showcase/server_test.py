@@ -101,7 +101,7 @@ def update(kind, version, folder, pack, older):
     prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)
-    near = ('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 220 -70 240 -50')
+    near = ('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 220 -70 240 -50', 'forceload add 290 -104 386 -8')
     s.send(*near)
     time.sleep(20)
     s.send('setblock 230 0 -60 diamond_block', *(['setblock -150 0 -50 diamond_block'] if older == 'first' else []), 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',

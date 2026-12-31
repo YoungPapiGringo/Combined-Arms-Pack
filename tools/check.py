@@ -147,7 +147,27 @@ def check_vanilla(root):
                         err(rel, state, 'is turned differently from vanilla')
 
 
+def check_fonts():
+    """A font picture may not start higher than its height, and its picture has to exist."""
+    for path in files('combinedarms', 'font'):
+        rel, seen = os.path.relpath(path, A), set()
+        for p in json.load(open(path))['providers']:
+            if p['type'] == 'space':
+                seen |= set(p['advances'])
+                continue
+            ns, tex = split(p['file'])
+            if not os.path.exists(os.path.join(A, ns, 'textures', tex)):
+                err(rel, 'picture missing:', p['file'])
+            if p['ascent'] > p['height']:
+                err(rel, 'starts too high:', p['ascent'])
+            for ch in ''.join(p['chars']):
+                if ch in seen:
+                    err(rel, 'has', hex(ord(ch)), 'twice')
+                seen.add(ch)
+
+
 def main():
+    check_fonts()
     for path in files():
         if path.endswith('.json'):
             json.load(open(path))
@@ -155,7 +175,8 @@ def main():
             size, rel = Image.open(path).size, os.path.relpath(path, A)
             want = (64, 64) if 'crew' in rel else (128, 128) if 'entity' in rel else (32, 32)
             strip = os.path.exists(path + '.mcmeta') and size[0] == 32 and size[1] % 32 == 0
-            if size != want and not strip:
+            radar = '/font/' in rel or 'item/radar_s' in rel                 # the live radar's screen and font
+            if size != want and not strip and not radar:
                 err(rel, 'is', size)
     for path in files('combinedarms', 'models', 'item'):
         check_model(path, 'item')

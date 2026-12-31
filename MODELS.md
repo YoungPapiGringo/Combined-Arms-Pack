@@ -431,6 +431,13 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `control/tank_controls` | Tank driver: sight screen facing the driver, vision blocks and two steering levers. | 1.1 × 0.9 × 0.9 |  |
 | `control/controls` | Held control stick, replacing the plain stick item. | 0.3 × 1.0 × 0.3 |  |
 
+## Radar screens
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `screen/radar_scope` | Live radar: the scope behind everything. The plugin shows it on radar consoles and repeaters. | 1.0 × 1.0 × 0.0 |  |
+| `screen/radar_sweep` | Live radar: the turning beam. Turn it about its middle. | 1.0 × 1.0 × 0.0 |  |
+
 ## Crew skins
 
 Seventeen roles, four faces each. On a mannequin, set the profile to `{texture: "combinedarms:entity/crew/<role>_<1-4>", model: "wide"}`.
