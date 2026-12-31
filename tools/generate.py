@@ -186,7 +186,11 @@ SHAPED = [
     (['large_amethyst_bud'], 'Ship Rudder'),
     (['small_amethyst_bud'], 'Sonar Dome'),
     (['medium_amethyst_bud'], 'Aircraft Propeller'),
-    (['cherry_button'], 'Landing Gear'),
+    (['cherry_button'], 'Landing Gear (medium)'),
+    (['birch_button'], 'Landing Gear (tail wheel)'),
+    (['poplar_button'], 'Landing Gear (nose, two wheels)'),
+    (['dark_oak_button'], 'Landing Gear (large)'),
+    (['spruce_button'], 'Landing Gear (heavy, four wheels)'),
     (['beehive'], 'Tank Road Wheel'),
     (['bee_nest'], 'Tank Drive Sprocket'),
     (['pale_oak_button'], 'Valve'),
@@ -466,6 +470,8 @@ for _k, _draw in DOOR_PICTURES.items():
         BLOCK_TEXTURES[f'{_k}_{_part}'] = lambda d=_draw, part=_part: d(part)
 
 # Flat inventory icons for the waxed doors, fences and chains.
+BLOCK_TEXTURES['gear_tyre'] = part_textures.tire
+BLOCK_TEXTURES['gear_wheel'] = lambda: part_textures.wheel((150, 156, 160))
 for _more in (engine_blocks.TEXTURES, sb.TEXTURES):
     assert not set(_more) & set(BLOCK_TEXTURES), set(_more) & set(BLOCK_TEXTURES)
     BLOCK_TEXTURES.update(_more)

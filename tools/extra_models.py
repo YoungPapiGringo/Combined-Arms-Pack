@@ -3,12 +3,13 @@ import base_gear
 import controls
 import deck_gear
 import hangar
+import landing_gear
 import medical
 import munitions_more
 import ship_weapons
 import spec
 
-PARTS = (ship_weapons, deck_gear, base_gear, medical, hangar, munitions_more)
+PARTS = (ship_weapons, deck_gear, base_gear, medical, hangar, landing_gear, munitions_more)
 controls.build()
 _built = [m for part in PARTS for m in part.build()]
 RENAME = {'weapons_modern': 'weapons_new', 'munitions': 'munitions_new'}          # the first batches have groups of their own

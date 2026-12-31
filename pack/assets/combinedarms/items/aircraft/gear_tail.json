@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "combinedarms:item/hangar/hovercraft"
+    "model": "combinedarms:item/aircraft/gear_tail"
   }
 }

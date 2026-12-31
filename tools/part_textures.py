@@ -130,7 +130,7 @@ def wheel(hub=(196, 170, 60)):
             t = 2 * math.pi * k / 5
             x, y = c + n * 0.19 * math.cos(t), c + n * 0.19 * math.sin(t)
             d.ellipse([x - n * 0.025, y - n * 0.025, x + n * 0.025, y + n * 0.025], fill=(60, 56, 40, 255))
-    return np.asarray(supersampled(draw)).astype(float)
+    return over(tire('wheel_edge'), supersampled(draw))              # rubber out to the corners, or the edges would be holes
 
 
 def vitals(name='vitals'):

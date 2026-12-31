@@ -261,6 +261,8 @@ BUTTONS = {
     'cherry_button': 'fitting/landing_gear', 'pale_oak_button': 'fitting/valve', 'bamboo_button': 'fitting/loudspeaker',
     'crimson_button': 'fitting/alarm', 'warped_button': 'fitting/telephone', 'acacia_button': 'fitting/gauge',
     'jungle_button': 'fitting/clock', 'mangrove_button': 'fitting/cleat',
+    'birch_button': 'fitting/landing_gear_tail', 'poplar_button': 'fitting/landing_gear_nose',
+    'dark_oak_button': 'fitting/landing_gear_large', 'spruce_button': 'fitting/landing_gear_bogie',
 }
 CANDLES = {'yellow': 'cargo/shells', 'green': 'cargo/ammo_cans', 'lime': 'cargo/jerry_cans', 'white': 'cargo/mugs',
            'red': 'cargo/fire_buckets', 'orange': 'cargo/cones'}

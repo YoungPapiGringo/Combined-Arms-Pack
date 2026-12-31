@@ -240,7 +240,11 @@ Waxed copper never ages, so each age has its own look. Plain copper keeps its no
 | Ship Rudder | Large amethyst bud |
 | Sonar Dome | Small amethyst bud |
 | Aircraft Propeller | Medium amethyst bud |
-| Landing Gear | Cherry button |
+| Landing Gear (medium) | Cherry button |
+| Landing Gear (tail wheel) | Birch button |
+| Landing Gear (nose, two wheels) | Poplar button |
+| Landing Gear (large) | Dark oak button |
+| Landing Gear (heavy, four wheels) | Spruce button |
 | Tank Road Wheel | Beehive |
 | Tank Drive Sprocket | Bee nest |
 | Valve | Pale oak button |

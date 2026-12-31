@@ -9947,59 +9947,329 @@
       ],
       "notes": "Bar that links a tractor to an aircraft\u2019s nose wheel."
     },
-    "combinedarms:hangar/landing_craft": {
+    "combinedarms:aircraft/gear_tail": {
       "kind": "part",
       "scale": [
-        4.891,
-        4.891,
-        4.891
+        0.727,
+        0.727,
+        0.727
       ],
       "pivot": [
         8,
-        0,
+        15.4,
         8
       ],
       "attach": {},
       "bounds": [
         [
-          -5.4,
-          -5.0,
-          -14.8
+          6.0,
+          0.0,
+          5.0
         ],
         [
-          21.4,
-          26.0,
+          10.0,
+          15.4,
+          14.8
+        ]
+      ],
+      "notes": "Small castoring tail wheel for propeller planes."
+    },
+    "combinedarms:aircraft/gear_light": {
+      "kind": "part",
+      "scale": [
+        0.752,
+        0.752,
+        0.752
+      ],
+      "pivot": [
+        8,
+        23.4,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.6,
+          0.0,
+          -0.6
+        ],
+        [
+          10.4,
+          23.4,
+          20.6
+        ]
+      ],
+      "notes": "Fixed leg with a streamlined wheel cover."
+    },
+    "combinedarms:aircraft/gear_fighter_ww2": {
+      "kind": "part",
+      "scale": [
+        1.013,
+        1.013,
+        1.013
+      ],
+      "pivot": [
+        8,
+        30,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.2,
+          0.0,
+          2.4
+        ],
+        [
+          11.0,
+          30.0,
+          13.6
+        ]
+      ],
+      "notes": "One big wheel on a straight leg, with the cover plate that closes the wing."
+    },
+    "combinedarms:aircraft/gear_bomber_ww2": {
+      "kind": "part",
+      "scale": [
+        1.116,
+        1.116,
+        1.116
+      ],
+      "pivot": [
+        8.0,
+        31.8,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -11.2,
+          -1.0
+        ],
+        [
+          16.0,
+          31.8,
+          17.0
+        ]
+      ],
+      "notes": "Tall double leg with one huge tyre."
+    },
+    "combinedarms:aircraft/gear_nose_carrier": {
+      "kind": "part",
+      "scale": [
+        0.947,
+        0.947,
+        0.947
+      ],
+      "pivot": [
+        8,
+        30.4,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.0,
+          0.0,
+          -7.4
+        ],
+        [
+          12.0,
+          30.4,
+          14.0
+        ]
+      ],
+      "notes": "Twin-wheel nose gear with the launch bar that hooks to the catapult."
+    },
+    "combinedarms:aircraft/gear_jet_main": {
+      "kind": "part",
+      "scale": [
+        0.873,
+        0.873,
+        0.873
+      ],
+      "pivot": [
+        8,
+        28.4,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.6,
+          0.0,
+          3.0
+        ],
+        [
+          14.0,
+          28.4,
+          18.4
+        ]
+      ],
+      "notes": "Trailing arm with a single wheel."
+    },
+    "combinedarms:aircraft/gear_jet_twin": {
+      "kind": "part",
+      "scale": [
+        0.937,
+        0.937,
+        0.937
+      ],
+      "pivot": [
+        8.0,
+        31.8,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.6,
+          -9.2,
+          1.6
+        ],
+        [
+          15.4,
+          31.8,
+          14.4
+        ]
+      ],
+      "notes": "Two wheels side by side, for bombers and patrol planes."
+    },
+    "combinedarms:aircraft/gear_bogie_four": {
+      "kind": "part",
+      "scale": [
+        1.069,
+        1.069,
+        1.069
+      ],
+      "pivot": [
+        8.0,
+        31.8,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.4,
+          -11.6,
+          -9.0
+        ],
+        [
+          15.6,
+          31.8,
+          25.0
+        ]
+      ],
+      "notes": "Two pairs of wheels on a beam, for airliners and big bombers."
+    },
+    "combinedarms:aircraft/gear_bogie_six": {
+      "kind": "part",
+      "scale": [
+        1.143,
+        1.143,
+        1.143
+      ],
+      "pivot": [
+        8.0,
+        31.8,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -11.6,
+          -15.0
+        ],
+        [
+          16.0,
+          31.8,
           31.0
         ]
       ],
-      "notes": "Ramped boat that carries a tank or troops to the beach."
+      "notes": "Three pairs of wheels, for the heaviest transports."
     },
-    "combinedarms:hangar/hovercraft": {
+    "combinedarms:aircraft/gear_helicopter": {
       "kind": "part",
       "scale": [
-        6.071,
-        6.071,
-        6.071
+        0.884,
+        0.884,
+        0.884
       ],
       "pivot": [
         8,
-        0,
+        19,
         8
       ],
       "attach": {},
       "bounds": [
         [
-          -8.8,
+          5.0,
           0.0,
-          -14.4
+          4.0
         ],
         [
-          24.8,
-          21.0,
-          30.4
+          13.4,
+          19.0,
+          16.6
         ]
       ],
-      "notes": "Hovercraft that rides over the surf with vehicles on board."
+      "notes": "Short sprung leg with one wheel."
+    },
+    "combinedarms:aircraft/gear_skids": {
+      "kind": "part",
+      "scale": [
+        1.34,
+        1.34,
+        1.34
+      ],
+      "pivot": [
+        8.0,
+        12.4,
+        9.2
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -10.0,
+          0.6,
+          -15.8
+        ],
+        [
+          26.0,
+          12.4,
+          27.2
+        ]
+      ],
+      "notes": "Pair of skids with their cross tubes. Goes under the middle of a light helicopter."
+    },
+    "combinedarms:aircraft/gear_float": {
+      "kind": "part",
+      "scale": [
+        2.521,
+        2.521,
+        2.521
+      ],
+      "pivot": [
+        7.8354,
+        22.135,
+        6.7267
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.8403,
+          -0.9794,
+          -15.8
+        ],
+        [
+          12.8305,
+          22.5267,
+          31.8
+        ]
+      ],
+      "notes": "One float; a seaplane needs two, side by side."
     },
     "combinedarms:munition/aam_radar": {
       "kind": "munition",
@@ -10904,6 +11174,10 @@
     "minecraft:acacia_button": "combinedarms:block/fitting/gauge",
     "minecraft:jungle_button": "combinedarms:block/fitting/clock",
     "minecraft:mangrove_button": "combinedarms:block/fitting/cleat",
+    "minecraft:birch_button": "combinedarms:block/fitting/landing_gear_tail",
+    "minecraft:poplar_button": "combinedarms:block/fitting/landing_gear_nose",
+    "minecraft:dark_oak_button": "combinedarms:block/fitting/landing_gear_large",
+    "minecraft:spruce_button": "combinedarms:block/fitting/landing_gear_bogie",
     "minecraft:yellow_candle": "combinedarms:block/cargo/shells_4",
     "minecraft:green_candle": "combinedarms:block/cargo/ammo_cans_4",
     "minecraft:lime_candle": "combinedarms:block/cargo/jerry_cans_4",
@@ -11150,7 +11424,11 @@
     "minecraft:large_amethyst_bud": "Ship Rudder",
     "minecraft:small_amethyst_bud": "Sonar Dome",
     "minecraft:medium_amethyst_bud": "Aircraft Propeller",
-    "minecraft:cherry_button": "Landing Gear",
+    "minecraft:cherry_button": "Landing Gear (medium)",
+    "minecraft:birch_button": "Landing Gear (tail wheel)",
+    "minecraft:poplar_button": "Landing Gear (nose, two wheels)",
+    "minecraft:dark_oak_button": "Landing Gear (large)",
+    "minecraft:spruce_button": "Landing Gear (heavy, four wheels)",
     "minecraft:beehive": "Tank Road Wheel",
     "minecraft:bee_nest": "Tank Drive Sprocket",
     "minecraft:pale_oak_button": "Valve",

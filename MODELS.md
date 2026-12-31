@@ -207,6 +207,18 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `aircraft/door_gun` | Helicopter door gun on a post. | 0.3 × 0.7 × 1.7 |  |
 | `aircraft/ejection_seat` | Ejection seat with its yellow handle. | 0.6 × 1.5 × 0.8 |  |
 | `aircraft/jet_nozzle` | Jet exhaust nozzle; its front (-Z) joins the fuselage. The flame attaches at the back. | 1.4 × 1.4 × 1.2 | flame |
+| `aircraft/gear_tail` | Small castoring tail wheel for propeller planes. | 0.2 × 0.7 × 0.4 |  |
+| `aircraft/gear_light` | Fixed leg with a streamlined wheel cover. | 0.2 × 1.1 × 1.0 |  |
+| `aircraft/gear_fighter_ww2` | One big wheel on a straight leg, with the cover plate that closes the wing. | 0.4 × 1.9 × 0.7 |  |
+| `aircraft/gear_bomber_ww2` | Tall double leg with one huge tyre. | 1.1 × 3.0 × 1.3 |  |
+| `aircraft/gear_nose_carrier` | Twin-wheel nose gear with the launch bar that hooks to the catapult. | 0.5 × 1.8 × 1.3 |  |
+| `aircraft/gear_jet_main` | Trailing arm with a single wheel. | 0.6 × 1.5 × 0.8 |  |
+| `aircraft/gear_jet_twin` | Two wheels side by side, for bombers and patrol planes. | 0.9 × 2.4 × 0.7 |  |
+| `aircraft/gear_bogie_four` | Two pairs of wheels on a beam, for airliners and big bombers. | 1.0 × 2.9 × 2.3 |  |
+| `aircraft/gear_bogie_six` | Three pairs of wheels, for the heaviest transports. | 1.1 × 3.1 × 3.3 |  |
+| `aircraft/gear_helicopter` | Short sprung leg with one wheel. | 0.5 × 1.0 × 0.7 |  |
+| `aircraft/gear_skids` | Pair of skids with their cross tubes. Goes under the middle of a light helicopter. | 3.0 × 1.0 × 3.6 |  |
+| `aircraft/gear_float` | One float; a seaplane needs two, side by side. | 1.6 × 3.7 × 7.5 |  |
 
 ## Tank guns
 
@@ -302,8 +314,6 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `hangar/lso_platform` | Railed platform with a console for the landing officer. | 3.4 × 2.9 × 2.7 |  |
 | `hangar/crash_crane` | Mobile crane that lifts wrecked aircraft off the deck. | 5.8 × 6.9 × 9.0 |  |
 | `hangar/deck_tractor_bar` | Bar that links a tractor to an aircraft’s nose wheel. | 1.0 × 0.4 × 4.2 |  |
-| `hangar/landing_craft` | Ramped boat that carries a tank or troops to the beach. | 8.2 × 9.5 × 14.0 |  |
-| `hangar/hovercraft` | Hovercraft that rides over the surf with vehicles on board. | 12.7 × 8.0 × 17.0 |  |
 
 ## Medical bay
 

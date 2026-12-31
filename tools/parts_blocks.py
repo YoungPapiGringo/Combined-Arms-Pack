@@ -107,16 +107,73 @@ def build_part_models():
     out.append(m)
 
     # ------------------------------------------------------------ on buttons: front is -Z, +Y points away from the surface
-    m = _m('fitting/landing_gear', {'strut': 'metal_light', 'dark': 'metal_dark', 'tyre': 'black', 'hub': 'metal_haze'},
-           'Landing gear (cherry button). Hang it under a wing; the wheel rolls the way you face.')
-    m.box((6, 0, 6), (10, 1, 12), 'dark')
-    m.prism((8, 8), 1.1, 1, 6, 'strut')
-    m.prism((8, 8), 0.7, 6, 11, 'strut')
-    m.box((6.6, 3, 9), (9.4, 4, 13), 'dark', rot=('x', 45, (8, 3.5, 9)))
-    m.box((5.4, 9.6, 7.3), (9, 10.6, 8.7), 'dark')
-    m.prism((11.5, 8), 4.2, 5.2, 7.4, 'tyre', axis='x')
-    m.prism((11.5, 8), 2.0, 5.0, 7.6, 'hub', axis='x')
-    out.append(m)
+    gear = {'strut': 'metal_light', 'dark': 'metal_dark', 'tyre': 'gear_tyre', 'hub': 'gear_wheel', 'white': 'dome', 'red': 'red', 'yellow': 'yellow', 'lamp': 'lamp_glass'}
+
+    def landing_gear(name, notes, wheels, extra):
+        """wheels: [(height of the axle, z, radius, x0, x1)]. A button hangs its model, so +Y is down."""
+        m = _m('fitting/' + name, {}, notes)
+        m.textures = {k: 'combinedarms:block/' + v for k, v in gear.items()}
+        extra(m)
+        for y, z, r, x0, x1 in wheels:
+            m.prism((y, z), r, x0, x1, 'tyre', axis='x', faces={'west': 'hub', 'east': 'hub'})
+        used = {f['texture'][1:] for e in m.elements for f in e['faces'].values()}
+        m.textures = {k: v for k, v in m.textures.items() if k in used}
+        out.append(m)
+
+    def tail(m):
+        m.box((6, 0, 6), (10, 1, 11), 'dark')
+        m.prism((8, 8), 0.9, 1, 4, 'strut')
+        for x in (6.7, 8.7):
+            m.box((x, 3.4, 7.4), (x + 0.6, 8, 9), 'dark', rot=('x', 18, (8, 3.6, 8)))
+    landing_gear('landing_gear_tail', 'Tail wheel, half a block tall (birch button).', [(7.4, 9.2, 2.6, 7.1, 8.9)], tail)
+
+    def medium(m):
+        m.box((5.6, 0, 5), (10.4, 1.2, 12), 'dark')
+        m.prism((8, 8), 1.3, 1.2, 7, 'strut')
+        m.prism((8, 8), 0.8, 7, 11.4, 'strut')
+        m.box((7.2, 4, 8.6), (8.8, 7, 11), 'dark', rot=('x', 40, (8, 7, 9)))
+        m.box((7.2, 7, 8.6), (8.8, 10.6, 11), 'dark', rot=('x', -36, (8, 7, 9)))
+        m.box((6.4, 10.4, 7.3), (9.4, 11.6, 8.7), 'dark')
+        m.box((5, 1, 5), (5.5, 10, 11.4), 'white')
+    landing_gear('landing_gear', 'Landing gear, one wheel, one block tall (cherry button). Hang it under a wing; the wheel rolls the way you face.', [(11.2, 8, 4.8, 8.8, 11.4)], medium)
+
+    def nose(m):
+        m.box((5, 0, 5), (11, 1.4, 12), 'dark')
+        m.prism((8, 8), 1.6, 1.4, 11, 'white')
+        m.prism((8, 8), 1.0, 11, 18, 'strut')
+        m.box((7.2, 2, 9), (8.8, 13, 10.4), 'white', rot=('x', -24, (8, 13, 9.6)))
+        m.box((5.4, 7, 5.6), (7.4, 9.4, 6.6), 'lamp')
+        m.box((8.6, 7, 5.6), (10.6, 9.4, 6.6), 'lamp')
+        m.prism((18, 8), 0.8, 5.4, 10.6, 'dark', axis='x')
+        m.box((7.2, 16.4, -2), (8.8, 17.4, 7), 'red', rot=('x', 12, (8, 17, 7)))
+    landing_gear('landing_gear_nose', 'Nose gear with two wheels, a block and a half tall (poplar button).', [(18, 8, 4.2, 4.4, 6.8), (18, 8, 4.2, 9.2, 11.6)], nose)
+
+    def large(m):
+        m.box((4, 0, 3), (12, 2, 13), 'dark')
+        m.prism((8, 8), 2.0, 2, 14, 'white')
+        m.prism((8, 8), 1.2, 14, 24, 'strut')
+        m.box((7, 3, 9.4), (9, 18, 11), 'white', rot=('x', -20, (8, 18, 10)))
+        m.box((7, 11, 9), (9, 17, 11.6), 'dark', rot=('x', 32, (8, 17, 9.6)))
+        m.box((7, 17, 9), (9, 23, 11.6), 'dark', rot=('x', -30, (8, 17, 9.6)))
+        m.box((5.4, 22.6, 7), (9, 24.4, 9), 'dark')
+        m.box((3.2, 2, 2.6), (3.9, 20, 13.4), 'white')
+        m.box((3.9, 8, 7), (6.2, 9.2, 9), 'yellow')
+    landing_gear('landing_gear_large', 'Large landing gear, one big wheel, two blocks tall (dark oak button).', [(23.6, 8, 8.2, 8.6, 13)], large)
+
+    def bogie(m):
+        m.box((2, 0, 2), (14, 2.4, 14), 'dark')
+        m.prism((8, 8), 2.6, 2.4, 14, 'white')
+        m.prism((8, 8), 1.6, 14, 24, 'strut')
+        m.box((6.6, 3, 10), (9.4, 18, 12), 'white', rot=('x', -20, (8, 18, 11)))
+        m.box((6.6, 22.6, -3), (9.4, 25.6, 19), 'dark')
+        for z in (-2.4, 18.4):
+            m.prism((24.8, z), 1.0, 2, 14, 'dark', axis='x')
+        for x in (5.2, 9.8):
+            m.box((x, 21, -1), (x + 1, 22.4, 17), 'red')
+        m.box((4, 6, 7), (5.4, 9, 9), 'yellow')
+        m.box((10.6, 6, 7), (12, 9, 9), 'yellow')
+    landing_gear('landing_gear_bogie', 'Heavy landing gear, four wheels, two blocks tall (spruce button).',
+                 [(24.8, z, 7, x, x + 3.6) for z in (-2.4, 18.4) for x in (1, 11.4)], bogie)
 
     m = _m('fitting/valve', {'pipe': 'pipe', 'dark': 'metal_dark', 'wheel': 'valve_wheel'}, 'Valve with a red handwheel (pale oak button).')
     m.box((0, 0.5, 6), (16, 4.5, 10), 'pipe')

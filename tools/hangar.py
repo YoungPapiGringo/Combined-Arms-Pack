@@ -79,9 +79,4 @@ def build():
         b -2 4 -8 18 11 26 yellow_metal; xx 5 0 5 -5 -1 ty front=wy; xx 5 19 5 -5 -1 ty front=wy; b 2 11 16 14 18 26 yellow_metal; b 3 11 6 9 20 14 gl; b 3 20 6 9 21 14 yellow_metal; bb 3 15 -14 5 18 24 yellow_metal @x,26,4,16.5,22; b 3 15 -14 13 18 -12 yellow_metal @x,26,8,16.5,22; b 7.6 14 -11 8.4 31 -10.2 bk; b 6.4 10 -12 9.6 14 -9.4 rd; b -2 4.4 25.9 18 7 26.4 hz''', dict(L=9.0), F)
     add('deck_tractor_bar', 'Tow bar', 'Bar that links a tractor to an aircraft’s nose wheel.', '''
         b 7 1.6 -15 9 3.4 24 yl; x 1.6 6 1.6 3 5 ty; x 1.6 6 1.6 11 13 ty; b 5 2 5.4 11 3 6.6 md; bb 4 1.6 24 7 3.4 26 md @y,-26,7,2,25; bb 2.6 1.6 25.6 4 3.4 31 md; z 8 2.5 1.5 -16 -15 md; b 7 1.8 -4 9 3.6 0 rd; b 7 1.8 10 9 3.6 14 rd''', dict(L=4.2), F)
-    # ------------------------------------------------------------ craft of an amphibious ship
-    add('landing_craft', 'Landing craft', 'Ramped boat that carries a tank or troops to the beach.', '''
-        b -5 -4 -12 21 0 30 gp; b -4 0 -13 20 1 24 md; bb -5 0 -13 -3 8 30 gh; bb -5.4 7 -13 -2.6 8 30 bk; b -3 0 -14.4 19 9 -13.4 gp @x,-8,8,0,-13.4; b -2 1 -14.8 18 8 -14.2 lt @x,-8,8,0,-13.4; b -5 0 24 21 9 30 gh; b 11 9 23 19 17 29 gh north=screen; b 10.6 17 22.6 19.4 18 29.4 gp; y 18 27 0.4 18 26 md; b 3 -5 26 5 -3 31 md; b 11 -5 26 13 -3 31 md; bb -5.3 -1 -10 -5 0 28 red_metal'''.replace('lt @x,-8', 'md @x,-8'), dict(L=14.0), G)
-    add('hovercraft', 'Landing hovercraft', 'Hovercraft that rides over the surf with vehicles on board.', '''
-        b -7 0 -14 23 4 30 bk; b -6 3 -13 22 5.4 29 gp; b -1 5.4 -13 17 6 29 md; bb -6 5.4 -9 -1.4 11 24 gh; bb -5 11 -8 -2 14 -3 gh north=gl; b -1 5.4 -14 17 10 -13 gp @x,-24,8,5.4,-13; zz -3.4 15.4 5 21 26 md front=fan_part back=fan_part; ring -3.4 15.4 5.4 20 27 0.8 gp; ring 19.4 15.4 5.4 20 27 0.8 gp; bb -4 9 27 -2.8 21 30 gp; b -7.4 1 -14.4 23.4 1.8 30.4 md; y -3.4 -5 0.4 14 19 md''', dict(L=17.0), G)
     return out
