@@ -67,11 +67,12 @@ jobs:
           path: CombinedArmsShowcase.zip
 
   update:
-    # The owner builds in the world of f125314. The update must bring it up to date and leave their builds alone.
+    # The owner builds in the world of f125314 or a3f620e. The update must bring both up to date and leave their builds alone.
     strategy:
       fail-fast: false
       matrix:
         server: [vanilla, paper]
+        from: [first, second]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -100,15 +101,16 @@ jobs:
 
       - name: Build the owner's world and the update
         run: |
-          git worktree add -q ../older f125314
+          git worktree add -q ../first f125314
+          git worktree add -q ../second a3f620e
           mkdir server
-          python3 ../older/showcase/make_world.py server/CombinedArmsShowcase
-          python3 showcase/update.py ../older updated
+          python3 ../${{ matrix.from }}/showcase/make_world.py server/CombinedArmsShowcase
+          python3 showcase/update.py ../first ../second updated
           cd updated && zip -q -r -X ../CombinedArms-World-Update.zip .
 
       - name: Build in it, then update it
-        run: python3 showcase/server_test.py update-${{ matrix.server }} $MINECRAFT server CombinedArms-World-Update.zip
+        run: python3 showcase/server_test.py update-${{ matrix.server }} $MINECRAFT server CombinedArms-World-Update.zip ${{ matrix.from }}
 
       - name: Compare the result with the current world
         if: always()
-        run: python3 showcase/verify.py server/CombinedArmsShowcase -10,-4 5,-6
+        run: python3 showcase/verify.py server/CombinedArmsShowcase -10,-4 5,-6 14,-4

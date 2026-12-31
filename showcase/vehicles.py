@@ -5,7 +5,7 @@ Each is built with its front to the north (-z). at = the middle block of the veh
 import random
 
 import gallery
-from displays import attached, put, weapon
+from displays import attached, put
 from gallery import person
 
 
@@ -68,11 +68,21 @@ def modern_tank(w, at):
     b.s(0, 1, -5, 'air')
     b.two(1, 1, -5, 'air')
     _mix_camo(b, 'desert', (-2, 0, -5, 2, 1, 5))
-    turret = b.p(0, 2, 0.1)
-    weapon(w, 'tank/turret_modern', turret, 'tank/gun_modern', 'barrel', 180, 2)
-    attached(w, 'tank/turret_modern', 'roof_gun', 'tank/roof_gun', turret, 180)
+    # The turret is blocks too, so every tank can have its own; only the gun is a model.
+    b.f(-1, 2, -1, 1, 2, 2, camo)
+    for z in range(-1, 3):
+        b.two(2, 2, z, f'{step}[facing=east,half=bottom]')
+    b.two(1, 2, -2, f'{step}[facing=south,half=bottom]')
+    b.s(0, 2, -2, 'polished_blackstone')                           # mantlet
+    for x in (-1, 0, 1):
+        b.s(x, 2, 3, f'{step}[facing=north,half=top]')             # stowage bustle
+    b.s(-1, 3, 1, 'crimson_trapdoor[facing=south,half=bottom,open=false]')
+    b.s(-1, 3, -1, f'{slab}[type=bottom]')                         # sight
+    b.s(1, 3, 2, 'waxed_lightning_rod[facing=up]')
+    _mix_camo(b, 'desert', (-2, 2, -2, 2, 3, 3))
+    put(w, 'tank/gun_modern', b.p(0, 2.55, -2.3), 180, 2)
+    put(w, 'tank/roof_gun', b.p(1, 3.0, 0.4), 180)
     b.two(2, 2, 3, 'lime_candle[candles=2]')                       # stowage on the guards
-    b.s(-2, 2, 2, 'fletching_table')
     person(w, 'tanker_1', *b.p(-3.6, 0, -1.4), 60)
     person(w, 'tanker_3', *b.p(3.4, 0, 2.2), 250)
 
@@ -94,7 +104,16 @@ def ww2_tank(w, at):
         b.two(2, 1, z, f'{step}[facing=east,half=bottom]' if z in (-3, 3) else paint)
     b.two(2, 1, 0, 'white_glazed_terracotta[facing=south]')
     b.f(-1, 1, 3, 1, 1, 3, 'chiseled_tuff_bricks')
-    weapon(w, 'tank/turret', b.p(0, 2.02, -0.2), 'tank/gun', 'barrel', 180, 3)
+    b.f(-1, 2, -1, 1, 2, 1, paint)                                 # turret
+    b.two(1, 2, -2, f'{step}[facing=south,half=bottom]')
+    b.s(0, 2, -2, 'polished_blackstone')
+    for x in (-1, 0, 1):
+        b.s(x, 2, 2, f'{step}[facing=north,half=top]')
+    b.s(1, 3, 0, 'crimson_trapdoor[facing=south,half=bottom,open=false]')
+    b.s(-1, 3, 0, f'{slab}[type=bottom]')
+    b.s(-1, 3, 1, 'waxed_lightning_rod[facing=up]')
+    put(w, 'tank/gun', b.p(0, 2.5, -2.3), 180, 3)
+    put(w, 'tank/roof_gun', b.p(1, 3.19, 1.0), 180)
     b.s(-1, 2, 3, 'green_candle[candles=3]')
     b.s(0, 2, 3, 'barrel[facing=north]')
     b.s(1, 2, 3, 'fletching_table')

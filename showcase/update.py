@@ -1,9 +1,10 @@
 """Brings a showcase world someone is already building in up to date, without touching what they built.
 
-python3 showcase/update.py <repository at the version their world was made with> <folder to write the data pack to>
+python3 showcase/update.py <repository at the first version> <repository at the second version> <folder to write the data pack to>
 
-The result is the current data pack plus /function ca:update. It changes a block only where the block that version put
-there is still in place. Chunks that were plain grass then are changed only if they still are. Showcase models are
+The result is the current data pack plus /function ca:update. The world can be at either version: the second one tagged
+its showcase models, so the update looks for those tags and picks the matching set of changes. It changes a block only
+where the block that version put there is still in place. Chunks that were plain grass then are changed only if they still are. Showcase models are
 swapped by their own ids, and weapons the owner placed get their new size.
 """
 import json
@@ -72,16 +73,12 @@ def fills(edits):
     return out
 
 
-def main(repo, folder):
+def stages_for(before, w, folder, code):
+    """Writes everything that takes one older version to the current one, as functions under ca:update/<code>/.
+    Returns (the functions in order, the chunks they touch)."""
     import datapack
-    import make_world
     from datapack import snbt, write
     from world import parse
-
-    before = old_world(repo)
-    w, _ = make_world.build()
-    shutil.rmtree(folder, ignore_errors=True)
-    datapack.build(folder)
 
     flat = {}
     old = {(x, y, z): (name, props) for x, y, z, name, props in before['blocks']}
@@ -121,70 +118,94 @@ def main(repo, folder):
         (land.setdefault(chunk, ({}, []))[1] if fresh else signs).extend(lines)
 
     commands = fills(edits) + signs
-    base = 'data/ca/function/'
-    write(folder, 'data/ca/tags/block/ground.json', [json.dumps({'values': ['minecraft:grass_block', 'minecraft:dirt']})])
+    base, call = f'data/ca/function/update/{code}/', f'ca:update/{code}/'
     stages = []
     for i in range(0, len(commands), PART):
-        write(folder, f'{base}update/blocks_{i // PART + 1}.mcfunction', commands[i:i + PART])
-        stages.append(f'blocks_{i // PART + 1}')
+        write(folder, f'{base}blocks_{i // PART + 1}.mcfunction', commands[i:i + PART])
+        stages.append(f'{call}blocks_{i // PART + 1}')
 
-    guard = ['scoreboard players set #kept ca_id 0']
+    counts, puts = ['scoreboard players set #kept ca_id 0'], []
     for n, ((cx, cz), (swaps, words)) in enumerate(sorted(land.items())):
         x, z = cx * 16, cz * 16
-        write(folder, f'{base}update/land/{n}.mcfunction', fills(swaps) + words)
-        same = f'if blocks {x} 0 {z} {x + 15} 10 {z + 15} {x} {SKY} {z} all'
-        guard += [f'execute {same} run function ca:update/land/{n}', f'execute un{"less" + same[2:]} unless entity @s run scoreboard players add #kept ca_id 1']
-    # the count has to look before the land changes, so it goes first
-    counts = [line.replace(' unless entity @s run', ' run') for line in guard if '#kept ca_id 1' in line]
-    write(folder, f'{base}update/land.mcfunction', [guard[0]] + counts + [line for line in guard[1:] if '/land/' in line])
-    stages.append('land')
+        write(folder, f'{base}land/{n}.mcfunction', fills(swaps) + words)
+        same = f'blocks {x} 0 {z} {x + 15} 10 {z + 15} {x} {SKY} {z} all'
+        counts.append(f'execute unless {same} run scoreboard players add #kept ca_id 1')     # counted before anything changes
+        puts.append(f'execute if {same} run function {call}land/{n}')
+    write(folder, f'{base}land.mcfunction', counts + puts)
+    stages.append(call + 'land')
 
     kills = [f'kill {uuid_text(u)}' for u in before['uuids']]
-    summons = []
-    for e in w.entities:
-        x, y, z = (round(v.value, 4) for v in e['Pos'])
-        data = {k: v for k, v in e.items() if k not in ('id', 'Pos', 'Motion', 'UUID')}
-        summons.append(f"summon {e['id']} {x:g} {y:g} {z:g} {snbt(data)}")
-    write(folder, f'{base}update/models.mcfunction', ['kill @e[tag=ca_show]'] + kills + summons)
-    stages.append('models')
+    write(folder, f'{base}models.mcfunction', ['kill @e[tag=ca_show]'] + kills + ['function ca:update/models'])
+    stages.append(call + 'models')
 
+    # weapons the owner placed: put down again at their new size and shape
     now = {(s, n): parts for s, n, parts in datapack.entries()}
-    resize = []
+    olds = f'@e[type=item_display,tag=ca_model,tag=!{datapack.SIZES}]'
+    wants = lambda mid: 'if data entity @s item.components{"minecraft:item_model":"combinedarms:%s"}' % mid
+    placed, gone = ['# Gives weapons placed with an older version their new size and shape.'], []
     for space, name, root, key, lift in sorted(before['placed'], key=lambda e: e[2] == e[3]):      # pairs first
-        if (space, name) not in now:
+        if (space, name) not in now:                                   # tank turrets: the gun stays, the turret goes
+            placed.append(f'execute as {olds} {wants(root)} run kill @s')
+            if key != root:
+                placed.append(f'execute as {olds} {wants(key)} run tag @s add {datapack.SIZES}')
+            gone.append((space, name))
             continue
-        wants = lambda mid: 'if data entity @s item.components{"minecraft:item_model":"combinedarms:%s"}' % mid
-        olds = f'@e[type=item_display,tag=ca_model,tag=!{datapack.SIZES}]'
-        resize.append(f'execute as {olds} {wants(key)} run function ca:resize/{space}/{name}')
-        write(folder, f'{base}resize/{space}/{name}.mcfunction', [
+        placed.append(f'execute as {olds} {wants(key)} run function {call}placed/{space}/{name}')
+        write(folder, f'{base}placed/{space}/{name}.mcfunction', [
             'scoreboard players operation #group ca_id = @s ca_id',
             'tag @e[tag=ca_last] remove ca_last',
             f'execute as {olds} if score @s ca_id = #group ca_id {wants(root)} at @s positioned ~ ~{-lift:.4f} ~ run function ca:put/{space}/{name}',
             'scoreboard players operation @e[tag=ca_last] ca_id = #group ca_id',
             f'execute if entity @e[tag=ca_last] as {olds} if score @s ca_id = #group ca_id run kill @s'])
-    write(folder, f'{base}resize.mcfunction', ['# Gives weapons placed before 2026-12-30 their life size.'] + resize)
-    stages.append('placed')
-    write(folder, f'{base}update/placed.mcfunction', ['function ca:resize'])
+    write(folder, f'{base}placed.mcfunction', placed)
+    stages.append(call + 'placed')
+    for space, name in gone:                                           # an older data pack may still offer these
+        write(folder, f'data/{space}/function/{name}.mcfunction', [
+            'tellraw @s ' + json.dumps({'text': 'Tank turrets are built from blocks now. The guns are weapon:120_mm_tank_gun and others: type /function weapon: and press Tab.', 'color': 'yellow'})])
+    write(folder, f'{base}go.mcfunction', [f'schedule function {s} {i * 4 + 1}t' for i, s in enumerate(stages)] + [f'schedule function ca:update/done {len(stages) * 4 + 20}t'])
+    print(f'{code}: {len(edits)} blocks in {len(commands)} commands, {len(land)} fresh chunks, {len(kills)} models out, {len(placed) - 1} placed weapons to look for, {len(gone)} gone')
+    return {(p[0] >> 4, p[2] >> 4) for p in edits} | set(land) | built_on
 
-    chunks = {(p[0] >> 4, p[2] >> 4) for p in edits} | set(land) | built_on
+
+def main(first, second, folder):
+    import datapack
+    import make_world
+    from datapack import snbt, write
+
+    w, _ = make_world.build()
+    shutil.rmtree(folder, ignore_errors=True)
+    datapack.build(folder)
+    base = 'data/ca/function/'
+    write(folder, 'data/ca/tags/block/ground.json', [json.dumps({'values': ['minecraft:grass_block', 'minecraft:dirt']})])
+    chunks = stages_for(old_world(first), w, folder, 'a') | stages_for(old_world(second), w, folder, 'b')
+
+    summons = []
+    for e in w.entities:
+        x, y, z = (round(v.value, 4) for v in e['Pos'])
+        data = {k: v for k, v in e.items() if k not in ('id', 'Pos', 'Motion', 'UUID')}
+        summons.append(f"summon {e['id']} {x:g} {y:g} {z:g} {snbt(data)}")
+    write(folder, f'{base}update/models.mcfunction', summons)
+
     x0, x1 = min(c[0] for c in chunks), max(c[0] for c in chunks)
     z0, z1 = min(c[1] for c in chunks), max(c[1] for c in chunks)
     boxes = [(x, z, min(x + 14, x1), min(z + 14, z1)) for x in range(x0, x1 + 1, 15) for z in range(z0, z1 + 1, 15)]
     boxes = [b for b in boxes if any(b[0] <= cx <= b[2] and b[1] <= cz <= b[3] for cx, cz in chunks)]
     area = [f'{a * 16} {b * 16} {c * 16} {d * 16}' for a, b, c, d in boxes]
     say = lambda words, colour='aqua': 'tellraw @a ' + json.dumps({'text': words, 'color': colour})
-    write(folder, f'{base}update.mcfunction', ['# Brings the showcase up to date. Your own builds stay as they are.', say('Updating the showcase. This takes about half a minute...')]
+    write(folder, f'{base}update.mcfunction', ['# Brings the showcase up to date. Your own builds stay as they are.', 'scoreboard players set #updated ca_id 0',
+                                              say('Updating the showcase. This takes about a minute...')]
           + ['forceload add ' + a for a in area] + ['schedule function ca:update/wait 40t'])
     write(folder, f'{base}update/wait.mcfunction', ['scoreboard players set #ready ca_id 1']
           + [f'execute unless loaded {cx * 16} 0 {cz * 16} run scoreboard players set #ready ca_id 0' for cx, cz in sorted(chunks)]
           + ['execute if score #ready ca_id matches 0 run schedule function ca:update/wait 20t', 'execute if score #ready ca_id matches 1 run function ca:update/go'])
-    write(folder, f'{base}update/go.mcfunction', [f'schedule function ca:update/{s} {i * 4 + 1}t' for i, s in enumerate(stages)] + [f'schedule function ca:update/done {len(stages) * 4 + 20}t'])
+    write(folder, f'{base}update/go.mcfunction', ['# The second version tagged its showcase models; the first one did not.',
+                                                 'execute if entity @e[tag=ca_show] run return run function ca:update/b/go', 'function ca:update/a/go'])
     write(folder, f'{base}update/done.mcfunction', ['forceload remove ' + a for a in area] + [
         'execute if score #kept ca_id matches 1.. run ' + say('You had built where some new stands go, so those stands were left out.', 'yellow'),
-        'scoreboard players set #updated ca_id 1',
-        say('The showcase is up to date. Turn left at spawn for the new camouflage.', 'green')])
-    print(f'{len(edits)} blocks in {len(commands)} commands, {len(land)} fresh chunks, {len(kills)} models out, {len(summons)} in, {len(resize)} weapons to resize, {len(chunks)} chunks')
+        'scoreboard players set #updated ca_id 3',
+        say('The showcase is up to date. From spawn, follow the road right for the new weapons, hangar and medical bay. The new ship blocks are to the left, past the camouflage.', 'green')])
+    print(f'{len(summons)} models in, {len(chunks)} chunks')
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

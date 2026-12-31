@@ -2,7 +2,7 @@
 
 The resource pack for the Combined Arms server (Minecraft Java 26.3, pack format 97). It does three things:
 
-1. **Building blocks.** Rarely used vanilla blocks get new 32×32 textures, shapes and names: ship paints and plates, camouflage, doors and hatches, lights, insignia, deck markings and hull numbers, port and airfield materials, ship propellers, tank tracks, cargo and more. The ordinary colour blocks (concrete, wool, terracotta), wood and plain copper keep their normal look. **[MATERIALS.md](MATERIALS.md) lists every one.**
+1. **Building blocks.** Rarely used vanilla blocks get new 32×32 textures, shapes and names: ship paints and plates, camouflage, doors and hatches, lights, insignia, deck markings and hull numbers, port and airfield materials, ship propellers, tank tracks, cargo and more. The ordinary colour blocks (concrete, wool, terracotta), planks and plain copper keep their normal look. Copper blocks sound like stone underfoot, because the asphalt and camouflage use them. **[MATERIALS.md](MATERIALS.md) lists every one.**
 2. **The helm and engines.** The blocks the plugin uses for them look like a helm and six kinds of engine. They're real blocks, so they move and turn with the vehicle.
 3. **Weapons, sensors, munitions, battle effects and crew skins** under the `combinedarms` namespace, for the plugin to show. **[MODELS.md](MODELS.md) lists them.**
 
@@ -30,7 +30,7 @@ python3 showcase/pictures.py <folder>       # draws it
 
 Its data pack places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
 
-`python3 showcase/update.py <repository at an older version> <folder>` writes a data pack that brings a world made with that version up to date without touching what its owner built.
+`python3 showcase/update.py <repository at f125314> <repository at a3f620e> <folder>` writes a data pack that brings a world made with either version up to date without touching what its owner built.
 
 The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, and compares every block afterwards. Its artifact is the world already saved in the current version's format.
 
@@ -58,11 +58,13 @@ python3 tools/preview.py    # rewrites the pictures in previews/
 | `tools/generate.py` | The lists: which block becomes what, and every name |
 | `tools/textures.py`, `ship_textures.py`, `field_textures.py` | The drawings: basics, ship surfaces, and camouflage, ports, bases and effects |
 | `tools/skins.py` | Crew skins, shipping boxes and lockers |
-| `tools/blocks.py`, `parts_blocks.py`, `waxed.py` | New shapes for vanilla blocks: helm, engines, fittings; vehicle parts and cargo; waxed copper |
-| `tools/camouflage.py`, `plating.py`, `extra_blocks.py` | Camouflage in matching pieces; windows and more surfaces; which blocks carry them |
+| `tools/blocks.py`, `engine_blocks.py`, `parts_blocks.py`, `waxed.py` | New shapes for vanilla blocks: helm and fittings; engines; vehicle parts and cargo; waxed copper |
+| `tools/camouflage.py`, `plating.py`, `ship_blocks.py`, `extra_blocks.py` | Camouflage in matching pieces; windows and more surfaces; blocks for modern ships; which vanilla blocks carry them |
 | `tools/sizes.py` | The real size of every weapon, vehicle part and munition, in metres |
 | `tools/models.py`, `kit.py` | The model builder and shared pieces |
-| `tools/naval.py`, `sensors.py`, `aircraft.py`, `land.py`, `munitions.py`, `effects.py`, `controls.py` | The item models, by subject |
+| `tools/naval.py`, `sensors.py`, `aircraft.py`, `land.py`, `munitions.py`, `effects.py`, `controls.py` | The first item models, by subject |
+| `tools/ship_weapons.py`, `deck_gear.py`, `base_gear.py`, `medical.py`, `hangar.py`, `munitions_more.py` | The later ones, written in the short language `spec.py` explains; each also gives its real size and its place in the showcase |
+| `tools/part_textures.py` | Pictures for those models: cockpit and head-up display, medical, hangar and yard gear |
 
 ## Licence
 

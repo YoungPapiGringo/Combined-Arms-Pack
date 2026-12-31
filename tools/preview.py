@@ -393,7 +393,7 @@ ASSEMBLIES = {
         'muzzle_flash_1', 'explosion_1', 'explosion_3', 'explosion_4', 'explosion_6', 'smoke_2', 'splash_1', 'splash_3', 'rocket_flame', 'rotor_disc')],
 }
 ASSEMBLIES.update(extra_models.SHOW)
-COLUMNS = {'vehicles': 5, 'sensors': 4, 'aircraft': 6, 'munitions': 8, 'munitions_new': 8, 'effects': 5}
+COLUMNS = {'vehicles': 5, 'sensors': 4, 'aircraft': 6, 'munitions': 8, 'munitions_new': 8, 'effects': 5, 'weapons_new': 6, 'sub_gear': 6, 'deck_gear': 6, 'base_weapons_more': 7, 'base_radars': 7, 'medical': 7, 'hangar': 7, 'flight_deck': 7}
 
 
 def weapon(manifest, mount, second, key, elevation, yaw=0.0):
@@ -560,6 +560,32 @@ def fourth_batch():
     for _, name, side, _ in extra_blocks.PILLARS:
         cells.append((_wall([load(side)], 3, 2, 1).resize((288, 192), Image.NEAREST), name))
     _labelled(cells, 6, 288, 192, 'surfaces.png')
+
+
+def fifth_batch():
+    """ship_blocks.png: the blocks for modern ships, 3 by 2. engines.png: the engines from the front and the back."""
+    load = lambda name: Image.open(os.path.join(PACK, 'assets/combinedarms/textures/block', name + '.png')).convert('RGBA')
+    vanilla = lambda name: Image.open(os.path.join(PACK, 'assets/minecraft/textures/block', name + '.png')).convert('RGBA')
+    cells = [(_wall([vanilla('polished_andesite')], 3, 2, 1), 'Stealth Superstructure')]
+    cells += [(_wall([load(tex)], 3, 2, 1), name) for _, name, tex, _ in extra_blocks.SHIP_SHAPED]
+    cells += [(_wall([load(faces.get('up', faces['side']))], 3, 2, 1), name) for _, name, faces in extra_blocks.SHIP_CUBES]
+    cells += [(_wall([load(side)], 3, 2, 1), name) for _, name, side, _ in extra_blocks.SHIP_PILLARS]
+    sky = Image.new('RGB', (96, 64), (150, 190, 214))
+    for colour, name in (('orange', 'Gold-tinted Bridge Window'), ('cyan', 'Frameless Window')):
+        pane = sky.convert('RGBA')
+        for x in range(3):
+            for y in range(2):
+                pane.alpha_composite(vanilla(colour + '_stained_glass'), (x * 32, y * 32))
+        cells.append((pane.convert('RGB'), name))
+    for door, name in (('pale_oak_door', 'Modern Watertight Door'), ('poplar_door', 'Blast Door')):
+        wall = _wall([vanilla('polished_andesite')], 3, 2, 1)
+        wall.paste(vanilla(door + '_top').convert('RGB'), (32, 0))
+        wall.paste(vanilla(door + '_bottom').convert('RGB'), (32, 32))
+        cells.append((wall, name))
+    cells += [(_wall([vanilla(b)], 3, 2, 1), name) for b, name in (('pale_oak_trapdoor', 'Flush Deck Hatch'), ('poplar_trapdoor', 'Launch Cell Lid'))]
+    _labelled([(im.resize((288, 192), Image.NEAREST), name) for im, name in cells], 6, 288, 192, 'ship_blocks.png')
+    names = {'boiler': 'Boiler', 'diesel': 'Diesel engine', 'turbine': 'Gas turbine', 'reactor': 'Nuclear reactor', 'piston': 'Piston engine', 'jet': 'Jet engine'}
+    sheet([tile(block_faces('engine/' + p), n if yaw < 0 else n + ', back', 330, yaw=yaw) for yaw in (-35, 145) for p, n in names.items()], 6, 330).save(os.path.join(OUT, 'engines.png'))
 
 
 def waxed_sheet():
@@ -881,6 +907,7 @@ def main():
     fittings_sheet()
     waxed_sheet()
     fourth_batch()
+    fifth_batch()
     crew_sheet()
     for name, entries in ASSEMBLIES.items():
         tiles = [tile(weapon(manifest, *e[1:]), e[0], 210, yaw=140 if 'nozzle' in e[1] else -40) for e in entries]

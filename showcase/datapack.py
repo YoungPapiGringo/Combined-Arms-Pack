@@ -22,7 +22,7 @@ from tags import Tag, byte, integer, single
 from world import quaternion, transformation
 
 FORMAT = 121            # Minecraft 26.3
-SIZES = 'ca_v2'         # marks models placed at life size, since 2026-12-30
+SIZES = 'ca_v3'         # marks models placed with this version's sizes and shapes
 REACH = 12
 SIDES = (('-45..45', 0), ('45.01..135', 90), ('135.01..179.99', 180), ('-180..-135.01', 180), ('-135..-45.01', -90))
 MOVES = {'up': '~ ~0.25 ~', 'down': '~ ~-0.25 ~', 'north': '~ ~ ~-0.25', 'south': '~ ~ ~0.25', 'east': '~0.25 ~ ~', 'west': '~-0.25 ~ ~'}

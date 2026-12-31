@@ -2,7 +2,7 @@
 
 python3 showcase/server_test.py <vanilla|paper> <version> <folder holding the world>
 python3 showcase/server_test.py convert <version> <folder holding the world>     only brings it into the version's own format
-python3 showcase/server_test.py update-<vanilla|paper> <version> <folder holding an older world> <update zip>
+python3 showcase/server_test.py update-<vanilla|paper> <version> <folder holding an older world> <update zip> <first|second>     which older version it is
 
 Used by the "Showcase world" build on GitHub, where the servers can be downloaded.
 """
@@ -95,44 +95,52 @@ def convert(version, folder):
     return 0
 
 
-def update(kind, version, folder, pack):
+def update(kind, version, folder, pack, older):
     """Plays someone who has already built in an older showcase world, then runs the update over it."""
     import shutil
     prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)
-    s.send('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80')
+    near = ('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 220 -70 240 -50')
+    s.send(*near)
     time.sleep(20)
-    s.send('setblock -150 0 -50 diamond_block', 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',
+    s.send('setblock 230 0 -60 diamond_block', *(['setblock -150 0 -50 diamond_block'] if older == 'first' else []), 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',
            'execute positioned 5 0 9 as @n[type=mannequin] run function weapon:ciws', 'execute positioned 12 0 9 as @n[type=mannequin] run function weapon:missile_rail',
-           'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', 'execute if entity @e[tag=ca_model]')
+           'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', 'execute positioned -14 0 9 as @n[type=mannequin] run function weapon:modern_tank_turret',
+           'execute positioned -22 0 9 as @n[type=mannequin] run function weapon:heavy_missile_tubes', 'execute if entity @e[tag=ca_model]')
     time.sleep(3)
     shutil.copy(pack, os.path.join(folder, WORLD, 'datapacks'))
     s.send('reload')
     time.sleep(15)
     s.send('datapack list enabled', 'function ca:update')
-    for _ in range(60):
+    for _ in range(90):
         time.sleep(3)
         begin = len(s.lines)
         s.send('scoreboard players get #updated ca_id')
         time.sleep(1)
-        if any('#updated has 1' in line for line in s.lines[begin:]):
+        if any('#updated has 3' in line for line in s.lines[begin:]):
             break
     else:
         print('\n'.join(line[:300] for line in s.lines[-60:]))
         raise SystemExit('the update never finished')
     begin = len(s.lines)
-    s.send('forceload add -170 -70 -140 -40', 'forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80')
+    s.send(*near)
     time.sleep(15)
-    checks = [('your block on new land', 'execute if block -150 0 -50 diamond_block', 'Test passed'),
-              ('the new stand there was left out', 'execute if block -150 0 -51 air', 'Test passed'),
+    models = json.load(open(os.path.join(os.path.dirname(HERE), 'models.json')))['models']
+    tall = f"{models['combinedarms:naval/ciws_mount']['scale'][1]:g}"
+    first = older == 'first'
+    checks = [('your block on new land', 'execute if block 230 0 -60 diamond_block', 'Test passed'),
+              ('the new stand there was left out', 'execute if block 231 -1 -60 grass_block', 'Test passed'),
               ('your block in the gallery', 'execute if block 84 -1 -92 gold_block', 'Test passed'),
               ('your block elsewhere', 'execute if block 30 0 5 emerald_block', 'Test passed'),
-              ('chunks left out', 'scoreboard players get #kept ca_id', 'has 1 '),
-              ('five placed parts, still five', 'execute if entity @e[tag=ca_model]', 'ount: 5'),
-              ('all at life size', 'execute if entity @e[tag=ca_model,tag=!ca_v2]', 'Test failed'),
-              ('the CIWS is 4.7 m tall', 'data get entity @n[type=item_display,tag=ca_model,x=5,y=0,z=9] transformation.scale', '2.35'),
+              ('chunks left out', 'scoreboard players get #kept ca_id', 'has 2 ' if first else 'has 1 '),
+              ('eight placed parts: the turret went, the tubes got a ramp', 'execute if entity @e[tag=ca_model]', 'ount: 8'),
+              ('all this version\'s', 'execute if entity @e[tag=ca_model,tag=!ca_v3]', 'Test failed'),
+              ('the tank gun stayed', 'execute if entity @e[tag=ca_model,x=-14,y=0,z=9,distance=..12,nbt={item:{components:{"minecraft:item_model":"combinedarms:tank/gun_modern"}}}]', 'ount: 1'),
+              ('the CIWS is 4.7 m tall', 'data get entity @n[type=item_display,tag=ca_model,x=5,y=0,z=9] transformation.scale', re.escape(tall)),
+              ('new models are up', 'execute if entity @e[type=item_display,tag=ca_show,x=290,y=-2,z=-104,dx=96,dy=20,dz=96]', 'ount: 4[0-9]'),
               ('no old showcase models', 'execute if entity @e[type=item_display,tag=!ca_model,tag=!ca_show]', 'Test failed'),
+              ('the old name explains itself', 'function weapon:modern_tank_turret', ''),
               ('a camouflage wall', 'fill 20 0 -9 28 6 -9 waxed_cut_copper', '63 block'),
               ('mixing it', 'execute positioned 24 3 -6 run function ca:mix_camo', ''),
               ('about three quarters became mix blocks', 'fill 20 0 -9 28 6 -9 air replace crimson_hyphae', r'filled (3[2-9]|4\d|5[0-9]) block'),
@@ -160,7 +168,7 @@ def main(kind, version, folder, *more):
     if kind == 'convert':
         return convert(version, folder)
     if kind.startswith('update-'):
-        return update(kind[7:], version, folder, more[0])
+        return update(kind[7:], version, folder, more[0], more[1])
     prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)

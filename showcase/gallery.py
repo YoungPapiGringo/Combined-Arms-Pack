@@ -68,7 +68,7 @@ class Rows:
 # ---------------------------------------------------------------- blocks
 
 # The fourth batch has a section of its own, so the first stands stay where they were.
-NEW_FAMILIES = ('cobbled_deepslate', 'deepslate_tiles', 'deepslate_bricks', 'prismarine')
+NEW_FAMILIES = ('cobbled_deepslate', 'deepslate_tiles', 'deepslate_bricks', 'prismarine', 'polished_andesite')
 NEW_GLASS = ('light_gray', 'magenta', 'purple', 'pink')
 
 
@@ -194,7 +194,7 @@ def singles():
     """[(title, [(block, naval name)])]"""
     pick = {}
     for ids, name, _ in gen.SINGLES:
-        if ids[0] not in [c + '_stained_glass' for c in NEW_GLASS]:
+        if ids[0] not in [c + '_stained_glass' for c in NEW_GLASS + extra.SHIP_GLASS] and ids[0] not in extra.SHIP_DOORS:
             pick[ids[0]] = name
     doors = [b for b in pick if b.endswith('door')]
     lights = [b for b in pick if any(k in b for k in ('lantern', 'froglight', 'bulb'))]
@@ -280,7 +280,7 @@ def camo_stand(w, x, z, pattern):
 def glass_stand(w, x, z, colour, name):
     w.fill(x, 0, z - 1, x + 4, 0, z, PLINTH)
     glass = colour + '_stained_glass'
-    around = {'magenta': 'quartz_bricks', 'purple': 'polished_diorite', 'pink': 'prismarine_bricks'}.get(colour, 'polished_tuff')
+    around = {'magenta': 'quartz_bricks', 'purple': 'polished_diorite', 'pink': 'prismarine_bricks', 'orange': 'polished_andesite', 'cyan': 'polished_andesite'}.get(colour, 'polished_tuff')
     w.fill(x, 1, z - 1, x + 2, 3, z - 1, around)
     w.fill(x, 2, z - 1, x + 2, 2, z - 1, glass)
     for dx in (3, 4):
@@ -322,6 +322,55 @@ def new_blocks(w, x0, x1, z):
             x, z = x0, z + 8
         single(w, x, z, block, name.replace(' (gives light)', ''))
         x += 4
+    z += 5
+    pave(w, x0, x1, start, z)
+    return z
+
+
+def panel_stand(w, x, z, block, name, lies):
+    """Five wide: a wall of the block. Blocks that lie like logs show an end and a sideways one in front."""
+    w.fill(x, 0, z - 2, x + 4, 0, z, PLINTH)
+    if block == 'chiseled_sandstone':                               # launch cells: the lids are on top
+        w.fill(x, 1, z - 2, x + 4, 1, z - 1, block)
+    else:
+        w.fill(x, 1, z - 2, x + 4, 3, z - 2, f'{block}[axis=y]' if lies else block)
+        if lies:
+            w.set(x + 1, 1, z - 1, f'{block}[axis=z]')
+            w.set(x + 3, 1, z - 1, f'{block}[axis=x]')
+        else:
+            w.set(x + 2, 1, z - 1, block)
+    label(w, x + 2, 0, z + 1, 'south', name, plain(block))
+
+
+def ship_blocks(w, x0, x1, z):
+    """The fifth batch: blocks for building modern ships, and the six engines. Returns its south edge."""
+    start = z - 4
+    heading(w, (x0 + x1) / 2, 8, z - 4, 'Blocks for building modern ships')
+    x = x0
+    z += 2
+
+    def bay(width):
+        nonlocal x, z
+        if x + width > x1:
+            x, z = x0, z + 9
+        x += width + 1
+        return x - width - 1
+
+    names = {ids[0]: name for ids, name, _ in gen.SINGLES}
+    family_bay(w, bay(5), z, 'polished_andesite', 'polished_andesite', 'Stealth Superstructure', ['stairs', 'slab'])
+    for block, name, _, shapes in extra.SHIP_SHAPED:
+        family_bay(w, bay(5), z, block, block, name, list(shapes))
+    for block, name, *_ in extra.SHIP_CUBES:
+        panel_stand(w, bay(5), z, block, name, False)
+    for block, name, *_ in extra.SHIP_PILLARS:
+        panel_stand(w, bay(5), z, block, name, True)
+    for colour in extra.SHIP_GLASS:
+        glass_stand(w, bay(5), z, colour, names[colour + '_stained_glass'])
+    for block in extra.SHIP_DOORS:
+        single(w, bay(3), z, block, names[block].split(' (')[0])
+    for block, name in gen.MACHINES:
+        if block != 'lodestone':
+            single(w, bay(3), z, block, name.split(' (')[0])
     z += 5
     pave(w, x0, x1, start, z)
     return z
@@ -437,7 +486,7 @@ def effects_row(w, x0, z):
 
 
 GROUPS = [('Modern ship weapons', 'weapons_modern'), ('WW2 ship weapons', 'weapons_ww2'), ('Submarine and deck gear', 'submarine_and_deck'),
-          ('Radars and directors', 'sensors'), ('Tank turrets and base weapons', 'vehicles'), ('Aircraft and helicopter parts', 'aircraft')]
+          ('Radars and directors', 'sensors'), ('Tank guns and base weapons', 'vehicles'), ('Aircraft and helicopter parts', 'aircraft')]
 
 
 def model_gallery(w, x0, x1, z):
@@ -448,3 +497,22 @@ def model_gallery(w, x0, x1, z):
                                                                     ('Launcher hatch', 'naval/vls_hatch'), ('Smoke canister', 'munition/smoke_canister')])
     z = effects_row(w, x0, z + 2)
     return crew_row(w, x0, z + 2)
+
+
+# The fifth batch stands beside the first, so nothing that was there has to move.
+NEW_GROUPS = (
+    (('More modern ship weapons', 'weapons_new'), ('More submarine gear', 'sub_gear'), ('More deck gear', 'deck_gear'), ('More base weapons', 'base_weapons_more'), ('Base radars', 'base_radars')),
+    (('Hangar bay', 'hangar'), ('Flight deck', 'flight_deck'), ('Medical bay', 'medical')),
+)
+
+
+def new_models(w, columns):
+    """columns: [(west edge, east edge, north edge)], one for each entry of NEW_GROUPS. Returns their south edges."""
+    ends = []
+    for (x0, x1, z), groups in zip(columns, NEW_GROUPS):
+        for title, key in groups:
+            z = model_rows(w, x0, x1, z, title, pv.ASSEMBLIES[key])
+            if key == 'deck_gear':
+                z = table_row(w, x0, x1, z + 2, 'More missiles, bombs, torpedoes and drones', [(n, m) for n, m, *_ in pv.ASSEMBLIES['munitions_new']])
+        ends.append(z)
+    return ends

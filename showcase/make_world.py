@@ -21,6 +21,7 @@ NAME = 'Combined Arms Showcase'
 ASPHALT, CONCRETE, WHITE, YELLOW = 'waxed_exposed_chiseled_copper', 'polished_granite', 'quartz_bricks', 'honeycomb_block'
 BASIN = (-112, 20, -20, 192)                      # west, north, east, south (water)
 SHIP = (-28, 0, 40)
+NEW_COLUMNS = ((186, 276, -204), (292, 382, -102))      # west, east, north
 PLOTS = (('SHIP1', 15, 61, 5), ('SHIP2', 13, 91, 7), ('SHIP3', 19, 141, 7), ('SHIP4', 27, 161, 9), ('SHIP5', 37, 221, 11))
 
 
@@ -30,10 +31,10 @@ def spawn_area(w):
         w.set(x, 0, z, 'polished_tuff_wall')
         w.set(x, 1, z, 'copper_lantern[hanging=false]')
     w.text(0.5, 4.6, -5.5, 'Combined Arms', 0, 3.5)
-    w.text(0.5, 3.6, -5.5, 'Blocks straight ahead, weapons to the right.\nTurn round for the frigate, tanks and planes.', 0, 1.1, width=400)
+    w.text(0.5, 3.6, -5.5, 'Blocks straight ahead, weapons to the right.\nFollow the road right for the new weapons, hangar and medical bay.\nTurn round for the frigate, tanks and planes.', 0, 1.1, width=400)
     w.text(-14.5, 5.0, 14.5, 'Frigate and harbour', 135, 3)
     w.text(20.5, 5.0, 14.5, 'Tanks, planes and runway', 180, 3)
-    w.text(-24.5, 4.6, -8.5, 'New camo, windows and blocks', -70, 2, width=400)
+    w.text(-24.5, 4.6, -8.5, 'New camo and windows,\nthen ship-building blocks', -70, 2, width=400)
     w.text(-22.5, 4.2, 9.5, 'Open land and ship size guides: keep going west', 90, 1.6, width=500)
     tips = (('If blocks look', 'vanilla, turn on', 'the Combined', 'Arms pack'), ('Middle-click any', 'block to copy it', 'to your hotbar', ''),
             ('Place a weapon:', '/function', 'weapon:', '(then press Tab)'), ('Take the nearest', 'one away:', '/function', 'ca:remove'),
@@ -48,6 +49,9 @@ def spawn_area(w):
     w.fill(-2, -1, 7, 2, -1, 17, ASPHALT)
     w.fill(-13, -1, 13, 150, -1, 17, ASPHALT)
     w.fill(3, -1, -11, 76, -1, -9, ASPHALT)
+    w.fill(76, -1, -11, 382, -1, -9, ASPHALT)
+    w.text(181.5, 5, -10, 'More weapons, submarine and deck gear, radars', 0, 2, width=600)
+    w.text(287.5, 5, -10, 'Hangar bay, flight deck and medical bay', 0, 2, width=600)
 
 
 def harbour(w):
@@ -178,6 +182,10 @@ def build():
     w.fill(-68, -1, -40, -64, -1, -36, ASPHALT)
     end = gallery.model_gallery(w, 80, 170, -273)
     assert end <= -10, end
+    ends = gallery.new_models(w, NEW_COLUMNS)
+    assert max(ends) <= -10, ends
+    end = gallery.ship_blocks(w, -204, -72, -112)
+    assert end <= -62, end
     spawn_area(w)
     harbour(w)
     ship = frigate(w)
