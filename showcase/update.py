@@ -386,8 +386,9 @@ def steps_for(before, w, folder, code, placing):
 def buildings(w, folder, parts):
     """The functions that put each building on its lot if the lot is empty. Returns [(area in chunks, function)]."""
     from datapack import write
+    from park import SHORE
     from templates import MARK
-    out = []
+    out, afloat = [], {name for name, *_ in SHORE}
     write(folder, 'data/ca/function/update/keep.mcfunction', ['tag @s add ca_show', f'tag @s add {MARK}', 'tag @s add ca_site', 'tag @s remove ca_model', 'tag @s remove ca_new'])
     for site in w.sites:
         x0, z0, x1, z1 = site['box']
@@ -401,6 +402,8 @@ def buildings(w, folder, parts):
                   f'execute unless score #soil ca_id = #want_{site["name"]} ca_id run scoreboard players set #empty ca_id 0',
                   'execute if score #empty ca_id matches 0 run return run scoreboard players add #lots ca_id 1']
         far = [x0, z0, x1, z1]
+        if site['name'] not in afloat:                                 # a basin that was here: stairs set down in water would hold it and flood the dock
+            lines += [f'fill {a} {y0} {c} {d} {y1} {e} stone replace water strict' for a, y0, c, d, y1, e in slices(site['box'], min(-1, w.plans[site['name']].bounds()[0]), -1)]
         for name, x, y, z, turn in site['parts']:
             plan = w.plans[name]
             low = plan.bounds()[0]
