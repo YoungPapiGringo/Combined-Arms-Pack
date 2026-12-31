@@ -83,12 +83,13 @@ def turned(state):
 
 def stamp(w, plan, x0, z0, turn=0, y0=0):
     """Copies a building into the world, its north-west corner at x0, z0. turn: 0 or 180 degrees. Remembers which blocks are its own."""
+    same = {n: n for k in (x0, z0) for n in range(k, k + max(plan.wide, plan.long) + 1)}      # one object per number: millions of blocks share them
     for (x, y, z), state in plan.blocks.items():
         if turn:
             x, z, extra = plan.wide - 1 - x, plan.long - 1 - z, plan.extra.get((x, y, z))
         else:
             extra = plan.extra.get((x, y, z))
-        at = (x0 + x, y0 + y, z0 + z)
+        at = (same[x0 + x], y0 + y, same[z0 + z])
         if state == 'air' and w.get(*at) == 'air':
             continue
         if at not in w.site_cells and at in w.blocks:                  # what lies under a building, where that isn't plain ground

@@ -1388,7 +1388,7 @@ def field_of_honor(base):
 
 
 def naval_tower(base):
-    """A tower like the bow of a ship, 72 high, curving up out of a round court, with a lookout on top and a hall of flags under the ground. After the naval memorial at Laboe, Germany (1936), a little smaller."""
+    """A tower like the bow of a ship, 72 high, curving up out of a round court, with a lookout on top and a hall of flags under the ground. After the naval memorial at Laboe, Germany (1936), at its real height."""
     p = lot(base, 79, 97)
     p.floor(0, 0, 78, 96, GRASS)
     c = 39

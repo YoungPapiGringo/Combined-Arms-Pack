@@ -2,7 +2,7 @@
 
 python3 showcase/server_test.py <vanilla|paper> <version> <folder holding the world>
 python3 showcase/server_test.py convert <version> <folder holding the world>     only brings it into the version's own format
-python3 showcase/server_test.py update-<vanilla|paper> <version> <folder holding an older world> <update zip> <first|second|third|fourth|fifth>     which older version it is
+python3 showcase/server_test.py update-<vanilla|paper> <version> <folder holding an older world> <update zip> <fourth|fifth|sixth>     which older version it is
 
 Used by the "Showcase world" build on GitHub, where the servers can be downloaded.
 """
@@ -20,6 +20,8 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 WORLD = 'CombinedArmsShowcase'
+VERSIONS = {'fourth': 4, 'fifth': 5, 'sixth': 6}
+CHANGED = {'fourth': ('190 3 800', 1), 'fifth': ('700 3 500', 3), 'sixth': ('-366 3 500', 3)}     # a spot in an older building, and how many lots stay empty: one with a block on it, and those the old building stands on
 AGENT = {'User-Agent': 'combined-arms-pack world test (github.com/YoungPapiGringo)'}
 
 
@@ -102,16 +104,13 @@ def update(kind, version, folder, pack, older):
     prepare(kind, version, folder)
     s = Server(folder)
     s.wait(r'Done \(', 600)
-    near = ('forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 290 -104 386 -8', 'forceload add 544 -70 575 -50', 'forceload add 24 160 100 208', 'forceload add 144 960 159 975', 'forceload add 176 764 224 830',
-            'forceload add -416 704 -384 736', 'forceload add 48 848 64 864', 'forceload add 400 912 415 927', 'forceload add 688 496 712 512', 'forceload add 704 872 728 888', 'forceload add -560 696 -550 704')
+    spot, lots = CHANGED[older]
+    x, _, z = map(int, spot.split())
+    near = ('forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 290 -104 386 -8', 'forceload add 144 960 159 975', 'forceload add 288 1232 303 1247', 'forceload add 80 1200 95 1215', f'forceload add {x - 8} {z - 8} {x + 8} {z + 8}')
     s.send(*near)
     time.sleep(25)
-    third, fourth, fifth = older == 'third', older == 'fourth', older == 'fifth'
-    craft = [f'execute positioned {x} 0 9 as @n[type=mannequin] run function weapon:{n}' for x, n in ((-28, 'landing_craft'), (24, 'hovercraft'))] if third else [] if fourth else [
-        f'execute positioned {x} 0 9 as @n[type=mannequin] run function weapon:{n}' for x, n in ((-28, 'army_tent'), (24, 'over_the_horizon_array'))] if fifth else [
-        'execute positioned -14 0 9 as @n[type=mannequin] run function weapon:modern_tank_turret']
-    # on land that was empty, on an empty lot, and in an older building
-    blocks = {'fourth': ('405 0 922', '-400 0 720', '190 3 800'), 'fifth': ('405 0 922', '720 0 880', '700 3 500')}.get(older, ('560 0 -60', '60 0 180'))
+    craft = [f'execute positioned {x} 0 9 as @n[type=mannequin] run function weapon:{n}' for x, n in ((-28, 'army_tent'), (24, 'over_the_horizon_array'))] if older == 'fifth' else []       # these left the pack
+    blocks = ('300 0 1244', '80 0 1200', spot)                         # on land where a road goes, on an empty lot, and in an older building
     s.send(*(f'setblock {b} diamond_block' for b in blocks), 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',
            'execute positioned 5 0 9 as @n[type=mannequin] run function weapon:ciws', 'execute positioned 12 0 9 as @n[type=mannequin] run function weapon:missile_rail',
            'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', *craft,
@@ -122,12 +121,12 @@ def update(kind, version, folder, pack, older):
     time.sleep(20)
     s.send('datapack list enabled', 'function ca:update')
     started = time.time()
-    for _ in range(300):
+    for _ in range(600):
         time.sleep(3)
         begin = len(s.lines)
         s.send('scoreboard players get #updated ca_id')
         time.sleep(1)
-        if any('#updated has 6' in line for line in s.lines[begin:]):
+        if any('#updated has 7' in line for line in s.lines[begin:]):
             break
     else:
         print('\n'.join(line[:300] for line in s.lines[-60:]))
@@ -140,27 +139,22 @@ def update(kind, version, folder, pack, older):
     models = json.load(open(os.path.join(os.path.dirname(HERE), 'models.json')))['models']
     tall = f"{models['combinedarms:naval/ciws_mount']['scale'][1]:g}"
     own = [('your block is still there', f'execute if block {b} diamond_block', 'Test passed') for b in blocks]
-    own += [('the new stand there was left out', 'execute if block 561 -1 -60 grass_block', 'Test passed'), ('that building was left out', 'execute if block 60 -1 200 grass_block', 'Test passed')] if older in ('first', 'second', 'third') else [
-        ('the road there was left out', 'execute if block 406 -1 922 grass_block', 'Test passed'), ('the building you changed still stands', 'scoreboard players get #altered ca_id', 'has 1 ')]
-    own += [('the lot you built on was left alone', 'execute if block -399 -1 720 grass_block', 'Test passed'), ('the dry dock is gone', 'execute if block 62 -12 850 stone', 'Test passed'),
-            ('the build commands are gone', 'function build:naval_pier', '(?i)unknown|find')] if fourth else [
-           ('the lot you built on was left alone', 'execute if block 721 -1 880 grass_block', 'Test passed'), ('the shipyard basin is filled in', 'execute if block -555 -2 700 dirt', 'Test passed'),
-           ('grass grows on it', 'execute if block -555 -1 700 grass_block', 'Test passed'), ('the free apron is gone', 'execute if block 100 -1 40 #ca:ground', 'Test passed'), ('the old places are gone', 'function go:forts', '(?i)unknown|find')] if fifth else []
-    lots = 3 if fifth else 1                                           # the changed fort in the fifth version stands on two new lots
-    checks = [('it knew the version', 'scoreboard players get #from ca_id', f"has {['first', 'second', 'third', 'fourth', 'fifth'].index(older) + 1} "),
+    own += [('the road there was left out', 'execute if block 301 -1 1244 grass_block', 'Test passed'), ('the building you changed still stands', 'scoreboard players get #altered ca_id', 'has 1 '),
+            ('the lot you built on was left alone', 'execute if block 81 -1 1200 grass_block', 'Test passed')]
+    checks = [('it knew the version', 'scoreboard players get #from ca_id', f'has {VERSIONS[older]} '),
               *own,
               ('lots left out', 'scoreboard players get #lots ca_id', f'has {lots} '),
               ('one chunk left out', 'scoreboard players get #kept ca_id', 'has 1 '),
               ('another building stands', 'execute if block 151 0 972 fletching_table', 'Test passed'),
               ('your block in the gallery', 'execute if block 84 -1 -92 gold_block', 'Test passed'),
               ('your block elsewhere', 'execute if block 30 0 5 emerald_block', 'Test passed'),
-              ('your weapons are there, what left the pack is gone', 'execute if entity @e[tag=ca_model]', 'ount: 7' if older in ('third', 'fourth', 'fifth') else 'ount: 8'),
+              ('your weapons are there, what left the pack is gone', 'execute if entity @e[tag=ca_model]', 'ount: 7'),
               ('all this version\'s', 'execute if entity @e[tag=ca_model,tag=!ca_v3]', 'Test failed'),
               ('the CIWS is 4.7 m tall', 'data get entity @n[type=item_display,tag=ca_model,x=5,y=0,z=9] transformation.scale', re.escape(tall)),
-              ('new models are up', 'execute if entity @e[type=item_display,tag=ca_b6,x=290,y=-2,z=-104,dx=96,dy=20,dz=96]', 'ount: [2-9][0-9]'),
-              ('no old showcase models', 'execute if entity @e[tag=ca_show,tag=!ca_b6]', 'Test failed'),
+              ('new models are up', 'execute if entity @e[type=item_display,tag=ca_b7,x=290,y=-2,z=-104,dx=96,dy=20,dz=96]', 'ount: [2-9][0-9]'),
+              ('no old showcase models', 'execute if entity @e[tag=ca_show,tag=!ca_b7]', 'Test failed'),
               ('nothing left without a tag', 'execute if entity @e[type=item_display,tag=!ca_model,tag=!ca_show]', 'Test failed'),
-              ('the old names explain themselves', 'function weapon:' + ('hovercraft' if third else 'ciws' if fourth else 'army_tent' if fifth else 'modern_tank_turret'), ''),
+              ('the old names explain themselves', 'function weapon:' + ('army_tent' if older == 'fifth' else 'ciws'), ''),
               ('a camouflage wall', 'fill 20 0 -9 28 6 -9 waxed_cut_copper', '63 block'),
               ('mixing it', 'execute positioned 24 3 -6 run function ca:mix_camo', ''),
               ('about three quarters became mix blocks', 'fill 20 0 -9 28 6 -9 air replace crimson_hyphae', r'filled (3[2-9]|4\d|5[0-9]) block'),
@@ -169,7 +163,7 @@ def update(kind, version, folder, pack, older):
               ('a second time does nothing', 'function ca:update', '')]
     wrong = 0
     with zipfile.ZipFile(pack) as z:                                   # which older buildings the update found changed
-        olds = sorted({os.path.basename(n)[:-11] for n in z.namelist() if f"/update/{'abcde'[['first', 'second', 'third', 'fourth', 'fifth'].index(older)]}/leave/" in n and not n.endswith('_models.mcfunction')})
+        olds = sorted({os.path.basename(n)[:-11] for n in z.namelist() if f"/update/{'abcdef'[VERSIONS[older] - 1]}/leave/" in n and not n.endswith('_models.mcfunction')})
     begin = len(s.lines)
     s.send(*(f'scoreboard players get #leave_{n} ca_id' for n in olds))
     time.sleep(3)
@@ -184,7 +178,7 @@ def update(kind, version, folder, pack, older):
         print('ok   ' if ok else 'WRONG', what, '' if ok else [line[:300] for line in got])
         if not ok and 'old showcase' in what:
             begin = len(s.lines)
-            s.send('execute as @e[tag=ca_show,tag=!ca_b6] run data get entity @s')
+            s.send('execute as @e[tag=ca_show,tag=!ca_b7] run data get entity @s')
             time.sleep(2)
             print('\n'.join('        ' + line[:900] for line in s.lines[begin:]))
     s.send('kill @e[tag=ca_model]', 'save-all flush')
@@ -207,7 +201,15 @@ def main(kind, version, folder, *more):
     print('--- the server is up')
     loads = subprocess.run([sys.executable, os.path.join(HERE, 'verify.py'), '--commands'], capture_output=True, text=True, check=True).stdout.split('\n')
     s.send(*[c for c in loads if c])
-    time.sleep(150)
+    corners = [c.split()[2:] for c in loads if c]
+    for _ in range(60):                                                # until the last area is there
+        time.sleep(15)
+        begin = len(s.lines)
+        s.send(*(f'execute unless loaded {x} 0 {z} run say not yet' for a, b, c, d in corners for x, z in ((a, b), (c, d))), 'say counted')
+        s.wait('counted', 300, begin)
+        if not any('not yet' in line for line in s.lines[begin:]):
+            break
+    time.sleep(60)
     asks = ['datapack list', 'gamerule advance_time', 'gamerule spawn_mobs', 'gamerule advance_weather', 'difficulty', 'time query day', 'time query gametime', 'time of minecraft:overworld query time',
             'data get entity @n[type=mannequin,x=0,y=0,z=0]', 'data get entity @n[type=text_display,x=0,y=0,z=0]', 'data get entity @n[type=item_display,x=80,y=0,z=-100] item',
             'data get block 0 0 -5']

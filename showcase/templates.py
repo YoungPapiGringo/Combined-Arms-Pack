@@ -12,7 +12,7 @@ from datapack import SIZES
 from world import CHUNK_VERSION, parse
 
 PIECE = 48
-MARK = 'ca_b6'                              # buildings that belong to the showcase
+MARK = 'ca_b7'                              # buildings that belong to the showcase
 
 
 def drawn(base):

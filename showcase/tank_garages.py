@@ -194,7 +194,7 @@ def tank_factory(base):
 
 
 def green_roof_garage(base):
-    """Ten bays, five on each side of a middle lane, dug in a little and covered with a meadow you can walk up onto. After today's German armoured barracks."""
+    """Ten bays, five on each side of a middle lane, dug in a little and covered with a meadow you can walk up onto. Our own design for a German barracks."""
     p = lot(base, 85, 79)
     p.floor(0, 0, 84, 78, GRASS)
     x0, x1, z0, z1 = 12, 72, 8, 58
@@ -374,7 +374,7 @@ def brick_quadrangle(base):
 
 
 def wave_garage(base):
-    """Eight bays under one long roof that rolls like a wave from end to end, with glass between roof and gates. After the newest French armoured barracks."""
+    """Eight bays under one long roof that rolls like a wave from end to end, with glass between roof and gates. Our own design for a French regiment."""
     n = 8
     p = lot(base, n * 10 + 13, 55)
     apron(p, CONCRETE)
@@ -402,7 +402,7 @@ def wave_garage(base):
 
 
 def shade_yard(base):
-    """Fourteen open bays under white sails on slanted masts, for tanks that must be ready in an hour in the desert. After the tank yards of the Negev."""
+    """Fourteen open bays under white sails on slanted masts, for tanks that must be ready in an hour in the desert. Our own design for the Negev."""
     p = lot(base, 95, 71)
     p.floor(0, 0, 94, 70, SAND)
     p.floor(4, 26, 90, 44, CONCRETE)
@@ -468,7 +468,7 @@ def hanok_garage(base):
 
 
 def snow_country_garage(base):
-    """Six bays under three steep roofs that touch the ground, so four meters of snow slide straight off. After Hokkaido, Japan, where most of the country's tanks are kept."""
+    """Six bays under three steep roofs that touch the ground, so four meters of snow slide straight off. Our own design for Hokkaido, Japan."""
     p = lot(base, 85, 55)
     p.floor(0, 0, 84, 54, 'snow_block')
     p.floor(4, 32, 80, 54, CONCRETE)
@@ -582,7 +582,7 @@ def dome_garages(base):
 
 
 def red_barns(base):
-    """Two red timber barns with white corners, four bays each, on stone feet, with a heated crew cabin between them. After northern Sweden, where the armour of the Boden garrison sleeps."""
+    """Two red timber barns with white corners, four bays each, on stone feet, with a heated crew cabin between them. Our own design for Boden in northern Sweden."""
     p = lot(base, 111, 57)
     p.floor(0, 0, 110, 56, GRASS)
     p.floor(4, 33, 106, 56, CONCRETE)
@@ -741,7 +741,7 @@ def tank_tower(base):
 
 
 def round_museum(base):
-    """A round hall for twelve tanks standing like the hours on a clock, under a shallow glass dome, with a gallery all round to look down from. Our own design for a tank museum."""
+    """A round hall for ten tanks standing like the hours on a clock, the way in where two of them would be, under a shallow glass dome, with a gallery all round to look down from. Our own design for a tank museum."""
     p = lot(base, 97, 105)
     p.floor(0, 0, 96, 104, GRASS)
     c, z = 48, 46
@@ -918,7 +918,7 @@ def timber_museum(base):
 
 
 def simulator_center(base):
-    """A training center: a cube of orange glass with four tank simulators on legs that move, a briefing hall, and six bays for the real thing. After the gunnery schools of today's armies."""
+    """A training center: a cube of orange glass with four tank simulators on legs that move, a briefing hall, and six bays for the real thing. Our own design."""
     p = lot(base, 101, 65)
     p.floor(0, 0, 100, 64, CONCRETE)
     x0, x1, z0, z1 = 5, 65, 10, 32
@@ -1092,7 +1092,7 @@ def range_line(base):
 
 
 def rail_hall(base):
-    """A loading hall with two tracks sunk between platforms, so a tank can drive straight onto a flat wagon, under a glazed station roof. After the loading ramps at Fort Cavazos and Grafenwöhr."""
+    """A loading hall with two tracks sunk between platforms, so a tank can drive straight onto a flat wagon, under a glazed station roof. Our own design."""
     p = lot(base, 61, 101)
     p.floor(0, 0, 60, 100, CONCRETE)
     x0, x1, z0, z1 = 5, 55, 6, 80

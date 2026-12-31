@@ -1,8 +1,8 @@
 """Brings a showcase world someone is already building in up to date, without touching what they built.
 
-python3 showcase/update.py <folder to write the data pack to> <repository at the first version> <second> <third> <fourth> <fifth>
+python3 showcase/update.py <folder to write the data pack to> <repository at the fourth version> <fifth> <sixth>
 
-The result is the current data pack plus /function ca:update. The world can be at any of the older versions; the update
+The result is the current data pack plus /function ca:update. The world can be at any of those versions; the update
 finds out which, and works through the world area by area so the server never has to keep much of it loaded.
 - Where the older version had built, a block is changed only if the block that version put there is still in place.
 - Chunks that were plain grass are changed only if they still are.
@@ -10,15 +10,17 @@ finds out which, and works through the world area by area so the server never ha
 - A building that left the showcase, moved or looks different now is taken away only if nobody changed it; otherwise it stays.
 - Showcase models are swapped, and weapons the owner placed get their new size.
 """
+import itertools
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), 'tools')]
-VERSION = 6
+VERSION = 7
 GROUND = '#ca:ground'             # grass turns to dirt under a stand, so either counts as untouched
 PART = 9000                       # commands in one function
 TURN = 24000                      # commands in one tick; Minecraft stops a chain after 65,536
@@ -27,7 +29,7 @@ SKY = 200                         # empty air to compare untouched land with
 COPY = 240                        # ground level of the copies that old buildings are compared with
 SEEN = 130                        # and of the copy of what stands there now
 MOST = 32768                      # blocks one fill can change
-CODES = 'abcde'
+CODES = {'d': 4, 'e': 5, 'f': 6}      # the versions it can start from
 
 DIGEST = '''
 def digest(plan):
@@ -53,21 +55,31 @@ for group, items in pv.ASSEMBLIES.items():
         parts = datapack.assembly(e)
         placed.append(['munition' if group.startswith('munitions') else 'weapon', datapack.slug(e[0]), parts[0][0], parts[-1][0], float(parts[0][1][1])])
 boxes = [dict(name=s['name'], box=s['box'], look=digest(w.plans[s['name']])) for s in getattr(w, 'sites', [])]
-json.dump({'sites': boxes, 'blocks': [[*p, *full(s)] for p, s in w.blocks.items()], 'extra': [[*p, plain(v)] for p, v in w.extra.items()], 'sizes': getattr(datapack, 'SIZES', None),
-           'things': [[list(e['UUID'].value), e['Pos'][0].value, e['Pos'][2].value] for e in w.entities], 'placed': placed}, sys.stdout)
+from array import array
+names, cells = {}, array('i')                                         # the blocks go into a file of their own: x, y, z and the number of the state
+for p, s in w.blocks.items():
+    cells.extend((*p, names.setdefault(s, len(names))))
+with open(sys.argv[2], 'wb') as f:
+    cells.tofile(f)
+json.dump({'sites': boxes, 'states': [full(s) for s in names], 'extra': [[*p, plain(v)] for p, v in w.extra.items()], 'sizes': getattr(datapack, 'SIZES', None),
+           'things': [[e['Pos'][0].value, e['Pos'][2].value] for e in w.entities], 'placed': placed}, sys.stdout)
 '''
 
 
 def old_world(repo):
-    out = subprocess.run([sys.executable, '-c', DUMP, repo], capture_output=True, text=True)
-    if out.returncode:
-        raise SystemExit(out.stderr)
-    return json.loads(out.stdout)
-
-
-def uuid_text(parts):
-    h = ''.join(f'{p & 0xFFFFFFFF:08x}' for p in parts)
-    return f'{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}'
+    """What an older version built: {'sites', 'blocks': {(x, y, z): (name, properties)}, 'extra', ...}."""
+    from array import array
+    with tempfile.NamedTemporaryFile() as f:
+        out = subprocess.run([sys.executable, '-c', DUMP, repo, f.name], capture_output=True, text=True)
+        if out.returncode:
+            raise SystemExit(out.stderr)
+        cells = array('i')
+        cells.frombytes(f.read())
+    before = json.loads(out.stdout)
+    states = [(name, props) for name, props in before.pop('states')]
+    same = {n: n for n in set(cells)}                                  # one object per number: millions of blocks share them
+    before['blocks'] = {(same[cells[i]], cells[i + 1], same[cells[i + 2]]): states[cells[i + 3]] for i in range(0, len(cells), 4)}
+    return before
 
 
 def state_text(name, props):
@@ -193,7 +205,7 @@ def within(box):
     return f'x={x0 - 1},y=-64,z={z0 - 1},dx={x1 - x0 + 2},dy=380,dz={z1 - z0 + 2}'
 
 
-def leave(steps, w, folder, before, old, ground, state_of):
+def leave(steps, w, folder, code, before, old, ground, state_of):
     """Buildings that were on the older version's lots: the ones still there keep their models, the others go if they are as they were built.
     Returns (names that stay, boxes that are dealt with here)."""
     import templates
@@ -211,8 +223,8 @@ def leave(steps, w, folder, before, old, ground, state_of):
         low, high = min(ys), max(max(ys), 1)
         was = Snapshot(w, box, low, high, lambda x, y, z: state_text(*(old.get((x, y, z)) or ground((x, y, z)))))
         plan = Snapshot(w, box, low, high, lambda x, y, z: state_of((x, y, z)))
-        cut = templates.export(folder, {f'old_{name}': was, f'new_{name}': plan})
-        put = lambda kind, y: [f'place template ca:lot/{kind}_{name}_{i + 1} {x0 + a} {y + low} {z0 + c} none none 1 0 strict' for i, (a, c, _) in enumerate(cut[f'{kind}_{name}'])]
+        cut = templates.export(folder, {f'{code}_old_{name}': was, f'{code}_new_{name}': plan})
+        put = lambda kind, y: [f'place template ca:lot/{code}_{kind}_{name}_{i + 1} {x0 + a} {y + low} {z0 + c} none none 1 0 strict' for i, (a, c, _) in enumerate(cut[f'{code}_{kind}_{name}'])]
         parts = slices(box, low, high)
         # What changes by itself doesn't count: detectors follow the sun, copper ages, grass spreads. Both copies get one kind of each.
         alike = [f'{b} replace {t} strict' for b, t in (('daylight_detector', 'daylight_detector'), ('copper_block', '#ca:copper'), ('dirt', GROUND))]
@@ -240,7 +252,7 @@ def steps_for(before, w, folder, code, placing):
 
     steps = Steps(folder, code)
     flat = {}
-    old = {(x, y, z): (name, props) for x, y, z, name, props in before['blocks']}
+    old = before['blocks']
     old_extra = {tuple(e[:3]): e[3] for e in before['extra']}
 
     def ground(p):
@@ -265,7 +277,7 @@ def steps_for(before, w, folder, code, placing):
     zones = {}                                                         # zone -> {'edits', 'signs', 'land', 'kills', 'models', 'chunks'}
 
     def spot(cx, cz):
-        a = zones.setdefault(zone(cx, cz), {'edits': {}, 'signs': [], 'land': {}, 'kills': [], 'models': [], 'chunks': set()})
+        a = zones.setdefault(zone(cx, cz), {'edits': {}, 'signs': [], 'land': {}, 'models': [], 'chunks': set()})
         a['chunks'].add((cx, cz))
         return a
 
@@ -274,7 +286,7 @@ def steps_for(before, w, folder, code, placing):
         s = w.under.get(p) if p in w.site_cells else w.blocks.get(p)
         return s if s is not None else state_text(*ground(p))
 
-    stay, done = leave(steps, w, folder, before, old, ground, state_of)
+    stay, done = leave(steps, w, folder, code, before, old, ground, state_of)
     dealt = {(x, z) for x0, z0, x1, z1 in done for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)}
     placing = [q for q in placing if q[2] not in stay]
 
@@ -294,7 +306,7 @@ def steps_for(before, w, folder, code, placing):
         x0, z0, x1, z1 = boxes[name]
         wanted.append(f'scoreboard players set #want_{name} ca_id {sum(soil(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1))}')
     changed = 0
-    for p in set(old) | set(w.blocks):
+    for p in itertools.chain(old, (p for p in w.blocks if p not in old)):
         if p in w.site_cells or (p[0], p[2]) in dealt:                 # belongs to a building: its template brings it
             continue
         a = old.get(p) or ground(p)
@@ -316,8 +328,8 @@ def steps_for(before, w, folder, code, placing):
         else:
             signs.append(f'execute if block {at} {was} run setblock {at} {sign} strict')
 
-    for uuid, x, z in before['things']:
-        spot(int(x // 16), int(z // 16))['kills'].append(f'kill {uuid_text(uuid)}')
+    for x, z in before['things']:                                      # its models go: every area they stand in gets a visit
+        spot(int(x // 16), int(z // 16))
     for e in w.entities:
         if 'ca_site' in e['Tags']:
             continue
@@ -369,7 +381,7 @@ def steps_for(before, w, folder, code, placing):
             todo.append((steps.write(f'z{k}/land', counts + puts), size))
         x0, z0 = key[0] * ZONE * 16, key[1] * ZONE * 16
         side = ZONE * 16                                               # one block over the edge: a model right on a border counts for neither side
-        kills = [f'kill @e[tag=ca_show,tag=!ca_site,tag=!{MARK},x={x0 - 1},y=-64,z={z0 - 1},dx={side},dy=380,dz={side}]'] + (a['kills'] if code == 'a' else [])
+        kills = [f'kill @e[tag=ca_show,tag=!ca_site,tag=!{MARK},x={x0 - 1},y=-64,z={z0 - 1},dx={side},dy=380,dz={side}]']
         out = (steps.write(f'z{k}/kills', kills), len(kills))
         todo += [out, fix]
         if a['models']:
@@ -457,14 +469,13 @@ def main(folder, *repos):
           + ['execute if score #ready ca_id matches 0 run return run schedule function ca:update/look 20t', 'function ca:update/which']
           + [f'forceload remove {a}' for a in look] + ['function ca:update/go'])
     write(folder, 'data/ca/function/update/which.mcfunction', [
-        '# The first version did not tag its models. The third one has a hangar and a medical bay in the east, the fourth and fifth have buildings.', 'scoreboard players set #from ca_id 1',
-        'execute if entity @e[tag=ca_show] run scoreboard players set #from ca_id 2',
-        'execute if entity @e[tag=ca_show,x=290,y=-2,z=-104,dx=96,dy=20,dz=96] run scoreboard players set #from ca_id 3',
-        'execute if entity @e[tag=ca_b4] run scoreboard players set #from ca_id 4', 'execute if entity @e[tag=ca_b5] run scoreboard players set #from ca_id 5',
+        '# Every version since the fourth marks its models.', 'scoreboard players set #from ca_id 0']
+        + [f'execute if entity @e[tag=ca_b{n}] run scoreboard players set #from ca_id {n}' for n in CODES.values()] + [
         f'execute if entity @e[tag={templates.MARK}] run scoreboard players set #from ca_id {VERSION}'])
     write(folder, 'data/ca/function/update/go.mcfunction', [
         f'execute if score #from ca_id matches {VERSION} run return run ' + say('The showcase is already up to date.', 'green')]
-        + [f'execute if score #from ca_id matches {i + 1} run return run function {starts[c]}' for i, c in enumerate(CODES)])
+        + [f'execute if score #from ca_id matches {n} run return run function {starts[c]}' for c, n in CODES.items()]
+        + [say('This world is older than December 31. Start from the new world file, or run an earlier update first. Nothing was changed.', 'yellow')])
     write(folder, 'data/ca/function/update/done.mcfunction', [
         'execute if score #kept ca_id matches 1.. run ' + say('You had built where some new stands go, so those stands were left out.', 'yellow'),
         'execute if score #lots ca_id matches 1.. run ' + say('You had built where some new buildings go, so those were left out. Your builds are untouched.', 'yellow'),

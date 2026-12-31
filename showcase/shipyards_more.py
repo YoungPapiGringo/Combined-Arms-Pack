@@ -162,7 +162,7 @@ def pearl_dock(base):
 
 
 def malta_tandem(base):
-    """Two docks end to end below a wall of yellow limestone, so one destroyer can be shut in behind another. After Docks 2 and 3 at Cospicua, Malta."""
+    """Two docks end to end below a wall of yellow limestone, so one destroyer can be shut in behind another. After Docks 1 and 2 at Cospicua, Malta (1847)."""
     name = 'Destroyer, WW2'
     w, l, _ = plot(name)
     p = lot(base, 67, 2 * l + 39)
@@ -343,7 +343,7 @@ def three_in_a_row(base):
 
 
 def joined_docks(base):
-    """Two docks made into one by taking out the wall between them: a carrier fits, and beside it there is still the old floor for a submarine. After the yard at Murmansk, Russia, widened in 2022."""
+    """Two docks made into one by taking out the wall between them: a carrier fits, and beside it there is still the old floor for a submarine. After the yard at Murmansk, Russia, in use for the carrier since 2022."""
     name, other = 'Aircraft carrier', 'Submarine, modern'
     w, l, _ = plot(name)
     w2, l2, _ = plot(other)
@@ -1277,7 +1277,7 @@ def village_dock(base):
 
 
 def glass_sea(base):
-    """A museum dock: a sheet of glass at the height of the sea is laid round the ship, so you walk under it as if you were under water. Our own design."""
+    """A museum dock: a sheet of glass at the height of the sea is laid round the ship, so you walk under it as if you were under water. After the glass sea round the SS Great Britain in Bristol, England."""
     name = 'Corvette'
     w, l, _ = plot(name)
     p = lot(base, 63, l + 40)

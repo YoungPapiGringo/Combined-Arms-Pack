@@ -16,7 +16,7 @@ To use it without the server, download `CombinedArms-Pack.zip` from the [latest 
 
 ## The showcase world
 
-`showcase/` writes a superflat world with every block and model on labelled stands, sorted by use and era, 82 buildings with a street for each kind (dry docks, modern and older hangars, tank garages, military and civilian buildings) plus an airfield and a harbour, outlines of plot sizes for eleven ship classes, and room to build. Signs at spawn take you to each part, and so does `/function go:<place>`.
+`showcase/` writes a superflat world with every block and model on labelled stands, sorted by use and era, 207 buildings with a street for each kind (dry docks, American, Russian and older hangars, tank garages, bases, headquarters, memorials and defense contractors) plus an airfield and a harbour, outlines of plot sizes for eleven ship classes, and room to build. Signs at spawn take you to each part, and so does `/function go:<place>`.
 
 ```
 python3 showcase/make_world.py <folder>     # writes the world; needs the game's block list and models, see showcase/view.py
@@ -27,23 +27,25 @@ python3 showcase/pictures.py <folder>       # draws it
 
 The easy way to place models is the plugin's model kit (`/ca models`): a menu with every model and a live preview. Without the plugin, the world's data pack places any model as scenery: `/function weapon:<name>`, `munition:<name>` or `crew:<name>`. Wing-mounted weapons hang from the first block over your head, so stand under the wing; `/function ca:remove` takes the nearest one away; `ca:pick`, then `ca:up`, `down`, `north`, `south`, `east` or `west` moves it a quarter block. `/function ca:mix_camo` mixes the camouflage within 12 blocks of you, for worlds without the plugin (the plugin mixes it as you place it).
 
-`python3 showcase/update.py <folder> <repository at f125314> <at a3f620e> <at ade15fa> <at 13e8e8e> <at 69c4589>` writes a data pack that brings a world made with any of those versions up to date without touching what its owner built.
+`python3 showcase/update.py <folder> <repository at 13e8e8e> <at 69c4589> <at 2ae824e>` writes a data pack that brings a world made with any of those versions up to date without touching what its owner built.
 
-The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, updates a copy of every older version, and compares every block afterwards.
+The **Showcase world** build opens it in real vanilla and Paper servers, runs every command, updates a copy of each of those older versions, and compares every block afterwards. Its artifacts are the world and the update that passed.
 
 | File | What's in it |
 | --- | --- |
 | `showcase/catalogue.py` | Which section every block and model stands in. The build stops if one is missing |
 | `showcase/plan.py` | The drawing board for buildings: walls, roofs, stairs, round things, models |
 | `showcase/classes.py` | Plot sizes of every ship and aircraft class, of the hangars and of the tank halls |
+| `showcase/halls.py` | The shell of a hangar, garage or dock hall under any of a dozen roofs, its doors, and the offices beside it |
+| `showcase/rooms.py` | Corridors, rooms and furniture inside an office block |
 | `showcase/yard.py` | Parts that docks and halls share: chambers, gates, staging, trusses, the big cranes, hills, tunnels |
-| `showcase/drydocks.py`, `shipyard.py`, `waterfront.py`, `hangars.py`, `hangars_more.py`, `tank_halls.py`, `docks.py`, `airfields.py`, `strongholds.py`, `bases.py` | The buildings. Add one by writing a function, listing it at the bottom of the file and giving it a place on a street in `park.py` |
+| `showcase/drydocks.py`, `shipyard.py`, `waterfront.py`, `hangars.py`, `hangars_more.py`, `tank_halls.py`, `docks.py`, `airfields.py`, `strongholds.py`, `bases.py`, `american_hangars.py`, `russian_hangars.py`, `tank_garages.py`, `headquarters.py`, `shipyards_more.py` | The buildings. Add one by writing a function, listing it at the bottom of the file and giving it a place on a street in `park.py` |
 | `showcase/references.py` | The real place behind each design |
 | `showcase/templates.py` | Turns buildings into structure templates for the update |
 | `showcase/park.py` | The streets and which building stands where, the harbour, and the plot-size outlines |
 | `showcase/update.py` | The update for worlds people already build in |
 
-The build's artifact is the world, already saved in the current version's format.
+The build's world is already saved in the current version's format.
 
 ## Conventions (so new models never clash)
 

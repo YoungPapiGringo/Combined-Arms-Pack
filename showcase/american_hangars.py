@@ -51,7 +51,7 @@ def raptor_row(base):
 
 
 def sunport(base):
-    """Ten open bays of 17 × 23 in two rows, nose to nose, under tilted roofs of solar panels. After the fighter sunshades of the Arizona desert."""
+    """Ten open bays of 17 × 23 in two rows, nose to nose, under tilted roofs of solar panels. After the fighter sunshades of the Arizona desert; the solar roof is our own idea."""
     w, l = air_plot(JET)
     p = lot(base, 5 * (w + 2) + 9, 73)
     apron(p)

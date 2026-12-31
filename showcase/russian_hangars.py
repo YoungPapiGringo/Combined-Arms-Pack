@@ -322,7 +322,7 @@ def foxhound_alert(base):
 
 
 def nose_dock(base):
-    """A dock that closes round the nose and wings of a big transport and leaves the tail outside: a low wide wing hall with a deep bay in the middle. After the repair docks for the Il-76."""
+    """A dock that closes round the nose and wings of a big transport and leaves the tail outside: a low wide wing hall with a deep bay in the middle. Our own design for the Il-76 and the A-50."""
     w, l = air_plot('Airborne radar')
     p = lot(base, w + 27, l + 41)
     apron(p)
@@ -544,7 +544,7 @@ def rescue_hall(base):
 
 
 def giant_rotor_hall(base):
-    """41 × 49 clear for the largest helicopter in the world, under a barrel roof with a great half-round window at each end. After the Mi-26 regiments at Rostov."""
+    """41 × 49 clear for the largest helicopter in the world, under a barrel roof with a great half-round window at each end. After Rostov, where the Mi-26 is built."""
     w, l = air_plot('Giant helicopter')
     p = lot(base, w + 33, l + 41)
     apron(p)
@@ -1057,7 +1057,7 @@ def flying_boat_hall(base):
 
 
 def cosmodrome_hall(base):
-    """A hall 41 × 81 and 27 high where a rocket and its cargo are joined lying down, with rails out of the door and offices down one side. After the assembly building at Vostochny."""
+    """A hall 41 × 83 and 27 high where a rocket and its cargo are joined lying down, with rails out of the door and offices down one side. After the assembly building at Vostochny."""
     p = lot(base, 91, 119)
     apron(p)
     x0, x1, z0, z1 = 6, 48, 8, 92
