@@ -241,8 +241,8 @@ def steps_for(before, w, folder, code, placing):
         if counts:
             todo.append((steps.write(f'z{k}/land', counts + puts), size))
         x0, z0 = key[0] * ZONE * 16, key[1] * ZONE * 16
-        side = ZONE * 16 - 1
-        kills = [f'kill @e[tag=ca_show,tag=!{MARK},x={x0},y=-64,z={z0},dx={side},dy=380,dz={side}]'] + (a['kills'] if code == 'a' else [])
+        side = ZONE * 16                                               # one block over the edge: a model right on a border counts for neither side
+        kills = [f'kill @e[tag=ca_show,tag=!{MARK},x={x0 - 1},y=-64,z={z0 - 1},dx={side},dy=380,dz={side}]'] + (a['kills'] if code == 'a' else [])
         out = (steps.write(f'z{k}/kills', kills), len(kills))
         todo += [out, fix]
         if a['models']:
