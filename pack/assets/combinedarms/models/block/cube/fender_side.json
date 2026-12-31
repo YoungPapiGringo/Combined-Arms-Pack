@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "combinedarms:block/fender_side",
+    "end": "combinedarms:block/fender_end"
+  }
+}

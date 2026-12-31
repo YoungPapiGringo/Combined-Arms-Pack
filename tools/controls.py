@@ -1,31 +1,29 @@
 """Control parts and the controls item the pilot holds. See models.py for the conventions."""
 from kit import T
 from models import Model
+from spec import model
 
 
 def build():
     out = []
 
-    m = Model('control/cockpit', {'panel': T + 'instruments', 'body': T + 'metal_dark', 'grip': T + 'grip',
-                                  'red': T + 'red'}, kind='block',
-              notes='Aircraft cockpit: instrument panel on the front, control stick on top.')
-    m.box((0, 0, 0), (16, 16, 16), 'body', faces={'north': 'panel'})
-    m.box((7.5, 16, 9.5), (8.5, 22, 10.5), 'body')
-    m.box((7, 21, 9), (9, 25, 11), 'grip')
-    m.box((7.5, 25, 9.5), (8.5, 25.5, 10.5), 'red')
-    m.box((12, 16, 6), (13, 20, 7), 'body')      # throttle lever
-    m.box((11.5, 19, 5.5), (13.5, 21, 7.5), 'red')
-    out.append(m)
+    # Both consoles face the person using them (+Z) and are a little smaller than a block.
+    model(out, 'control/cockpit', 'Aircraft cockpit: screens facing the pilot, a green head-up display, stick and throttle.', '''
+        b 1.5 0 2.5 14.5 7.5 9 md south=cockpit_panel; p south
+        b 2 7.5 3 14 9.6 9.4 bk @x,-14,8,7.5,9.4                # coaming, tipped toward the pilot
+        b 5.2 9.2 4 10.8 10.4 8.2 md; bb 5.2 10.2 5.2 5.7 14.6 6 ml @x,-12,5.4,10.2,5.6
+        b 5.4 10.4 5.6 10.6 15.2 5.75 hud @x,-12,8,10.4,5.7; p south; p north
+        bb 1.5 0 9 4 3.4 15 md up=bk; b 2.2 3.4 11 3.2 4 14 bk; b 2.2 4 11.6 3.2 6 12.6 ml; b 1.9 5.6 11.2 3.5 6.8 13 rd    # side consoles, throttle
+        b 12.6 3.4 10.4 13.6 3.9 13.8 yl
+        b 7.2 0 11.4 8.8 0.8 13 bk; b 7.6 0.8 11.8 8.4 5 12.6 md; b 7 4.6 11.2 9 8.4 13.2 grip; b 7.5 8.4 11.8 8.5 8.9 12.8 rd
+        glow hud''', dict(H=1.18), pivot=(8, 0, 8), kind='block')
 
-    m = Model('control/tank_controls', {'body': T + 'olive', 'glass': T + 'periscope', 'grip': T + 'grip',
-                                        'panel': T + 'instruments'}, kind='block',
-              notes='Tank driver: periscope and steering levers on top.')
-    m.box((0, 0, 0), (16, 16, 16), 'body', faces={'north': 'panel'})
-    m.box((5, 16, 3), (11, 21, 7), 'body', faces={'north': 'glass'})
-    for x in (3.5, 11.5):
-        m.box((x, 16, 10), (x + 1, 22, 11), 'body')
-        m.box((x - 0.5, 21, 9.5), (x + 1.5, 24, 11.5), 'grip')
-    out.append(m)
+    model(out, 'control/tank_controls', 'Tank driver: sight screen facing the driver, vision blocks and two steering levers.', '''
+        b 2 0 3 14 7.5 9 oh south=tank_panel; p south
+        b 1.5 7.5 2.5 14.5 8.6 9.5 ol
+        b 6 8.6 3.5 10 11.6 7 ol south=gl north=gl; bb 2 8.6 3.8 5 10.8 6.6 ol south=gl north=gl
+        bb 3 0 11.4 4 0.8 13.4 md; bb 3.1 0.8 12 3.9 6.4 12.8 ml; bb 2.7 6 11.5 4.3 9 13.2 grip
+        b 6 0 11 7.4 0.5 14 bk @x,22,6.7,0,14; b 8.6 0 11 10 0.5 14 bk @x,22,9.3,0,14''', dict(H=0.95), pivot=(8, 0, 8), kind='block')
 
     m = Model('control/controls', {'base': T + 'metal_dark', 'stick': T + 'metal_light', 'grip': T + 'grip',
                                    'red': T + 'red'}, kind='held',

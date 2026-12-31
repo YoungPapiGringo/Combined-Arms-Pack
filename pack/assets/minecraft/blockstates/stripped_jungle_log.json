@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "combinedarms:block/cube/lagged_side"
+    },
+    "axis=x": {
+      "model": "combinedarms:block/cube/lagged_side_flat",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "combinedarms:block/cube/lagged_side_flat",
+      "x": 90
+    }
+  }
+}

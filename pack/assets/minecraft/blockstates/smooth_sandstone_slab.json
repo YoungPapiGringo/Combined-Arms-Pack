@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "combinedarms:block/cube/red_nonskid_slab"
+    },
+    "type=double": {
+      "model": "combinedarms:block/cube/red_nonskid"
+    },
+    "type=top": {
+      "model": "combinedarms:block/cube/red_nonskid_slab_top"
+    }
+  }
+}

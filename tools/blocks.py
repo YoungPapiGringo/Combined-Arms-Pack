@@ -10,6 +10,7 @@ Rules that keep them free of see-through holes:
 """
 import math
 
+import engine_blocks
 import extra_blocks
 import waxed
 from models import Model
@@ -45,61 +46,7 @@ def build_block_models():
     m.elements[-1]['faces']['up']['uv'] = [0, 0, 16, 16]
     out.append(m)
 
-    m = _m('engine/boiler', {'plate': 'hull_plate', 'door': 'firebox', 'pipe': 'pipe', 'top': 'metal_dark',
-                             'brass': 'brass'}, ENGINE_NOTE)
-    _cube(m, 'plate', north='door', up='top', down='top')
-    m.box((3.5, 2.5, -0.75), (12.5, 11.5, 0), 'door')
-    for z in (2.5, 11):
-        m.box((0, 16, z), (16, 18.5, z + 2.5), 'pipe')
-    m.box((6.75, 16, 0), (9.25, 18, 16), 'pipe')
-    m.box((6.5, 18, 6.5), (9.5, 20.5, 9.5), 'brass')           # safety valve
-    out.append(m)
-
-    m = _m('engine/diesel', {'body': 'engine_green', 'head': 'metal_dark', 'grille': 'grille', 'pipe': 'pipe'},
-           ENGINE_NOTE)
-    _cube(m, 'body', north='grille', south='grille')
-    for z in (0.75, 5.9, 11.05):
-        m.box((1.5, 16, z), (9.5, 19, z + 4.2), 'head')
-        m.box((9.5, 16.75, z + 1.2), (11.5, 18.25, z + 3), 'pipe')
-    m.box((11.5, 16, 1), (14.5, 19.5, 15), 'pipe')             # exhaust manifold
-    out.append(m)
-
-    m = _m('engine/turbine', {'casing': 'metal_light', 'fan': 'fan', 'band': 'metal_dark', 'exhaust': 'exhaust'},
-           ENGINE_NOTE)
-    _cube(m, 'casing', north='fan', south='exhaust')
-    _ring(m, 'band', -1.25, 0)
-    _ring(m, 'band', 16, 17)
-    for z in (4, 10.5):
-        m.box((-0.3, -0.3, z), (16.3, 16.3, z + 1.5), 'band', skip=('north', 'south'))
-    out.append(m)
-
-    m = _m('engine/reactor', {'body': 'reactor_body', 'window': 'reactor_window', 'top': 'metal_dark',
-                              'rod': 'metal_light', 'pipe': 'pipe'}, ENGINE_NOTE)
-    m.box((0, 0, 0), (16, 16, 16), 'window', faces={'up': 'top', 'down': 'top'})
-    for x, z in ((4, 4), (12, 4), (8, 8), (4, 12), (12, 12)):   # control-rod drives
-        m.box((x - 1.2, 16, z - 1.2), (x + 1.2, 19 if (x, z) != (8, 8) else 21, z + 1.2), 'rod')
-    m.box((0, 16, 7.25), (6.8, 17.5, 8.75), 'pipe')
-    m.box((9.2, 16, 7.25), (16, 17.5, 8.75), 'pipe')
-    out.append(m)
-
-    m = _m('engine/piston', {'body': 'metal_dark', 'cyl': 'cylinder', 'hub': 'brass', 'ring': 'metal_light'},
-           ENGINE_NOTE)
-    _cube(m, 'body')
-    m.box((5.5, 5.5, -2.5), (10.5, 10.5, 0), 'ring')
-    m.box((6.75, 6.75, -4), (9.25, 9.25, -2.5), 'hub')
-    for k in range(9):
-        a = 2 * math.pi * k / 9 + math.pi / 2
-        cx, cy = 8 + 5.6 * math.cos(a), 8 + 5.6 * math.sin(a)
-        m.box((cx - 1.5, cy - 1.5, -2), (cx + 1.5, cy + 1.5, 0), 'cyl')
-    out.append(m)
-
-    m = _m('engine/jet', {'casing': 'metal_light', 'fan': 'fan', 'exhaust': 'exhaust', 'band': 'metal_dark'},
-           ENGINE_NOTE)
-    _cube(m, 'casing', north='fan', south='exhaust')
-    _ring(m, 'casing', -2.5, 0)
-    _ring(m, 'band', 16, 18.5, inset=1.5)
-    m.box((6.75, 6.75, -1.5), (9.25, 9.25, 0), 'band')         # spinner
-    out.append(m)
+    out += engine_blocks.build(ENGINE_NOTE, B)
 
     # ------------------------------------------------------------ fittings
     for colour, glass in (('', 'lamp_glass'), ('_red', 'lamp_red'), ('_green', 'lamp_green'), ('_blue', 'lamp_blue')):
@@ -232,15 +179,6 @@ def build_block_models():
     for m in out:                                              # lamps, screens and the reactor core glow
         m.glow('glass', 'lens', 'glow', 'screen')
     return out
-
-
-def _ring(m, tex, z0, z1, inset=0.0):
-    """A square ring round the front or back opening, standing off the block face."""
-    a, b, w = inset, 16 - inset, 1.75
-    m.box((a, a, z0), (b, a + w, z1), tex)
-    m.box((a, b - w, z0), (b, b, z1), tex)
-    m.box((a, a + w, z0), (a + w, b - w, z1), tex)
-    m.box((b - w, a + w, z0), (b, b - w, z1), tex)
 
 
 def block_json(m):

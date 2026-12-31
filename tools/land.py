@@ -1,7 +1,6 @@
-"""Tank turrets and guns, and weapons for bases. See models.py for the conventions."""
+"""Tank guns (the turret is the builder's own, from blocks) and weapons for bases. See models.py for the conventions."""
 from kit import END, OCEAN, T, barrel, paints, picture
 from models import Model
-
 
 def build():
     out = []
@@ -12,23 +11,6 @@ def build():
 
     tex = {'hull': T + 'olive', 'plain': T + 'olive_plain', 'dark': T + 'metal_dark', 'barrel': T + 'barrel_olive',
            'bore': T + 'bore', 'glass': T + 'periscope'}
-    m = Model('tank/turret', tex, scale=(1.25, 1.25, 1.25), pivot=(8, 0, 8),
-              notes='Medium tank turret with mantlet, cupola and bustle.')
-    m.box((-6, 0, -8), (22, 12, 24), 'hull', faces={'up': 'plain'})
-    m.box((-3, 12, -4), (19, 16, 22), 'hull', faces={'up': 'plain'})
-    m.box((-6, 0, -12), (22, 12, -8), 'hull', rot=('x', 22.5, (8, 0, -8)))
-    m.box((-3, 12, -7), (19, 16, -4), 'hull', rot=('x', 22.5, (8, 12, -4)))
-    m.box((1, 2, -16), (15, 12, -11), 'dark')                          # mantlet
-    m.box((-4, 2, 24), (20, 11, 31), 'hull')                           # bustle
-    m.prism((13, 14), 3.5, 16, 20, 'plain')                            # cupola
-    m.box((10, 18, 10), (16, 19.5, 10.6), 'glass')
-    m.box((-1, 16, 4), (4, 17, 9), 'plain')                            # loader hatch
-    for x in (-8, 22):                                                 # smoke dischargers
-        m.box((x, 6, -4), (x + 2, 9, 2), 'dark')
-    m.box((17, 16, 24), (18, 32, 25), 'dark')                          # antenna
-    m.attach['barrel'] = [8, 7, -14]
-    out.append(m)
-
     m = Model('tank/gun', tex, scale=(1.25, 1.25, 1.7), pivot=(8, 8, 32),
               notes='Tank main gun with muzzle brake; elevates about its root.')
     m.box((6, 6, 26), (10, 10, 32), 'dark')
@@ -39,28 +21,6 @@ def build():
     out.append(m)
 
     tan = paints(hull='tan', plain='tan_plain', dark='metal_dark', barrel='barrel_tan', bore='bore', glass='periscope', sleeve='tan_plain')
-    m = add(Model('tank/turret_modern', tan, scale=(1.45, 1.45, 1.45),
-                  notes='Modern main battle tank turret: wedge armour, sights, bustle rack.'))
-    m.prism((8, 8), 13, 0, 1.5, 'dark')
-    m.box((-7, 1.5, -4), (23, 9.5, 22), 'hull', faces={'up': 'plain'})
-    m.box((-7, 1.5, -12), (5, 9.4, -3), 'hull', rot=('y', 22.5, (5, 5, -4)))       # wedge cheeks
-    m.box((11, 1.5, -12), (23, 9.4, -3), 'hull', rot=('y', -22.5, (11, 5, -4)))
-    m.box((5, 2, -10), (11, 9, -4), 'dark')                         # mantlet
-    m.box((-5, 2.5, 22), (21, 9, 30), 'hull', faces={'up': 'plain'})  # bustle
-    m.box((-7, 9.5, 23), (23, 12.5, 24), 'dark')                    # bustle rack rail
-    m.box((-1, 9.5, 2), (4.5, 13, 7), 'plain', faces={'north': 'glass'})   # gunner's sight
-    m.prism((14, 9), 3.8, 9.5, 11.5, 'plain')                       # commander's hatch
-    m.prism((14, 3), 1.6, 9.5, 15, 'plain')                         # panoramic sight
-    m.box((12.9, 12, 1.3), (15.1, 14.5, 1.5), 'glass')
-    m.box((-1, 9.5, 11), (5, 10.6, 18), 'plain')                    # loader's hatch
-    for x in (-9, 23):
-        for y in (5, 7.4):
-            m.box((x, y, 6), (x + 2, y + 1.8, 13), 'dark')          # smoke launchers
-    for x in (-4.5, 19.5):
-        m.box((x, 9, 27), (x + 0.6, 31, 27.6), 'dark')              # antennas
-    m.attach['barrel'] = [8, 5.5, -8]
-    m.attach['roof_gun'] = [2, 10.6, 14]
-
     m = add(Model('tank/gun_modern', tan, scale=(1.45, 1.45, 2.0), pivot=(8, 8, 32), notes='120 mm smoothbore with thermal sleeve and bore evacuator.'))
     m.box((5.8, 5.8, 27), (10.2, 10.2, 32), 'dark')
     m.prism((8, 8), 1.3, 9, 27, 'sleeve', axis='z')
@@ -159,26 +119,9 @@ def build():
     m.prism((8, 10.4), 1, -5, 4, 'jacket', axis='z')
     m.prism((8, 10.4), 0.5, -14, -5, 'barrel', axis='z')
 
-    # ------------------------------------------------------------ more vehicle turrets
+    # ------------------------------------------------------------ more vehicle guns
     green = paints(hull='green', plain='green_plain', dark='metal_dark', barrel='barrel_green', bore='bore', glass='periscope')
-    m = add(Model('tank/turret_dome', dict(green), scale=(1.4, 1.4, 1.4), notes='Low, rounded Soviet-style tank turret with add-on armour blocks.'))
-    m.prism((8, 8), 13, 0, 5, 'hull')
-    m.prism((8, 8), 11, 5, 8, 'plain')
-    m.prism((8, 8), 7, 8, 10, 'plain')
-    for i in range(7):
-        ang = -60 + i * 20
-        m.box((5.6, 1, -7.5), (10.4, 6, -4), 'plain', rot=('y', ang, (8, 3, 8)))
-    m.box((5.5, 1, -6), (10.5, 6.5, -2), 'dark')
-    m.prism((12, 10), 3, 9, 12, 'plain')
-    m.box((3, 8, 1), (6, 11, 5), 'plain', faces={'north': 'glass'})
-    m.box((-2, 2, 18), (18, 6, 22), 'plain')
-    for x in (-6, 20):
-        for z in (2, 5, 8):
-            m.box((x, 4, z), (x + 2, 6.5, z + 2), 'dark')
-    m.box((3, 9, 16), (3.6, 30, 16.6), 'dark')
-    m.attach['barrel'] = [8, 4, -4]
-    m.attach['roof_gun'] = [12, 12, 10]
-    m = add(Model('tank/gun_125mm', dict(green), scale=(1.4, 1.4, 2.1), pivot=(8, 8, 32), notes='125 mm smoothbore for the dome turret.'))
+    m = add(Model('tank/gun_125mm', dict(green), scale=(1.4, 1.4, 2.1), pivot=(8, 8, 32), notes='125 mm smoothbore.'))
     m.box((6, 6, 28), (10, 10, 32), 'dark')
     m.prism((8, 8), 1.25, 6, 28, 'barrel', axis='z')
     m.prism((8, 8), 1.8, -1, 6, 'barrel', axis='z')
@@ -187,18 +130,6 @@ def build():
     picture(m, 'north')
 
     grey = paints(hull='panzer', plain='panzer_plain', dark='metal_dark', barrel='barrel_panzer', bore='bore', glass='periscope')
-    m = add(Model('tank/turret_heavy_ww2', dict(grey), scale=(1.4, 1.4, 1.4), notes='Heavy WW2 tank turret: slab sides, big mantlet, rear stowage bin.'))
-    m.box((-4, 0, -6), (20, 11, 22), 'hull', faces={'up': 'plain'})
-    m.box((-6, 0, -2), (22, 11, 18), 'hull', faces={'up': 'plain'})
-    m.box((-1, 1, -11), (17, 10.5, -6), 'dark')
-    m.prism((14, 14), 3.8, 11, 15.5, 'plain')
-    m.box((11, 13, 9.9), (17, 14.4, 10.4), 'glass')
-    m.box((0, 11, 4), (5, 12, 9), 'plain')
-    m.box((1, 2, 22), (15, 10, 28), 'plain')
-    for x in (-8, 22):
-        for z in (-2, 1, 4):
-            m.box((x, 6, z), (x + 2, 9, z + 2), 'dark')
-    m.attach['barrel'] = [8, 5.5, -8]
     m = add(Model('tank/gun_88mm', dict(grey), scale=(1.4, 1.4, 2.0), pivot=(8, 8, 32), notes='Long 88 mm gun with its double muzzle brake.'))
     m.prism((8, 8), 2.2, 26, 32, 'barrel', axis='z')
     m.prism((8, 8), 1.4, 8, 26, 'barrel', axis='z')
@@ -210,46 +141,17 @@ def build():
     picture(m, 'north')
 
     tan = paints(hull='tan', plain='tan_plain', dark='metal_dark', barrel='barrel_tan', bore='bore', glass='periscope', cover='tube_cover')
-    m = add(Model('tank/turret_ifv', dict(tan), scale=(1.2, 1.2, 1.2), notes='Infantry fighting vehicle turret with a two-missile launcher on its side.'))
-    m.prism((8, 9), 10, 0, 1.5, 'dark')
-    m.box((-1, 1.5, -4), (17, 10, 20), 'hull', faces={'up': 'plain'})
-    m.box((-1, 1.5, -8), (17, 9.4, -4), 'hull', rot=('x', 30, (8, 1.5, -4)))
-    m.box((5, 3, -8), (11, 8.6, -4), 'dark')
-    m.box((-6, 3, 2), (-1.4, 9, 18), 'plain', faces={'north': 'cover'})
-    m.box((2, 10, 2), (6, 13, 6), 'plain', faces={'north': 'glass'})
-    m.prism((12, 11), 3, 10, 12, 'plain')
-    m.attach['barrel'] = [8, 6, -4]
-    m.attach['missiles'] = [-3.7, 6, 2]
     m = add(Model('tank/autocannon', dict(tan), scale=(1.2, 1.2, 1.7), pivot=(8, 8, 28), notes='25 to 40 mm autocannon.'))
     m.box((6.4, 6.4, 20), (9.6, 9.6, 28), 'dark')
     m.prism((8, 8), 1.0, 8, 20, 'dark', axis='z')
     barrel(m, 8, 8, 0.65, -12, 8, muzzle=0.4, muzzle_len=3)
 
-    m = add(Model('tank/turret_aa', dict(green), scale=(1.3, 1.3, 1.3), notes='Anti-aircraft tank turret with a search radar.'))
-    m.prism((8, 9), 11, 0, 1.5, 'dark')
-    m.box((0, 1.5, -4), (16, 11, 22), 'hull', faces={'up': 'plain'})
-    for x in (-3.5, 16):
-        m.box((x, 3, 2), (x + 3.5, 11, 12), 'plain')
-    m.box((3, 3, -6), (13, 9, -4), 'dark')
-    m.box((6, 11, 16), (10, 16, 20), 'dark')
-    m.box((0, 14, 14), (16, 22, 16), 'plain', rot=('x', 12, (8, 16, 15)))
-    m.prism((8, 7), 3.4, -8.5, -6, 'plain', axis='z')
-    m.attach['barrels'] = [8, 7.5, 7]
-    m = add(Model('tank/aa_guns', dict(green), scale=(1.3, 1.3, 1.6), pivot=(8, 8, 22), notes='Two 35 mm guns, one each side of the turret.'))
+    m = add(Model('tank/aa_guns', dict(green), scale=(1.3, 1.3, 1.6), pivot=(8, 8, 22), notes='Two 35 mm anti-aircraft guns, set apart to go either side of a turret built from blocks.'))
     for cx in (-1.8, 17.8):
         m.box((cx - 1.6, 6, 14), (cx + 1.6, 10, 26), 'dark')
         m.prism((cx, 8), 1.0, 4, 14, 'dark', axis='z')
         barrel(m, cx, 8, 0.7, -12, 4, muzzle=0.55, muzzle_len=3)
 
-    m = add(Model('tank/turret_howitzer', dict(tan), scale=(1.7, 1.7, 1.7), notes='Self-propelled howitzer turret.'))
-    m.prism((8, 9), 13, 0, 1.2, 'dark')
-    m.box((-6, 1.2, -4), (22, 15, 27), 'hull', faces={'up': 'plain'})
-    m.box((-6, 1.2, -9), (22, 14, -4), 'hull', rot=('x', 20, (8, 1.2, -4)))
-    m.box((3, 4, -10), (13, 12, -4), 'dark')
-    m.prism((15, 6), 3, 15, 17, 'plain')
-    m.box((-2, 15, 12), (6, 16, 20), 'plain')
-    m.box((-4, 3, 27), (20, 13, 30), 'plain')
-    m.attach['barrel'] = [8, 8, -6]
     m = add(Model('tank/gun_155mm', dict(tan), scale=(1.7, 1.7, 2.6), pivot=(8, 8, 32), notes='155 mm howitzer barrel.'))
     m.prism((8, 8), 2, 22, 32, 'barrel', axis='z')
     m.prism((8, 8), 1.5, -8, 22, 'barrel', axis='z')

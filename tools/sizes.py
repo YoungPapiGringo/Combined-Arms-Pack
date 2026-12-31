@@ -11,7 +11,7 @@ SIZES = {
     'naval/gun_76mm_mount': dict(H=2.3),                               # OTO 76/62
     'naval/gun_76mm_barrel': dict(on='naval/gun_76mm_mount', L=4.7),
     'naval/ciws_mount': dict(H=4.7),                                   # Phalanx
-    'naval/ciws_barrels': dict(on='naval/ciws_mount', L=4.0),
+    'naval/ciws_barrels': dict(on='naval/ciws_mount', L=3.6),
     'naval/gatling_30mm_mount': dict(H=1.85),                          # AK-630
     'naval/gatling_30mm_barrels': dict(on='naval/gatling_30mm_mount', L=2.3),
     'naval/gun_30mm_mount': dict(H=2.2),
@@ -25,7 +25,8 @@ SIZES = {
     'naval/twin_arm_mount': dict(H=2.4),
     'naval/twin_arm_rails': dict(on='naval/twin_arm_mount', L=4.4),
     'naval/ssm_launcher': dict(L=4.8),                                 # Harpoon canisters
-    'naval/heavy_ssm_tubes': dict(L=11.5),                             # P-500 class
+    'naval/heavy_ssm_ramp': dict(W=3.4),
+    'naval/heavy_ssm_tubes': dict(on='naval/heavy_ssm_ramp', L=9.6),
     'naval/torpedo_tubes_triple': dict(L=3.4),                         # Mk 32
     'naval/asw_rocket_mount': dict(H=1.8),                             # RBU-6000
     'naval/asw_rocket_launcher': dict(on='naval/asw_rocket_mount', L=2.4),
@@ -95,21 +96,14 @@ SIZES = {
     'aircraft/ball_turret_guns': dict(on='aircraft/ball_turret', L=1.9),
     'aircraft/chin_turret': dict(W=0.9),
     'aircraft/chin_gun': dict(L=1.9),
-    # tank turrets and base weapons
-    'tank/turret_modern': dict(W=3.65),                                # M1
-    'tank/gun_modern': dict(on='tank/turret_modern', L=5.7),
-    'tank/turret_dome': dict(W=2.9),                                   # T-72
-    'tank/gun_125mm': dict(on='tank/turret_dome', L=5.8),
-    'tank/turret': dict(W=2.5),                                        # M4
-    'tank/gun': dict(on='tank/turret', L=4.2),
-    'tank/turret_heavy_ww2': dict(W=2.8),                              # Tiger
-    'tank/gun_88mm': dict(on='tank/turret_heavy_ww2', L=5.4),
-    'tank/turret_ifv': dict(W=2.2),
-    'tank/autocannon': dict(on='tank/turret_ifv', L=3.0),
-    'tank/turret_aa': dict(W=2.5),                                     # Gepard
-    'tank/aa_guns': dict(on='tank/turret_aa', L=4.4),
-    'tank/turret_howitzer': dict(W=3.4),
-    'tank/gun_155mm': dict(on='tank/turret_howitzer', L=7.4),
+    # tank guns and base weapons
+    'tank/gun_modern': dict(W=0.47, L=5.7),
+    'tank/gun_125mm': dict(W=0.41, L=5.8),
+    'tank/gun': dict(W=0.31, L=4.2),
+    'tank/gun_88mm': dict(W=0.38, L=5.4),
+    'tank/autocannon': dict(W=0.29, L=3.0),
+    'tank/aa_guns': dict(W=2.48, L=4.4),
+    'tank/gun_155mm': dict(W=0.53, L=7.4),
     'base/flak_mount': dict(H=2.3),
     'base/flak_barrel': dict(on='base/flak_mount', L=5.3),
     'base/quad_50_mount': dict(H=1.6),
@@ -152,6 +146,9 @@ def _grown(info, key, metres):
 
 def apply(models):
     """Rescales the entries of models.json. models: {'combinedarms:<path>': entry}."""
+    import extra_models
+    for path, size in extra_models.SIZES.items():
+        SIZES.setdefault(path, size)
     known = {k.split(':', 1)[1] for k in models}
     unknown = set(SIZES) - known
     assert not unknown, f'sizes for models that do not exist: {unknown}'

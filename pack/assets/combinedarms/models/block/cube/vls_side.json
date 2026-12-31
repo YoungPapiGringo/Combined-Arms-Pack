@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "combinedarms:block/vls_side",
+    "top": "combinedarms:block/vls_cells",
+    "bottom": "combinedarms:block/vls_side"
+  }
+}

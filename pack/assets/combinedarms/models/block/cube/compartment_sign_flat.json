@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "combinedarms:block/compartment_sign",
+    "end": "combinedarms:block/passage_end"
+  }
+}

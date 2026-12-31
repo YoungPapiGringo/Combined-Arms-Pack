@@ -116,7 +116,7 @@ def entries():
     for group, items in pv.ASSEMBLIES.items():
         for e in items:
             e = tuple(e) + (None,) * (4 - len(e)) + ((0,) if len(e) < 5 else ())
-            out.append(('munition' if group == 'munitions' else 'weapon', slug(e[0]), assembly(e)))
+            out.append(('munition' if group.startswith('munitions') else 'weapon', slug(e[0]), assembly(e)))
     return out
 
 

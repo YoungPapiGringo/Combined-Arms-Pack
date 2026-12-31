@@ -41,28 +41,32 @@ def build():
     m.box((7, 7, -16), (9, 9, -15.9), 'bore', skip=('south', 'up', 'down', 'west', 'east'))
     out.append(m)
 
-    m = add(Model('naval/ciws_mount', paints(white='dome', plain='gun_haze_plain', dark='metal_dark', panel='gun_haze'),
-                  scale=(1.1, 1.1, 1.1), notes='Close-in weapon system: turning base, yoke and radar dome.'))
-    m.prism((8, 8), 9, 0, 2, 'dark')
-    m.box((-1, 2, 0), (17, 8, 17), 'panel', faces={'up': 'plain'})
-    m.box((-2, 8, 4), (1.5, 20, 13), 'plain')                       # yoke arms
-    m.box((14.5, 8, 4), (18, 20, 13), 'plain')
-    m.box((2.5, 17, 5), (13.5, 22, 14), 'plain')                    # radar housing
-    m.prism((8, 9.5), 5, 22, 29, 'white')                           # dome
-    m.prism((8, 9.5), 3.8, 29, 31, 'white')
-    m.prism((8, 9.5), 2, 31, 32, 'white')
-    m.box((3, 8, 15), (13, 15, 19), 'dark')                         # electronics
-    m.attach['barrels'] = [8, 13, 8]
+    m = add(Model('naval/ciws_mount', paints(white='dome', plain='gun_haze_plain', dark='metal_dark', panel='gun_haze', lens='lens'),
+                  scale=(1.1, 1.1, 1.1), notes='Close-in weapon system: a slim turning mount under a tall white radar dome.'))
+    m.prism((8, 8), 6.6, 0, 1.2, 'dark')
+    m.prism((8, 8), 5.8, 1.2, 3.2, 'panel')
+    m.box((3.2, 3.2, 3.4), (12.8, 6.4, 13.4), 'panel', faces={'up': 'plain'})
+    m.box((2.6, 6, 5), (4.2, 16.4, 11.6), 'plain')                  # slim yoke arms
+    m.box((11.8, 6, 5), (13.4, 16.4, 11.6), 'plain')
+    m.box((4.2, 6.4, 9.6), (11.8, 12.4, 13.8), 'dark')              # electronics behind the gun
+    m.box((4.4, 14, 5.2), (11.6, 16.6, 12.4), 'plain')              # neck under the dome
+    m.box((5.4, 14.2, 3.8), (10.6, 17.4, 5.4), 'white')             # tracking radar, facing forward
+    m.prism((8, 8.8), 4.5, 16.4, 27.4, 'white')                     # the big search-radar dome
+    m.prism((8, 8.8), 4.6, 18.4, 18.8, 'plain')
+    for r, y0, y1 in ((4.2, 27.4, 28.8), (3.6, 28.8, 30), (2.7, 30, 31.1), (1.5, 31.1, 31.8)):
+        m.prism((8, 8.8), r, y0, y1, 'white')
+    m.box((12.4, 17.6, 7.4), (13.6, 19.4, 10), 'dark', faces={'north': 'lens'})   # camera
+    m.attach['barrels'] = [8, 10.2, 7.4]
 
     m = add(Model('naval/ciws_barrels', paints(dark='metal_dark', barrel='barrel', bore='bore', drum='gun_haze'),
                   scale=(1.1, 1.1, 1.1), pivot=(8, 8, 18),
                   notes='CIWS gun: six barrels and an ammunition drum. Elevates about its pivot; can also spin.'))
-    m.prism((8, 5.5), 4, 12, 24, 'drum', axis='z')
-    m.box((5.5, 6, 8), (10.5, 11, 22), 'dark')
-    for dx, dy in ((0, 1.5), (1.3, 0.75), (1.3, -0.75), (0, -1.5), (-1.3, -0.75), (-1.3, 0.75)):
-        m.box((8 + dx - 0.45, 8.6 + dy - 0.45, -10), (8 + dx + 0.45, 8.6 + dy + 0.45, 8), 'barrel', faces={'north': 'bore'})
-    for z in (-8.5, 0):
-        m.prism((8, 8.6), 2.3, z, z + 1.2, 'dark', axis='z')
+    m.prism((8, 5.4), 2.7, 13, 22, 'drum', axis='z')
+    m.box((6, 6.2, 9), (10, 10.4, 21), 'dark')
+    for dx, dy in ((0, 1.2), (1.04, 0.6), (1.04, -0.6), (0, -1.2), (-1.04, -0.6), (-1.04, 0.6)):
+        m.box((8 + dx - 0.36, 8.4 + dy - 0.36, -10), (8 + dx + 0.36, 8.4 + dy + 0.36, 9), 'barrel', faces={'north': 'bore'})
+    for z in (-8.6, -1, 6):
+        m.prism((8, 8.4), 1.85, z, z + 1.1, 'dark', axis='z')
 
     m = add(Model('naval/vls_8cell', paints(frame='gun_haze_plain', lid='cell_hatch', dark='metal_dark'),
                   scale=(1.5, 1.5, 1.5), notes='Eight-cell vertical launcher, flush in the deck. Cells are the attach points.'))
@@ -388,15 +392,26 @@ def build():
         m.box((x - 0.4, 4.2, -9), (x + 2.4, 5, 17), 'dark')
         m.attach[f'rail{i}'] = [x + 1, 2, 2]
 
-    m = add(Model('naval/heavy_ssm_tubes', paints(tube='gun_haze_plain', dark='metal_dark', cover='tube_cover_round'), scale=(2.6, 2.6, 2.6),
-                  notes='Pair of very large anti-ship missile tubes, angled up. For the sides of a big cruiser.'))
-    for i, x in enumerate((3, 13), 1):
-        tube(m, x, 8, 4.4, -14, 30, 'tube', 'cover')
-        for z in (-12, 2, 16, 27):
-            m.prism((x, 8), 4.8, z, z + 1.6, 'dark', axis='z')
-        m.attach[f'tube{i}'] = [x, 8, -14]
-    m.box((-1, 0, 2), (17, 4, 6), 'dark')
-    m.box((-1, 0, 20), (17, 4, 24), 'dark')
+    m = add(Model('naval/heavy_ssm_ramp', paints(plain='gun_haze_plain', dark='metal_dark'), scale=(2.6, 2.6, 2.6),
+                  notes='Ramp for the heavy missile tubes. For the sides of a big cruiser.'))
+    m.box((0, 0, 0), (16, 1, 22), 'dark')
+    for x in (0.6, 7.1, 13.6):
+        m.box((x, 1, 17), (x + 1.8, 3.4, 20.5), 'plain')
+        m.box((x, 1, 1.5), (x + 1.8, 8.6, 3.5), 'plain')
+        m.box((x + 0.3, 1, 3.5), (x + 1.5, 2, 17), 'dark')
+        m.box((x + 0.4, 1.4, 3.2), (x + 1.4, 2.4, 13), 'dark', rot=('x', 32, (x + 0.9, 1.4, 13)))
+    m.attach['tubes'] = [8, 5, 19]
+
+    m = add(Model('naval/heavy_ssm_tubes', paints(tube='gun_haze_plain', dark='metal_dark', cover='tube_cover_round'), scale=(2.6, 2.6, 2.6), pivot=(8, 8, 22),
+                  notes='Pair of long anti-ship missile tubes; they sit angled up on their ramp.'))
+    for i, x in enumerate((4.6, 11.4), 1):
+        tube(m, x, 8, 2.75, -15, 29, 'tube', 'cover', 'cover')
+        for z in (-14, -5, 5, 15, 25):
+            m.prism((x, 8), 3.05, z, z + 1.1, 'dark', axis='z')
+        m.box((x - 0.5, 10.6, -4), (x + 0.5, 11.3, 24), 'tube')     # cable duct along the top
+        m.attach[f'tube{i}'] = [x, 8, -15]
+    for z in (-2, 20):
+        m.box((3, 4.6, z), (13, 5.6, z + 2), 'dark')
 
     # ------------------------------------------------------------ more WW2 ship weapons
     m = add(Model('naval/twin_turret_15in', dict(OCEAN), scale=(3, 3, 3), notes='Battleship twin turret with angled roof plates.'))

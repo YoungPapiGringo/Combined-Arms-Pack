@@ -50,6 +50,35 @@ PILLARS = [
     ('stripped_mangrove_log', 'Boat Planking', 'boat_planking', 'boat_planking_end'),
     ('stripped_cherry_log', 'Oil Drum', 'oil_drum', 'oil_drum_end'),
 ]
+# The fifth batch, for building modern ships (drawn in ship_blocks.py).
+SHIP_CUBES = [
+    ('nether_wart_block', 'Red-oxide Primer', {'side': 'red_oxide'}),
+    ('warped_wart_block', 'Antifouling Blue', {'side': 'antifouling'}),
+    ('resin_block', 'Rescue Orange Paint', {'side': 'rescue_orange'}),
+    ('coal_block', 'Sooty Funnel Black', {'side': 'funnel_soot'}),
+    ('chiseled_sandstone', 'Vertical Launch Cells', {'side': 'vls_side', 'up': 'vls_cells', 'down': 'vls_side'}),
+]
+SHIP_PILLARS = [
+    ('stripped_pale_oak_wood', 'Phased-array Tiles', 'array_tiles', 'array_tiles'),
+    ('pale_oak_wood', 'Antenna Panel', 'antenna_panel', 'antenna_panel'),
+    ('stripped_pale_oak_log', 'Missile Canister', 'canister_side', 'canister_end'),
+    ('stripped_jungle_wood', 'Boat Bay Shutter', 'shutter', 'shutter_end'),
+    ('stripped_acacia_wood', 'Intake Louvers', 'louvers', 'louvers_end'),
+    ('stripped_acacia_log', 'Ventilation Duct', 'duct_side', 'duct_end'),
+    ('stripped_jungle_log', 'Insulated Pipe', 'lagged_side', 'lagged_end'),
+    ('acacia_wood', 'Hull Frames', 'hull_frames', 'hull_frames_end'),
+    ('jungle_wood', 'Passageway Bulkhead', 'passage', 'passage_end'),
+    ('stripped_poplar_wood', 'Compartment Number', 'compartment_sign', 'passage_end'),
+    ('poplar_wood', 'Galley Steel', 'galley', 'galley_top'),
+    ('stripped_poplar_log', 'Rubber Fender', 'fender_side', 'fender_end'),
+]
+# (cube, naval name, texture, shapes): these share a vanilla picture with other blocks, so they get models of their own
+SHIP_SHAPED = [
+    ('smooth_sandstone', 'Red Non-skid Deck', 'red_nonskid', ('stairs', 'slab')),
+    ('cut_sandstone', 'Rubber Deck Matting', 'rubber_mat', ('slab',)),
+]
+SHIP_GLASS = ('orange', 'cyan')
+SHIP_DOORS = ('pale_oak_door', 'poplar_door', 'pale_oak_trapdoor', 'poplar_trapdoor')
 TIGER_MIX = 'dead_bubble_coral_block'            # no log left over, so this pattern has two pieces
 
 
@@ -73,6 +102,25 @@ def files():
         models[path] = {'parent': M + 'cube_all', 'textures': {'all': C + texture}}
         return C + path
 
+    def shaped(block, stem, base, t, shapes):
+        three = {'bottom': t, 'side': t, 'top': t}
+        if 'stairs' in shapes:
+            for suffix, parent in (('_stairs', 'stairs'), ('_stairs_inner', 'inner_stairs'), ('_stairs_outer', 'outer_stairs')):
+                models[base + suffix] = {'parent': M + parent, 'textures': three}
+            vanilla[f'blockstates/{stem}_stairs.json'] = waxed.stairs_states(C + base)
+            item(stem + '_stairs', C + base + '_stairs')
+        if 'slab' in shapes:
+            for suffix, parent in (('_slab', 'slab'), ('_slab_top', 'slab_top')):
+                models[base + suffix] = {'parent': M + parent, 'textures': three}
+            state(stem + '_slab', {'type=bottom': {'model': C + base + '_slab'}, 'type=double': {'model': C + base}, 'type=top': {'model': C + base + '_slab_top'}})
+            item(stem + '_slab', C + base + '_slab')
+
+    for block, _, texture, shapes in SHIP_SHAPED:
+        whole = cube('cube/' + texture, texture)
+        state(block, {'': {'model': whole}})
+        item(block, whole)
+        shaped(block, block, 'cube/' + texture, C + texture, shapes)
+
     for pattern, (_, block, own, shapes, mix) in CAMO.items():
         base = 'camo/' + pattern
         t = C + camo_texture(pattern, 0)
@@ -80,17 +128,7 @@ def files():
             whole = cube(base, camo_texture(pattern, 0))
             state(block, {'': {'model': whole}})
             item(block, whole)
-        three = {'bottom': t, 'side': t, 'top': t}
-        if 'stairs' in shapes:
-            for suffix, parent in (('_stairs', 'stairs'), ('_stairs_inner', 'inner_stairs'), ('_stairs_outer', 'outer_stairs')):
-                models[base + suffix] = {'parent': M + parent, 'textures': three}
-            vanilla[f'blockstates/{block}_stairs.json'] = waxed.stairs_states(C + base)
-            item(block + '_stairs', C + base + '_stairs')
-        if 'slab' in shapes:
-            for suffix, parent in (('_slab', 'slab'), ('_slab_top', 'slab_top')):
-                models[base + suffix] = {'parent': M + parent, 'textures': three}
-            state(block + '_slab', {'type=bottom': {'model': C + base + '_slab'}, 'type=double': {'model': C + base}, 'type=top': {'model': C + base + '_slab_top'}})
-            item(block + '_slab', C + base + '_slab')
+        shaped(block, block, base, t, shapes)
         pieces = [cube(f'{base}_{k + 1}', camo_texture(pattern, k)) for k in ((1,) if mix == TIGER_MIX else (1, 2, 3))]
         if mix == TIGER_MIX:
             state(mix, {'': {'model': pieces[0]}})
@@ -98,7 +136,7 @@ def files():
             state(mix, {'axis=y': {'model': pieces[0]}, 'axis=x': {'model': pieces[1]}, 'axis=z': {'model': pieces[2]}})
         item(mix, pieces[0])
 
-    for block, _, faces in CUBES:
+    for block, _, faces in CUBES + SHIP_CUBES:
         side = C + faces['side']
         path = 'cube/' + faces['side']
         if len(faces) == 1:
@@ -108,7 +146,7 @@ def files():
         state(block, {'': {'model': C + path}})
         item(block, C + path)
 
-    for block, _, side, end in PILLARS:
+    for block, _, side, end in PILLARS + SHIP_PILLARS:
         path = 'cube/' + side
         models[path] = {'parent': M + 'cube_column', 'textures': {'side': C + side, 'end': C + end}}
         models[path + '_flat'] = {'parent': M + 'cube_column_horizontal', 'textures': {'side': C + side, 'end': C + end}}
@@ -126,6 +164,10 @@ def names():
         for shape in shapes:
             out[f'{block}_{shape}'] = f'{name} {shape.capitalize()}'
         out[mix] = name + MIX
-    for block, name, *_ in CUBES + PILLARS:
+    for block, name, *_ in CUBES + PILLARS + SHIP_CUBES + SHIP_PILLARS:
         out[block] = name
+    for block, name, _, shapes in SHIP_SHAPED:
+        out[block] = name
+        for shape in shapes:
+            out[f'{block}_{shape}'] = f'{name} {shape.capitalize()}'
     return out

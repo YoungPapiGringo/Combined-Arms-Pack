@@ -14,14 +14,14 @@
       ],
       "to": [
         9,
-        5,
+        6,
         9
       ],
       "faces": {
         "north": {
           "uv": [
             7,
-            11,
+            10,
             9,
             16
           ],
@@ -30,7 +30,7 @@
         "south": {
           "uv": [
             7,
-            11,
+            10,
             9,
             16
           ],
@@ -39,7 +39,7 @@
         "west": {
           "uv": [
             7,
-            11,
+            10,
             9,
             16
           ],
@@ -48,7 +48,7 @@
         "east": {
           "uv": [
             7,
-            11,
+            10,
             9,
             16
           ],
@@ -104,6 +104,15 @@
           ],
           "texture": "#mesh"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -172,6 +181,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -183,7 +201,7 @@
       "to": [
         18.5,
         5.5,
-        9.05
+        9
       ],
       "faces": {
         "north": {
@@ -240,6 +258,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -251,7 +278,7 @@
       "to": [
         8.5,
         25.5,
-        9.05
+        9
       ],
       "faces": {
         "north": {
@@ -308,6 +335,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -376,6 +412,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -444,6 +489,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -512,6 +566,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -580,6 +643,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -648,6 +720,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -716,6 +797,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -784,6 +874,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -852,6 +951,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -920,6 +1028,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -988,6 +1105,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1056,6 +1182,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1124,6 +1259,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1192,6 +1336,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1260,6 +1413,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1328,6 +1490,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1396,6 +1567,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1464,6 +1644,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1532,6 +1721,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     },
     {
@@ -1600,6 +1798,15 @@
           ],
           "texture": "#frame"
         }
+      },
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8,
+          5,
+          8
+        ]
       }
     }
   ],

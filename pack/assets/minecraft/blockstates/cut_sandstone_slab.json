@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "combinedarms:block/cube/rubber_mat_slab"
+    },
+    "type=double": {
+      "model": "combinedarms:block/cube/rubber_mat"
+    },
+    "type=top": {
+      "model": "combinedarms:block/cube/rubber_mat_slab_top"
+    }
+  }
+}

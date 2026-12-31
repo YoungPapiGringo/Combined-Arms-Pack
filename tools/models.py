@@ -52,12 +52,12 @@ class Model:
         self.pivot = pivot             # turning point, in model units
         self.notes = notes
         self.attach = {}               # named points for the plugin (e.g. where a barrel sits)
+        self.free = False              # True while a model is written larger than the limit; fit() then shrinks it
 
     def box(self, f, t, tex, faces=None, rot=None, skip=()):
         """Adds a box. tex: texture variable for all faces; faces: per-face overrides;
         rot: (axis, angle, origin); skip: faces to leave out."""
-        for v in list(f) + list(t):
-            assert -16 <= v <= 32, (self.id, f, t)
+        assert self.free or all(-16 <= v <= 32 for v in list(f) + list(t)), (self.id, f, t)
         assert all(t[i] > f[i] for i in range(3)) or any(t[i] == f[i] for i in range(3)), (self.id, f, t)
         el = {'from': [round(v, 4) for v in f], 'to': [round(v, 4) for v in t], 'faces': {}}
         for face in FACES:
@@ -85,16 +85,55 @@ class Model:
         def at(u, v, a):
             return {'x': (a, u, v), 'y': (u, a, v), 'z': (u, v, a)}[axis]
 
-        shy = 0.0
+        shy, step = 0.0, min(0.04, (a1 - a0) / 10)
         for turn in (None, (axis, 45, at(c0, c1, mid))):
             for du, dv in ((r, w), (w, r)):
                 el = self.box(at(c0 - du, c1 - dv, a0 + shy), at(c0 + du, c1 + dv, a1 - shy), tex, faces, rot=turn)
-                shy += 0.04
+                shy += step
                 for face in faces or ():             # one picture across the whole round end
                     lo = [8 - 8 * du / r, 8 - 8 * dv / r]
                     hi = [8 + 8 * du / r, 8 + 8 * dv / r]
                     u, v = (0, 1) if axis != 'x' else (1, 0)
                     el['faces'][face]['uv'] = [round(k, 3) for k in (lo[u], lo[v], hi[u], hi[v])]
+
+    def disc(self, centre, radius, z0, z1, tex, face=None, rot=None, steps=3):
+        """A flat round plate facing north, made of rows, so the whole plate can be tilted (a prism cannot).
+        face: one picture across the whole front."""
+        cx, cy = centre
+        w = radius * math.tan(math.pi / 8)
+        rows = [(-w, w, radius)]
+        for i in range(steps):
+            a, b = w + (radius - w) * i / steps, w + (radius - w) * (i + 1) / steps
+            half = radius - (radius - w) * (i + 0.5) / steps
+            rows += [(a, b, half), (-b, -a, half)]
+        for k, (a, b, half) in enumerate(rows):
+            el = self.box((cx - half, cy + a, z0), (cx + half, cy + b, z1), tex, faces={'north': face} if face else None, rot=rot)
+            if face:
+                el['faces']['north']['uv'] = [round(8 - 8 * half / radius, 3), round(8 - 8 * b / radius, 3), round(8 + 8 * half / radius, 3), round(8 - 8 * a / radius, 3)]
+
+    def lean(self, angle, origin, start=0):
+        """Tips the boxes added since `start` back by an angle (their front looks up), as real radars sit."""
+        for e in self.elements[start:]:
+            assert 'rotation' not in e, self.id
+            e['rotation'] = {'angle': angle, 'axis': 'x', 'origin': list(origin)}
+
+    def fit(self):
+        """Shrinks and moves a model written with `free` until it is inside Minecraft's limits."""
+        lo, hi = self.bounds()
+        self.free = False
+        if min(lo) >= -16 and max(hi) <= 32:
+            return
+        k = min(1.0, 47.6 / max(hi[i] - lo[i] for i in range(3)))
+        move = [min(max(0.0, -15.8 - lo[i] * k), 31.8 - hi[i] * k) if lo[i] * k < -15.8 else min(0.0, 31.8 - hi[i] * k) for i in range(3)]
+
+        def at(p):
+            return [round(p[i] * k + move[i], 4) for i in range(3)]
+        for e in self.elements:
+            e['from'], e['to'] = at(e['from']), at(e['to'])
+            if 'rotation' in e:
+                e['rotation']['origin'] = at(e['rotation']['origin'])
+        self.pivot = tuple(at(self.pivot))
+        self.attach = {name: at(p) for name, p in self.attach.items()}
 
     def glow(self, *textures, level=15):
         """Makes the parts that use these textures stay bright in the dark."""

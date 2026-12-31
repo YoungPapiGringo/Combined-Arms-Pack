@@ -25,6 +25,7 @@ import blocks as bk
 import generate as gen
 import skins
 import extra_blocks
+import extra_models
 import waxed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -297,7 +298,7 @@ ASSEMBLIES = {
         ('Vertical launcher (8 cells)', 'naval/vls_8cell', None, None, 0),
         ('Twin-arm launcher', 'naval/twin_arm_mount', 'naval/twin_arm_rails', 'arms', 20),
         ('Anti-ship missile launcher', 'naval/ssm_launcher', None, None, 0),
-        ('Heavy missile tubes', 'naval/heavy_ssm_tubes', None, None, 0),
+        ('Heavy missile tubes', 'naval/heavy_ssm_ramp', 'naval/heavy_ssm_tubes', 'tubes', 18),
         ('Triple torpedo tubes', 'naval/torpedo_tubes_triple', None, None, 0),
         ('Anti-submarine rockets', 'naval/asw_rocket_mount', 'naval/asw_rocket_launcher', 'launcher', 30),
         ('Decoy launcher', 'naval/decoy_launcher', None, None, 0),
@@ -332,13 +333,13 @@ ASSEMBLIES = {
         ('Anchor', 'naval/anchor', None, None, 0),
     ],
     'vehicles': [
-        ('Modern tank turret', 'tank/turret_modern', 'tank/gun_modern', 'barrel', 4),
-        ('Dome turret, 125 mm', 'tank/turret_dome', 'tank/gun_125mm', 'barrel', 4),
-        ('WW2 tank turret', 'tank/turret', 'tank/gun', 'barrel', 5),
-        ('Heavy WW2 turret, 88 mm', 'tank/turret_heavy_ww2', 'tank/gun_88mm', 'barrel', 4),
-        ('Fighting vehicle turret', 'tank/turret_ifv', 'tank/autocannon', 'barrel', 8),
-        ('Anti-aircraft turret', 'tank/turret_aa', 'tank/aa_guns', 'barrels', 30),
-        ('Howitzer turret', 'tank/turret_howitzer', 'tank/gun_155mm', 'barrel', 20),
+        ('120 mm tank gun', 'tank/gun_modern', None, None, 0),
+        ('125 mm tank gun', 'tank/gun_125mm', None, None, 0),
+        ('75 mm tank gun', 'tank/gun', None, None, 0),
+        ('88 mm tank gun', 'tank/gun_88mm', None, None, 0),
+        ('Tank autocannon', 'tank/autocannon', None, None, 0),
+        ('Twin 35 mm tank guns', 'tank/aa_guns', None, None, 0),
+        ('155 mm tank howitzer', 'tank/gun_155mm', None, None, 0),
         ('Roof machine gun', 'tank/roof_gun', None, None, 0),
         ('Anti-aircraft gun', 'base/flak_mount', 'base/flak_barrel', 'barrel', 40),
         ('Quad machine guns', 'base/quad_50_mount', 'base/quad_50_guns', 'guns', 25),
@@ -391,7 +392,8 @@ ASSEMBLIES = {
     'effects': [(n.replace('_', ' '), 'effect/' + n, None, None, 0) for n in (
         'muzzle_flash_1', 'explosion_1', 'explosion_3', 'explosion_4', 'explosion_6', 'smoke_2', 'splash_1', 'splash_3', 'rocket_flame', 'rotor_disc')],
 }
-COLUMNS = {'vehicles': 5, 'sensors': 4, 'aircraft': 6, 'munitions': 8, 'effects': 5}
+ASSEMBLIES.update(extra_models.SHOW)
+COLUMNS = {'vehicles': 5, 'sensors': 4, 'aircraft': 6, 'munitions': 8, 'munitions_new': 8, 'effects': 5}
 
 
 def weapon(manifest, mount, second, key, elevation, yaw=0.0):
@@ -846,7 +848,10 @@ def harbour_scene(manifest):
             kind = 'vehicle/drive_sprocket' if z in (z0, z0 + 8) else 'vehicle/road_wheel'
             blocks.pop((side, 0, z), None)
             extra += block_faces(kind, (side, 0, z), 90)
-    place('tank/turret_modern', 'tank/gun_modern', 'barrel', (x0 + 2.5, 2, z0 + 4.5), 3, 25)
+    for x in range(x0 + 1, x0 + 4):                                  # turret, from blocks
+        for z in range(z0 + 3, z0 + 7):
+            blocks[(x, 2, z)] = flat('camo_woodland')
+    place('tank/gun_modern', None, None, (x0 + 2.5, 2.5, z0 + 2.8), 3, 25)
 
     # crew and lamps
     for name, at in (('sailor_1', (7, 0, 20)), ('officer_2', (8.4, 0, 21)), ('soldier_3', (19, 0, 27)), ('tanker_1', (20.4, 0, 25)), ('submariner_4', (0, 1, 24)),

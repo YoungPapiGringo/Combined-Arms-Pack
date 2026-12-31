@@ -36,9 +36,9 @@
     "combinedarms:control/cockpit": {
       "kind": "block",
       "scale": [
-        1,
-        1,
-        1
+        1.242,
+        1.242,
+        1.242
       ],
       "pivot": [
         8,
@@ -48,24 +48,24 @@
       "attach": {},
       "bounds": [
         [
-          0,
-          0,
-          0
+          1.5,
+          0.0,
+          2.5
         ],
         [
-          16,
-          25.5,
-          16
+          14.5,
+          15.2,
+          15.0
         ]
       ],
-      "notes": "Aircraft cockpit: instrument panel on the front, control stick on top."
+      "notes": "Aircraft cockpit: screens facing the pilot, a green head-up display, stick and throttle."
     },
     "combinedarms:control/tank_controls": {
       "kind": "block",
       "scale": [
-        1,
-        1,
-        1
+        1.31,
+        1.31,
+        1.31
       ],
       "pivot": [
         8,
@@ -75,17 +75,17 @@
       "attach": {},
       "bounds": [
         [
-          0,
-          0,
-          0
+          1.5,
+          0.0,
+          2.5
         ],
         [
-          16,
-          24,
-          16
+          14.5,
+          11.6,
+          14.0
         ]
       ],
-      "notes": "Tank driver: periscope and steering levers on top."
+      "notes": "Tank driver: sight screen facing the driver, vision blocks and two steering levers."
     },
     "combinedarms:control/controls": {
       "kind": "held",
@@ -177,9 +177,9 @@
     "combinedarms:naval/ciws_mount": {
       "kind": "part",
       "scale": [
-        2.35,
-        2.35,
-        2.35
+        2.365,
+        2.365,
+        2.365
       ],
       "pivot": [
         8,
@@ -189,30 +189,30 @@
       "attach": {
         "barrels": [
           8,
-          13,
-          8
+          10.2,
+          7.4
         ]
       },
       "bounds": [
         [
-          -2,
+          1.4,
           0.0,
-          -1
+          1.4
         ],
         [
-          18,
-          32.0,
-          19
+          14.6,
+          31.8,
+          14.6
         ]
       ],
-      "notes": "Close-in weapon system: turning base, yoke and radar dome."
+      "notes": "Close-in weapon system: a slim turning mount under a tall white radar dome."
     },
     "combinedarms:naval/ciws_barrels": {
       "kind": "part",
       "scale": [
-        2.35,
-        2.35,
-        1.882
+        2.365,
+        2.365,
+        1.8
       ],
       "pivot": [
         8,
@@ -222,14 +222,14 @@
       "attach": {},
       "bounds": [
         [
-          4,
-          1.5,
+          5.3,
+          2.7,
           -10
         ],
         [
-          12,
-          11,
-          24.0
+          10.7,
+          10.4,
+          22.0
         ]
       ],
       "notes": "CIWS gun: six barrels and an ammunition drum. Elevates about its pivot; can also spin."
@@ -1495,12 +1495,12 @@
       ],
       "notes": "Two launch rails; missiles hang at the attach points."
     },
-    "combinedarms:naval/heavy_ssm_tubes": {
+    "combinedarms:naval/heavy_ssm_ramp": {
       "kind": "part",
       "scale": [
-        4.173,
-        4.173,
-        4.173
+        3.4,
+        3.4,
+        3.4
       ],
       "pivot": [
         8,
@@ -1508,30 +1508,63 @@
         8
       ],
       "attach": {
-        "tube1": [
-          3,
+        "tubes": [
           8,
-          -14
-        ],
-        "tube2": [
-          13,
-          8,
-          -14
+          5,
+          19
         ]
       },
       "bounds": [
         [
-          -1.8,
           0,
-          -14.09
+          0,
+          0
         ],
         [
-          17.8,
-          12.8,
-          30.0
+          16,
+          8.6,
+          22
         ]
       ],
-      "notes": "Pair of very large anti-ship missile tubes, angled up. For the sides of a big cruiser."
+      "notes": "Ramp for the heavy missile tubes. For the sides of a big cruiser."
+    },
+    "combinedarms:naval/heavy_ssm_tubes": {
+      "kind": "part",
+      "scale": [
+        3.4,
+        3.4,
+        3.477
+      ],
+      "pivot": [
+        8,
+        8,
+        22
+      ],
+      "attach": {
+        "tube1": [
+          4.6,
+          8,
+          -15
+        ],
+        "tube2": [
+          11.4,
+          8,
+          -15
+        ]
+      },
+      "bounds": [
+        [
+          1.55,
+          4.6,
+          -15.09
+        ],
+        [
+          14.45,
+          11.3,
+          29.09
+        ]
+      ],
+      "notes": "Pair of long anti-ship missile tubes; they sit angled up on their ramp."
     },
     "combinedarms:naval/twin_turret_15in": {
       "kind": "part",
@@ -2337,9 +2370,9 @@
     "combinedarms:sensor/radar_phased_array": {
       "kind": "part",
       "scale": [
-        2.691,
-        2.691,
-        2.691
+        2.552,
+        2.552,
+        2.552
       ],
       "pivot": [
         8,
@@ -2349,13 +2382,13 @@
       "attach": {},
       "bounds": [
         [
-          -3,
-          -3,
-          14
+          -3.6,
+          -3.6,
+          6
         ],
         [
-          19,
-          19,
+          19.6,
+          19.6,
           16
         ]
       ],
@@ -2383,7 +2416,7 @@
         [
           18.5,
           25.5,
-          9.05
+          9
         ]
       ],
       "notes": "WW2 \"bedspring\" air-warning radar. Spin it about its pivot."
@@ -2409,7 +2442,7 @@
         ],
         [
           25.5,
-          26,
+          26.0,
           17
         ]
       ],
@@ -2432,11 +2465,11 @@
         [
           0.5,
           0.0,
-          -0.5
+          -2
         ],
         [
           15.5,
-          21,
+          21.0,
           13
         ]
       ],
@@ -3163,44 +3196,11 @@
       ],
       "notes": "Jet exhaust nozzle; its front (-Z) joins the fuselage. The flame attaches at the back."
     },
-    "combinedarms:tank/turret": {
-      "kind": "part",
-      "scale": [
-        1.25,
-        1.25,
-        1.25
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {
-        "barrel": [
-          8,
-          7,
-          -14
-        ]
-      },
-      "bounds": [
-        [
-          -8,
-          0,
-          -16
-        ],
-        [
-          24,
-          32,
-          31
-        ]
-      ],
-      "notes": "Medium tank turret with mantlet, cupola and bustle."
-    },
     "combinedarms:tank/gun": {
       "kind": "part",
       "scale": [
-        1.25,
-        1.25,
+        1.24,
+        1.24,
         1.4
       ],
       "pivot": [
@@ -3223,49 +3223,11 @@
       ],
       "notes": "Tank main gun with muzzle brake; elevates about its root."
     },
-    "combinedarms:tank/turret_modern": {
-      "kind": "part",
-      "scale": [
-        1.718,
-        1.718,
-        1.718
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {
-        "barrel": [
-          8,
-          5.5,
-          -8
-        ],
-        "roof_gun": [
-          2,
-          10.6,
-          14
-        ]
-      },
-      "bounds": [
-        [
-          -9,
-          0.0,
-          -12
-        ],
-        [
-          25,
-          31,
-          30
-        ]
-      ],
-      "notes": "Modern main battle tank turret: wedge armour, sights, bustle rack."
-    },
     "combinedarms:tank/gun_modern": {
       "kind": "part",
       "scale": [
-        1.718,
-        1.718,
+        1.709,
+        1.709,
         1.9
       ],
       "pivot": [
@@ -3543,49 +3505,11 @@
       ],
       "notes": "Machine gun behind sandbags."
     },
-    "combinedarms:tank/turret_dome": {
-      "kind": "part",
-      "scale": [
-        1.657,
-        1.657,
-        1.657
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {
-        "barrel": [
-          8,
-          4,
-          -4
-        ],
-        "roof_gun": [
-          12,
-          12,
-          10
-        ]
-      },
-      "bounds": [
-        [
-          -6,
-          0.0,
-          -7.5
-        ],
-        [
-          22,
-          30,
-          22
-        ]
-      ],
-      "notes": "Low, rounded Soviet-style tank turret with add-on armour blocks."
-    },
     "combinedarms:tank/gun_125mm": {
       "kind": "part",
       "scale": [
-        1.657,
-        1.657,
+        1.64,
+        1.64,
         1.935
       ],
       "pivot": [
@@ -3606,46 +3530,13 @@
           32
         ]
       ],
-      "notes": "125 mm smoothbore for the dome turret."
-    },
-    "combinedarms:tank/turret_heavy_ww2": {
-      "kind": "part",
-      "scale": [
-        1.4,
-        1.4,
-        1.4
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {
-        "barrel": [
-          8,
-          5.5,
-          -8
-        ]
-      },
-      "bounds": [
-        [
-          -8,
-          0,
-          -11
-        ],
-        [
-          24,
-          15.5,
-          28
-        ]
-      ],
-      "notes": "Heavy WW2 tank turret: slab sides, big mantlet, rear stowage bin."
+      "notes": "125 mm smoothbore."
     },
     "combinedarms:tank/gun_88mm": {
       "kind": "part",
       "scale": [
-        1.4,
-        1.4,
+        1.382,
+        1.382,
         1.802
       ],
       "pivot": [
@@ -3668,49 +3559,11 @@
       ],
       "notes": "Long 88 mm gun with its double muzzle brake."
     },
-    "combinedarms:tank/turret_ifv": {
-      "kind": "part",
-      "scale": [
-        1.467,
-        1.467,
-        1.467
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {
-        "barrel": [
-          8,
-          6,
-          -4
-        ],
-        "missiles": [
-          -3.7,
-          6,
-          2
-        ]
-      },
-      "bounds": [
-        [
-          -6,
-          0.0,
-          -8
-        ],
-        [
-          18,
-          13,
-          20
-        ]
-      ],
-      "notes": "Infantry fighting vehicle turret with a two-missile launcher on its side."
-    },
     "combinedarms:tank/autocannon": {
       "kind": "part",
       "scale": [
-        1.467,
-        1.467,
+        1.45,
+        1.45,
         1.198
       ],
       "pivot": [
@@ -3733,44 +3586,11 @@
       ],
       "notes": "25 to 40 mm autocannon."
     },
-    "combinedarms:tank/turret_aa": {
-      "kind": "part",
-      "scale": [
-        1.739,
-        1.739,
-        1.739
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {
-        "barrels": [
-          8,
-          7.5,
-          7
-        ]
-      },
-      "bounds": [
-        [
-          -3.5,
-          0.0,
-          -8.5
-        ],
-        [
-          19.5,
-          22,
-          22
-        ]
-      ],
-      "notes": "Anti-aircraft tank turret with a search radar."
-    },
     "combinedarms:tank/aa_guns": {
       "kind": "part",
       "scale": [
-        1.739,
-        1.739,
+        1.74,
+        1.74,
         1.85
       ],
       "pivot": [
@@ -3791,46 +3611,13 @@
           26
         ]
       ],
-      "notes": "Two 35 mm guns, one each side of the turret."
-    },
-    "combinedarms:tank/turret_howitzer": {
-      "kind": "part",
-      "scale": [
-        1.943,
-        1.943,
-        1.943
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {
-        "barrel": [
-          8,
-          8,
-          -6
-        ]
-      },
-      "bounds": [
-        [
-          -6,
-          0.0,
-          -10
-        ],
-        [
-          22,
-          17.0,
-          30
-        ]
-      ],
-      "notes": "Self-propelled howitzer turret."
+      "notes": "Two 35 mm anti-aircraft guns, set apart to go either side of a turret built from blocks."
     },
     "combinedarms:tank/gun_155mm": {
       "kind": "part",
       "scale": [
-        1.943,
-        1.943,
+        1.927,
+        1.927,
         2.571
       ],
       "pivot": [
@@ -5671,6 +5458,5364 @@
         ]
       ],
       "notes": "Foam on the water behind a ship; lay pieces in a row."
+    },
+    "combinedarms:naval/gun_57mm_mount": {
+      "kind": "part",
+      "scale": [
+        2.947,
+        2.947,
+        2.947
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8.0,
+          6.4,
+          0.0
+        ]
+      },
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -4.0
+        ],
+        [
+          18.0,
+          11.4,
+          21.0
+        ]
+      ],
+      "notes": "Fast-firing 57 mm gun in a faceted, radar-dodging house."
+    },
+    "combinedarms:naval/gun_57mm_barrel": {
+      "kind": "part",
+      "scale": [
+        2.947,
+        2.947,
+        1.489
+      ],
+      "pivot": [
+        8,
+        8,
+        24
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.5,
+          6.5,
+          -15.9
+        ],
+        [
+          9.5,
+          9.5,
+          26.0
+        ]
+      ],
+      "notes": "Barrel for the 57 mm gun."
+    },
+    "combinedarms:naval/gun_155mm_stealth_mount": {
+      "kind": "part",
+      "scale": [
+        3.581,
+        3.581,
+        3.581
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8.0,
+          6.0,
+          -6.0
+        ]
+      },
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -15.0
+        ],
+        [
+          19.0,
+          11.8,
+          27.0
+        ]
+      ],
+      "notes": "Long, low gun house that hides its barrel when it stops firing."
+    },
+    "combinedarms:naval/gun_155mm_stealth_barrel": {
+      "kind": "part",
+      "scale": [
+        3.581,
+        3.581,
+        2.866
+      ],
+      "pivot": [
+        8,
+        8,
+        30
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.4,
+          6.4,
+          -15.9
+        ],
+        [
+          9.6,
+          9.6,
+          31.0
+        ]
+      ],
+      "notes": "Long 155 mm barrel."
+    },
+    "combinedarms:naval/gun_130mm_mount": {
+      "kind": "part",
+      "scale": [
+        2.831,
+        2.831,
+        2.831
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrels": [
+          8.0,
+          7.4,
+          -5.0
+        ]
+      },
+      "bounds": [
+        [
+          -5.0,
+          0.0,
+          -9.6
+        ],
+        [
+          21.0,
+          15.6,
+          26.0
+        ]
+      ],
+      "notes": "Cold War twin gun house: tall, rounded and heavy."
+    },
+    "combinedarms:naval/gun_130mm_barrels": {
+      "kind": "part",
+      "scale": [
+        2.831,
+        2.831,
+        2.44
+      ],
+      "pivot": [
+        8,
+        8,
+        28
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.4,
+          6.4,
+          -15.9
+        ],
+        [
+          13.6,
+          9.6,
+          30.0
+        ]
+      ],
+      "notes": "Pair of 130 mm barrels."
+    },
+    "combinedarms:naval/gun_35mm_mount": {
+      "kind": "part",
+      "scale": [
+        2.286,
+        2.286,
+        2.286
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8.0,
+          8.6,
+          4.0
+        ]
+      },
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          17.0,
+          14.0,
+          19.0
+        ]
+      ],
+      "notes": "Compact gun that throws clouds of fragments at missiles and drones."
+    },
+    "combinedarms:naval/gun_35mm_barrel": {
+      "kind": "part",
+      "scale": [
+        2.286,
+        2.286,
+        1.283
+      ],
+      "pivot": [
+        8,
+        8,
+        22
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.4,
+          6.4,
+          -15.9
+        ],
+        [
+          9.6,
+          9.6,
+          24.0
+        ]
+      ],
+      "notes": "Barrel for the 35 mm gun."
+    },
+    "combinedarms:naval/gun_25mm_mount": {
+      "kind": "part",
+      "scale": [
+        2.3,
+        2.3,
+        2.3
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8.0,
+          12.4,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          -0.6,
+          0.0,
+          3.0
+        ],
+        [
+          18.0,
+          16.0,
+          13.0
+        ]
+      ],
+      "notes": "Remote deck gun on a pedestal, with its own camera and ammunition box."
+    },
+    "combinedarms:naval/gun_25mm_barrel": {
+      "kind": "part",
+      "scale": [
+        2.3,
+        2.3,
+        1.146
+      ],
+      "pivot": [
+        8,
+        8,
+        18
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.0,
+          6.0,
+          -15.9
+        ],
+        [
+          13.0,
+          10.0,
+          26.0
+        ]
+      ],
+      "notes": "Chain gun for the 25 mm mount."
+    },
+    "combinedarms:naval/machine_gun_twin_mount": {
+      "kind": "part",
+      "scale": [
+        1.252,
+        1.252,
+        1.252
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "guns": [
+          8.0,
+          16.6,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          3.0
+        ],
+        [
+          19.0,
+          23.0,
+          13.0
+        ]
+      ],
+      "notes": "Two heavy machine guns on a pintle, with a shield."
+    },
+    "combinedarms:naval/machine_gun_twin_guns": {
+      "kind": "part",
+      "scale": [
+        1.252,
+        1.252,
+        0.716
+      ],
+      "pivot": [
+        8,
+        8,
+        12
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.6,
+          6.2,
+          -13.0
+        ],
+        [
+          14.4,
+          10.0,
+          25.0
+        ]
+      ],
+      "notes": "Pair of heavy machine guns."
+    },
+    "combinedarms:naval/machine_gun_remote": {
+      "kind": "part",
+      "scale": [
+        1.367,
+        1.367,
+        1.367
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -14.4
+        ],
+        [
+          15.0,
+          15.8,
+          18.0
+        ]
+      ],
+      "notes": "Machine gun on a small remote-controlled station."
+    },
+    "combinedarms:naval/grenade_launcher": {
+      "kind": "part",
+      "scale": [
+        1.247,
+        1.247,
+        1.247
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.0,
+          0.0,
+          -8.0
+        ],
+        [
+          15.0,
+          18.6,
+          20.0
+        ]
+      ],
+      "notes": "Automatic grenade launcher on a pintle."
+    },
+    "combinedarms:naval/ciws_30mm_mount": {
+      "kind": "part",
+      "scale": [
+        2.161,
+        2.161,
+        2.161
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrels": [
+          8.0,
+          12.0,
+          6.0
+        ]
+      },
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -3.2
+        ],
+        [
+          19.0,
+          27.4,
+          19.0
+        ]
+      ],
+      "notes": "Heavy close-in gun: a seven-barrel cannon under two radars."
+    },
+    "combinedarms:naval/ciws_30mm_barrels": {
+      "kind": "part",
+      "scale": [
+        2.161,
+        2.161,
+        1.674
+      ],
+      "pivot": [
+        8,
+        8,
+        16
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.3,
+          5.3,
+          -12.4
+        ],
+        [
+          10.7,
+          10.7,
+          22.0
+        ]
+      ],
+      "notes": "Seven-barrel 30 mm cannon."
+    },
+    "combinedarms:naval/ciws_missile_mount": {
+      "kind": "part",
+      "scale": [
+        2.176,
+        2.176,
+        2.176
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "arms": [
+          8.0,
+          12.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        [
+          19.0,
+          25.0,
+          19.0
+        ]
+      ],
+      "notes": "Two gatling guns and eight missiles on one mount."
+    },
+    "combinedarms:naval/ciws_missile_arms": {
+      "kind": "part",
+      "scale": [
+        2.176,
+        2.176,
+        1.971
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.0,
+          5.3,
+          -11.6
+        ],
+        [
+          21.0,
+          16.4,
+          16.0
+        ]
+      ],
+      "notes": "Guns and missile tubes that elevate together."
+    },
+    "combinedarms:naval/ciws_rocket_mount": {
+      "kind": "part",
+      "scale": [
+        2.374,
+        2.374,
+        2.374
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "box": [
+          8.0,
+          11.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          1.4,
+          0.0,
+          1.4
+        ],
+        [
+          14.6,
+          31.0,
+          14.6
+        ]
+      ],
+      "notes": "Eleven small missiles on a mount with its own white radar dome."
+    },
+    "combinedarms:naval/ciws_rocket_box": {
+      "kind": "part",
+      "scale": [
+        2.374,
+        2.374,
+        1.92
+      ],
+      "pivot": [
+        8,
+        8,
+        6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.2,
+          4.8,
+          -9.0
+        ],
+        [
+          11.8,
+          11.4,
+          16.0
+        ]
+      ],
+      "notes": "Box of eleven missiles."
+    },
+    "combinedarms:naval/sea_missile_launcher_mount": {
+      "kind": "part",
+      "scale": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "box": [
+          8.0,
+          13.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          -1.4,
+          0.0,
+          0.0
+        ],
+        [
+          17.4,
+          16.0,
+          16.0
+        ]
+      ],
+      "notes": "Turning box launcher for eight air-defence missiles."
+    },
+    "combinedarms:naval/sea_missile_launcher_box": {
+      "kind": "part",
+      "scale": [
+        2.6,
+        2.6,
+        1.915
+      ],
+      "pivot": [
+        8,
+        8,
+        6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.8,
+          2.8,
+          -13.1
+        ],
+        [
+          21.8,
+          13.6,
+          22.0
+        ]
+      ],
+      "notes": "Eight missile cells in two blocks."
+    },
+    "combinedarms:naval/strike_missile_launcher": {
+      "kind": "part",
+      "scale": [
+        1.989,
+        1.989,
+        1.989
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -13.0
+        ],
+        [
+          16.0,
+          15.6,
+          24.0
+        ]
+      ],
+      "notes": "Four square canisters crossed on a low rack."
+    },
+    "combinedarms:naval/armored_box_launcher_base": {
+      "kind": "part",
+      "scale": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "box": [
+          8.0,
+          7.0,
+          23.0
+        ]
+      },
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          9.0,
+          28.0
+        ]
+      ],
+      "notes": "Armoured box that lifts to fire four cruise missiles."
+    },
+    "combinedarms:naval/armored_box_launcher_box": {
+      "kind": "part",
+      "scale": [
+        3.2,
+        3.2,
+        2.524
+      ],
+      "pivot": [
+        8,
+        6,
+        24
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.4,
+          3.8,
+          -15.1
+        ],
+        [
+          16.4,
+          13.4,
+          28.0
+        ]
+      ],
+      "notes": "The box itself, with its four muzzle doors."
+    },
+    "combinedarms:naval/asroc_launcher_mount": {
+      "kind": "part",
+      "scale": [
+        2.629,
+        2.629,
+        2.629
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "box": [
+          8.0,
+          11.4,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -1.0
+        ],
+        [
+          18.0,
+          14.0,
+          17.0
+        ]
+      ],
+      "notes": "Eight-cell \"matchbox\" launcher for rocket-thrown torpedoes."
+    },
+    "combinedarms:naval/asroc_launcher_box": {
+      "kind": "part",
+      "scale": [
+        2.629,
+        2.629,
+        2.326
+      ],
+      "pivot": [
+        8,
+        8,
+        6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.4,
+          3.0,
+          -12.1
+        ],
+        [
+          15.6,
+          13.4,
+          21.6
+        ]
+      ],
+      "notes": "Eight cells, two by four."
+    },
+    "combinedarms:naval/vls_large": {
+      "kind": "part",
+      "scale": [
+        2.574,
+        2.574,
+        2.574
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -15.0
+        ],
+        [
+          19.0,
+          3.4,
+          31.0
+        ]
+      ],
+      "notes": "Three big deck cells for hypersonic missiles."
+    },
+    "combinedarms:naval/vls_side_4cell": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          -14.0
+        ],
+        [
+          14.0,
+          2.6,
+          30.0
+        ]
+      ],
+      "notes": "Four cells in a row for the edge of the deck."
+    },
+    "combinedarms:naval/torpedo_tubes_twin": {
+      "kind": "part",
+      "scale": [
+        2.717,
+        2.717,
+        2.717
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -14.4
+        ],
+        [
+          16.0,
+          10.4,
+          28.0
+        ]
+      ],
+      "notes": "Pair of fixed 533 mm tubes for wire-guided torpedoes."
+    },
+    "combinedarms:naval/drone_launcher": {
+      "kind": "part",
+      "scale": [
+        1.854,
+        1.854,
+        1.854
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.8,
+          0.0,
+          -9.0
+        ],
+        [
+          15.2,
+          16.4,
+          18.0
+        ]
+      ],
+      "notes": "Rack of twelve tubes that launches a swarm of small drones."
+    },
+    "combinedarms:naval/acoustic_device": {
+      "kind": "part",
+      "scale": [
+        1.071,
+        1.071,
+        1.071
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          3.0
+        ],
+        [
+          15.0,
+          25.4,
+          13.0
+        ]
+      ],
+      "notes": "Dish that hails or drives off boats with sound."
+    },
+    "combinedarms:naval/drone_jammer": {
+      "kind": "part",
+      "scale": [
+        1.536,
+        1.536,
+        1.536
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          16.4,
+          25.0,
+          14.0
+        ]
+      ],
+      "notes": "Flat antenna panels that cut a drone off from its pilot."
+    },
+    "combinedarms:naval/decoy_launcher_turning": {
+      "kind": "part",
+      "scale": [
+        1.67,
+        1.67,
+        1.67
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.6,
+          0.0,
+          -1.0
+        ],
+        [
+          15.4,
+          18.2,
+          15.0
+        ]
+      ],
+      "notes": "Aims flares, chaff and decoys to either side."
+    },
+    "combinedarms:naval/microwave_emitter": {
+      "kind": "part",
+      "scale": [
+        1.818,
+        1.818,
+        1.818
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          17.0,
+          26.4,
+          17.0
+        ]
+      ],
+      "notes": "Fries the electronics of drones and small boats."
+    },
+    "combinedarms:submarine/photonics_mast": {
+      "kind": "part",
+      "scale": [
+        1.455,
+        1.455,
+        1.455
+      ],
+      "pivot": [
+        8.0,
+        -12.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.0,
+          -12.2,
+          4.4
+        ],
+        [
+          11.0,
+          31.8,
+          11.4
+        ]
+      ],
+      "notes": "Modern periscope: a mast with day, night and laser cameras."
+    },
+    "combinedarms:submarine/comms_mast": {
+      "kind": "part",
+      "scale": [
+        1.639,
+        1.639,
+        1.639
+      ],
+      "pivot": [
+        8.0,
+        -9.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.0,
+          -9.2,
+          4.8123
+        ],
+        [
+          12.0,
+          31.8,
+          11.1877
+        ]
+      ],
+      "notes": "Radio mast with a satellite ball on top."
+    },
+    "combinedarms:submarine/radar_mast": {
+      "kind": "part",
+      "scale": [
+        1.557,
+        1.557,
+        1.557
+      ],
+      "pivot": [
+        8.0,
+        -5.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          -5.2,
+          5.0
+        ],
+        [
+          17.0,
+          31.8,
+          11.0
+        ]
+      ],
+      "notes": "Small folding search radar."
+    },
+    "combinedarms:submarine/towed_array_reel": {
+      "kind": "part",
+      "scale": [
+        2.43,
+        2.43,
+        2.43
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.05,
+          0.0,
+          -6.0
+        ],
+        [
+          18.0,
+          15.8,
+          16.0
+        ]
+      ],
+      "notes": "Winch drum holding hundreds of metres of listening cable."
+    },
+    "combinedarms:submarine/bow_plane": {
+      "kind": "part",
+      "scale": [
+        2.177,
+        2.177,
+        2.177
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          5.6,
+          1.6
+        ],
+        [
+          20.05,
+          10.4,
+          15.0
+        ]
+      ],
+      "notes": "Folding diving plane for the bow or sail."
+    },
+    "combinedarms:submarine/missile_hatch": {
+      "kind": "part",
+      "scale": [
+        2.109,
+        2.109,
+        2.109
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        [
+          19.0,
+          23.4,
+          20.8
+        ]
+      ],
+      "notes": "Round deck hatch, open over its launch tube."
+    },
+    "combinedarms:submarine/escape_hatch": {
+      "kind": "part",
+      "scale": [
+        1.164,
+        1.164,
+        1.164
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        [
+          19.0,
+          3.8,
+          19.0
+        ]
+      ],
+      "notes": "Escape trunk hatch with its white rescue ring."
+    },
+    "combinedarms:submarine/torpedo_rack": {
+      "kind": "part",
+      "scale": [
+        2.017,
+        2.017,
+        2.017
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.05,
+          0.0,
+          -16.0
+        ],
+        [
+          19.05,
+          22.0,
+          30.0
+        ]
+      ],
+      "notes": "Two-high loading rack with four torpedoes."
+    },
+    "combinedarms:submarine/pump_jet": {
+      "kind": "part",
+      "scale": [
+        3.143,
+        3.143,
+        3.143
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.2,
+          -3.2,
+          -8.0
+        ],
+        [
+          19.2,
+          19.2,
+          22.0
+        ]
+      ],
+      "notes": "Shrouded propulsor for a quiet modern submarine."
+    },
+    "combinedarms:submarine/sonar_sphere": {
+      "kind": "part",
+      "scale": [
+        2.88,
+        2.88,
+        2.88
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.75,
+          0.0,
+          -1.75
+        ],
+        [
+          17.75,
+          20.0,
+          17.75
+        ]
+      ],
+      "notes": "Ball of listening elements for inside the bow."
+    },
+    "combinedarms:submarine/dry_deck_shelter": {
+      "kind": "part",
+      "scale": [
+        3.843,
+        3.843,
+        3.843
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.3,
+          0.0,
+          -15.8
+        ],
+        [
+          15.7,
+          18.0,
+          30.0
+        ]
+      ],
+      "notes": "Hangar on a submarine deck for divers and their mini-sub."
+    },
+    "combinedarms:submarine/mini_sub": {
+      "kind": "part",
+      "scale": [
+        2.577,
+        2.577,
+        2.577
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          -15.0
+        ],
+        [
+          15.0,
+          12.0,
+          26.6
+        ]
+      ],
+      "notes": "Small wet submarine that carries divers."
+    },
+    "combinedarms:naval/sonar_towed": {
+      "kind": "part",
+      "scale": [
+        2.353,
+        2.353,
+        2.353
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -10.0
+        ],
+        [
+          18.0,
+          20.0,
+          24.0
+        ]
+      ],
+      "notes": "Finned sonar body in its stern cradle."
+    },
+    "combinedarms:naval/windlass": {
+      "kind": "part",
+      "scale": [
+        2.025,
+        2.025,
+        2.025
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.06,
+          0.0,
+          -6.0
+        ],
+        [
+          19.06,
+          12.6,
+          16.0
+        ]
+      ],
+      "notes": "Chain wheel and drum that raise the anchor."
+    },
+    "combinedarms:naval/mooring_winch": {
+      "kind": "part",
+      "scale": [
+        1.913,
+        1.913,
+        1.913
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.4,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          15.0,
+          16.0
+        ]
+      ],
+      "notes": "Winch with a drum of thick rope."
+    },
+    "combinedarms:naval/boat_davit": {
+      "kind": "part",
+      "scale": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          0.0,
+          -8.4
+        ],
+        [
+          22.0,
+          23.0,
+          14.0
+        ]
+      ],
+      "notes": "Crane arms that lower the ship\u2019s boat over the side."
+    },
+    "combinedarms:naval/hose_reel": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          0.4
+        ],
+        [
+          15.0,
+          16.0,
+          14.4
+        ]
+      ],
+      "notes": "Red hose reel for a bulkhead or passageway."
+    },
+    "combinedarms:naval/replenishment_post": {
+      "kind": "part",
+      "scale": [
+        2.435,
+        2.435,
+        2.435
+      ],
+      "pivot": [
+        8.0,
+        -14.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          -14.2,
+          -14.0
+        ],
+        [
+          14.0,
+          31.8,
+          14.0
+        ]
+      ],
+      "notes": "Post, saddle and hose for passing fuel between ships."
+    },
+    "combinedarms:naval/fire_monitor": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.0,
+          0.0,
+          -11.0
+        ],
+        [
+          13.0,
+          17.0,
+          13.0
+        ]
+      ],
+      "notes": "Remote water and foam cannon for fire-fighting."
+    },
+    "combinedarms:naval/vent_cowl": {
+      "kind": "part",
+      "scale": [
+        1.309,
+        1.309,
+        1.309
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          0.4
+        ],
+        [
+          14.0,
+          22.0,
+          13.0
+        ]
+      ],
+      "notes": "Classic horn-shaped air vent."
+    },
+    "combinedarms:naval/big_eyes": {
+      "kind": "part",
+      "scale": [
+        1.204,
+        1.204,
+        1.204
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          -3.0
+        ],
+        [
+          14.0,
+          20.6,
+          17.0
+        ]
+      ],
+      "notes": "Giant pedestal binoculars for the bridge wing."
+    },
+    "combinedarms:naval/ships_bell": {
+      "kind": "part",
+      "scale": [
+        0.831,
+        0.831,
+        0.831
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.0,
+          0.0,
+          4.4
+        ],
+        [
+          13.0,
+          15.4,
+          11.6
+        ]
+      ],
+      "notes": "Brass bell on its bracket."
+    },
+    "combinedarms:naval/foghorn": {
+      "kind": "part",
+      "scale": [
+        1.016,
+        1.016,
+        1.016
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.4,
+          0.0,
+          -9.0
+        ],
+        [
+          13.6,
+          12.6,
+          12.0
+        ]
+      ],
+      "notes": "Pair of trumpet horns for the mast."
+    },
+    "combinedarms:naval/gangway": {
+      "kind": "part",
+      "scale": [
+        2.162,
+        2.162,
+        2.162
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.6,
+          -1.4,
+          -14.4
+        ],
+        [
+          14.4,
+          12.2,
+          30.0
+        ]
+      ],
+      "notes": "Boarding ramp with rails and canvas sides."
+    },
+    "combinedarms:naval/raft_rack": {
+      "kind": "part",
+      "scale": [
+        2.133,
+        2.133,
+        2.133
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          1.0
+        ],
+        [
+          20.0,
+          18.6,
+          15.0
+        ]
+      ],
+      "notes": "Four raft canisters stacked at the rail."
+    },
+    "combinedarms:naval/paravane": {
+      "kind": "part",
+      "scale": [
+        1.443,
+        1.443,
+        1.443
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.6,
+          0.0,
+          -8.0
+        ],
+        [
+          20.6,
+          11.0,
+          23.05
+        ]
+      ],
+      "notes": "WW2 winged float that cuts mine cables."
+    },
+    "combinedarms:naval/cable_reel": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.6,
+          0.0,
+          0.6
+        ],
+        [
+          14.4,
+          16.0,
+          15.4
+        ]
+      ],
+      "notes": "Reel of degaussing or shore-power cable."
+    },
+    "combinedarms:naval/satcom_dome_large": {
+      "kind": "part",
+      "scale": [
+        2.176,
+        2.176,
+        2.176
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.75,
+          0.0,
+          -0.75
+        ],
+        [
+          16.75,
+          25.0,
+          16.75
+        ]
+      ],
+      "notes": "Big white dome on a short tower, for broadband at sea."
+    },
+    "combinedarms:naval/deck_locker": {
+      "kind": "part",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          2.0
+        ],
+        [
+          16.0,
+          16.0,
+          15.0
+        ]
+      ],
+      "notes": "Steel locker with double doors for deck gear."
+    },
+    "combinedarms:naval/signal_flags": {
+      "kind": "part",
+      "scale": [
+        1.694,
+        1.694,
+        1.694
+      ],
+      "pivot": [
+        8.0,
+        -2.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -2.2,
+          6.8
+        ],
+        [
+          9.2,
+          31.8,
+          9.2
+        ]
+      ],
+      "notes": "Line of signal flags to run up from a halyard."
+    },
+    "combinedarms:naval/smoke_float": {
+      "kind": "part",
+      "scale": [
+        1.556,
+        1.556,
+        1.556
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          3.0
+        ],
+        [
+          15.4,
+          13.4,
+          13.0
+        ]
+      ],
+      "notes": "Drops from the rail and lays a smoke screen."
+    },
+    "combinedarms:base/interceptor_launcher": {
+      "kind": "part",
+      "scale": [
+        3.025,
+        3.025,
+        3.025
+      ],
+      "pivot": [
+        7.9333,
+        0.0,
+        11.9667
+      ],
+      "attach": {
+        "box": [
+          7.9333,
+          11.9,
+          25.85
+        ]
+      },
+      "bounds": [
+        [
+          -2.38,
+          -0.0992,
+          -15.8
+        ],
+        [
+          18.2467,
+          12.8917,
+          31.8
+        ]
+      ],
+      "notes": "Trailer launcher with four packs of slim interceptor missiles."
+    },
+    "combinedarms:base/interceptor_box": {
+      "kind": "part",
+      "scale": [
+        3.025,
+        3.025,
+        2.569
+      ],
+      "pivot": [
+        8,
+        8,
+        24
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.4,
+          3.6,
+          -15.1
+        ],
+        [
+          16.4,
+          20.4,
+          26.0
+        ]
+      ],
+      "notes": "The four packs."
+    },
+    "combinedarms:base/ciws_trailer": {
+      "kind": "part",
+      "scale": [
+        2.555,
+        2.555,
+        2.555
+      ],
+      "pivot": [
+        7.9333,
+        -3.9,
+        11.9667
+      ],
+      "attach": {
+        "barrels": [
+          7.9333,
+          13.355,
+          5.62
+        ]
+      },
+      "bounds": [
+        [
+          -2.38,
+          -3.9992,
+          -15.8
+        ],
+        [
+          18.2467,
+          31.8,
+          31.8
+        ]
+      ],
+      "notes": "Close-in gun on a trailer that shoots down rockets and mortar rounds."
+    },
+    "combinedarms:base/ciws_trailer_barrels": {
+      "kind": "part",
+      "scale": [
+        2.555,
+        2.555,
+        1.6
+      ],
+      "pivot": [
+        8,
+        8,
+        16
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.6,
+          2.6,
+          -8.0
+        ],
+        [
+          10.4,
+          10.0,
+          21.0
+        ]
+      ],
+      "notes": "Six 20 mm barrels."
+    },
+    "combinedarms:base/sam_vertical": {
+      "kind": "part",
+      "scale": [
+        2.689,
+        2.689,
+        2.689
+      ],
+      "pivot": [
+        7.7398,
+        -13.0911,
+        11.2894
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.322,
+          -13.1878,
+          -15.8
+        ],
+        [
+          17.8016,
+          31.8,
+          31.8
+        ]
+      ],
+      "notes": "Long-range missiles in four upright tubes that launch straight up."
+    },
+    "combinedarms:base/sam_short_range": {
+      "kind": "part",
+      "scale": [
+        1.753,
+        1.753,
+        1.753
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -2.0
+        ],
+        [
+          18.0,
+          29.2,
+          18.0
+        ]
+      ],
+      "notes": "Vertical boxes of small fast missiles, for guarding a base."
+    },
+    "combinedarms:base/manpads_post": {
+      "kind": "part",
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "tubes": [
+          8.0,
+          17.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          2.0,
+          -6.2096,
+          6.0
+        ],
+        [
+          14.0,
+          15.0,
+          18.0
+        ]
+      ],
+      "notes": "Twin shoulder-type anti-air missiles on a tripod with a seat."
+    },
+    "combinedarms:base/manpads_tubes": {
+      "kind": "part",
+      "scale": [
+        1.207,
+        1.207,
+        0.866
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.4,
+          3.6,
+          -15.0
+        ],
+        [
+          13.6,
+          12.0,
+          16.4
+        ]
+      ],
+      "notes": "Two missile tubes and the sight."
+    },
+    "combinedarms:base/laser_station": {
+      "kind": "part",
+      "scale": [
+        2.681,
+        2.681,
+        2.681
+      ],
+      "pivot": [
+        8.0,
+        -1.8,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.3,
+          -1.8,
+          -8.2
+        ],
+        [
+          20.3,
+          31.8,
+          28.2
+        ]
+      ],
+      "notes": "Containerised laser that burns down drones."
+    },
+    "combinedarms:base/ballistic_launcher": {
+      "kind": "part",
+      "scale": [
+        3.16,
+        3.16,
+        3.16
+      ],
+      "pivot": [
+        7.9333,
+        0.0,
+        11.9667
+      ],
+      "attach": {
+        "arm": [
+          7.9333,
+          12.8917,
+          28.825
+        ]
+      },
+      "bounds": [
+        [
+          -2.38,
+          -0.0992,
+          -15.8
+        ],
+        [
+          18.2467,
+          15.8667,
+          31.8
+        ]
+      ],
+      "notes": "Truck-bed launcher that raises one long missile."
+    },
+    "combinedarms:base/ballistic_launcher_arm": {
+      "kind": "part",
+      "scale": [
+        3.16,
+        3.16,
+        3.156
+      ],
+      "pivot": [
+        8,
+        5,
+        25
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          2.0,
+          -15.6
+        ],
+        [
+          15.0,
+          16.0,
+          28.0
+        ]
+      ],
+      "notes": "Raising arm with its missile."
+    },
+    "combinedarms:base/coastal_missile_launcher": {
+      "kind": "part",
+      "scale": [
+        2.824,
+        2.824,
+        2.824
+      ],
+      "pivot": [
+        7.9333,
+        0.0,
+        11.9667
+      ],
+      "attach": {
+        "tubes": [
+          7.9333,
+          12.8917,
+          25.85
+        ]
+      },
+      "bounds": [
+        [
+          -2.38,
+          -0.0992,
+          -15.8
+        ],
+        [
+          18.2467,
+          13.8833,
+          31.8
+        ]
+      ],
+      "notes": "Anti-ship missiles on a trailer behind the beach."
+    },
+    "combinedarms:base/coastal_missile_tubes": {
+      "kind": "part",
+      "scale": [
+        2.824,
+        2.824,
+        2.376
+      ],
+      "pivot": [
+        8,
+        6,
+        24
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          3.6,
+          -15.1
+        ],
+        [
+          16.0,
+          19.0,
+          28.0
+        ]
+      ],
+      "notes": "Four launch canisters."
+    },
+    "combinedarms:base/rocket_launcher_ww2": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "tubes": [
+          8.0,
+          11.0,
+          10.0
+        ]
+      },
+      "bounds": [
+        [
+          -3.2,
+          0.0,
+          6.0
+        ],
+        [
+          19.2,
+          9.0,
+          32.0
+        ]
+      ],
+      "notes": "WW2 towed rocket launcher with six barrels in a ring."
+    },
+    "combinedarms:base/rocket_launcher_ww2_tubes": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.0
+      ],
+      "pivot": [
+        8,
+        8,
+        6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.7,
+          2.2,
+          -10.0
+        ],
+        [
+          13.3,
+          13.8,
+          14.0
+        ]
+      ],
+      "notes": "The ring of six tubes."
+    },
+    "combinedarms:base/silo": {
+      "kind": "part",
+      "scale": [
+        2.909,
+        2.909,
+        2.909
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.0,
+          0.0,
+          -14.0
+        ],
+        [
+          30.0,
+          13.0,
+          30.0
+        ]
+      ],
+      "notes": "Armoured doors over a buried missile, half open."
+    },
+    "combinedarms:base/howitzer_modern_carriage": {
+      "kind": "part",
+      "scale": [
+        1.809,
+        1.809,
+        1.809
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "barrel": [
+          8.0,
+          12.6,
+          5.0
+        ]
+      },
+      "bounds": [
+        [
+          -5.0,
+          0.0,
+          -14.0
+        ],
+        [
+          21.0,
+          14.0,
+          32.0
+        ]
+      ],
+      "notes": "Lightweight towed 155 mm howitzer."
+    },
+    "combinedarms:base/howitzer_modern_barrel": {
+      "kind": "part",
+      "scale": [
+        1.809,
+        1.809,
+        2.53
+      ],
+      "pivot": [
+        8,
+        8,
+        16
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.1,
+          4.8,
+          -16.0
+        ],
+        [
+          11.9,
+          10.3,
+          27.0
+        ]
+      ],
+      "notes": "Barrel, recoil cylinders and breech."
+    },
+    "combinedarms:base/mortar_heavy": {
+      "kind": "part",
+      "scale": [
+        0.903,
+        0.903,
+        0.903
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "tube": [
+          8.0,
+          2.4,
+          16.0
+        ]
+      },
+      "bounds": [
+        [
+          1.0,
+          -3.6,
+          1.4
+        ],
+        [
+          15.0,
+          15.0,
+          23.0
+        ]
+      ],
+      "notes": "120 mm mortar with its big baseplate and two-legged stand."
+    },
+    "combinedarms:base/mortar_heavy_tube": {
+      "kind": "part",
+      "scale": [
+        0.903,
+        0.903,
+        0.974
+      ],
+      "pivot": [
+        8,
+        8,
+        16
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          6.2,
+          6.2,
+          -14.8
+        ],
+        [
+          9.8,
+          9.8,
+          16.4
+        ]
+      ],
+      "notes": "The tube; it turns about its foot."
+    },
+    "combinedarms:base/grenade_launcher_tripod": {
+      "kind": "part",
+      "scale": [
+        1.267,
+        1.267,
+        1.267
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.4,
+          -5.9476,
+          -9.0
+        ],
+        [
+          15.0,
+          13.0,
+          17.6
+        ]
+      ],
+      "notes": "Automatic grenade launcher on a tripod."
+    },
+    "combinedarms:base/machine_gun_tripod": {
+      "kind": "part",
+      "scale": [
+        1.249,
+        1.249,
+        1.249
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.6,
+          -7.0966,
+          -14.0
+        ],
+        [
+          14.0,
+          13.4,
+          18.0
+        ]
+      ],
+      "notes": ".50 calibre machine gun on a tripod."
+    },
+    "combinedarms:base/recoilless_rifle": {
+      "kind": "part",
+      "scale": [
+        1.236,
+        1.236,
+        1.236
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.6,
+          -5.0015,
+          -15.0
+        ],
+        [
+          12.0,
+          17.3,
+          29.0
+        ]
+      ],
+      "notes": "106 mm recoilless rifle on a tripod."
+    },
+    "combinedarms:base/sentry_gun": {
+      "kind": "part",
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          -10.4
+        ],
+        [
+          16.0,
+          32.0,
+          14.0
+        ]
+      ],
+      "notes": "Automatic gun on a post that watches a gate."
+    },
+    "combinedarms:base/searchlight_ww2": {
+      "kind": "part",
+      "scale": [
+        2.021,
+        2.021,
+        2.021
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "lamp": [
+          8.0,
+          17.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          -3.4,
+          0.0,
+          -3.0
+        ],
+        [
+          19.4,
+          19.0,
+          19.0
+        ]
+      ],
+      "notes": "Big WW2 searchlight on wheels."
+    },
+    "combinedarms:base/searchlight_ww2_lamp": {
+      "kind": "part",
+      "scale": [
+        2.021,
+        2.021,
+        2.021
+      ],
+      "pivot": [
+        8,
+        8,
+        7
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -1.3
+        ],
+        [
+          16.0,
+          17.0,
+          16.0
+        ]
+      ],
+      "notes": "The lamp; it shines in the dark."
+    },
+    "combinedarms:base/drone_catapult": {
+      "kind": "part",
+      "scale": [
+        1.818,
+        1.818,
+        1.818
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          -14.0
+        ],
+        [
+          14.0,
+          14.0,
+          30.0
+        ]
+      ],
+      "notes": "Rail that throws scouting drones into the air."
+    },
+    "combinedarms:base/barrage_balloon": {
+      "kind": "part",
+      "scale": [
+        3.657,
+        3.657,
+        3.657
+      ],
+      "pivot": [
+        8.0,
+        -12.2,
+        5.8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          -12.2,
+          -10.2
+        ],
+        [
+          17.0,
+          31.8,
+          31.8
+        ]
+      ],
+      "notes": "Tethered balloon that keeps low-flying planes away."
+    },
+    "combinedarms:sensor/radar_aesa_truck": {
+      "kind": "part",
+      "scale": [
+        3.025,
+        3.025,
+        3.025
+      ],
+      "pivot": [
+        7.9333,
+        0.0,
+        11.9667
+      ],
+      "attach": {
+        "panel": [
+          7.9333,
+          11.9,
+          17.9167
+        ]
+      },
+      "bounds": [
+        [
+          -2.38,
+          -0.0992,
+          -15.8
+        ],
+        [
+          18.2467,
+          15.8667,
+          31.8
+        ]
+      ],
+      "notes": "Folding flat-panel radar on a trailer."
+    },
+    "combinedarms:sensor/radar_aesa_panel": {
+      "kind": "part",
+      "scale": [
+        3.025,
+        3.025,
+        3.025
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          5.0
+        ],
+        [
+          20.0,
+          31.0,
+          11.6
+        ]
+      ],
+      "notes": "The panel; turn it to search."
+    },
+    "combinedarms:sensor/radar_wall": {
+      "kind": "part",
+      "scale": [
+        4.034,
+        4.034,
+        4.034
+      ],
+      "pivot": [
+        7.1849,
+        -15.8,
+        7.1849
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -12.5736,
+          -15.8,
+          -3.5925
+        ],
+        [
+          26.9434,
+          31.8,
+          26.9434
+        ]
+      ],
+      "notes": "Huge flat radar on a tower that never needs to turn."
+    },
+    "combinedarms:sensor/radar_mast": {
+      "kind": "part",
+      "scale": [
+        3.361,
+        3.361,
+        3.361
+      ],
+      "pivot": [
+        7.9168,
+        -15.701,
+        11.9089
+      ],
+      "attach": {
+        "head": [
+          7.9168,
+          31.8,
+          18.8362
+        ]
+      },
+      "bounds": [
+        [
+          -2.3751,
+          -15.8,
+          -15.8
+        ],
+        [
+          18.2087,
+          31.8,
+          31.701
+        ]
+      ],
+      "notes": "Radar on a tall mast that sees missiles skimming the ground."
+    },
+    "combinedarms:sensor/radar_mast_head": {
+      "kind": "part",
+      "scale": [
+        3.361,
+        3.361,
+        3.361
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          0.0,
+          6.0
+        ],
+        [
+          22.0,
+          14.0,
+          11.0
+        ]
+      ],
+      "notes": "The turning head."
+    },
+    "combinedarms:sensor/radar_tracking_dish": {
+      "kind": "part",
+      "scale": [
+        3.674,
+        3.674,
+        3.674
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "dish": [
+          8.0,
+          23.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        [
+          19.0,
+          27.0,
+          19.0
+        ]
+      ],
+      "notes": "Large dish that follows one target closely."
+    },
+    "combinedarms:sensor/radar_tracking_dish_head": {
+      "kind": "part",
+      "scale": [
+        3.674,
+        3.674,
+        3.674
+      ],
+      "pivot": [
+        8,
+        8,
+        7
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.6,
+          -4.6,
+          -11.0
+        ],
+        [
+          20.6,
+          20.6,
+          12.0
+        ]
+      ],
+      "notes": "The dish and its feed horn."
+    },
+    "combinedarms:sensor/radar_height_finder": {
+      "kind": "part",
+      "scale": [
+        3.345,
+        3.345,
+        3.345
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "dish": [
+          8.0,
+          20.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          22.0,
+          16.0
+        ]
+      ],
+      "notes": "Tall nodding dish that measures how high a plane flies."
+    },
+    "combinedarms:sensor/radar_height_finder_dish": {
+      "kind": "part",
+      "scale": [
+        3.345,
+        3.345,
+        3.345
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.4,
+          -14.6,
+          -10.0
+        ],
+        [
+          12.6,
+          30.6,
+          9.0
+        ]
+      ],
+      "notes": "The nodding dish."
+    },
+    "combinedarms:sensor/radar_wurzburg": {
+      "kind": "part",
+      "scale": [
+        3.733,
+        3.733,
+        3.733
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "dish": [
+          8.0,
+          22.0,
+          7.0
+        ]
+      },
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          17.0,
+          24.0,
+          18.0
+        ]
+      ],
+      "notes": "Lattice dish that guided flak and night fighters."
+    },
+    "combinedarms:sensor/radar_wurzburg_dish": {
+      "kind": "part",
+      "scale": [
+        3.733,
+        3.733,
+        3.733
+      ],
+      "pivot": [
+        8,
+        8,
+        4
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.6,
+          -5.6,
+          -11.0
+        ],
+        [
+          21.6,
+          21.6,
+          5.0
+        ]
+      ],
+      "notes": "The dish."
+    },
+    "combinedarms:sensor/radar_freya": {
+      "kind": "part",
+      "scale": [
+        2.751,
+        2.751,
+        2.751
+      ],
+      "pivot": [
+        8.0,
+        -12.4,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          -12.4,
+          0.0
+        ],
+        [
+          18.0,
+          31.8,
+          16.0
+        ]
+      ],
+      "notes": "Tall frame of dipoles on a turning cabin."
+    },
+    "combinedarms:sensor/radar_yagi": {
+      "kind": "part",
+      "scale": [
+        3.273,
+        3.273,
+        3.273
+      ],
+      "pivot": [
+        8.0,
+        -4.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.0,
+          -4.2,
+          -8.0
+        ],
+        [
+          30.0,
+          31.8,
+          16.0
+        ]
+      ],
+      "notes": "Rows of long aerials that can spot stealthy aircraft."
+    },
+    "combinedarms:sensor/radome_tower": {
+      "kind": "part",
+      "scale": [
+        4.034,
+        4.034,
+        4.034
+      ],
+      "pivot": [
+        7.7714,
+        -15.8,
+        7.7714
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -3.06,
+          -15.8,
+          -3.06
+        ],
+        [
+          18.6029,
+          31.8,
+          18.6029
+        ]
+      ],
+      "notes": "White golf-ball dome on a steel tower."
+    },
+    "combinedarms:sensor/radar_airport": {
+      "kind": "part",
+      "scale": [
+        4.096,
+        4.096,
+        4.096
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "dish": [
+          8.0,
+          25.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          2.0
+        ],
+        [
+          14.0,
+          25.0,
+          14.0
+        ]
+      ],
+      "notes": "Orange lattice radar that guides aircraft in to land."
+    },
+    "combinedarms:sensor/radar_airport_dish": {
+      "kind": "part",
+      "scale": [
+        4.096,
+        4.096,
+        4.096
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.6,
+          0.0,
+          -8.0
+        ],
+        [
+          24.6,
+          19.0,
+          10.0
+        ]
+      ],
+      "notes": "The turning dish."
+    },
+    "combinedarms:sensor/radar_horizon": {
+      "kind": "part",
+      "scale": [
+        4.87,
+        4.87,
+        4.87
+      ],
+      "pivot": [
+        8.0,
+        -4.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.0,
+          -4.2,
+          5.0
+        ],
+        [
+          31.0,
+          31.8,
+          11.4
+        ]
+      ],
+      "notes": "Line of tall aerials that sees far past the horizon."
+    },
+    "combinedarms:sensor/sat_dish_ground": {
+      "kind": "part",
+      "scale": [
+        3.52,
+        3.52,
+        3.52
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "dish": [
+          8.0,
+          18.0,
+          8.0
+        ]
+      },
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          16.0,
+          20.0,
+          16.0
+        ]
+      ],
+      "notes": "Large communications dish aimed at the sky."
+    },
+    "combinedarms:sensor/sat_dish_ground_dish": {
+      "kind": "part",
+      "scale": [
+        3.52,
+        3.52,
+        3.52
+      ],
+      "pivot": [
+        8,
+        8,
+        7
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.6,
+          -5.6,
+          -12.0
+        ],
+        [
+          21.6,
+          21.6,
+          7.0
+        ]
+      ],
+      "notes": "The dish."
+    },
+    "combinedarms:sensor/comms_tower": {
+      "kind": "part",
+      "scale": [
+        4.706,
+        4.706,
+        4.706
+      ],
+      "pivot": [
+        6.6341,
+        -15.8,
+        6.6341
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -15.8,
+          0.0
+        ],
+        [
+          13.2683,
+          31.8,
+          13.2683
+        ]
+      ],
+      "notes": "Lattice tower with dishes, panels and a red light."
+    },
+    "combinedarms:medical/bed": {
+      "kind": "part",
+      "scale": [
+        0.923,
+        0.923,
+        0.923
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -10.4
+        ],
+        [
+          16.0,
+          17.0,
+          26.0
+        ]
+      ],
+      "notes": "Ward bed with rails and a raised head."
+    },
+    "combinedarms:medical/stretcher": {
+      "kind": "part",
+      "scale": [
+        0.822,
+        0.822,
+        0.822
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.8,
+          0.0,
+          -13.4
+        ],
+        [
+          14.2,
+          4.2,
+          29.4
+        ]
+      ],
+      "notes": "Folding canvas stretcher."
+    },
+    "combinedarms:medical/gurney": {
+      "kind": "part",
+      "scale": [
+        0.941,
+        0.941,
+        0.941
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.4,
+          0.0,
+          -9.0
+        ],
+        [
+          15.6,
+          15.0,
+          25.0
+        ]
+      ],
+      "notes": "Wheeled trolley for moving a patient."
+    },
+    "combinedarms:medical/operating_table": {
+      "kind": "part",
+      "scale": [
+        0.988,
+        0.988,
+        0.988
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          0.0,
+          -9.0
+        ],
+        [
+          22.0,
+          12.6,
+          25.0
+        ]
+      ],
+      "notes": "Table on a single column with armrests."
+    },
+    "combinedarms:medical/operating_light": {
+      "kind": "part",
+      "scale": [
+        0.878,
+        0.878,
+        0.878
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.4,
+          3.1,
+          2.6
+        ],
+        [
+          24.4,
+          16.0,
+          13.4
+        ]
+      ],
+      "notes": "Ceiling lamp for the operating table; it hangs from the block above."
+    },
+    "combinedarms:medical/iv_stand": {
+      "kind": "part",
+      "scale": [
+        1.007,
+        1.007,
+        1.007
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.6,
+          0.0,
+          1.6
+        ],
+        [
+          14.4,
+          30.2,
+          14.4
+        ]
+      ],
+      "notes": "Stand with two drip bags and a pump."
+    },
+    "combinedarms:medical/monitor": {
+      "kind": "part",
+      "scale": [
+        1.024,
+        1.024,
+        1.024
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.8,
+          0.0,
+          1.6
+        ],
+        [
+          15.2,
+          25.0,
+          14.4
+        ]
+      ],
+      "notes": "Heart and breathing monitor on a wheeled stand."
+    },
+    "combinedarms:medical/ventilator": {
+      "kind": "part",
+      "scale": [
+        1.091,
+        1.091,
+        1.091
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.0,
+          0.0,
+          -6.0
+        ],
+        [
+          14.0,
+          22.0,
+          13.0
+        ]
+      ],
+      "notes": "Breathing machine with its tubes."
+    },
+    "combinedarms:medical/ct_scanner": {
+      "kind": "part",
+      "scale": [
+        1.363,
+        1.363,
+        1.363
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.0,
+          0.0,
+          -16.0
+        ],
+        [
+          22.0,
+          28.0,
+          24.0
+        ]
+      ],
+      "notes": "Ring scanner with its sliding table."
+    },
+    "combinedarms:medical/xray_arm": {
+      "kind": "part",
+      "scale": [
+        1.067,
+        1.067,
+        1.067
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.6,
+          0.0,
+          -11.45
+        ],
+        [
+          13.4,
+          27.0,
+          27.0
+        ]
+      ],
+      "notes": "C-shaped X-ray arm on wheels."
+    },
+    "combinedarms:medical/wheelchair": {
+      "kind": "part",
+      "scale": [
+        0.835,
+        0.835,
+        0.835
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          -2.6
+        ],
+        [
+          15.0,
+          18.2,
+          17.0
+        ]
+      ],
+      "notes": "Folding wheelchair."
+    },
+    "combinedarms:medical/medicine_cabinet": {
+      "kind": "part",
+      "scale": [
+        1.169,
+        1.169,
+        1.169
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          5.2
+        ],
+        [
+          16.0,
+          26.0,
+          16.0
+        ]
+      ],
+      "notes": "Glass-fronted cupboard for medicines."
+    },
+    "combinedarms:medical/crash_cart": {
+      "kind": "part",
+      "scale": [
+        0.864,
+        0.864,
+        0.864
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.6,
+          0.0,
+          2.2
+        ],
+        [
+          15.4,
+          25.0,
+          13.8
+        ]
+      ],
+      "notes": "Red drawer trolley with a defibrillator on top."
+    },
+    "combinedarms:medical/blood_fridge": {
+      "kind": "part",
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          15.0,
+          18.4,
+          15.0
+        ]
+      ],
+      "notes": "Small fridge with labelled blood bags."
+    },
+    "combinedarms:medical/scrub_sink": {
+      "kind": "part",
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          3.0
+        ],
+        [
+          16.0,
+          25.0,
+          16.0
+        ]
+      ],
+      "notes": "Steel sink where surgeons wash their hands."
+    },
+    "combinedarms:medical/dental_chair": {
+      "kind": "part",
+      "scale": [
+        1.108,
+        1.108,
+        1.108
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.4,
+          0.0,
+          -9.0
+        ],
+        [
+          21.0,
+          26.0,
+          32.0
+        ]
+      ],
+      "notes": "Dentist\u2019s chair with lamp and tool arm."
+    },
+    "combinedarms:medical/oxygen_rack": {
+      "kind": "part",
+      "scale": [
+        1.067,
+        1.067,
+        1.067
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          4.0
+        ],
+        [
+          16.0,
+          21.0,
+          12.0
+        ]
+      ],
+      "notes": "Rack of green oxygen bottles."
+    },
+    "combinedarms:medical/curtain": {
+      "kind": "part",
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.0,
+          0.0,
+          7.4
+        ],
+        [
+          24.0,
+          32.0,
+          8.6
+        ]
+      ],
+      "notes": "Curtain on a rail to screen off a bed."
+    },
+    "combinedarms:medical/surgical_tray": {
+      "kind": "part",
+      "scale": [
+        1.024,
+        1.024,
+        1.024
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.0,
+          0.0,
+          2.8
+        ],
+        [
+          15.0,
+          16.4,
+          13.2
+        ]
+      ],
+      "notes": "Wheeled tray of surgical tools."
+    },
+    "combinedarms:hangar/tow_tractor": {
+      "kind": "part",
+      "scale": [
+        1.432,
+        1.432,
+        1.432
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.6,
+          -0.2,
+          -12.0
+        ],
+        [
+          16.6,
+          16.0,
+          26.0
+        ]
+      ],
+      "notes": "Low yellow tractor that pulls aircraft around the deck."
+    },
+    "combinedarms:hangar/bomb_cart": {
+      "kind": "part",
+      "scale": [
+        0.904,
+        0.904,
+        0.904
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        12.2
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -15.8
+        ],
+        [
+          17.0,
+          9.0,
+          30.2
+        ]
+      ],
+      "notes": "Trolley that carries bombs and missiles to the aircraft."
+    },
+    "combinedarms:hangar/bomb_loader": {
+      "kind": "part",
+      "scale": [
+        1.313,
+        1.313,
+        1.313
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.6,
+          0.0,
+          -15.0
+        ],
+        [
+          16.6,
+          14.6,
+          24.0
+        ]
+      ],
+      "notes": "Lift truck that raises a bomb to the wing."
+    },
+    "combinedarms:hangar/tool_chest": {
+      "kind": "part",
+      "scale": [
+        1.082,
+        1.082,
+        1.082
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.4,
+          0.0,
+          2.6
+        ],
+        [
+          18.4,
+          17.0,
+          13.4
+        ]
+      ],
+      "notes": "Red rolling tool chest."
+    },
+    "combinedarms:hangar/aircraft_jack": {
+      "kind": "part",
+      "scale": [
+        1.144,
+        1.144,
+        1.144
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.4,
+          -4.5811,
+          1.4
+        ],
+        [
+          16.0,
+          23.4,
+          14.6
+        ]
+      ],
+      "notes": "Tripod jack that lifts an aircraft off its wheels."
+    },
+    "combinedarms:hangar/work_stand": {
+      "kind": "part",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -11.0
+        ],
+        [
+          18.0,
+          32.0,
+          26.05
+        ]
+      ],
+      "notes": "Wheeled platform with steps for working on aircraft."
+    },
+    "combinedarms:hangar/engine_stand": {
+      "kind": "part",
+      "scale": [
+        1.676,
+        1.676,
+        1.676
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -13.0
+        ],
+        [
+          16.0,
+          16.4,
+          29.0
+        ]
+      ],
+      "notes": "Jet engine out of its aircraft, on a transport stand."
+    },
+    "combinedarms:hangar/fire_truck": {
+      "kind": "part",
+      "scale": [
+        1.646,
+        1.646,
+        1.646
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.6,
+          -0.2,
+          -10.6
+        ],
+        [
+          16.6,
+          17.8,
+          24.4
+        ]
+      ],
+      "notes": "Small fire truck with a foam cannon."
+    },
+    "combinedarms:hangar/forklift": {
+      "kind": "part",
+      "scale": [
+        1.32,
+        1.32,
+        1.32
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.4,
+          0.0,
+          -16.0
+        ],
+        [
+          16.4,
+          28.0,
+          24.0
+        ]
+      ],
+      "notes": "Forklift for the hangar and stores."
+    },
+    "combinedarms:hangar/fuel_cart": {
+      "kind": "part",
+      "scale": [
+        1.219,
+        1.219,
+        1.219
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        9.2
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -15.8
+        ],
+        [
+          17.0,
+          16.6,
+          27.5
+        ]
+      ],
+      "notes": "Tank and hose reel for refuelling aircraft."
+    },
+    "combinedarms:hangar/power_cart": {
+      "kind": "part",
+      "scale": [
+        1.088,
+        1.088,
+        1.088
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.4,
+          0.0,
+          -9.4
+        ],
+        [
+          16.4,
+          16.0,
+          20.0
+        ]
+      ],
+      "notes": "Generator cart that starts an aircraft\u2019s engines."
+    },
+    "combinedarms:hangar/hoist": {
+      "kind": "part",
+      "scale": [
+        1.641,
+        1.641,
+        1.641
+      ],
+      "pivot": [
+        8.0,
+        -5.2,
+        8.0
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -9.0,
+          -5.25,
+          -5.0
+        ],
+        [
+          25.0,
+          31.8,
+          21.0
+        ]
+      ],
+      "notes": "Rolling gantry with a chain hoist."
+    },
+    "combinedarms:hangar/helicopter_dolly": {
+      "kind": "part",
+      "scale": [
+        1.035,
+        1.035,
+        1.035
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.6,
+          0.0,
+          -16.0
+        ],
+        [
+          18.6,
+          5.6,
+          18.0
+        ]
+      ],
+      "notes": "Low powered dolly that moves a helicopter into its hangar."
+    },
+    "combinedarms:hangar/missile_rack": {
+      "kind": "part",
+      "scale": [
+        1.477,
+        1.477,
+        1.477
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.05,
+          0.0,
+          -13.0
+        ],
+        [
+          18.05,
+          22.2,
+          26.0
+        ]
+      ],
+      "notes": "Wheeled rack holding six missiles."
+    },
+    "combinedarms:hangar/bomb_rack_cart": {
+      "kind": "part",
+      "scale": [
+        1.342,
+        1.342,
+        1.342
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -9.0
+        ],
+        [
+          17.0,
+          15.4,
+          22.0
+        ]
+      ],
+      "notes": "Pallet with four bombs strapped down."
+    },
+    "combinedarms:hangar/drop_tank_rack": {
+      "kind": "part",
+      "scale": [
+        1.778,
+        1.778,
+        1.778
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -15.0
+        ],
+        [
+          18.0,
+          20.0,
+          30.0
+        ]
+      ],
+      "notes": "Two drop tanks on a storage rack."
+    },
+    "combinedarms:hangar/chock": {
+      "kind": "part",
+      "scale": [
+        0.632,
+        0.632,
+        0.632
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.4,
+          0.0,
+          2.9
+        ],
+        [
+          15.6,
+          4.0,
+          13.1
+        ]
+      ],
+      "notes": "Pair of yellow chocks on a rope."
+    },
+    "combinedarms:hangar/chain_rack": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          12.0
+        ],
+        [
+          16.0,
+          16.0,
+          16.0
+        ]
+      ],
+      "notes": "Wall rack of aircraft tie-down chains."
+    },
+    "combinedarms:hangar/cargo_pallet": {
+      "kind": "part",
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          -4.0
+        ],
+        [
+          20.0,
+          18.0,
+          20.0
+        ]
+      ],
+      "notes": "Air-cargo pallet under a net."
+    },
+    "combinedarms:hangar/ready_room_chair": {
+      "kind": "part",
+      "scale": [
+        0.867,
+        0.867,
+        0.867
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          2.0
+        ],
+        [
+          15.4,
+          24.0,
+          14.0
+        ]
+      ],
+      "notes": "Leather briefing seat for pilots."
+    },
+    "combinedarms:hangar/landing_aid": {
+      "kind": "part",
+      "scale": [
+        1.818,
+        1.818,
+        1.818
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.0,
+          0.0,
+          2.0
+        ],
+        [
+          30.0,
+          24.0,
+          16.0
+        ]
+      ],
+      "notes": "Lights that show a pilot the right path down to the deck."
+    },
+    "combinedarms:hangar/blast_deflector": {
+      "kind": "part",
+      "scale": [
+        3.818,
+        3.818,
+        3.818
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.05,
+          0.0,
+          -13.05
+        ],
+        [
+          31.05,
+          16.0,
+          12.0
+        ]
+      ],
+      "notes": "Raised deck panel that throws jet exhaust upward."
+    },
+    "combinedarms:hangar/catapult_shuttle": {
+      "kind": "part",
+      "scale": [
+        1.333,
+        1.333,
+        1.333
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.0,
+          0.0,
+          -16.0
+        ],
+        [
+          11.0,
+          4.8,
+          32.0
+        ]
+      ],
+      "notes": "The hook in the deck slot that launches aircraft."
+    },
+    "combinedarms:hangar/arresting_wire": {
+      "kind": "part",
+      "scale": [
+        5.333,
+        5.333,
+        5.333
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          0.0,
+          5.0
+        ],
+        [
+          32.0,
+          2.4,
+          11.0
+        ]
+      ],
+      "notes": "Wire across the deck that stops a landing aircraft. Set several in a row."
+    },
+    "combinedarms:hangar/lso_platform": {
+      "kind": "part",
+      "scale": [
+        1.755,
+        1.755,
+        1.755
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          -0.4,
+          -2.0
+        ],
+        [
+          25.0,
+          26.0,
+          22.4
+        ]
+      ],
+      "notes": "Railed platform with a console for the landing officer."
+    },
+    "combinedarms:hangar/crash_crane": {
+      "kind": "part",
+      "scale": [
+        3.564,
+        3.564,
+        3.564
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.0,
+          0.0,
+          -14.0
+        ],
+        [
+          21.0,
+          31.0,
+          26.4
+        ]
+      ],
+      "notes": "Mobile crane that lifts wrecked aircraft off the deck."
+    },
+    "combinedarms:hangar/deck_tractor_bar": {
+      "kind": "part",
+      "scale": [
+        1.43,
+        1.43,
+        1.43
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.6,
+          0.0,
+          -16.0
+        ],
+        [
+          13.4,
+          4.0,
+          31.0
+        ]
+      ],
+      "notes": "Bar that links a tractor to an aircraft\u2019s nose wheel."
+    },
+    "combinedarms:hangar/landing_craft": {
+      "kind": "part",
+      "scale": [
+        4.891,
+        4.891,
+        4.891
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.4,
+          -5.0,
+          -14.8
+        ],
+        [
+          21.4,
+          26.0,
+          31.0
+        ]
+      ],
+      "notes": "Ramped boat that carries a tank or troops to the beach."
+    },
+    "combinedarms:hangar/hovercraft": {
+      "kind": "part",
+      "scale": [
+        6.071,
+        6.071,
+        6.071
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -8.8,
+          0.0,
+          -14.4
+        ],
+        [
+          24.8,
+          21.0,
+          30.4
+        ]
+      ],
+      "notes": "Hovercraft that rides over the surf with vehicles on board."
+    },
+    "combinedarms:munition/aam_radar": {
+      "kind": "munition",
+      "scale": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.0,
+          4.0,
+          -15.0
+        ],
+        [
+          12.0,
+          12.0,
+          30.05
+        ]
+      ],
+      "notes": "Medium-range radar-guided air-to-air missile."
+    },
+    "combinedarms:munition/aam_ramjet": {
+      "kind": "munition",
+      "scale": [
+        1.282,
+        1.282,
+        1.282
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.2,
+          4.2,
+          -15.5
+        ],
+        [
+          11.8,
+          11.8,
+          30.05
+        ]
+      ],
+      "notes": "Long-range air-to-air missile with ramjet intakes."
+    },
+    "combinedarms:munition/aam_heavy": {
+      "kind": "munition",
+      "scale": [
+        1.522,
+        1.522,
+        1.522
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.8,
+          2.8,
+          -14.0
+        ],
+        [
+          13.2,
+          13.2,
+          28.05
+        ]
+      ],
+      "notes": "Very long-range interceptor missile for big fighters."
+    },
+    "combinedarms:munition/anti_radar_missile": {
+      "kind": "munition",
+      "scale": [
+        1.465,
+        1.465,
+        1.465
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.8,
+          1.8,
+          -15.5
+        ],
+        [
+          14.2,
+          14.2,
+          30.05
+        ]
+      ],
+      "notes": "Homes in on enemy radars."
+    },
+    "combinedarms:munition/tv_missile": {
+      "kind": "munition",
+      "scale": [
+        0.974,
+        0.974,
+        0.974
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.4,
+          1.4,
+          -14.0
+        ],
+        [
+          14.6,
+          14.6,
+          27.05
+        ]
+      ],
+      "notes": "Short, stout air-to-ground missile with a glass nose."
+    },
+    "combinedarms:munition/laser_missile": {
+      "kind": "munition",
+      "scale": [
+        0.613,
+        0.613,
+        0.613
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.4,
+          2.4,
+          -14.5
+        ],
+        [
+          13.6,
+          13.6,
+          28.05
+        ]
+      ],
+      "notes": "Helicopter missile with a laser seeker."
+    },
+    "combinedarms:munition/stealth_missile": {
+      "kind": "munition",
+      "scale": [
+        1.587,
+        1.587,
+        1.587
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          5.2,
+          -15.3
+        ],
+        [
+          22.0,
+          14.0,
+          28.05
+        ]
+      ],
+      "notes": "Faceted, radar-dodging cruise missile with folding wings."
+    },
+    "combinedarms:munition/naval_strike_missile": {
+      "kind": "munition",
+      "scale": [
+        1.407,
+        1.407,
+        1.407
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -1.0,
+          3.2,
+          -14.4
+        ],
+        [
+          17.0,
+          12.8,
+          31.1
+        ]
+      ],
+      "notes": "Modern sea-skimming missile with a glass seeker."
+    },
+    "combinedarms:munition/supersonic_missile": {
+      "kind": "munition",
+      "scale": [
+        2.887,
+        2.887,
+        2.887
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.4,
+          2.4,
+          -15.5
+        ],
+        [
+          13.6,
+          13.6,
+          31.05
+        ]
+      ],
+      "notes": "Big ramjet anti-ship missile with its intake in the nose."
+    },
+    "combinedarms:munition/interceptor": {
+      "kind": "munition",
+      "scale": [
+        2.237,
+        2.237,
+        2.237
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.8,
+          3.8,
+          -15.8
+        ],
+        [
+          12.2,
+          12.2,
+          31.05
+        ]
+      ],
+      "notes": "Ship-launched interceptor on a booster, for high targets."
+    },
+    "combinedarms:munition/sam_medium": {
+      "kind": "munition",
+      "scale": [
+        1.284,
+        1.284,
+        1.284
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.6,
+          3.6,
+          -15.5
+        ],
+        [
+          12.4,
+          12.4,
+          30.1
+        ]
+      ],
+      "notes": "Packs four to a launch cell."
+    },
+    "combinedarms:munition/shoulder_missile": {
+      "kind": "munition",
+      "scale": [
+        0.545,
+        0.545,
+        0.545
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.1,
+          5.1,
+          -14.6
+        ],
+        [
+          10.9,
+          10.9,
+          30.0
+        ]
+      ],
+      "notes": "Small heat-seeking missile fired by a soldier."
+    },
+    "combinedarms:munition/ballistic_missile": {
+      "kind": "munition",
+      "scale": [
+        2.547,
+        2.547,
+        2.547
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.4,
+          2.4,
+          -15.8
+        ],
+        [
+          13.6,
+          13.6,
+          30.05
+        ]
+      ],
+      "notes": "Short-range ballistic missile, launched from a truck."
+    },
+    "combinedarms:munition/submarine_missile": {
+      "kind": "munition",
+      "scale": [
+        3.379,
+        3.379,
+        3.379
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.55,
+          3.55,
+          -15.8
+        ],
+        [
+          12.45,
+          12.45,
+          31.55
+        ]
+      ],
+      "notes": "Large missile for a submarine's vertical tubes."
+    },
+    "combinedarms:munition/asroc": {
+      "kind": "munition",
+      "scale": [
+        1.864,
+        1.864,
+        1.864
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.6,
+          3.6,
+          -12.0
+        ],
+        [
+          12.4,
+          12.4,
+          30.05
+        ]
+      ],
+      "notes": "Carries a light torpedo to a distant submarine."
+    },
+    "combinedarms:munition/rocket_torpedo": {
+      "kind": "munition",
+      "scale": [
+        2.783,
+        2.783,
+        2.783
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.4,
+          5.4,
+          -15.6
+        ],
+        [
+          10.6,
+          10.6,
+          31.55
+        ]
+      ],
+      "notes": "Rocket torpedo that rides in its own bubble."
+    },
+    "combinedarms:munition/bomb_laser": {
+      "kind": "munition",
+      "scale": [
+        1.168,
+        1.168,
+        1.168
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.4,
+          2.4,
+          -15.2
+        ],
+        [
+          13.6,
+          13.6,
+          30.0
+        ]
+      ],
+      "notes": "General-purpose bomb with a laser seeker and pop-out wings."
+    },
+    "combinedarms:munition/bomb_satellite": {
+      "kind": "munition",
+      "scale": [
+        1.418,
+        1.418,
+        1.418
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.6,
+          2.6,
+          -14.0
+        ],
+        [
+          13.4,
+          13.4,
+          30.0
+        ]
+      ],
+      "notes": "General-purpose bomb with strakes and a guidance tail."
+    },
+    "combinedarms:munition/bomb_retarded": {
+      "kind": "munition",
+      "scale": [
+        0.898,
+        0.898,
+        0.898
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.15,
+          5.15,
+          -13.0
+        ],
+        [
+          10.85,
+          10.85,
+          28.0
+        ]
+      ],
+      "notes": "Its tail petals open to slow it, for low-level attacks."
+    },
+    "combinedarms:munition/bomb_bunker": {
+      "kind": "munition",
+      "scale": [
+        1.966,
+        1.966,
+        1.966
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.8,
+          2.8,
+          -15.4
+        ],
+        [
+          13.2,
+          13.2,
+          31.0
+        ]
+      ],
+      "notes": "Long, heavy and narrow, to punch through concrete."
+    },
+    "combinedarms:munition/bomb_fire": {
+      "kind": "munition",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          4.75,
+          4.75,
+          -14.0
+        ],
+        [
+          11.25,
+          11.8,
+          30.0
+        ]
+      ],
+      "notes": "Smooth finless canister that tumbles as it falls."
+    },
+    "combinedarms:munition/bomb_air_blast": {
+      "kind": "munition",
+      "scale": [
+        3.308,
+        3.308,
+        3.308
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -2.0,
+          0.6,
+          -14.5
+        ],
+        [
+          18.0,
+          15.4,
+          30.0
+        ]
+      ],
+      "notes": "Enormous guided bomb pushed out of a cargo aircraft."
+    },
+    "combinedarms:munition/bomb_small_winged": {
+      "kind": "munition",
+      "scale": [
+        0.678,
+        0.678,
+        0.678
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -6.0,
+          3.8,
+          -14.5
+        ],
+        [
+          22.0,
+          12.2,
+          28.0
+        ]
+      ],
+      "notes": "Small precision bomb with a folding diamond wing."
+    },
+    "combinedarms:munition/bomb_guided_ww2": {
+      "kind": "munition",
+      "scale": [
+        1.214,
+        1.214,
+        1.214
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -4.0,
+          3.8,
+          -13.5
+        ],
+        [
+          20.0,
+          12.2,
+          30.0
+        ]
+      ],
+      "notes": "Heavy armour-piercing glide bomb steered by radio."
+    },
+    "combinedarms:munition/depth_bomb": {
+      "kind": "munition",
+      "scale": [
+        0.631,
+        0.631,
+        0.631
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.4,
+          3.4,
+          -9.5
+        ],
+        [
+          12.6,
+          12.6,
+          26.0
+        ]
+      ],
+      "notes": "Flat-nosed bomb dropped on submarines."
+    },
+    "combinedarms:munition/rocket_heavy": {
+      "kind": "munition",
+      "scale": [
+        1.164,
+        1.164,
+        1.164
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          2.6,
+          2.6,
+          -14.5
+        ],
+        [
+          13.4,
+          13.4,
+          28.1
+        ]
+      ],
+      "notes": "Bomb-sized rocket for attacking ships."
+    },
+    "combinedarms:munition/rocket_fast": {
+      "kind": "munition",
+      "scale": [
+        1.007,
+        1.007,
+        1.007
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          5.0,
+          5.0,
+          -14.5
+        ],
+        [
+          11.0,
+          11.0,
+          30.0
+        ]
+      ],
+      "notes": "Fast 5-inch rocket fired from a pod."
+    },
+    "combinedarms:munition/flying_bomb": {
+      "kind": "munition",
+      "scale": [
+        2.85,
+        2.85,
+        2.85
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.0,
+          5.7,
+          -15.6
+        ],
+        [
+          23.0,
+          14.7,
+          31.0
+        ]
+      ],
+      "notes": "Pulsejet cruise missile launched from a ramp."
+    },
+    "combinedarms:munition/drone_boat": {
+      "kind": "munition",
+      "scale": [
+        1.857,
+        1.857,
+        1.857
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {
+        "camera": [
+          8.0,
+          16.5,
+          21.0
+        ]
+      },
+      "bounds": [
+        [
+          3.0,
+          2.0,
+          -15.8
+        ],
+        [
+          13.0,
+          17.6,
+          31.6
+        ]
+      ],
+      "notes": "Low, uncrewed attack boat with a camera mast."
+    },
+    "combinedarms:munition/drone_quad": {
+      "kind": "munition",
+      "scale": [
+        0.651,
+        0.651,
+        0.651
+      ],
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.6,
+          4.6,
+          2.3
+        ],
+        [
+          16.6,
+          10.0,
+          13.7
+        ]
+      ],
+      "notes": "Small camera or grenade drone."
     }
   },
   "block_models": {
@@ -5776,6 +10921,9 @@
     "minecraft:cobbled_deepslate_stairs": "Sky Blue Paint Stairs",
     "minecraft:cobbled_deepslate_slab": "Sky Blue Paint Slab",
     "minecraft:cobbled_deepslate_wall": "Sky Blue Paint Wall",
+    "minecraft:polished_andesite": "Stealth Superstructure",
+    "minecraft:polished_andesite_stairs": "Stealth Superstructure Stairs",
+    "minecraft:polished_andesite_slab": "Stealth Superstructure Slab",
     "minecraft:oxidized_cut_copper": "Zinc Chromate Primer",
     "minecraft:oxidized_cut_copper_stairs": "Zinc Chromate Primer Stairs",
     "minecraft:oxidized_cut_copper_slab": "Zinc Chromate Primer Slab",
@@ -5885,6 +11033,10 @@
     "minecraft:iron_door": "Watertight Door (redstone)",
     "minecraft:crimson_door": "Watertight Door (opens by hand)",
     "minecraft:warped_door": "Cabin Door (opens by hand)",
+    "minecraft:pale_oak_door": "Modern Watertight Door (opens by hand)",
+    "minecraft:poplar_door": "Blast Door (opens by hand)",
+    "minecraft:pale_oak_trapdoor": "Flush Deck Hatch (opens by hand)",
+    "minecraft:poplar_trapdoor": "Launch Cell Lid (opens by hand)",
     "minecraft:iron_trapdoor": "Watertight Hatch (redstone)",
     "minecraft:crimson_trapdoor": "Watertight Hatch (opens by hand)",
     "minecraft:warped_trapdoor": "Grating Hatch (opens by hand)",
@@ -5908,6 +11060,10 @@
     "minecraft:purple_stained_glass_pane": "Aircraft Canopy Pane",
     "minecraft:pink_stained_glass": "Hangar Window",
     "minecraft:pink_stained_glass_pane": "Hangar Window Pane",
+    "minecraft:orange_stained_glass": "Gold-tinted Bridge Window",
+    "minecraft:orange_stained_glass_pane": "Gold-tinted Bridge Window Pane",
+    "minecraft:cyan_stained_glass": "Frameless Window",
+    "minecraft:cyan_stained_glass_pane": "Frameless Window Pane",
     "minecraft:bamboo_block": "Dock Piling",
     "minecraft:stripped_bamboo_block": "Steel Girder",
     "minecraft:cobweb": "Barbed Wire",
@@ -6064,6 +11220,28 @@
     "minecraft:lapis_block": "Locker Bank",
     "minecraft:stripped_mangrove_log": "Boat Planking",
     "minecraft:stripped_cherry_log": "Oil Drum",
+    "minecraft:nether_wart_block": "Red-oxide Primer",
+    "minecraft:warped_wart_block": "Antifouling Blue",
+    "minecraft:resin_block": "Rescue Orange Paint",
+    "minecraft:coal_block": "Sooty Funnel Black",
+    "minecraft:chiseled_sandstone": "Vertical Launch Cells",
+    "minecraft:stripped_pale_oak_wood": "Phased-array Tiles",
+    "minecraft:pale_oak_wood": "Antenna Panel",
+    "minecraft:stripped_pale_oak_log": "Missile Canister",
+    "minecraft:stripped_jungle_wood": "Boat Bay Shutter",
+    "minecraft:stripped_acacia_wood": "Intake Louvers",
+    "minecraft:stripped_acacia_log": "Ventilation Duct",
+    "minecraft:stripped_jungle_log": "Insulated Pipe",
+    "minecraft:acacia_wood": "Hull Frames",
+    "minecraft:jungle_wood": "Passageway Bulkhead",
+    "minecraft:stripped_poplar_wood": "Compartment Number",
+    "minecraft:poplar_wood": "Galley Steel",
+    "minecraft:stripped_poplar_log": "Rubber Fender",
+    "minecraft:smooth_sandstone": "Red Non-skid Deck",
+    "minecraft:smooth_sandstone_stairs": "Red Non-skid Deck Stairs",
+    "minecraft:smooth_sandstone_slab": "Red Non-skid Deck Slab",
+    "minecraft:cut_sandstone": "Rubber Deck Matting",
+    "minecraft:cut_sandstone_slab": "Rubber Deck Matting Slab",
     "minecraft:copper_chest": "Steel Footlocker",
     "minecraft:exposed_copper_chest": "Steel Footlocker",
     "minecraft:weathered_copper_chest": "Steel Footlocker",

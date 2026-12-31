@@ -13,8 +13,8 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | --- | --- | --- | --- |
 | `naval/gun_5in_mount` | Modern 5-inch gun house: faceted, low radar profile. Turns about its pivot. | 4.2 × 2.9 × 5.7 | barrel |
 | `naval/gun_5in_barrel` | Barrel for the 5-inch gun; elevates about its root (pivot), muzzle at -Z. | 0.6 × 0.6 × 7.0 |  |
-| `naval/ciws_mount` | Close-in weapon system: turning base, yoke and radar dome. | 2.9 × 4.7 × 2.9 | barrels |
-| `naval/ciws_barrels` | CIWS gun: six barrels and an ammunition drum. Elevates about its pivot; can also spin. | 1.2 × 1.4 × 4.0 |  |
+| `naval/ciws_mount` | Close-in weapon system: a slim turning mount under a tall white radar dome. | 2.0 × 4.7 × 2.0 | barrels |
+| `naval/ciws_barrels` | CIWS gun: six barrels and an ammunition drum. Elevates about its pivot; can also spin. | 0.8 × 1.1 × 3.6 |  |
 | `naval/vls_8cell` | Eight-cell vertical launcher, flush in the deck. Cells are the attach points. | 2.3 × 0.3 × 3.9 | cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8 |
 | `naval/vls_hatch` | One cell lid on its own, hinged at the back, for opening on launch. | 0.9 × 0.1 × 1.0 |  |
 | `naval/ssm_launcher` | Four anti-ship missile canisters on a fixed ramp. | 2.6 × 2.1 × 4.8 | tube1, tube2, tube3, tube4 |
@@ -49,7 +49,8 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `naval/asw_rocket_launcher` | Horseshoe of twelve rocket tubes; elevates about its pivot. | 2.2 × 2.0 × 2.4 | tube1, tube2, tube3, tube4, tube5, tube6, tube7, tube8, tube9, tube10, tube11, tube12 |
 | `naval/twin_arm_mount` | Cold War twin-arm missile launcher: pedestal. | 2.2 × 2.4 × 2.2 | arms |
 | `naval/twin_arm_rails` | Two launch rails; missiles hang at the attach points. | 3.8 × 1.1 × 4.4 | rail1, rail2 |
-| `naval/heavy_ssm_tubes` | Pair of very large anti-ship missile tubes, angled up. For the sides of a big cruiser. | 5.1 × 3.3 × 11.5 | tube1, tube2 |
+| `naval/heavy_ssm_ramp` | Ramp for the heavy missile tubes. For the sides of a big cruiser. | 3.4 × 1.8 × 4.7 | tubes |
+| `naval/heavy_ssm_tubes` | Pair of long anti-ship missile tubes; they sit angled up on their ramp. | 2.7 × 1.4 × 9.6 | tube1, tube2 |
 | `naval/twin_turret_15in` | Battleship twin turret with angled roof plates. | 9.6 × 3.1 × 8.6 | barrels |
 | `naval/twin_turret_15in_barrels` | Two battleship barrels. | 3.8 × 1.1 × 14.5 |  |
 | `naval/casemate_gun` | Secondary gun in a hull casemate; its back (+Z) goes in the ship's side. | 2.7 × 2.4 × 5.2 |  |
@@ -70,6 +71,60 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `naval/anchor` | Stockless anchor, hanging from its pivot. | 1.9 × 2.2 × 0.6 |  |
 | `naval/crane_mount` | Deck crane: turning post and cab. | 2.0 × 4.8 × 2.2 | jib |
 | `naval/crane_jib` | Crane jib; lifts about its root. The hook hangs at the attach point. | 1.0 × 0.9 × 12.0 | hook |
+| `naval/gun_57mm_mount` | Fast-firing 57 mm gun in a faceted, radar-dodging house. | 3.7 × 2.1 × 4.6 | barrel |
+| `naval/gun_57mm_barrel` | Barrel for the 57 mm gun. | 0.6 × 0.6 × 3.9 |  |
+| `naval/gun_155mm_stealth_mount` | Long, low gun house that hides its barrel when it stops firing. | 4.9 × 2.6 × 9.4 | barrel |
+| `naval/gun_155mm_stealth_barrel` | Long 155 mm barrel. | 0.7 × 0.7 × 8.4 |  |
+| `naval/gun_130mm_mount` | Cold War twin gun house: tall, rounded and heavy. | 4.6 × 2.8 × 6.3 | barrels |
+| `naval/gun_130mm_barrels` | Pair of 130 mm barrels. | 2.0 × 0.6 × 7.0 |  |
+| `naval/gun_35mm_mount` | Compact gun that throws clouds of fragments at missiles and drones. | 2.6 × 2.0 × 2.9 | barrel |
+| `naval/gun_35mm_barrel` | Barrel for the 35 mm gun. | 0.5 × 0.5 × 3.2 |  |
+| `naval/gun_25mm_mount` | Remote deck gun on a pedestal, with its own camera and ammunition box. | 2.7 × 2.3 × 1.4 | barrel |
+| `naval/gun_25mm_barrel` | Chain gun for the 25 mm mount. | 1.0 × 0.6 × 3.0 |  |
+| `naval/machine_gun_twin_mount` | Two heavy machine guns on a pintle, with a shield. | 1.7 × 1.8 × 0.8 | guns |
+| `naval/machine_gun_twin_guns` | Pair of heavy machine guns. | 1.0 × 0.3 × 1.7 |  |
+| `naval/machine_gun_remote` | Machine gun on a small remote-controlled station. | 1.3 × 1.3 × 2.8 |  |
+| `naval/grenade_launcher` | Automatic grenade launcher on a pintle. | 0.9 × 1.4 × 2.2 |  |
+| `naval/ciws_30mm_mount` | Heavy close-in gun: a seven-barrel cannon under two radars. | 3.0 × 3.7 × 3.0 | barrels |
+| `naval/ciws_30mm_barrels` | Seven-barrel 30 mm cannon. | 0.7 × 0.7 × 3.6 |  |
+| `naval/ciws_missile_mount` | Two gatling guns and eight missiles on one mount. | 3.0 × 3.4 × 3.0 | arms |
+| `naval/ciws_missile_arms` | Guns and missile tubes that elevate together. | 3.5 × 1.5 × 3.4 |  |
+| `naval/ciws_rocket_mount` | Eleven small missiles on a mount with its own white radar dome. | 2.0 × 4.6 × 2.0 | box |
+| `naval/ciws_rocket_box` | Box of eleven missiles. | 1.1 × 1.0 × 3.0 |  |
+| `naval/sea_missile_launcher_mount` | Turning box launcher for eight air-defence missiles. | 3.1 × 2.6 × 2.6 | box |
+| `naval/sea_missile_launcher_box` | Eight missile cells in two blocks. | 4.5 × 1.8 × 4.2 |  |
+| `naval/strike_missile_launcher` | Four square canisters crossed on a low rack. | 2.0 × 1.9 × 4.6 |  |
+| `naval/armored_box_launcher_base` | Armoured box that lifts to fire four cruise missiles. | 4.0 × 1.8 × 7.2 | box |
+| `naval/armored_box_launcher_box` | The box itself, with its four muzzle doors. | 3.4 × 1.9 × 6.8 |  |
+| `naval/asroc_launcher_mount` | Eight-cell "matchbox" launcher for rocket-thrown torpedoes. | 3.3 × 2.3 × 3.0 | box |
+| `naval/asroc_launcher_box` | Eight cells, two by four. | 2.5 × 1.7 × 4.9 |  |
+| `naval/vls_large` | Three big deck cells for hypersonic missiles. | 3.5 × 0.5 × 7.4 |  |
+| `naval/vls_side_4cell` | Four cells in a row for the edge of the deck. | 1.2 × 0.3 × 4.4 |  |
+| `naval/torpedo_tubes_twin` | Pair of fixed 533 mm tubes for wire-guided torpedoes. | 2.7 × 1.8 × 7.2 |  |
+| `naval/drone_launcher` | Rack of twelve tubes that launches a swarm of small drones. | 1.7 × 1.9 × 3.1 |  |
+| `naval/acoustic_device` | Dish that hails or drives off boats with sound. | 0.9 × 1.7 × 0.7 |  |
+| `naval/drone_jammer` | Flat antenna panels that cut a drone off from its pilot. | 1.5 × 2.4 × 1.2 |  |
+| `naval/decoy_launcher_turning` | Aims flares, chaff and decoys to either side. | 1.5 × 1.9 × 1.7 |  |
+| `naval/microwave_emitter` | Fries the electronics of drones and small boats. | 2.0 × 3.0 × 2.0 |  |
+| `naval/sonar_towed` | Finned sonar body in its stern cradle. | 2.9 × 2.9 × 5.0 |  |
+| `naval/windlass` | Chain wheel and drum that raise the anchor. | 2.8 × 1.6 × 2.8 |  |
+| `naval/mooring_winch` | Winch with a drum of thick rope. | 2.2 × 1.8 × 1.9 |  |
+| `naval/boat_davit` | Crane arms that lower the ship’s boat over the side. | 5.6 × 4.6 × 4.5 |  |
+| `naval/hose_reel` | Red hose reel for a bulkhead or passageway. | 0.9 × 1.0 × 0.9 |  |
+| `naval/replenishment_post` | Post, saddle and hose for passing fuel between ships. | 1.8 × 7.0 × 4.3 |  |
+| `naval/fire_monitor` | Remote water and foam cannon for fire-fighting. | 1.0 × 1.7 × 2.4 |  |
+| `naval/vent_cowl` | Classic horn-shaped air vent. | 1.0 × 1.8 × 1.0 |  |
+| `naval/big_eyes` | Giant pedestal binoculars for the bridge wing. | 0.9 × 1.6 × 1.5 |  |
+| `naval/ships_bell` | Brass bell on its bracket. | 0.5 × 0.8 × 0.4 |  |
+| `naval/foghorn` | Pair of trumpet horns for the mast. | 0.7 × 0.8 × 1.3 |  |
+| `naval/gangway` | Boarding ramp with rails and canvas sides. | 1.7 × 1.8 × 6.0 |  |
+| `naval/raft_rack` | Four raft canisters stacked at the rail. | 3.2 × 2.5 × 1.9 |  |
+| `naval/paravane` | WW2 winged float that cuts mine cables. | 2.3 × 1.0 × 2.8 |  |
+| `naval/cable_reel` | Reel of degaussing or shore-power cable. | 1.0 × 1.3 × 1.2 |  |
+| `naval/satcom_dome_large` | Big white dome on a short tower, for broadband at sea. | 2.4 × 3.4 × 2.4 |  |
+| `naval/deck_locker` | Steel locker with double doors for deck gear. | 1.3 × 1.3 × 1.1 |  |
+| `naval/signal_flags` | Line of signal flags to run up from a halyard. | 1.0 × 3.6 × 0.3 |  |
+| `naval/smoke_float` | Drops from the rail and lays a smoke screen. | 1.4 × 1.3 × 1.0 |  |
 
 ## Submarines
 
@@ -79,6 +134,18 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `submarine/snorkel` | Snorkel mast. | 0.7 × 4.2 × 0.7 |  |
 | `submarine/sensor_mast` | Radar and electronic-warfare mast. | 1.1 × 4.2 × 0.4 |  |
 | `submarine/torpedo_door` | Bow torpedo tube with its door open; its back (+Z) goes in the hull. | 1.0 × 0.9 × 0.9 | tube |
+| `submarine/photonics_mast` | Modern periscope: a mast with day, night and laser cameras. | 0.5 × 4.0 × 0.6 |  |
+| `submarine/comms_mast` | Radio mast with a satellite ball on top. | 0.8 × 4.2 × 0.7 |  |
+| `submarine/radar_mast` | Small folding search radar. | 1.8 × 3.6 × 0.6 |  |
+| `submarine/towed_array_reel` | Winch drum holding hundreds of metres of listening cable. | 2.7 × 2.4 × 3.3 |  |
+| `submarine/bow_plane` | Folding diving plane for the bow or sail. | 3.0 × 0.7 × 1.8 |  |
+| `submarine/missile_hatch` | Round deck hatch, open over its launch tube. | 2.9 × 3.1 × 3.1 |  |
+| `submarine/escape_hatch` | Escape trunk hatch with its white rescue ring. | 1.6 × 0.3 × 1.6 |  |
+| `submarine/torpedo_rack` | Two-high loading rack with four torpedoes. | 2.8 × 2.8 × 5.8 |  |
+| `submarine/pump_jet` | Shrouded propulsor for a quiet modern submarine. | 4.4 × 4.4 × 5.9 |  |
+| `submarine/sonar_sphere` | Ball of listening elements for inside the bow. | 3.5 × 3.6 × 3.5 |  |
+| `submarine/dry_deck_shelter` | Hangar on a submarine deck for divers and their mini-sub. | 3.7 × 4.3 × 11.0 |  |
+| `submarine/mini_sub` | Small wet submarine that carries divers. | 2.3 × 1.9 × 6.7 |  |
 
 ## Radars and directors
 
@@ -87,13 +154,33 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `sensor/radar_base` | Pedestal for any turning radar antenna. | 0.7 × 1.0 × 0.7 | antenna |
 | `sensor/radar_air_search` | Large open-mesh air-search antenna. Spin it about its pivot. | 7.3 × 3.3 × 2.1 |  |
 | `sensor/radar_navigation` | Navigation radar bar. Spin it about its pivot. | 2.5 × 0.4 × 0.4 |  |
-| `sensor/radar_phased_array` | Flat phased-array face; put its back (+Z) against a superstructure wall. | 3.7 × 3.7 × 0.3 |  |
+| `sensor/radar_phased_array` | Flat phased-array face; put its back (+Z) against a superstructure wall. | 3.7 × 3.7 × 1.6 |  |
 | `sensor/radar_ww2` | WW2 "bedspring" air-warning radar. Spin it about its pivot. | 4.1 × 5.0 × 0.7 |  |
 | `sensor/gun_director_ww2` | WW2 gun director with its rangefinder and radar dish. | 4.6 × 3.4 × 2.4 |  |
-| `sensor/fire_control_modern` | Modern fire-control illuminator: a round dish on a turning yoke. | 2.3 × 3.2 × 2.1 |  |
+| `sensor/fire_control_modern` | Modern fire-control illuminator: a round dish on a turning yoke. | 2.3 × 3.2 × 2.3 |  |
 | `sensor/radar_long_range` | Long-range radar: a wide dark slab. Spin it about its pivot. | 8.2 × 2.8 × 1.4 |  |
 | `sensor/camera_turret` | Camera ball for ships, helicopters and drones; hangs from its pivot. | 0.5 × 0.6 × 0.5 |  |
 | `sensor/radar_trailer` | Mobile ground radar for bases. | 5.0 × 5.2 × 5.7 |  |
+| `sensor/radar_aesa_truck` | Folding flat-panel radar on a trailer. | 3.9 × 3.0 × 9.0 | panel |
+| `sensor/radar_aesa_panel` | The panel; turn it to search. | 4.5 × 5.9 × 1.2 |  |
+| `sensor/radar_wall` | Huge flat radar on a tower that never needs to turn. | 10.0 × 12.0 × 7.7 |  |
+| `sensor/radar_mast` | Radar on a tall mast that sees missiles skimming the ground. | 4.3 × 10.0 × 10.0 | head |
+| `sensor/radar_mast_head` | The turning head. | 5.9 × 2.9 × 1.1 |  |
+| `sensor/radar_tracking_dish` | Large dish that follows one target closely. | 5.1 × 6.2 × 5.1 | dish |
+| `sensor/radar_tracking_dish_head` | The dish and its feed horn. | 5.8 × 5.8 × 5.3 |  |
+| `sensor/radar_height_finder` | Tall nodding dish that measures how high a plane flies. | 3.3 × 4.6 × 3.3 | dish |
+| `sensor/radar_height_finder_dish` | The nodding dish. | 1.9 × 9.4 × 4.0 |  |
+| `sensor/radar_wurzburg` | Lattice dish that guided flak and night fighters. | 4.2 × 5.6 × 4.4 | dish |
+| `sensor/radar_wurzburg_dish` | The dish. | 6.3 × 6.3 × 3.7 |  |
+| `sensor/radar_freya` | Tall frame of dipoles on a turning cabin. | 3.4 × 7.6 × 2.8 |  |
+| `sensor/radar_yagi` | Rows of long aerials that can spot stealthy aircraft. | 9.0 × 7.4 × 4.9 |  |
+| `sensor/radome_tower` | White golf-ball dome on a steel tower. | 5.5 × 12.0 × 5.5 |  |
+| `sensor/radar_airport` | Orange lattice radar that guides aircraft in to land. | 3.1 × 6.4 × 3.1 | dish |
+| `sensor/radar_airport_dish` | The turning dish. | 8.5 × 4.9 × 4.6 |  |
+| `sensor/radar_horizon` | Line of tall aerials that sees far past the horizon. | 14.0 × 11.0 × 1.9 |  |
+| `sensor/sat_dish_ground` | Large communications dish aimed at the sky. | 3.5 × 4.4 × 3.5 | dish |
+| `sensor/sat_dish_ground_dish` | The dish. | 6.0 × 6.0 × 4.2 |  |
+| `sensor/comms_tower` | Lattice tower with dishes, panels and a red light. | 3.9 × 14.0 × 3.9 |  |
 
 ## Aircraft and helicopters
 
@@ -121,24 +208,17 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `aircraft/ejection_seat` | Ejection seat with its yellow handle. | 0.6 × 1.5 × 0.8 |  |
 | `aircraft/jet_nozzle` | Jet exhaust nozzle; its front (-Z) joins the fuselage. The flame attaches at the back. | 1.4 × 1.4 × 1.2 | flame |
 
-## Tank turrets and guns
+## Tank guns
 
 | Path | What it is | Width × height × length, m | Attach points |
 | --- | --- | --- | --- |
-| `tank/turret` | Medium tank turret with mantlet, cupola and bustle. | 2.5 × 2.5 × 3.7 | barrel |
 | `tank/gun` | Tank main gun with muzzle brake; elevates about its root. | 0.3 × 0.3 × 4.2 |  |
-| `tank/turret_modern` | Modern main battle tank turret: wedge armour, sights, bustle rack. | 3.7 × 3.3 × 4.5 | barrel, roof_gun |
 | `tank/gun_modern` | 120 mm smoothbore with thermal sleeve and bore evacuator. | 0.5 × 0.5 × 5.7 |  |
 | `tank/roof_gun` | Heavy machine gun on a ring mount, for tank roofs, trucks and rails. | 0.3 × 0.6 × 1.7 |  |
-| `tank/turret_dome` | Low, rounded Soviet-style tank turret with add-on armour blocks. | 2.9 × 3.1 × 3.1 | barrel, roof_gun |
-| `tank/gun_125mm` | 125 mm smoothbore for the dome turret. | 0.4 × 0.4 × 5.8 |  |
-| `tank/turret_heavy_ww2` | Heavy WW2 tank turret: slab sides, big mantlet, rear stowage bin. | 2.8 × 1.4 × 3.4 | barrel |
+| `tank/gun_125mm` | 125 mm smoothbore. | 0.4 × 0.4 × 5.8 |  |
 | `tank/gun_88mm` | Long 88 mm gun with its double muzzle brake. | 0.4 × 0.4 × 5.4 |  |
-| `tank/turret_ifv` | Infantry fighting vehicle turret with a two-missile launcher on its side. | 2.2 × 1.2 × 2.6 | barrel, missiles |
 | `tank/autocannon` | 25 to 40 mm autocannon. | 0.3 × 0.3 × 3.0 |  |
-| `tank/turret_aa` | Anti-aircraft tank turret with a search radar. | 2.5 × 2.4 × 3.3 | barrels |
-| `tank/aa_guns` | Two 35 mm guns, one each side of the turret. | 2.5 × 0.4 × 4.4 |  |
-| `tank/turret_howitzer` | Self-propelled howitzer turret. | 3.4 × 2.1 × 4.9 | barrel |
+| `tank/aa_guns` | Two 35 mm anti-aircraft guns, set apart to go either side of a turret built from blocks. | 2.5 × 0.4 × 4.4 |  |
 | `tank/gun_155mm` | 155 mm howitzer barrel. | 0.5 × 0.5 × 7.4 |  |
 
 ## Base defence
@@ -162,6 +242,92 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `base/quad_50_guns` | Four heavy machine guns, two each side, with their drums. | 1.8 × 0.6 × 2.1 |  |
 | `base/tank_trap` | Steel anti-tank obstacle. | 0.2 × 2.0 × 2.0 |  |
 | `base/ammo_pallet` | Pallet of artillery shells. | 1.0 × 0.9 × 1.0 |  |
+| `base/interceptor_launcher` | Trailer launcher with four packs of slim interceptor missiles. | 3.9 × 2.5 × 9.0 | box |
+| `base/interceptor_box` | The four packs. | 3.2 × 3.2 × 6.6 |  |
+| `base/ciws_trailer` | Close-in gun on a trailer that shoots down rockets and mortar rounds. | 3.3 × 5.7 × 7.6 | barrels |
+| `base/ciws_trailer_barrels` | Six 20 mm barrels. | 0.8 × 1.2 × 2.9 |  |
+| `base/sam_vertical` | Long-range missiles in four upright tubes that launch straight up. | 3.4 × 7.6 × 8.0 |  |
+| `base/sam_short_range` | Vertical boxes of small fast missiles, for guarding a base. | 2.2 × 3.2 × 2.2 |  |
+| `base/manpads_post` | Twin shoulder-type anti-air missiles on a tripod with a seat. | 0.9 × 1.6 × 0.9 | tubes |
+| `base/manpads_tubes` | Two missile tubes and the sight. | 0.8 × 0.6 × 1.7 |  |
+| `base/laser_station` | Containerised laser that burns down drones. | 4.1 × 5.6 × 6.1 |  |
+| `base/ballistic_launcher` | Truck-bed launcher that raises one long missile. | 4.1 × 3.2 × 9.4 | arm |
+| `base/ballistic_launcher_arm` | Raising arm with its missile. | 2.8 × 2.8 × 8.6 |  |
+| `base/coastal_missile_launcher` | Anti-ship missiles on a trailer behind the beach. | 3.6 × 2.5 × 8.4 | tubes |
+| `base/coastal_missile_tubes` | Four launch canisters. | 2.8 × 2.7 × 6.4 |  |
+| `base/rocket_launcher_ww2` | WW2 towed rocket launcher with six barrels in a ring. | 2.2 × 0.9 × 2.6 | tubes |
+| `base/rocket_launcher_ww2_tubes` | The ring of six tubes. | 1.1 × 1.2 × 1.5 |  |
+| `base/silo` | Armoured doors over a buried missile, half open. | 8.0 × 2.4 × 8.0 |  |
+| `base/howitzer_modern_carriage` | Lightweight towed 155 mm howitzer. | 2.9 × 1.6 × 5.2 | barrel |
+| `base/howitzer_modern_barrel` | Barrel, recoil cylinders and breech. | 0.9 × 0.6 × 6.8 |  |
+| `base/mortar_heavy` | 120 mm mortar with its big baseplate and two-legged stand. | 0.8 × 1.0 × 1.2 | tube |
+| `base/mortar_heavy_tube` | The tube; it turns about its foot. | 0.2 × 0.2 × 1.9 |  |
+| `base/grenade_launcher_tripod` | Automatic grenade launcher on a tripod. | 0.8 × 1.5 × 2.1 |  |
+| `base/machine_gun_tripod` | .50 calibre machine gun on a tripod. | 0.7 × 1.6 × 2.5 |  |
+| `base/recoilless_rifle` | 106 mm recoilless rifle on a tripod. | 0.5 × 1.7 × 3.4 |  |
+| `base/sentry_gun` | Automatic gun on a post that watches a gate. | 0.8 × 1.9 × 1.4 |  |
+| `base/searchlight_ww2` | Big WW2 searchlight on wheels. | 2.9 × 2.4 × 2.8 | lamp |
+| `base/searchlight_ww2_lamp` | The lamp; it shines in the dark. | 2.0 × 2.1 × 2.2 |  |
+| `base/drone_catapult` | Rail that throws scouting drones into the air. | 1.4 × 1.6 × 5.0 |  |
+| `base/barrage_balloon` | Tethered balloon that keeps low-flying planes away. | 4.1 × 10.1 × 9.6 |  |
+
+## Hangar bay and flight deck
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `hangar/tow_tractor` | Low yellow tractor that pulls aircraft around the deck. | 1.5 × 1.4 × 3.4 |  |
+| `hangar/bomb_cart` | Trolley that carries bombs and missiles to the aircraft. | 1.0 × 0.5 × 2.6 |  |
+| `hangar/bomb_loader` | Lift truck that raises a bomb to the wing. | 1.4 × 1.2 × 3.2 |  |
+| `hangar/tool_chest` | Red rolling tool chest. | 1.3 × 1.1 × 0.7 |  |
+| `hangar/aircraft_jack` | Tripod jack that lifts an aircraft off its wheels. | 1.0 × 2.0 × 0.9 |  |
+| `hangar/work_stand` | Wheeled platform with steps for working on aircraft. | 1.9 × 3.0 × 3.5 |  |
+| `hangar/engine_stand` | Jet engine out of its aircraft, on a transport stand. | 1.7 × 1.7 × 4.4 |  |
+| `hangar/fire_truck` | Small fire truck with a foam cannon. | 1.8 × 1.9 × 3.6 |  |
+| `hangar/forklift` | Forklift for the hangar and stores. | 1.4 × 2.3 × 3.3 |  |
+| `hangar/fuel_cart` | Tank and hose reel for refuelling aircraft. | 1.4 × 1.3 × 3.3 |  |
+| `hangar/power_cart` | Generator cart that starts an aircraft’s engines. | 1.1 × 1.1 × 2.0 |  |
+| `hangar/hoist` | Rolling gantry with a chain hoist. | 3.5 × 3.8 × 2.7 |  |
+| `hangar/helicopter_dolly` | Low powered dolly that moves a helicopter into its hangar. | 1.4 × 0.4 × 2.2 |  |
+| `hangar/missile_rack` | Wheeled rack holding six missiles. | 1.9 × 2.0 × 3.6 |  |
+| `hangar/bomb_rack_cart` | Pallet with four bombs strapped down. | 1.5 × 1.3 × 2.6 |  |
+| `hangar/drop_tank_rack` | Two drop tanks on a storage rack. | 2.2 × 2.2 × 5.0 |  |
+| `hangar/chock` | Pair of yellow chocks on a rope. | 0.6 × 0.2 × 0.4 |  |
+| `hangar/chain_rack` | Wall rack of aircraft tie-down chains. | 1.0 × 1.0 × 0.2 |  |
+| `hangar/cargo_pallet` | Air-cargo pallet under a net. | 2.4 × 1.8 × 2.4 |  |
+| `hangar/ready_room_chair` | Leather briefing seat for pilots. | 0.8 × 1.3 × 0.7 |  |
+| `hangar/landing_aid` | Lights that show a pilot the right path down to the deck. | 5.0 × 2.7 × 1.6 |  |
+| `hangar/blast_deflector` | Raised deck panel that throws jet exhaust upward. | 11.0 × 3.8 × 6.0 |  |
+| `hangar/catapult_shuttle` | The hook in the deck slot that launches aircraft. | 0.5 × 0.4 × 4.0 |  |
+| `hangar/arresting_wire` | Wire across the deck that stops a landing aircraft. Set several in a row. | 16.0 × 0.8 × 2.0 |  |
+| `hangar/lso_platform` | Railed platform with a console for the landing officer. | 3.4 × 2.9 × 2.7 |  |
+| `hangar/crash_crane` | Mobile crane that lifts wrecked aircraft off the deck. | 5.8 × 6.9 × 9.0 |  |
+| `hangar/deck_tractor_bar` | Bar that links a tractor to an aircraft’s nose wheel. | 1.0 × 0.4 × 4.2 |  |
+| `hangar/landing_craft` | Ramped boat that carries a tank or troops to the beach. | 8.2 × 9.5 × 14.0 |  |
+| `hangar/hovercraft` | Hovercraft that rides over the surf with vehicles on board. | 12.7 × 8.0 × 17.0 |  |
+
+## Medical bay
+
+| Path | What it is | Width × height × length, m | Attach points |
+| --- | --- | --- | --- |
+| `medical/bed` | Ward bed with rails and a raised head. | 0.9 × 1.0 × 2.1 |  |
+| `medical/stretcher` | Folding canvas stretcher. | 0.6 × 0.2 × 2.2 |  |
+| `medical/gurney` | Wheeled trolley for moving a patient. | 0.9 × 0.9 × 2.0 |  |
+| `medical/operating_table` | Table on a single column with armrests. | 1.7 × 0.8 × 2.1 |  |
+| `medical/operating_light` | Ceiling lamp for the operating table; it hangs from the block above. | 1.8 × 0.7 × 0.6 |  |
+| `medical/iv_stand` | Stand with two drip bags and a pump. | 0.8 × 1.9 × 0.8 |  |
+| `medical/monitor` | Heart and breathing monitor on a wheeled stand. | 0.9 × 1.6 × 0.8 |  |
+| `medical/ventilator` | Breathing machine with its tubes. | 0.8 × 1.5 × 1.3 |  |
+| `medical/ct_scanner` | Ring scanner with its sliding table. | 2.3 × 2.4 × 3.4 |  |
+| `medical/xray_arm` | C-shaped X-ray arm on wheels. | 0.7 × 1.8 × 2.6 |  |
+| `medical/wheelchair` | Folding wheelchair. | 0.7 × 0.9 × 1.0 |  |
+| `medical/medicine_cabinet` | Glass-fronted cupboard for medicines. | 1.2 × 1.9 × 0.8 |  |
+| `medical/crash_cart` | Red drawer trolley with a defibrillator on top. | 0.7 × 1.4 × 0.6 |  |
+| `medical/blood_fridge` | Small fridge with labelled blood bags. | 1.0 × 1.3 × 0.9 |  |
+| `medical/scrub_sink` | Steel sink where surgeons wash their hands. | 1.1 × 1.7 × 0.9 |  |
+| `medical/dental_chair` | Dentist’s chair with lamp and tool arm. | 1.4 × 1.8 × 2.8 |  |
+| `medical/oxygen_rack` | Rack of green oxygen bottles. | 1.1 × 1.4 × 0.5 |  |
+| `medical/curtain` | Curtain on a rail to screen off a bed. | 2.1 × 2.1 × 0.1 |  |
+| `medical/surgical_tray` | Wheeled tray of surgical tools. | 0.9 × 1.0 × 0.7 |  |
 
 ## Munitions
 
@@ -200,6 +366,36 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `munition/sonobuoy` | Sonar buoy, upright in the water. | 0.2 × 0.9 × 0.2 |  |
 | `munition/smoke_canister` | Smoke canister. | 0.2 × 0.2 × 0.4 |  |
 | `munition/land_mine` | Anti-tank mine; rests on the ground. | 0.4 × 0.1 × 0.4 |  |
+| `munition/aam_radar` | Medium-range radar-guided air-to-air missile. | 0.7 × 0.7 × 3.7 |  |
+| `munition/aam_ramjet` | Long-range air-to-air missile with ramjet intakes. | 0.6 × 0.6 × 3.6 |  |
+| `munition/aam_heavy` | Very long-range interceptor missile for big fighters. | 1.0 × 1.0 × 4.0 |  |
+| `munition/anti_radar_missile` | Homes in on enemy radars. | 1.1 × 1.1 × 4.2 |  |
+| `munition/tv_missile` | Short, stout air-to-ground missile with a glass nose. | 0.8 × 0.8 × 2.5 |  |
+| `munition/laser_missile` | Helicopter missile with a laser seeker. | 0.4 × 0.4 × 1.6 |  |
+| `munition/stealth_missile` | Faceted, radar-dodging cruise missile with folding wings. | 2.8 × 0.9 × 4.3 |  |
+| `munition/naval_strike_missile` | Modern sea-skimming missile with a glass seeker. | 1.6 × 0.8 × 4.0 |  |
+| `munition/supersonic_missile` | Big ramjet anti-ship missile with its intake in the nose. | 2.0 × 2.0 × 8.4 |  |
+| `munition/interceptor` | Ship-launched interceptor on a booster, for high targets. | 1.2 × 1.2 × 6.6 |  |
+| `munition/sam_medium` | Packs four to a launch cell. | 0.7 × 0.7 × 3.7 |  |
+| `munition/shoulder_missile` | Small heat-seeking missile fired by a soldier. | 0.2 × 0.2 × 1.5 |  |
+| `munition/ballistic_missile` | Short-range ballistic missile, launched from a truck. | 1.8 × 1.8 × 7.3 |  |
+| `munition/submarine_missile` | Large missile for a submarine's vertical tubes. | 1.9 × 1.9 × 10.0 |  |
+| `munition/asroc` | Carries a light torpedo to a distant submarine. | 1.0 × 1.0 × 4.9 |  |
+| `munition/rocket_torpedo` | Rocket torpedo that rides in its own bubble. | 0.9 × 0.9 × 8.2 |  |
+| `munition/bomb_laser` | General-purpose bomb with a laser seeker and pop-out wings. | 0.8 × 0.8 × 3.3 |  |
+| `munition/bomb_satellite` | General-purpose bomb with strakes and a guidance tail. | 1.0 × 1.0 × 3.9 |  |
+| `munition/bomb_retarded` | Its tail petals open to slow it, for low-level attacks. | 0.3 × 0.3 × 2.3 |  |
+| `munition/bomb_bunker` | Long, heavy and narrow, to punch through concrete. | 1.3 × 1.3 × 5.7 |  |
+| `munition/bomb_fire` | Smooth finless canister that tumbles as it falls. | 0.5 × 0.5 × 3.3 |  |
+| `munition/bomb_air_blast` | Enormous guided bomb pushed out of a cargo aircraft. | 4.1 × 3.1 × 9.2 |  |
+| `munition/bomb_small_winged` | Small precision bomb with a folding diamond wing. | 1.2 × 0.4 × 1.8 |  |
+| `munition/bomb_guided_ww2` | Heavy armour-piercing glide bomb steered by radio. | 1.8 × 0.6 × 3.3 |  |
+| `munition/depth_bomb` | Flat-nosed bomb dropped on submarines. | 0.4 × 0.4 × 1.4 |  |
+| `munition/rocket_heavy` | Bomb-sized rocket for attacking ships. | 0.8 × 0.8 × 3.1 |  |
+| `munition/rocket_fast` | Fast 5-inch rocket fired from a pod. | 0.4 × 0.4 × 2.8 |  |
+| `munition/flying_bomb` | Pulsejet cruise missile launched from a ramp. | 5.3 × 1.6 × 8.3 |  |
+| `munition/drone_boat` | Low, uncrewed attack boat with a camera mast. | 1.2 × 1.8 × 5.5 | camera |
+| `munition/drone_quad` | Small camera or grenade drone. | 0.7 × 0.2 × 0.5 |  |
 
 ## Battle effects
 
@@ -231,8 +427,8 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 
 | Path | What it is | Width × height × length, m | Attach points |
 | --- | --- | --- | --- |
-| `control/cockpit` | Aircraft cockpit: instrument panel on the front, control stick on top. | 1.0 × 1.6 × 1.0 |  |
-| `control/tank_controls` | Tank driver: periscope and steering levers on top. | 1.0 × 1.5 × 1.0 |  |
+| `control/cockpit` | Aircraft cockpit: screens facing the pilot, a green head-up display, stick and throttle. | 1.0 × 1.2 × 1.0 |  |
+| `control/tank_controls` | Tank driver: sight screen facing the driver, vision blocks and two steering levers. | 1.1 × 0.9 × 0.9 |  |
 | `control/controls` | Held control stick, replacing the plain stick item. | 0.3 × 1.0 × 0.3 |  |
 
 ## Crew skins

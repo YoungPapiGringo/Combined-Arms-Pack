@@ -22,6 +22,7 @@ or part of a name, such as "haze" or "deck".
 | Earth Brown Paint | Crimson planks | stairs, slab, fence, fence gate, pressure plate |
 | Ghost Gray Paint | Polished diorite | stairs, slab |
 | Sky Blue Paint | Cobbled deepslate | stairs, slab, wall |
+| Stealth Superstructure | Polished andesite | stairs, slab |
 | Zinc Chromate Primer | Oxidized cut copper | stairs, slab |
 | Bare Aluminum | Purpur block | stairs, slab |
 | Deck Plate | Tuff bricks | stairs, slab, wall |
@@ -75,6 +76,10 @@ or part of a name, such as "haze" or "deck".
 | Watertight Door (redstone) | Iron door |
 | Watertight Door (opens by hand) | Crimson door |
 | Cabin Door (opens by hand) | Warped door |
+| Modern Watertight Door (opens by hand) | Pale oak door |
+| Blast Door (opens by hand) | Poplar door |
+| Flush Deck Hatch (opens by hand) | Pale oak trapdoor |
+| Launch Cell Lid (opens by hand) | Poplar trapdoor |
 | Watertight Hatch (redstone) | Iron trapdoor |
 | Watertight Hatch (opens by hand) | Crimson trapdoor |
 | Grating Hatch (opens by hand) | Warped trapdoor |
@@ -85,6 +90,8 @@ or part of a name, such as "haze" or "deck".
 | White Porthole | Magenta stained glass (every copper age) |
 | Aircraft Canopy | Purple stained glass (every copper age) |
 | Hangar Window | Pink stained glass (every copper age) |
+| Gold-tinted Bridge Window | Orange stained glass (every copper age) |
+| Frameless Window | Cyan stained glass (every copper age) |
 | Dock Piling | Bamboo block |
 | Steel Girder | Stripped bamboo block |
 | Barbed Wire | Cobweb |
@@ -134,6 +141,30 @@ The mix block shows a different piece for each way it lies (up, east-west, north
 | Locker Bank | Lapis block |
 | Boat Planking | Stripped mangrove log |
 | Oil Drum | Stripped cherry log |
+
+## Modern ship building
+
+| Naval name | Vanilla block | Also comes as |
+| --- | --- | --- |
+| Red-oxide Primer | Nether wart block | |
+| Antifouling Blue | Warped wart block | |
+| Rescue Orange Paint | Resin block | |
+| Sooty Funnel Black | Coal block | |
+| Vertical Launch Cells | Chiseled sandstone | |
+| Phased-array Tiles | Stripped pale oak wood | |
+| Antenna Panel | Pale oak wood | |
+| Missile Canister | Stripped pale oak log | |
+| Boat Bay Shutter | Stripped jungle wood | |
+| Intake Louvers | Stripped acacia wood | |
+| Ventilation Duct | Stripped acacia log | |
+| Insulated Pipe | Stripped jungle log | |
+| Hull Frames | Acacia wood | |
+| Passageway Bulkhead | Jungle wood | |
+| Compartment Number | Stripped poplar wood | |
+| Galley Steel | Poplar wood | |
+| Rubber Fender | Stripped poplar log | |
+| Red Non-skid Deck | Smooth sandstone | stairs, slab |
+| Rubber Deck Matting | Cut sandstone | slab |
 
 ## Containers, fences, doors and flags (waxed copper)
 

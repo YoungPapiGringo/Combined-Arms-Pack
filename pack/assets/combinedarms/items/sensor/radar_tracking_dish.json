@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "combinedarms:item/sensor/radar_tracking_dish"
+  }
+}

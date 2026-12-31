@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "combinedarms:block/rubber_mat",
+    "side": "combinedarms:block/rubber_mat",
+    "top": "combinedarms:block/rubber_mat"
+  }
+}

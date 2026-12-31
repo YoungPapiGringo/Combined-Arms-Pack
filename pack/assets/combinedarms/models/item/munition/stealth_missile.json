@@ -1,0 +1,1037 @@
+{
+  "textures": {
+    "missile_gray": "combinedarms:item/missile_gray",
+    "missile_nose": "combinedarms:item/missile_nose",
+    "metal_dark": "combinedarms:item/metal_dark",
+    "black": "combinedarms:item/black",
+    "exhaust": "combinedarms:item/exhaust",
+    "yellow": "combinedarms:item/yellow",
+    "particle": "combinedarms:item/missile_gray"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        6.6,
+        -9.0
+      ],
+      "to": [
+        11.0,
+        9.6,
+        28.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            6.4,
+            11.0,
+            9.4
+          ],
+          "texture": "#missile_gray"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            6.4,
+            11.0,
+            9.4
+          ],
+          "texture": "#missile_gray"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.4,
+            16.0,
+            9.4
+          ],
+          "texture": "#missile_gray"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6.4,
+            16.0,
+            9.4
+          ],
+          "texture": "#missile_gray"
+        },
+        "up": {
+          "uv": [
+            5.0,
+            0.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#missile_gray"
+        }
+      }
+    },
+    {
+      "from": [
+        5.8,
+        6.0,
+        -7.0
+      ],
+      "to": [
+        10.2,
+        10.4,
+        27.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.800000000000001,
+            5.6,
+            10.2,
+            10.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "south": {
+          "uv": [
+            5.8,
+            5.6,
+            10.2,
+            10.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.6,
+            16.0,
+            10.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.6,
+            16.0,
+            10.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "up": {
+          "uv": [
+            5.8,
+            0.0,
+            10.2,
+            16.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "down": {
+          "uv": [
+            5.8,
+            0.0,
+            10.2,
+            16.0
+          ],
+          "texture": "#missile_gray"
+        }
+      }
+    },
+    {
+      "from": [
+        5.4,
+        6.9,
+        -12.0
+      ],
+      "to": [
+        10.6,
+        9.4,
+        -9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.4,
+            6.6,
+            10.6,
+            9.1
+          ],
+          "texture": "#missile_gray"
+        },
+        "south": {
+          "uv": [
+            5.4,
+            6.6,
+            10.6,
+            9.1
+          ],
+          "texture": "#missile_gray"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            6.6,
+            7.0,
+            9.1
+          ],
+          "texture": "#missile_gray"
+        },
+        "east": {
+          "uv": [
+            9.0,
+            6.6,
+            12.0,
+            9.1
+          ],
+          "texture": "#missile_gray"
+        },
+        "up": {
+          "uv": [
+            5.4,
+            4.0,
+            10.6,
+            7.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "down": {
+          "uv": [
+            5.4,
+            4.0,
+            10.6,
+            7.0
+          ],
+          "texture": "#missile_gray"
+        }
+      }
+    },
+    {
+      "from": [
+        6.2,
+        7.2,
+        -14.0
+      ],
+      "to": [
+        9.8,
+        9.2,
+        -12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.199999999999999,
+            6.8,
+            9.8,
+            8.8
+          ],
+          "texture": "#missile_nose"
+        },
+        "south": {
+          "uv": [
+            6.2,
+            6.8,
+            9.8,
+            8.8
+          ],
+          "texture": "#missile_nose"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            6.8,
+            4.0,
+            8.8
+          ],
+          "texture": "#missile_nose"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            6.8,
+            14.0,
+            8.8
+          ],
+          "texture": "#missile_nose"
+        },
+        "up": {
+          "uv": [
+            6.2,
+            2.0,
+            9.8,
+            4.0
+          ],
+          "texture": "#missile_nose"
+        },
+        "down": {
+          "uv": [
+            6.2,
+            2.0,
+            9.8,
+            4.0
+          ],
+          "texture": "#missile_nose"
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        7.5,
+        -15.3
+      ],
+      "to": [
+        9.0,
+        8.9,
+        -14.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.0,
+            7.1,
+            9.0,
+            8.5
+          ],
+          "texture": "#missile_nose"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            7.1,
+            9.0,
+            8.5
+          ],
+          "texture": "#missile_nose"
+        },
+        "west": {
+          "uv": [
+            0.7,
+            7.1,
+            2.0,
+            8.5
+          ],
+          "texture": "#missile_nose"
+        },
+        "east": {
+          "uv": [
+            14.0,
+            7.1,
+            15.3,
+            8.5
+          ],
+          "texture": "#missile_nose"
+        },
+        "up": {
+          "uv": [
+            7.0,
+            0.7,
+            9.0,
+            2.0
+          ],
+          "texture": "#missile_nose"
+        },
+        "down": {
+          "uv": [
+            7.0,
+            0.7,
+            9.0,
+            2.0
+          ],
+          "texture": "#missile_nose"
+        }
+      }
+    },
+    {
+      "from": [
+        -6.0,
+        8.4,
+        4.0
+      ],
+      "to": [
+        5.4,
+        8.8,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            7.2,
+            11.4,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "south": {
+          "uv": [
+            4.6,
+            7.2,
+            16.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            7.2,
+            7.6,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "east": {
+          "uv": [
+            8.4,
+            7.2,
+            12.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "up": {
+          "uv": [
+            4.6,
+            4.0,
+            16.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "down": {
+          "uv": [
+            4.6,
+            4.0,
+            16.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        }
+      },
+      "rotation": {
+        "angle": -14.0,
+        "axis": "y",
+        "origin": [
+          5.4,
+          8.6,
+          6.0
+        ]
+      }
+    },
+    {
+      "from": [
+        10.6,
+        8.4,
+        4.0
+      ],
+      "to": [
+        22.0,
+        8.8,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            7.2,
+            11.4,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "south": {
+          "uv": [
+            4.6,
+            7.2,
+            16.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            7.2,
+            7.6,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "east": {
+          "uv": [
+            8.4,
+            7.2,
+            12.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "up": {
+          "uv": [
+            4.6,
+            4.0,
+            16.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        },
+        "down": {
+          "uv": [
+            4.6,
+            4.0,
+            16.0,
+            7.6
+          ],
+          "texture": "#missile_gray"
+        }
+      },
+      "rotation": {
+        "angle": 14.0,
+        "axis": "y",
+        "origin": [
+          10.6,
+          8.6,
+          6.0
+        ]
+      }
+    },
+    {
+      "from": [
+        2.2,
+        8.0,
+        22.0
+      ],
+      "to": [
+        5.4,
+        8.4,
+        26.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.6,
+            7.6,
+            13.8,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            2.2,
+            7.6,
+            5.4,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            7.6,
+            10.0,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            7.6,
+            10.0,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            2.2,
+            6.0,
+            5.4,
+            10.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            2.2,
+            6.0,
+            5.4,
+            10.0
+          ],
+          "texture": "#metal_dark"
+        }
+      },
+      "rotation": {
+        "angle": -14.0,
+        "axis": "z",
+        "origin": [
+          5.4,
+          8.0,
+          24.0
+        ]
+      }
+    },
+    {
+      "from": [
+        10.6,
+        8.0,
+        22.0
+      ],
+      "to": [
+        13.8,
+        8.4,
+        26.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.1999999999999993,
+            7.6,
+            5.4,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            10.6,
+            7.6,
+            13.8,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            7.6,
+            10.0,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            7.6,
+            10.0,
+            8.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            10.6,
+            6.0,
+            13.8,
+            10.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            10.6,
+            6.0,
+            13.8,
+            10.0
+          ],
+          "texture": "#metal_dark"
+        }
+      },
+      "rotation": {
+        "angle": 14.0,
+        "axis": "z",
+        "origin": [
+          10.6,
+          8.0,
+          24.0
+        ]
+      }
+    },
+    {
+      "from": [
+        7.8,
+        10.0,
+        21.0
+      ],
+      "to": [
+        8.2,
+        14.0,
+        26.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.800000000000001,
+            2.0,
+            8.2,
+            6.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            7.8,
+            2.0,
+            8.2,
+            6.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            2.0,
+            10.0,
+            6.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            2.0,
+            11.0,
+            6.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            7.8,
+            5.0,
+            8.2,
+            10.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            7.8,
+            5.0,
+            8.2,
+            10.0
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        6.8,
+        5.2,
+        14.0
+      ],
+      "to": [
+        9.2,
+        6.4,
+        21.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.800000000000001,
+            9.6,
+            9.2,
+            10.8
+          ],
+          "texture": "#black"
+        },
+        "south": {
+          "uv": [
+            6.8,
+            9.6,
+            9.2,
+            10.8
+          ],
+          "texture": "#missile_gray"
+        },
+        "west": {
+          "uv": [
+            9.0,
+            9.6,
+            16.0,
+            10.8
+          ],
+          "texture": "#missile_gray"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            9.6,
+            7.0,
+            10.8
+          ],
+          "texture": "#missile_gray"
+        },
+        "up": {
+          "uv": [
+            6.8,
+            9.0,
+            9.2,
+            16.0
+          ],
+          "texture": "#missile_gray"
+        },
+        "down": {
+          "uv": [
+            6.8,
+            9.0,
+            9.2,
+            16.0
+          ],
+          "texture": "#missile_gray"
+        }
+      }
+    },
+    {
+      "from": [
+        6.4,
+        6.9,
+        28.0
+      ],
+      "to": [
+        9.6,
+        9.4,
+        28.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            6.6,
+            9.6,
+            9.1
+          ],
+          "texture": "#exhaust"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            6.6,
+            9.6,
+            9.1
+          ],
+          "texture": "#exhaust"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            6.6,
+            12.05,
+            9.1
+          ],
+          "texture": "#exhaust"
+        },
+        "east": {
+          "uv": [
+            3.9499999999999993,
+            6.6,
+            4.0,
+            9.1
+          ],
+          "texture": "#exhaust"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            12.0,
+            9.6,
+            12.05
+          ],
+          "texture": "#exhaust"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            12.0,
+            9.6,
+            12.05
+          ],
+          "texture": "#exhaust"
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        9.65,
+        -4.0
+      ],
+      "to": [
+        11.0,
+        9.7,
+        -3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            6.3,
+            11.0,
+            6.35
+          ],
+          "texture": "#yellow"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            6.3,
+            11.0,
+            6.35
+          ],
+          "texture": "#yellow"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            6.3,
+            12.8,
+            6.35
+          ],
+          "texture": "#yellow"
+        },
+        "east": {
+          "uv": [
+            3.1999999999999993,
+            6.3,
+            4.0,
+            6.35
+          ],
+          "texture": "#yellow"
+        },
+        "up": {
+          "uv": [
+            5.0,
+            12.0,
+            11.0,
+            12.8
+          ],
+          "texture": "#yellow"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            12.0,
+            11.0,
+            12.8
+          ],
+          "texture": "#yellow"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.37,
+        0
+      ],
+      "scale": [
+        0.2307,
+        0.2307,
+        0.2307
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.0923,
+        0.0923,
+        0.0923
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.1384,
+        0.1384,
+        0.1384
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1476,
+        0.1476,
+        0.1476
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2215,
+        0.2215,
+        0.2215
+      ]
+    }
+  }
+}

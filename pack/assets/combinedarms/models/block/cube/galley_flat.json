@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "combinedarms:block/galley",
+    "end": "combinedarms:block/galley_top"
+  }
+}
