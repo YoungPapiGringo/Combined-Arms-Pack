@@ -204,13 +204,13 @@ def green_roof_garage(base):
     for x in range(0, 85):                                             # the meadow: a low hill over a flat hall
         for z in range(0, z1 + 1):
             out = max(x0 - x, x - x1, z0 - z, 0)
-            h = 8 + round(1.6 * math.sin(math.pi * max(0, min(1, (x - x0) / (x1 - x0))))) if out == 0 else max(0, round(9 - out * 0.95))
+            h = 8 + round(1.6 * math.sin(math.pi * max(0, min(1, (x - x0) / (x1 - x0))))) if out == 0 else max(0, round(10 - out * 0.95))
             if out == 0:
                 p.fill(x, 7, z, x, h, z, CONCRETE)
                 p.set(x, h + 1, z, GRASS)
             elif h > 0:
                 p.fill(x, 0, z, x, h - 1, z, DIRT)
-                p.set(x, h, z, GRASS)
+                p.set(x, h - 1, z, GRASS)
     p.walls(x0, 0, z0, x1, 7, z1, PRECAST)
     p.clear(x0 + 1, 0, z0 + 1, x1 - 1, 6, z1 - 1)
     p.fill(x0, 0, z1, x1, 9, z1, TEAK)
@@ -628,7 +628,7 @@ def viaduct_garages(base):
     p = lot(base, n * 11 + 5, 49)
     p.floor(0, 0, p.wide - 1, 48, 'cobblestone')
     z0, z1 = 7, 27
-    brick = 'cracked_stone_bricks'
+    brick = 'bricks'
     x1 = 2 + n * 11
     p.floor(2, z0, x1, z1, SHOP_FLOOR)
     for i in range(n + 1):
