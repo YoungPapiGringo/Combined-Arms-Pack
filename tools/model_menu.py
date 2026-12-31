@@ -249,9 +249,14 @@ def marker_models():
     frame = {'textures': {'frame': f'{NAMESPACE}:item/kit/frame', 'particle': f'{NAMESPACE}:item/kit/frame'}, 'elements': bars}
     arrow = {'textures': {'arrow': f'{NAMESPACE}:item/kit/arrow', 'particle': f'{NAMESPACE}:item/kit/arrow'},
              'elements': [{'from': [0, 7.9, 0], 'to': [16, 8.1, 16], 'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#arrow'}, 'down': {'uv': [0, 16, 16, 0], 'texture': '#arrow'}}}]}
-    return {'kit/frame': frame, 'kit/arrow': arrow}
+    out = {'kit/frame': frame, 'kit/arrow': arrow}
+    for name in SIGHTS:                                            # a flat picture that always faces the gunner
+        out[f'kit/{name}'] = {'textures': {'sight': f'{NAMESPACE}:item/kit/{name}', 'particle': f'{NAMESPACE}:item/kit/{name}'},
+                              'elements': [{'from': [0, 0, 7.99], 'to': [16, 16, 8.01], 'faces': {k: {'uv': [0, 0, 16, 16], 'texture': '#sight'} for k in ('north', 'south')}}]}
+    return out
 
 
+SIGHTS = ('sight_ready', 'sight_turning', 'sight_no', 'sight_lock')      # on target, still turning, can't reach it, locked on something
 INK, PAPER, GREEN, AMBER, RED, BLUE, STEEL = (24, 28, 34), (236, 240, 244), (92, 214, 110), (250, 190, 60), (232, 82, 70), (96, 170, 240), (150, 160, 172)
 
 
@@ -313,6 +318,31 @@ def pictures():
     d.polygon([(16, 25), (20, 16), (12, 16)], (*PAPER, 255))
     d.rectangle((15, 15, 16, 16), (*INK, 255))
     out['compass'] = kit
+    for name, colour in zip(SIGHTS, (GREEN, AMBER, RED, GREEN)):
+        p = Image.new('RGBA', (32, 32))
+        d = ImageDraw.Draw(p)
+        if name == 'sight_lock':                                   # a box round what the missile will follow
+            for x0, y0, x1, y1 in ((1, 1, 9, 1), (1, 1, 1, 9), (22, 1, 30, 1), (30, 1, 30, 9), (1, 30, 9, 30), (1, 22, 1, 30), (22, 30, 30, 30), (30, 22, 30, 30)):
+                d.line((x0, y0, x1, y1), (*colour, 255), 2)
+            d.polygon([(16, 11), (20, 16), (16, 20), (11, 16)], None, (*colour, 255))
+        else:
+            d.ellipse((5, 5, 26, 26), None, (*colour, 255), 1)
+            for a, b in (((16, 1), (16, 10)), ((16, 21), (16, 30)), ((1, 16), (10, 16)), ((21, 16), (30, 16))):
+                d.line((a, b), (*colour, 255), 1)
+            d.rectangle((15, 15, 16, 16), (*colour, 255))
+        out[name] = p
+    control = Image.new('RGBA', (32, 32))                          # the gunner's handset
+    d = ImageDraw.Draw(control)
+    d.rounded_rectangle((3, 5, 28, 27), 3, (58, 66, 60, 255), (28, 32, 30, 255), 1)
+    d.rectangle((6, 8, 21, 24), (14, 40, 30, 255), (8, 20, 16, 255))
+    d.ellipse((9, 11, 18, 20), None, (*GREEN, 255), 1)
+    d.line((14, 9, 14, 23), (*GREEN, 255), 1)
+    d.line((7, 16, 20, 16), (*GREEN, 255), 1)
+    for y, c in ((9, RED), (14, AMBER), (19, STEEL)):
+        d.rectangle((23, y, 26, y + 3), (*c, 255))
+    out['fire_control'] = control
+    tile('coin', lambda d: (d.ellipse((6, 6, 25, 25), AMBER, (150, 96, 20)), d.rectangle((14, 11, 17, 20), (150, 96, 20))))
+    tile('trigger', lambda d: (d.ellipse((7, 7, 24, 24), None, RED, 2), d.line((16, 3, 16, 12), RED, 2), d.line((16, 19, 16, 28), RED, 2), d.line((3, 16, 12, 16), RED, 2), d.line((19, 16, 28, 16), RED, 2)))
     return out
 
 

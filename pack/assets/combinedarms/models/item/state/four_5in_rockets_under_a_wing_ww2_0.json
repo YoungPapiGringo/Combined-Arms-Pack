@@ -1,0 +1,571 @@
+{
+  "textures": {
+    "metal_dark": "combinedarms:item/metal_dark",
+    "particle": "combinedarms:item/metal_dark"
+  },
+  "elements": [
+    {
+      "from": [
+        3.75,
+        12.9,
+        4.0
+      ],
+      "to": [
+        4.25,
+        16.0,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            0.0,
+            5.6,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            10.4,
+            0.0,
+            12.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            3.75,
+            4.0,
+            4.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            4.0,
+            4.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        3.75,
+        12.9,
+        15.0
+      ],
+      "to": [
+        4.25,
+        16.0,
+        16.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            14.4,
+            0.0,
+            16.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5999999999999996,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            3.75,
+            14.4,
+            4.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            14.4,
+            4.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        11.75,
+        12.9,
+        4.0
+      ],
+      "to": [
+        12.25,
+        16.0,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            0.0,
+            5.6,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            10.4,
+            0.0,
+            12.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            11.75,
+            4.0,
+            12.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            11.75,
+            4.0,
+            12.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        11.75,
+        12.9,
+        15.0
+      ],
+      "to": [
+        12.25,
+        16.0,
+        16.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            14.4,
+            0.0,
+            16.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5999999999999996,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            11.75,
+            14.4,
+            12.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            11.75,
+            14.4,
+            12.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        -4.25,
+        12.9,
+        4.0
+      ],
+      "to": [
+        -3.75,
+        16.0,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            0.0,
+            5.6,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            10.4,
+            0.0,
+            12.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            11.75,
+            4.0,
+            12.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            11.75,
+            4.0,
+            12.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        -4.25,
+        12.9,
+        15.0
+      ],
+      "to": [
+        -3.75,
+        16.0,
+        16.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            14.4,
+            0.0,
+            16.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5999999999999996,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            11.75,
+            14.4,
+            12.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            11.75,
+            14.4,
+            12.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        19.75,
+        12.9,
+        4.0
+      ],
+      "to": [
+        20.25,
+        16.0,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            0.0,
+            5.6,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            10.4,
+            0.0,
+            12.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            3.75,
+            4.0,
+            4.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            4.0,
+            4.25,
+            5.6
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        19.75,
+        12.9,
+        15.0
+      ],
+      "to": [
+        20.25,
+        16.0,
+        16.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.75,
+            0.0,
+            12.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "uv": [
+            3.75,
+            0.0,
+            4.25,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "uv": [
+            14.4,
+            0.0,
+            16.0,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5999999999999996,
+            3.1
+          ],
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "uv": [
+            3.75,
+            14.4,
+            4.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            14.4,
+            4.25,
+            16.0
+          ],
+          "texture": "#metal_dark"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.91,
+        -3.56,
+        0
+      ],
+      "scale": [
+        0.5565,
+        0.5565,
+        0.5565
+      ]
+    }
+  }
+}

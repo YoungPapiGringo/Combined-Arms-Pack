@@ -66,6 +66,7 @@ class Model:
         self.pivot = pivot             # turning point, in model units
         self.notes = notes
         self.attach = {}               # named points for the plugin (e.g. where a barrel sits)
+        self.stores = []               # (first element, end) of every bomb, missile or charge it carries
         self.free = False              # True while a model is written larger than the limit; fit() then shrinks it
 
     def box(self, f, t, tex, faces=None, rot=None, skip=()):

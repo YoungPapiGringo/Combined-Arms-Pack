@@ -109,14 +109,20 @@ def update(kind, version, folder, pack, older):
     near = ('forceload add -32 -32 100 32', 'forceload add 80 -96 100 -80', 'forceload add 290 -104 386 -8', 'forceload add 144 960 159 975', 'forceload add 288 1232 303 1247', 'forceload add 80 1200 95 1215', f'forceload add {x - 8} {z - 8} {x + 8} {z + 8}')
     s.send(*near)
     time.sleep(25)
-    craft = [f'execute positioned {x} 0 9 as @n[type=mannequin] run function weapon:{n}' for x, n in ((-28, 'army_tent'), (24, 'over_the_horizon_array'))] if older == 'fifth' else []       # these left the pack
+    craft = [f'execute positioned {x} 0 9 as @n[tag=tester] run function weapon:{n}' for x, n in ((-28, 'army_tent'), (24, 'over_the_horizon_array'))] if older == 'fifth' else []       # these left the pack
     blocks = ('300 0 1244', '80 0 1200', spot)                         # on land where a road goes, on an empty lot, and in an older building
+    s.send('summon armor_stand 0 0 9 {Tags:["tester"],Invulnerable:1b}')            # stands in for you: the commands place things the way whoever runs them faces
+    time.sleep(2)
     s.send(*(f'setblock {b} diamond_block' for b in blocks), 'setblock 84 -1 -92 gold_block', 'setblock 30 0 5 emerald_block',
-           'execute positioned 5 0 9 as @n[type=mannequin] run function weapon:ciws', 'execute positioned 12 0 9 as @n[type=mannequin] run function weapon:missile_rail',
-           'execute positioned -8 0 9 as @n[type=mannequin] run function munition:aam', *craft,
-           'execute positioned -22 0 9 as @n[type=mannequin] run function weapon:heavy_missile_tubes', 'execute if entity @e[tag=ca_model]')
+           'execute positioned 5 0 9 as @n[tag=tester] run function weapon:ciws', 'execute positioned 12 0 9 as @n[tag=tester] run function weapon:missile_rail',
+           'execute positioned -8 0 9 as @n[tag=tester] run function munition:aam', *craft,
+           'execute positioned -22 0 9 as @n[tag=tester] run function weapon:heavy_missile_tubes', 'execute if entity @e[tag=ca_model]')
     time.sleep(3)
-    print('--- weapons placed:', next((line[-120:] for line in reversed(s.lines) if 'Test ' in line), 'no answer'))
+    placed = next((line[-120:] for line in reversed(s.lines) if 'Test ' in line), 'no answer')
+    print('--- weapons placed:', placed)
+    s.send('kill @e[tag=tester]')
+    if 'Test passed' not in placed:
+        raise SystemExit('the test could not place its weapons, so it would prove nothing')
     shutil.copy(pack, os.path.join(folder, WORLD, 'datapacks'))
     s.send('reload')
     time.sleep(20)

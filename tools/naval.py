@@ -288,7 +288,9 @@ def build():
         for z in (-12, 1.5, 15, 28.5):
             m.box((x, 2, z), (x + 1.5, 10, z + 1.5), 'frame')
     for z in (-7, 2, 11, 20):
+        start = len(m.elements)
         m.prism((6, z), 3.8, 2.2, 13.8, 'drum', axis='x', faces={'west': 'cap', 'east': 'cap'})
+        m.stores.append((start, len(m.elements)))
     m.attach['release'] = [8, 6, 30]
 
     m = add(Model('naval/k_gun', paints(plain='gun_ocean_plain', dark='metal_dark', drum='depth_charge', cap='depth_charge_end'),
@@ -296,7 +298,9 @@ def build():
     m.box((3, 0, 2), (13, 1.5, 15), 'dark')
     m.box((5.5, 1.5, 5), (10.5, 5, 12), 'plain')
     m.box((6, 3, 5.5), (10, 15, 9.5), 'plain', rot=('x', -45, (8, 5, 8)))
+    start = len(m.elements)
     m.prism((14.5, -0.5), 4, 2, 14, 'drum', axis='x', faces={'west': 'cap', 'east': 'cap'})
+    m.stores.append((start, len(m.elements)))
     m.attach['charge'] = [8, 14.5, -0.5]
 
     # ------------------------------------------------------------ more modern ship weapons
@@ -513,6 +517,7 @@ def build():
         for col in range(6):
             x, z = 0.6 + col * 2.95, 2 + row * 4.4
             m.box((x - 0.25, 3.5, z - 0.25), (x + 0.25, 7, z + 0.25), 'dark')
+            m.stores.append((len(m.elements), len(m.elements) + 1))
             m.box((x - 0.95, 7, z - 0.95), (x + 0.95, 11.5, z + 0.95), 'bomb')
     m.attach['bombs'] = [8, 12, 8]
 

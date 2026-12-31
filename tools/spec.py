@@ -162,16 +162,21 @@ def _command(m, line):
         raise ValueError(f'{m.id}: {line}')
 
 
-def model(out, mid, notes, spec, size, show=None, pivot=(8, 0, 8), kind='part'):
+def model(out, mid, notes, spec, size, show=None, pivot=(8, 0, 8), kind='part', stores=()):
     """Builds one model, adds it to out, and notes its real size and its place in the showcase.
 
-    size: None when it is drawn at its real size. show: (group, name) or (group, name, second part, attach point, elevation)."""
+    size: None when it is drawn at its real size. show: (group, name) or (group, name, second part, attach point, elevation).
+    stores: what hangs on a rack, one spec each, so the plugin can show the rack with some of it gone (see weapons.py)."""
     m = Model(mid, {}, kind=kind, pivot=pivot, notes=notes)
     m.free = True
-    for line in spec.replace(';', '\n').split('\n'):
-        line = line.split('#')[0].strip()
-        if line:
-            _command(m, line)
+    for n, text in enumerate((spec, *stores)):
+        start = len(m.elements)
+        for line in text.replace(';', '\n').split('\n'):
+            line = line.split('#')[0].strip()
+            if line:
+                _command(m, line)
+        if n:
+            m.stores.append((start, len(m.elements)))
     if size is None:                                             # drawn at its real size, 16 units to the metre
         lo, hi = m.bounds()
         size = dict(W=round((hi[0] - lo[0]) / 16, 4))
