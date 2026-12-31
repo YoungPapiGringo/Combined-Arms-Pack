@@ -95,8 +95,9 @@ class Steps:
         write(self.folder, f'data/ca/function/{self.at}/{name}.mcfunction', lines)
         return f'ca:{self.at}/{name}'
 
-    def add(self, chunks, functions):
-        """chunks: the area (west, north, east, south), at most 256 chunks. functions: [(name, how many commands)]"""
+    def add(self, chunks, functions, again=()):
+        """chunks: the area (west, north, east, south), at most 256 chunks. functions: [(name, how many commands)].
+        again: functions to repeat before the area is let go, because models can turn up a moment after their chunk."""
         x0, z0, x1, z1 = chunks
         assert (x1 - x0 + 1) * (z1 - z0 + 1) <= 256, chunks
         self.chunks += (x1 - x0 + 1) * (z1 - z0 + 1)
@@ -107,22 +108,23 @@ class Steps:
                 load = 0
             ticks[-1].append(name)
             load += n
-        self.steps.append((chunks, ticks))
+        self.steps.append((chunks, ticks, again))
 
     def finish(self):
         """Writes the chain. Returns the function that starts it."""
         n = len(self.steps)
-        for i, ((x0, z0, x1, z1), ticks) in enumerate(self.steps):
+        for i, ((x0, z0, x1, z1), ticks, again) in enumerate(self.steps):
             area = f'{x0 * 16} {z0 * 16} {x1 * 16 + 15} {z1 * 16 + 15}'
             self.write(f's{i}', [f'forceload add {area}', 'title @a actionbar ' + json.dumps({'text': f'Updating the showcase: part {i + 1} of {n}', 'color': 'aqua'}), f'schedule function ca:{self.at}/w{i} 5t'])
             after = f'ca:{self.at}/s{i + 1}' if i + 1 < n else 'ca:update/done'
-            last = [f'schedule function ca:{self.at}/f{i} 2t']
-            for k in range(len(ticks) - 1, 0, -1):
-                last = [f'schedule function {self.write(f"t{i}_{k}", [f"function {f}" for f in ticks[k]] + last)} 2t']
+            wait = 30 if again else 2                                  # a killed crew member needs a second to disappear
+            last = [f'schedule function ca:{self.at}/f{i} {wait}t']
+            for k in range(len(ticks) - 1, -1, -1):
+                last = [f'schedule function {self.write(f"t{i}_{k}", [f"function {f}" for f in ticks[k]] + last)} {20 if again and k == 0 else 2}t']
             self.write(f'w{i}', ['scoreboard players set #ready ca_id 1']
                        + [f'execute unless loaded {cx * 16} 0 {cz * 16} run scoreboard players set #ready ca_id 0' for cx in range(x0, x1 + 1) for cz in range(z0, z1 + 1)]
-                       + [f'execute if score #ready ca_id matches 0 run return run schedule function ca:{self.at}/w{i} 10t'] + [f'function {f}' for f in ticks[0]] + last)
-            self.write(f'f{i}', [f'forceload remove {area}', f'schedule function {after} 2t'])
+                       + [f'execute if score #ready ca_id matches 0 run return run schedule function ca:{self.at}/w{i} 10t'] + last)
+            self.write(f'f{i}', [f'function {f}' for f in again] + [f'forceload remove {area}', f'schedule function {after} 2t'])
         return f'ca:{self.at}/s0'
 
 
@@ -241,12 +243,13 @@ def steps_for(before, w, folder, code, placing):
         x0, z0 = key[0] * ZONE * 16, key[1] * ZONE * 16
         side = ZONE * 16 - 1
         kills = [f'kill @e[tag=ca_show,tag=!{MARK},x={x0},y=-64,z={z0},dx={side},dy=380,dz={side}]'] + (a['kills'] if code == 'a' else [])
-        todo += [(steps.write(f'z{k}/kills', kills), len(kills)), fix]
+        out = (steps.write(f'z{k}/kills', kills), len(kills))
+        todo += [out, fix]
         if a['models']:
             todo.append((steps.write(f'z{k}/models', a['models']), len(a['models'])))
         total += sum(n for _, n in todo)
         xs, zs = [c[0] for c in a['chunks']], [c[1] for c in a['chunks']]
-        steps.add((min(xs), min(zs), max(xs), max(zs)), todo)
+        steps.add((min(xs), min(zs), max(xs), max(zs)), todo, (out[0], fix[0]))
     for area, name in placing:
         steps.add(area, [(name, 100)])
     print(f'{code}: {changed} blocks changed in {len(zones)} areas, {total} commands, {len(placing)} buildings, {steps.chunks} chunks loaded in turn, {len(gone)} weapons gone')

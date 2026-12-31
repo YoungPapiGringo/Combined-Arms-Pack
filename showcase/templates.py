@@ -29,8 +29,11 @@ def drawn(base):
     """{name: plan} of every building, joined up and ready."""
     out = {}
     for name, *_ in buildings.ALL:
-        out[name] = buildings.make(name, base)
-        out[name].connect()
+        out[name] = plan = buildings.make(name, base)
+        for (x, y, z), state in list(plan.blocks.items()):             # grass turns to dirt under a solid block, so it starts out that way
+            if state == 'grass_block' and plan.solid(plan.blocks.get((x, y + 1, z), 'air')):
+                plan.blocks[(x, y, z)] = 'dirt'
+        plan.connect()
     return out
 
 

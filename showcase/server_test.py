@@ -166,6 +166,11 @@ def update(kind, version, folder, pack, older):
         ok = not expect or any(re.search(expect, line) for line in got)
         wrong += not ok
         print('ok   ' if ok else 'WRONG', what, '' if ok else [line[:300] for line in got])
+        if not ok and 'old showcase' in what:
+            begin = len(s.lines)
+            s.send('execute as @e[tag=ca_show,tag=!ca_b4] run data get entity @s')
+            time.sleep(2)
+            print('\n'.join('        ' + line[:900] for line in s.lines[begin:]))
     s.send('kill @e[tag=ca_model]', 'save-all flush')
     time.sleep(30)
     s.send('stop')
