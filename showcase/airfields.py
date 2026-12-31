@@ -129,7 +129,7 @@ def flight_line(base):
             p.set(x, 2, 48, CORRUGATED)
             p.fill(x, 0, 48, x, 1, 48, CORRUGATED)
     for x in (2, 52 - 30, 52 + 30, 102):
-        p.put('airfield/flight_line_mast', x, 0, 44, 0)
+        p.mast(x, 44)
     for x in range(4, 104, 10):
         p.put('airfield/taxiway_light', x, 0, 0, 0, glow=True)
     p.put('hangar/fire_truck', 42, 0, 43, 90)
@@ -228,7 +228,7 @@ def helicopter_base(base):
     for z in (21, 24):
         for x in (25, 27, 33, 35):
             p.put('hangar/ready_room_chair', x, 0, z, 180)
-    p.put('office/monitor_wall', 30, 5, 5, 0)
+    p.screens(28, 6, 32, 4)
     for x in (26, 34):
         p.put('office/desk_ops', x, 5, 10, 180)
     for y in (3, 9):
@@ -259,99 +259,6 @@ def helicopter_base(base):
     p.put('hangar/missile_rack', 43, 0, 6, 0)
     p.put('airfield/fuel_pump', 30, 0, 45, 0)
     p.words('HELICOPTER FLIGHT', c + 0.5, 9.6, 32.05, 0, 3)
-    return p
-
-
-def control_tower(base):
-    """Airfield control tower, 34 high, with a glass cab, a radar and offices at its foot."""
-    p = Plan(base, 31, 27)
-    p.floor(0, 0, 30, 26, CONCRETE)
-    # base building
-    p.room(2, 0, 4, 28, 4, 22, PRECAST, TILE, DECK_GRAY)
-    p.frame(2, 4, 28, 22, 6, slab(PRECAST))
-    for a, b in ((4, 9), (21, 26)):
-        p.fill(a, 1, 22, b, 3, 22, CURTAIN_GLASS)
-        p.fill(a, 1, 4, b, 3, 4, CURTAIN_GLASS)
-    for x in (2, 28):
-        p.fill(x, 1, 7, x, 3, 19, CURTAIN_GLASS)
-    # shaft
-    p.room(11, 0, 8, 19, 23, 16, PRECAST)
-    p.fill(15, 6, 16, 15, 21, 16, CURTAIN_GLASS)
-    p.fill(15, 6, 8, 15, 21, 8, CURTAIN_GLASS)
-    p.floor(11, 8, 19, 16, TILE)
-    # stairs round the inside: four flights of three with landings
-    y, k = 0, 0
-    path = [(12, 15, 'east'), (18, 15, 'north'), (18, 9, 'west'), (12, 9, 'south')]
-    while y < 23:
-        x, z, way = path[k % 4]
-        dx, _, dz = DIRS[way]
-        p.set(x, y - 1 if y else -1, z, PLATE)
-        for i in range(1, 6):
-            if y < 23:
-                p.set(x + dx * i, y, z + dz * i, stair(PLATE, way))
-                if y:
-                    p.set(x + dx * i, y - 1, z + dz * i, stair(PLATE, OPPOSITE[way], 'top'))
-                y += 1
-        k += 1
-    for y in range(4, 23, 6):
-        p.set(15, y, 12, LAMP)
-        p.fill(15, y - 4 if y > 4 else 0, 12, 15, y - 1, 12, girder('y'))
-    p.fill(15, 0, 12, 15, 23, 12, girder('y'))
-    for y in range(3, 23, 5):
-        p.set(15, y, 12, LAMP)
-    p.door(11, 0, 15, SECURITY_DOOR, 'west')
-    p.fill(13, 0, 22, 17, 3, 22, PRECAST)
-    p.fill(14, 0, 22, 16, 2, 22, CURTAIN_GLASS)
-    p.door(15, 0, 22, OFFICE_DOOR, 'south')
-    p.fill(12, 3, 23, 18, 3, 24, slab(HAZE, 'top'))
-    # widening head and the cab
-    p.fill(9, 24, 6, 21, 24, 18, PRECAST)
-    p.fill(8, 25, 5, 22, 25, 19, PRECAST)
-    for x in range(9, 22):
-        for z, d in ((5, 'south'), (19, 'north')):
-            p.set(x, 24, z, stair(PRECAST, d, 'top'))
-    for z in range(6, 19):
-        for x, d in ((8, 'east'), (22, 'west')):
-            p.set(x, 24, z, stair(PRECAST, d, 'top'))
-    x, z, way = 18, 9, 'west'                                          # last steps come up through the floor
-    p.fill(11, 24, 8, 19, 24, 16, PLATE)
-    p.floor(9, 6, 21, 18, LINO, 25)
-    p.frame(8, 5, 22, 19, 26, GUARD)
-    p.walls(10, 26, 7, 20, 26, 17, PRECAST)
-    p.walls(10, 27, 7, 20, 29, 17, BRIDGE_GLASS)
-    p.clear(11, 26, 8, 19, 29, 16)
-    p.fill(9, 30, 6, 21, 30, 18, HAZE)
-    p.frame(9, 6, 21, 18, 31, slab(HAZE))
-    p.door(15, 26, 7, WHITE_DOOR, 'north')
-    p.ladder(12, 22, 25, 13, 'east')
-    for y in range(20, 26):
-        p.set(11, y, 13, PRECAST)
-        p.set(12, y, 13, 'ladder[facing=east]')
-    p.set(12, 25, 13, 'ladder[facing=east]')
-    for x in (12, 14, 16, 18):
-        p.set(x, 26, 16, 'target' if x % 4 else 'loom[facing=north]')
-    for z in (10, 13):
-        p.set(19, 26, z, 'loom[facing=west]')
-    p.put('office/chair_office', 14, 26, 14, 0)
-    p.put('office/chair_office', 17, 26, 14, 0)
-    p.set(15, 29, 12, LAMP)
-    p.put('sensor/radar_airport', 15, 31, 12, 180, 'sensor/radar_airport_dish', 'dish')
-    for x, z in ((10, 7), (20, 17)):
-        p.set(x, 31, z, 'lightning_rod[facing=up]')
-    p.set(20, 31, 7, 'waxed_exposed_copper_lantern[hanging=false]')
-    p.set(10, 31, 17, 'waxed_exposed_copper_lantern[hanging=false]')
-    # ground floor
-    for x in (6, 24):
-        p.put('office/desk', x, 0, 8, 0)
-        p.put('office/desk', x, 0, 18, 180)
-        p.set(x, 4, 13, LAMP)
-    p.put('office/filing_cabinets', 24, 0, 13, 90)
-    p.put('office/vending_machine', 9, 0, 6, 0)
-    for x in (12, 18):
-        p.set(x, 0, 24, 'polished_tuff_wall')
-        p.set(x, 1, 24, 'polished_tuff_wall')
-        p.set(x, 2, 24, 'polished_tuff_wall')
-    p.words('TOWER', 15.5, 4.0, 25.05, 0, 2.5)
     return p
 
 
@@ -401,7 +308,7 @@ def air_terminal(base):
         p.put('cargo/parcels_cage', x, 0, z + 5, 0)
     p.put('office/vending_machine', x1 - 2, 0, z0 + 20, 90)
     p.put('office/vending_machine', x1 - 2, 0, z0 + 18, 90)
-    p.put('office/monitor_wall', c, 4, z0 + 1, 0)
+    p.screens(c - 3, 5, c + 3, z0)
     p.fill(c - 1, 0, z0, c + 1, 2, z0, 'air')
     p.door(c, 0, z0, OFFICE_DOOR, 'north')
     for x in (c - 1, c + 1):
@@ -462,7 +369,7 @@ def grass_strip(base):
     p.set(39, 9, 66, 'cartography_table')
     p.set(39, 11, 67, 'copper_lantern[hanging=true]')
     for i in range(3):
-        p.put('base/tent', 54, 0, 64 + i * 9, 90)
+        p.tent(51, 62 + i * 9, 5, 7, OLIVE, 'x')
     p.put('airfield/windsock', 32, 0, 60, 90)
     p.put('cargo/drums_olive', 47, 0, 70, 0)
     p.put('cargo/drums_olive', 47, 0, 73, 90)
@@ -476,7 +383,7 @@ def grass_strip(base):
 
 
 BUILDINGS = [
-    ('hardened_shelter', 'Hardened jet shelter', 'airfield', hardened_shelter), ('helicopter_base', 'Helicopter base', 'airfield', helicopter_base), ('control_tower', 'Control tower', 'airfield', control_tower), ('flight_line', 'Flight line, five spots', 'airfield', flight_line),
+    ('hardened_shelter', 'Hardened jet shelter', 'airfield', hardened_shelter), ('helicopter_base', 'Helicopter base', 'airfield', helicopter_base), ('flight_line', 'Flight line, five spots', 'airfield', flight_line),
     ('runway_end', 'Runway end', 'airfield', runway_end), ('runway_middle', 'Runway middle (repeat it)', 'airfield', runway_middle), ('taxiway_junction', 'Runway with taxiway', 'airfield', taxiway_junction),
     ('grass_strip', 'WW2 landing strip', 'airfield', grass_strip), ('air_terminal', 'Air terminal', 'spawn', air_terminal),
 ]

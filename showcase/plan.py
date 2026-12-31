@@ -111,7 +111,7 @@ class Plan(World):
                         state = stem if i == half else stair(stem, face)
                     else:
                         k = i % step                                   # a level ends with a top slab, so no gap opens to the next
-                        state = slab(stem, 'top' if (k == step - 1 if step % 2 else k % 2) else 'bottom')
+                        state = slab(stem, 'top' if k >= (step + 1) // 2 else 'bottom')
                     put(a, h, b, state)
                 if i < half and i >= over and end and b in (b0, b1):
                     for k in range(y, h):
@@ -206,6 +206,32 @@ class Plan(World):
     def lamp_post(self, x, z, y=0, high=4):
         self.fill(x, y, z, x, y + high - 1, z, 'polished_tuff_wall')
         self.set(x, y + high, z, 'copper_lantern[hanging=false]')
+
+    def mast(self, x, z, y=0, high=16):
+        """A tall mast with floodlights on a ring at its top."""
+        self.fill(x, y, z, x, y, z, CONCRETE)
+        self.fill(x, y + 1, z, x, y + high - 2, z, 'polished_tuff_wall')
+        self.fill(x - 1, y + high - 1, z - 1, x + 1, y + high - 1, z + 1, DECK_GRAY)
+        for dx, dz, face in ((0, 2, 'south'), (0, -2, 'north'), (2, 0, 'east'), (-2, 0, 'west')):
+            self.set(x + dx, y + high - 1, z + dz, f'jack_o_lantern[facing={face}]')
+        self.set(x, y + high, z, RED_LAMP)
+
+    def screens(self, x0, y, x1, z, high=2):
+        """A wall of screens in a black frame."""
+        self.fill(x0 - 1, y - 1, z, x1 + 1, y + high, z, BLACK)
+        self.fill(x0, y, z, x1, y + high - 1, z, 'shroomlight')
+
+    def tent(self, x, z, wide=5, long=7, stem=OLIVE, axis='z'):
+        """A ridge tent of cloth-colored steps, open at one end. x, z: its north-west corner."""
+        half = wide // 2
+        for i in range(half + 1):
+            for b in range(long):
+                for a, face in ((i, 'east' if axis == 'z' else 'south'), (wide - 1 - i, 'west' if axis == 'z' else 'north')):
+                    at = (x + a, i, z + b) if axis == 'z' else (x + b, i, z + a)
+                    self.set(*at, stem if i == half else stair(stem, face))
+        for a in range(1, wide - 1):                                   # the closed end
+            for y in range(min(a, wide - 1 - a)):
+                self.set(*((x + a, y, z) if axis == 'z' else (x, y, z + a)), stem)
 
     def tree(self, x, z, y=0, high=5):
         self.fill(x, y + high - 1, z, x, y + high - 1, z, LEAVES)

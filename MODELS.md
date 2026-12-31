@@ -163,7 +163,6 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `sensor/radar_trailer` | Mobile ground radar for bases. | 5.0 × 5.2 × 5.7 |  |
 | `sensor/radar_aesa_truck` | Folding flat-panel radar on a trailer. | 3.9 × 3.0 × 9.0 | panel |
 | `sensor/radar_aesa_panel` | The panel; turn it to search. | 4.5 × 5.9 × 1.2 |  |
-| `sensor/radar_wall` | Huge flat radar on a tower that never needs to turn. | 10.0 × 12.0 × 7.7 |  |
 | `sensor/radar_mast` | Radar on a tall mast that sees missiles skimming the ground. | 4.3 × 10.0 × 10.0 | head |
 | `sensor/radar_mast_head` | The turning head. | 5.9 × 2.9 × 1.1 |  |
 | `sensor/radar_tracking_dish` | Large dish that follows one target closely. | 5.1 × 6.2 × 5.1 | dish |
@@ -177,7 +176,6 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `sensor/radome_tower` | White golf-ball dome on a steel tower. | 5.5 × 12.0 × 5.5 |  |
 | `sensor/radar_airport` | Orange lattice radar that guides aircraft in to land. | 3.1 × 6.4 × 3.1 | dish |
 | `sensor/radar_airport_dish` | The turning dish. | 8.5 × 4.9 × 4.6 |  |
-| `sensor/radar_horizon` | Line of tall aerials that sees far past the horizon. | 14.0 × 11.0 × 1.9 |  |
 | `sensor/sat_dish_ground` | Large communications dish aimed at the sky. | 3.5 × 4.4 × 3.5 | dish |
 | `sensor/sat_dish_ground_dish` | The dish. | 6.0 × 6.0 × 4.2 |  |
 | `sensor/comms_tower` | Lattice tower with dishes, panels and a red light. | 3.9 × 14.0 × 3.9 |  |
@@ -219,6 +217,41 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `aircraft/gear_helicopter` | Short sprung leg with one wheel. | 0.5 × 1.0 × 0.7 |  |
 | `aircraft/gear_skids` | Pair of skids with their cross tubes. Goes under the middle of a light helicopter. | 3.0 × 1.0 × 3.6 |  |
 | `aircraft/gear_float` | One float; a seaplane needs two, side by side. | 1.6 × 3.7 × 7.5 |  |
+| `aircraft/troop_seat_red` | Two fold-down seats of red webbing (C-130, C-17). Stands against a cabin wall, facing in; set rows side by side. | 1.0 × 1.7 × 0.5 |  |
+| `aircraft/troop_seat_red_row` | Six seats of red webbing, three blocks long. Stands against a cabin wall, facing in; set rows side by side. | 3.0 × 1.7 × 0.5 |  |
+| `aircraft/troop_seat_red_folded` | The same row folded up against the wall, to leave room for cargo. | 3.0 × 1.3 × 0.2 |  |
+| `aircraft/troop_seat_center` | Six seats on each side, back to back, for the middle of the cabin (C-130). | 3.0 × 1.9 × 1.0 |  |
+| `aircraft/troop_seat_olive` | Two fold-down seats of olive webbing (Chinook). Stands against a cabin wall, facing in; set rows side by side. | 1.0 × 1.7 × 0.5 |  |
+| `aircraft/troop_seat_olive_row` | Six seats of olive webbing, three blocks long. Stands against a cabin wall, facing in; set rows side by side. | 3.0 × 1.7 × 0.5 |  |
+| `aircraft/troop_seat_olive_folded` | The same row folded up against the wall. | 3.0 × 1.3 × 0.2 |  |
+| `aircraft/troop_seat_crashworthy` | Two high-backed seats with harnesses (Chinook and Black Hawk today). Stands against a cabin wall, facing in; set rows side by side. | 1.0 × 1.9 × 0.5 |  |
+| `aircraft/troop_seat_crashworthy_row` | Six high-backed seats, three blocks long. Stands against a cabin wall, facing in; set rows side by side. | 3.0 × 1.9 × 0.5 |  |
+| `aircraft/troop_seat_padded` | Two padded fold-down seats with armrests (C-17). Stands against a cabin wall, facing in; set rows side by side. | 1.0 × 1.9 × 0.5 |  |
+| `aircraft/troop_seat_padded_row` | Six padded seats, three blocks long. Stands against a cabin wall, facing in; set rows side by side. | 3.0 × 1.9 × 0.5 |  |
+| `aircraft/passenger_seats` | Airliner seats for transports and airliners. | 1.7 × 1.4 × 0.7 |  |
+| `aircraft/passenger_pallet` | Two rows of airliner seats on a pallet that rolls up the ramp (C-17, C-130). | 3.0 × 1.4 × 2.0 |  |
+| `aircraft/bucket_seats` | Two dished aluminium seats, as in a C-47. Stands against a cabin wall, facing in; set rows side by side. | 1.0 × 1.1 × 0.5 |  |
+| `aircraft/bucket_seats_row` | Six dished aluminium seats, three blocks long. Stands against a cabin wall, facing in; set rows side by side. | 3.0 × 1.1 × 0.5 |  |
+| `aircraft/pilot_seat` | Flight-deck seat on rails, with armrests and a sheepskin cover. | 0.6 × 1.4 × 0.7 |  |
+| `aircraft/loadmaster_seat` | Folding seat on a post, with a control box and a headset, for beside the ramp. | 0.7 × 1.3 × 0.6 |  |
+| `aircraft/ramp_helicopter_hinge` | Rear ramp for a Chinook-sized helicopter. Stand it on the last block of the cabin floor. | 3.0 × 0.1 × 0.2 | door |
+| `aircraft/ramp_helicopter` | Helicopter cargo ramp, 3 wide: the door itself. It turns about its hinge at the pivot. | 3.0 × 0.3 × 3.2 |  |
+| `aircraft/ramp_medium_hinge` | Rear ramp for a C-130-sized transport. Stand it on the last block of the cabin floor. | 3.0 × 0.1 × 0.2 | door |
+| `aircraft/ramp_medium` | Cargo ramp, 3 wide: the door itself. It turns about its hinge at the pivot. | 3.0 × 0.3 × 3.2 |  |
+| `aircraft/ramp_large_hinge` | Rear ramp for a C-17-sized transport, two blocks above the ground. Stand it on the last block of the cabin floor. | 5.0 × 0.1 × 0.2 | door |
+| `aircraft/ramp_large` | Cargo ramp, 5 wide: the door itself. It turns about its hinge at the pivot. | 5.0 × 0.3 × 5.2 |  |
+| `aircraft/upper_door_medium_hinge` | Closes the opening above the ramp of a C-130-sized transport. Hang it from the ceiling at the tail end, facing the nose; raise it to open. | 3.0 × 0.2 × 0.2 | door |
+| `aircraft/upper_door_medium` | Upper cargo door, 3 wide: the door itself. It turns about its hinge at the pivot. | 3.0 × 0.2 × 3.0 |  |
+| `aircraft/upper_door_large_hinge` | Closes the opening above the ramp of a C-17-sized transport. Hang it from the ceiling at the tail end, facing the nose; raise it to open. | 5.0 × 0.2 × 0.2 | door |
+| `aircraft/upper_door_large` | Upper cargo door, 5 wide: the door itself. It turns about its hinge at the pivot. | 5.0 × 0.2 × 5.0 |  |
+| `aircraft/crew_door_hinge` | Folds down from its sill and becomes a stair, as beside the nose of a C-130. Raise it to close it. | 1.0 × 0.1 × 0.2 | door |
+| `aircraft/crew_door` | Crew door with steps: the door itself. It turns about its hinge at the pivot. | 0.9 × 0.7 × 2.0 |  |
+| `aircraft/jump_door` | Paratroop door for an opening one wide and two high, with a round window, rails to slide on and a step folded up. Close it into the side of the fuselage. | 1.0 × 2.0 × 0.3 |  |
+| `aircraft/sliding_door` | Sliding cabin door of a transport helicopter, two windows and a rail to slide on. | 1.9 × 1.5 × 0.2 |  |
+| `aircraft/bomb_bay_door_hinge` | One half of a bomb bay, three blocks long. Hang it under the belly beside the opening and set a second one across from it, turned round. Raise it to close it. | 3.0 × 0.1 × 0.1 | door |
+| `aircraft/bomb_bay_door` | Bomb bay door, 3 long (WW2): the door itself. It turns about its hinge at the pivot. | 3.0 × 0.1 × 1.0 |  |
+| `aircraft/weapon_bay_door_hinge` | One half of a stealth fighter’s or bomber’s weapon bay, with saw-tooth ends. Works like the older one. | 3.0 × 0.1 × 0.1 | door |
+| `aircraft/weapon_bay_door` | Weapon bay door, 3 long (stealth): the door itself. It turns about its hinge at the pivot. | 2.9 × 0.1 × 1.0 |  |
 | `aircraft/pylon_wing` | Bare pylon. Hang any bomb, missile, pod or tank under it. | 0.1 × 0.3 × 1.7 | store |
 | `aircraft/pylon_missile_radar` | One medium-range missile on its launcher. | 0.6 × 0.7 × 3.7 |  |
 | `aircraft/rail_twin_short` | A pylon with a rail on either side. | 1.1 × 0.7 × 3.0 |  |
@@ -316,8 +349,6 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `base/barrage_balloon` | Tethered balloon that keeps low-flying planes away. | 4.1 × 10.1 × 9.6 |  |
 | `base/guard_booth` | Gatehouse for one guard. | 2.8 × 2.9 × 2.8 |  |
 | `base/barrier_arm` | Red and white barrier for a gate. | 4.0 × 2.0 × 1.0 |  |
-| `base/tent` | Ridge tent for a squad. | 5.4 × 3.5 × 6.9 |  |
-| `base/tent_command` | Large frame tent with a door and an air conditioner. | 7.0 × 3.1 × 6.9 |  |
 | `base/field_kitchen` | Trailer kitchen with pots and a stove pipe. | 2.0 × 2.8 × 3.8 |  |
 | `base/street_light` | Tall light for roads and quays. | 0.6 × 7.0 × 3.2 |  |
 | `base/light_tower` | Trailer mast with four floodlights. | 3.8 × 7.5 × 3.3 |  |
@@ -435,14 +466,11 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `airfield/sign_taxi` | Yellow taxiway sign. | 1.3 × 1.3 × 0.5 |  |
 | `airfield/airstairs` | Wheeled steps for boarding aircraft. | 2.1 × 4.1 × 5.4 |  |
 | `airfield/fuel_pump` | Aircraft fuel pump with its hose. | 1.2 × 1.8 × 0.8 |  |
-| `airfield/flight_line_mast` | High mast that lights an apron. | 5.4 × 16.0 × 5.4 |  |
 
 ## Port and dockyard
 
 | Path | What it is | Width × height × length, m | Attach points |
 | --- | --- | --- | --- |
-| `port/container_crane` | Ship-to-shore gantry crane. The boom reaches out over the ship. | 19.9 × 44.0 × 66.4 |  |
-| `port/portal_crane` | Tall jib crane that rolls along a dry dock. | 16.8 × 32.0 × 30.6 |  |
 | `port/keel_block` | Heavy block a ship rests on in dry dock. | 1.3 × 1.2 × 1.3 |  |
 | `port/hull_prop` | Wooden prop that holds a ship upright. | 0.5 × 4.5 × 2.3 |  |
 | `port/fender_big` | Big rubber fender wrapped in tyres. | 5.0 × 1.7 × 1.7 |  |
@@ -453,8 +481,6 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | `port/buoy_red` | Marks the left side of a channel as you come in from sea. | 2.1 × 4.4 × 2.1 |  |
 | `port/buoy_green` | Marks the right side of a channel as you come in from sea. | 2.1 × 4.4 × 2.1 |  |
 | `port/buoy_mooring` | Drum buoy a ship ties up to. | 3.2 × 2.7 × 3.2 |  |
-| `port/workboat` | Small tug that pushes ships in port. | 3.7 × 6.6 × 9.0 |  |
-| `port/gangway_tower` | Stair tower for boarding a ship from the quay. | 3.2 × 9.0 × 7.6 |  |
 
 ## Office and headquarters
 
@@ -462,7 +488,6 @@ Ids are `combinedarms:<path>`, put on an item with the `item_model` component an
 | --- | --- | --- | --- |
 | `office/desk_ops` | Desk with three screens. | 2.2 × 1.2 × 1.0 |  |
 | `office/chair_office` | Swivel chair. | 0.7 × 1.1 × 0.6 |  |
-| `office/monitor_wall` | Wall of big screens for an operations room. | 5.0 × 3.7 × 0.3 |  |
 | `office/map_table` | Large table with a sea chart and ship markers. | 2.3 × 0.9 × 2.0 |  |
 | `office/desk` | Desk with a lamp, a phone and papers. | 1.7 × 1.3 × 0.8 |  |
 | `office/bench` | Bench for a plaza or a waiting room. | 2.0 × 1.1 × 0.8 |  |

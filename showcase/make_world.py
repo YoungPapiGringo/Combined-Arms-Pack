@@ -1,7 +1,7 @@
 """Builds the showcase world: python3 showcase/make_world.py <folder to write> [--pictures <folder>]
 
-A superflat for Minecraft 26.3 with every block and model of the pack on labelled stands sorted by use, a shipyard with a
-plot for every class of ship, hangars, forts and bases after real ones, outlines of plot sizes, and open land and water.
+A superflat for Minecraft 26.3 with every block and model of the pack on labelled stands sorted by use, a street for each
+kind of building (dry docks, hangars, tank garages, military and civilian), outlines of plot sizes, and open land and water.
 """
 import os
 import shutil
@@ -33,11 +33,11 @@ def spawn_area(w):
         w.set(x, 0, z, 'polished_tuff_wall')
         w.set(x, 1, z, 'copper_lantern[hanging=false]')
     w.text(0.5, 4.6, -5.5, 'Combined Arms', 0, 3.5)
-    w.text(0.5, 3.6, -5.5, 'Click a sign to go straight there.\nBlocks are straight ahead and to the left. Weapons and gear are along the road to the right.\nBehind you: harbour and runway, then buildings, hangars, forts and the shipyard.', 0, 1.1, width=500)
+    w.text(0.5, 3.6, -5.5, 'Click a sign to go straight there.\nBlocks are straight ahead and to the left. Weapons and gear are along the road to the right.\nBehind you: a street for each kind of building. First hangars, then dry docks, bases and tank garages.', 0, 1.1, width=500)
     w.text(-14.5, 5.0, 14.5, 'Harbour: moor your ship here', 135, 2.2, width=500)
-    w.text(20.5, 5.0, 14.5, 'Free apron and runway', 180, 3)
+    w.text(20.5, 5.0, 14.5, 'Runway', 180, 3)
     w.text(-24.5, 4.6, -7.5, 'Blocks for bases, ports and airfields', -70, 2, width=400)
-    w.text(12.5, 4.6, 26.5, 'Buildings, harbours and the shipyard: down this road.\nHangars, forts and headquarters: turn left at the end of the runway road.', 180, 1.7, width=700)
+    w.text(12.5, 4.6, 26.5, 'Hangars, harbour, dry docks, bases\nand tank garages: down this road.', 180, 1.7, width=700)
     w.text(-22.5, 4.2, 9.5, 'Open land and plot sizes: keep going west', 90, 1.6, width=500)
     tips = (('If blocks look', 'vanilla, turn on', 'the Combined', 'Arms pack'), ('Middle-click any', 'block to copy it', 'to your hotbar', ''),
             ('Place a weapon:', '/function', 'weapon:', '(then press Tab)'), ('Take the nearest', 'one away:', '/function', 'ca:remove'),
@@ -89,10 +89,9 @@ def harbour(w):
 
 
 def airfield(w):
-    w.fill(28, -1, 18, 150, -1, 60, ASPHALT)
-    w.fill(28, -1, 66, 210, -1, 84, ASPHALT)                          # runway
-    w.fill(70, -1, 61, 78, -1, 65, ASPHALT)
-    w.fill(140, -1, 61, 148, -1, 65, ASPHALT)
+    """A plain runway near spawn, with a taxiway from the road."""
+    w.fill(28, -1, 66, 210, -1, 84, ASPHALT)
+    w.fill(70, -1, 18, 78, -1, 65, ASPHALT)
     for x in range(48, 192):
         if x % 10 < 6:
             w.set(x, -1, 75, WHITE)
@@ -106,15 +105,8 @@ def airfield(w):
         for z in (65, 85):
             if w.get(x, -1, z) != ASPHALT:
                 w.set(x, -1, z, 'sea_lantern' if 'sea_lantern' in names() else 'ochre_froglight')
-    for z in range(61, 66):
-        for x in (74, 144):
-            w.set(x, -1, z, 'orange_glazed_terracotta[facing=south]')
-    for x, z in ((68, 24), (68, 44), (98, 24), (98, 46), (126, 24), (126, 46)):
-        w.set(x, 0, z, 'orange_candle[candles=1]')
-    w.fill(128, 0, 50, 131, 1, 53, 'fletching_table')
-    w.fill(134, 0, 50, 136, 0, 52, 'barrel[facing=up]')
-    gallery.put(w, 'munition/bomb_heavy', (124.0, 0.95, 51.5), 180)
-    w.text(90.5, 5, 60, 'Free apron: park yours here', 180, 2)
+    for z in range(18, 66):
+        w.set(74, -1, z, 'orange_glazed_terracotta[facing=south]')
 
 
 def names():
@@ -157,7 +149,7 @@ def build():
     harbour(w)
     airfield(w)
     size_guides(w)
-    places.append(('apron', 'Free apron and runway', 76, 16, 0))
+    places.append(('runway', 'Runway near spawn', 74, 16, 0))
     places += park.draw(w, w.plans) + park.plots(w)
     w.places = places + [('spawn', 'Spawn', 0, 3, 180)]
     park.directory(w, places)

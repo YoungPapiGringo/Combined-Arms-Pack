@@ -231,8 +231,8 @@ def panel_stand(w, x, z, block, name, lies):
 
 # ---------------------------------------------------------------- models
 
-def model_rows(w, x0, x1, z, title, entries, gap=2.0, size=1.0, limit=None):
-    """Weapons in rows, facing south, spaced by their real size."""
+def model_rows(w, x0, x1, z, title, entries, gap=2.0, size=1.0, limit=None, raised=False):
+    """Weapons in rows, facing south, spaced by their real size. raised: what reaches below its own floor stands on a step."""
     x = x0
     row, depth = [], []
 
@@ -245,7 +245,11 @@ def model_rows(w, x0, x1, z, title, entries, gap=2.0, size=1.0, limit=None):
         shift = max(0, (x1 - x0 - (x - x0)) // 2)                      # the row stands under the middle of its heading
         for (name, mount, second, key, up), cx, _ in row:
             cx += shift
-            weapon(w, mount, (cx, 0.02, zc + 0.5) if info(mount)['pivot'][1] <= 0 else (cx, 0.02 - extent(mount, second, key, up, size)[4], zc + 0.5), second, key, 0, up, size)
+            e = extent(mount, second, key, up, size)
+            step = math.ceil(-e[4] - 0.3) if raised and info(mount)['pivot'][1] <= 0 else 0
+            if step > 0:
+                w.fill(math.floor(cx + e[0] + 0.3), 0, zc - 1, math.ceil(cx + e[1] - 0.3) - 1, step - 1, zc, PLINTH)
+            weapon(w, mount, (cx, 0.02 + max(0, step), zc + 0.5) if info(mount)['pivot'][1] <= 0 else (cx, 0.02 - e[4], zc + 0.5), second, key, 0, up, size)
             front = zc + math.ceil(reach_front) + 2
             label(w, math.floor(cx), 0, front, 'south', name, wall=False)
         return zc + math.ceil(reach_front) + 5
@@ -454,7 +458,7 @@ def model_section(w, x0, x1, z, title, *what):
         return wing_rows(w, x0, x1, z, title, [ENTRIES[n] for n in names], what[0][5:])
     if what[0] == 'table':
         return table_row(w, x0, x1, z + 5, title, [(n[0].upper() + n[1:], CONTROLS.get(n) or ENTRIES[n][1]) for n in names])
-    return model_rows(w, x0, x1, z, title, [ENTRIES[n] for n in names])
+    return model_rows(w, x0, x1, z, title, [ENTRIES[n] for n in names], raised=what[0] == 'raised')
 
 
 def column(w, x0, x1, south, title, sections, draw):

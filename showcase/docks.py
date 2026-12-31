@@ -86,7 +86,6 @@ def naval_pier(base):
     p.crates(8, 0, 88, 'hay_block[axis=y]')
     p.put('cargo/missile_crates', 17, 0, 92, 0)
     p.put('cargo/pallet_boxes', 9, 0, 66, 0)
-    p.put('port/gangway_tower', 22, 0, 50, 270)
     return p
 
 
@@ -140,6 +139,44 @@ def timber_wharf(base):
     return p
 
 
+def quay_crane(p, x, z, colour='blue_concrete'):
+    """A container crane built from blocks: four legs on rails, its long arm raised, as they stand when there is no ship."""
+    for a in (-5, 5):
+        for b in (0, 10):
+            p.fill(x + a, 0, z + b, x + a, 21, z + b, colour)
+            p.fill(x + a - 1, 0, z + b, x + a + 1, 0, z + b, HAZARD)
+        p.fill(x + a, 8, z, x + a, 8, z + 10, colour)
+        p.fill(x + a, 21, z, x + a, 21, z + 10, colour)
+        for k in range(1, 10):
+            p.set(x + a, 9 + k, z + k, LATTICE)
+    for b in (0, 10):
+        p.fill(x - 5, 21, z + b, x + 5, 21, z + b, colour)
+        p.fill(x - 5, 8, z + b, x + 5, 8, z + b, colour)
+    for a in (-2, 2):                                                  # the fixed arm behind, the raised one in front, and the stays
+        p.fill(x + a, 22, z, x + a, 22, z + 20, colour)
+        p.fill(x + a, 23, z + 3, x + a, 33, z + 3, colour)
+        for k in range(1, 9):
+            p.set(x + a, 32 - k, z + 3 + k * 2, girder('z'))
+            p.set(x + a, 32 - k, z + 2 + k * 2, girder('z'))
+        for k in range(27):
+            p.set(x + a, 22 + k, z - 1 - k // 8, colour)
+            if k % 5 == 0:
+                p.fill(x - 1, 22 + k, z - 1 - k // 8, x + 1, 22 + k, z - 1 - k // 8, girder('x'))
+        p.fill(x + a, 33, z - 1, x + a, 33, z + 2, girder('z'))
+    for b in range(0, 21, 4):
+        p.fill(x - 1, 22, z + b, x + 1, 22, z + b, girder('x'))
+    p.fill(x - 2, 33, z + 3, x + 2, 33, z + 3, colour)
+    p.fill(x - 2, 23, z + 9, x + 2, 26, z + 16, HAZE)                  # machinery
+    p.fill(x - 1, 21, z + 4, x + 1, 21, z + 6, HAZARD)                 # trolley, chains and spreader
+    p.fill(x - 1, 18, z + 1, x + 1, 20, z + 2, WHITE)
+    p.fill(x - 1, 19, z + 1, x + 1, 19, z + 1, BRIDGE_GLASS)
+    for a in (-1, 1):
+        p.fill(x + a, 13, z + 5, x + a, 20, z + 5, 'copper_chain[axis=y]')
+    p.fill(x - 3, 12, z + 5, x + 3, 12, z + 5, HAZARD)
+    p.set(x, 49, z - 4, RED_LAMP)
+    p.ladder(x + 4, 0, 21, z + 10, 'west')
+
+
 def container_terminal(base):
     """Quay with a tall ship-to-shore crane, stacks of containers, traffic lanes and a gate. Room for a cargo ship alongside."""
     p = Plan(base, 101, 95)
@@ -149,10 +186,10 @@ def container_terminal(base):
     p.fill(0, -1, 0, 100, -1, 0, HAZARD)
     for x in range(6, 100, 11):
         p.put('port/bollard_big', x, 0, 1, 180)
-    for z in (4, 30):
+    for z in (5, 15):
         p.fill(0, -1, z, 100, -1, z, girder('x'))
-    p.put('port/container_crane', 26, 0, 17, 180)
-    p.put('port/container_crane', 72, 0, 17, 180)
+    for x in (26, 72):
+        quay_crane(p, x, 5)
     # stacks: four long blocks of containers, two to four high
     import random
     r = random.Random(5)
@@ -171,7 +208,7 @@ def container_terminal(base):
     p.put('cargo/reefer_container', 50, 0, 46, 0)
     p.put('cargo/container_open', 50, 0, 53, 0)
     for x, z in ((4, 34), (96, 34), (4, 74), (96, 74)):
-        p.put('airfield/flight_line_mast', x, 0, z, 0)
+        p.mast(x, z)
     # office
     p.room(4, 0, 80, 24, 7, 90, PANEL, TILE, CONCRETE)
     p.floor(5, 81, 23, 89, TILE, 3)

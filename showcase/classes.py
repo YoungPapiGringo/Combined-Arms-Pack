@@ -16,6 +16,8 @@ AIRCRAFT = [
     ('Patrol aircraft', 'P-8', 37.6, 39.5), ('Transport', 'C-130J', 40.4, 29.8), ('Heavy transport', 'C-17', 51.7, 53.0), ('Strategic bomber', 'B-52', 56.4, 48.5),
 ]
 HANGARS = {'HANGAR1': (47, 47), 'HANGAR2': (69, 81), 'HANGAR3': (77, 81)}          # your NBZ hangar plots, made odd
+TANK_HALLS = {'TANK1': (25, 31), 'TANK2': (45, 63)}                                # the clear floor of your NBZ tank halls
+TANK_BAY = (9, 15)                                                                 # one main battle tank at 1:1 with room to walk round it
 
 
 def odd(v):

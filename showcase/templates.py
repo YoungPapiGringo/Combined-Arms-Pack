@@ -12,8 +12,7 @@ from datapack import SIZES
 from world import CHUNK_VERSION, parse
 
 PIECE = 48
-FRESH = {name for part in (buildings.shipyard, buildings.hangars, buildings.waterfront, buildings.strongholds) for name, *_ in part.BUILDINGS}
-MARK = 'ca_b5'                              # buildings that belong to the showcase
+MARK = 'ca_b6'                              # buildings that belong to the showcase
 
 
 def drawn(base):
@@ -27,9 +26,9 @@ def drawn(base):
             if state not in ('grass_block', 'dirt'):
                 continue
             over = plan.blocks.get((x, y + 1, z), 'air')
-            if state == 'grass_block' and (plan.solid(over) or name in FRESH and ('half=bottom' in over or 'type=bottom' in over)):
+            if state == 'grass_block' and (plan.solid(over) or 'half=bottom' in over or 'type=bottom' in over):
                 plan.blocks[(x, y, z)] = 'dirt'
-            elif state == 'dirt' and name in FRESH and over == 'air':  # and bare dirt next to grass grows over
+            elif state == 'dirt' and over == 'air':  # and bare dirt next to grass grows over
                 plan.blocks[(x, y, z)] = 'grass_block'
         plan.connect()
     return out
@@ -43,15 +42,16 @@ def full(plan, state):
 def pieces(plan):
     """[(x, z, size, NBT)]: the parts of a building's template, by their north-west corner."""
     low, high = plan.bounds()
-    out = []
+    out, by_piece = [], {}
+    for (x, y, z), state in plan.blocks.items():
+        if state != 'air' or y < 0:
+            by_piece.setdefault((x // PIECE, z // PIECE), []).append((y, z, x, state))
     for x0 in range(0, plan.wide, PIECE):
         for z0 in range(0, plan.long, PIECE):
             size = (min(PIECE, plan.wide - x0), high - low + 1, min(PIECE, plan.long - z0))
             inside = lambda x, z: x0 <= x < x0 + PIECE and z0 <= z < z0 + PIECE
             palette, index, cells = [], {}, []
-            for (x, y, z), state in sorted(plan.blocks.items(), key=lambda b: (b[0][1], b[0][2], b[0][0])):
-                if not inside(x, z) or (state == 'air' and y >= 0):
-                    continue
+            for y, z, x, state in sorted(by_piece.pop((x0 // PIECE, z0 // PIECE), [])):
                 if state not in index:
                     index[state] = len(palette)
                     name, props = full(plan, state)

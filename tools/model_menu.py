@@ -29,7 +29,8 @@ SIZES = 'ca_v3'          # the same mark the world's own commands put on a model
 
 # The menu's rows, by section title. Nine to a row; the last row of the window holds the buttons.
 ROWS = [
-    ['Modern ship guns', 'Modern ship close-in defence', 'Modern ship missile launchers', 'Modern torpedo tubes and anti-submarine weapons', 'Modern ship missiles, torpedoes and mines', 'Modern ship radars'],
+    ['Modern ship guns', 'Modern ship close-in defence', 'Modern ship missile launchers', 'Modern torpedo tubes and anti-submarine weapons', 'Modern ship missiles, torpedoes and mines', 'Modern ship radars',
+     'Seats for transport aircraft', 'Cargo ramps, bay doors and side doors'],
     ['WW2 ship guns', 'WW2 ship anti-aircraft guns', 'WW2 torpedoes, depth charges and catapults', 'WW2 ship ammunition', 'WW2 ship radars and directors', 'Submarine gear', 'Deck gear', 'Controls you hold',
      'Crew (every role has four faces)'],
     ['Modern aircraft weapons', 'Modern weapons that hang under a wing', 'Modern air-launched missiles, rockets and drones', 'Modern aircraft bombs', 'WW2 aircraft guns and racks', 'WW2 weapons that hang under a wing',
@@ -42,10 +43,10 @@ TITLES = {'Modern torpedo tubes and anti-submarine weapons': 'Modern ship torped
           'WW2 torpedoes, depth charges and catapults': 'WW2 ship torpedo tubes and depth charges', 'Modern weapons that hang under a wing': 'Modern under-wing bombs and missiles',
           'Modern air-launched missiles, rockets and drones': 'Modern aircraft missiles, rockets, drones', 'WW2 weapons that hang under a wing': 'WW2 under-wing bombs and rockets',
           'WW2 aircraft bombs, rockets and torpedoes': 'WW2 aircraft bombs, rockets, torpedoes', 'Modern tank and artillery ammunition': 'Modern tank and artillery ammunition', 'Controls you hold': 'Controls and hatches',
-          'Crew (every role has four faces)': 'Crew', 'Battle effects (one picture per moment)': 'Smoke, fire and splashes', 'Landing gear, small to large': 'Landing gear', 'Base': 'Base fittings', 'Airfield': 'Airfield fittings'}
+          'Crew (every role has four faces)': 'Crew', 'Battle effects (one picture per moment)': 'Smoke, fire and splashes', 'Landing gear, small to large': 'Landing gear', 'Seats for transport aircraft': 'Transport aircraft seats', 'Cargo ramps, bay doors and side doors': 'Cargo ramps and bay doors', 'Base': 'Base fittings', 'Airfield': 'Airfield fittings'}
 FACE = {'Modern ship missile launchers': 'Anti-ship missile launcher', 'Modern ship radars': 'Air-search radar', 'WW2 ship radars and directors': 'WW2 gun director', 'Submarine gear': 'Bow sonar sphere', 'Deck gear': 'Anchor',
         'Modern weapons that hang under a wing': 'Three 500 lb bombs on a triple rack', 'WW2 weapons that hang under a wing': 'Four 5-inch rockets under a wing (WW2)', 'Rotors, propellers and aircraft parts': 'Propeller, 4 blades',
-        'Landing gear, small to large': 'Jet fighter main gear', 'Modern aircraft bombs': 'Laser-guided bomb', 'Modern base radars': 'Air-defence radar', 'Medical bay': 'Hospital bed', 'Base': 'Guard booth', 'Airfield': 'Windsock',
+        'Landing gear, small to large': 'Jet fighter main gear', 'Cargo ramps, bay doors and side doors': 'Cargo ramp, 3 wide', 'Modern aircraft bombs': 'Laser-guided bomb', 'Modern base radars': 'Air-defence radar', 'Medical bay': 'Hospital bed', 'Base': 'Guard booth', 'Airfield': 'Windsock',
         'Port and dockyard': 'Channel buoy (red)', 'WW2 aircraft bombs, rockets and torpedoes': 'bomb', 'WW2 ship ammunition': 'depth charge', 'Modern ship close-in defence': 'CIWS', 'Hangar bay': 'Tow tractor',
         'Flight deck': 'Crash crane', 'Civilian cargo': 'Pallet of boxes', 'Modern aircraft weapons': 'Rocket pod', 'Modern ship missiles, torpedoes and mines': 'missile', 'WW2 base weapons': 'Anti-aircraft gun',
         'Modern tank and artillery ammunition': 'tank shell', 'Battle effects (one picture per moment)': 'explosion 4', 'Modern air-launched missiles, rockets and drones': 'TV-guided missile'}

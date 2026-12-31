@@ -11,8 +11,16 @@ STONE, ROCK, COBBLE = 'stone', 'andesite', 'cobblestone'
 
 
 def depth(deep):
-    """The floor block of a dock for a ship that needs `deep` blocks of water: a keel block and a little room under it."""
+    """The floor block of a dock for a ship that needs `deep` blocks of water: a keel block and a little room under it.
+    Ground level is sea level: the topmost block of ground (y = -1) is the topmost block of water."""
     return -(deep + 3)
+
+
+def sea_line(p, c, half, z0, z1):
+    """A blue line round the top of a dock. It is the top of the water: anything lower is under water."""
+    for x in (c - half - 1, c + half + 1):
+        p.fill(x, -1, z0, x, -1, z1, BLUE_PAINT)
+    p.fill(c - half - 1, -1, z1 + 1, c + half + 1, -1, z1 + 1, BLUE_PAINT)
 
 
 def chamber(p, c, z0, z1, wide, floor, altars=2, lining=CONCRETE, tread=None, round_end=False, back=3):
@@ -49,8 +57,7 @@ def gate(p, c, z, half, floor, colour=HULL_RED, wide=3, top=PLATE):
 def sea(p, c, z0, z1, half, floor):
     """Open water in front of a gate."""
     if z1 >= z0:
-        p.fill(c - half, floor + 1, z0, c + half, -2, z1, 'water')
-        p.clear(c - half, -1, z0, c + half, -1, z1)
+        p.fill(c - half, floor + 1, z0, c + half, -1, z1, 'water')
 
 
 def keel(p, c, z0, z1, floor, side=0, every=3):

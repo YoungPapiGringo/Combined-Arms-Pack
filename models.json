@@ -8183,33 +8183,6 @@
       ],
       "notes": "The panel; turn it to search."
     },
-    "combinedarms:sensor/radar_wall": {
-      "kind": "part",
-      "scale": [
-        4.034,
-        4.034,
-        4.034
-      ],
-      "pivot": [
-        7.1849,
-        -15.8,
-        7.1849
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -12.5736,
-          -15.8,
-          -3.5925
-        ],
-        [
-          26.9434,
-          31.8,
-          26.9434
-        ]
-      ],
-      "notes": "Huge flat radar on a tower that never needs to turn."
-    },
     "combinedarms:sensor/radar_mast": {
       "kind": "part",
       "scale": [
@@ -8590,33 +8563,6 @@
         ]
       ],
       "notes": "The turning dish."
-    },
-    "combinedarms:sensor/radar_horizon": {
-      "kind": "part",
-      "scale": [
-        4.87,
-        4.87,
-        4.87
-      ],
-      "pivot": [
-        8.0,
-        -4.2,
-        8.0
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -15.0,
-          -4.2,
-          5.0
-        ],
-        [
-          31.0,
-          31.8,
-          11.4
-        ]
-      ],
-      "notes": "Line of tall aerials that sees far past the horizon."
     },
     "combinedarms:sensor/sat_dish_ground": {
       "kind": "part",
@@ -10270,6 +10216,999 @@
         ]
       ],
       "notes": "One float; a seaplane needs two, side by side."
+    },
+    "combinedarms:aircraft/troop_seat_red": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -0.05,
+          7.4
+        ],
+        [
+          16.0,
+          27.0,
+          15.9
+        ]
+      ],
+      "notes": "Two fold-down seats of red webbing (C-130, C-17). Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/troop_seat_red_row": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          -0.05,
+          7.4
+        ],
+        [
+          32.0,
+          27.0,
+          15.9
+        ]
+      ],
+      "notes": "Six seats of red webbing, three blocks long. Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/troop_seat_red_folded": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          6.0,
+          13.2
+        ],
+        [
+          32.0,
+          27.0,
+          15.9
+        ]
+      ],
+      "notes": "The same row folded up against the wall, to leave room for cargo."
+    },
+    "combinedarms:aircraft/troop_seat_center": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          -0.05,
+          0.1
+        ],
+        [
+          32.0,
+          30.0,
+          15.9
+        ]
+      ],
+      "notes": "Six seats on each side, back to back, for the middle of the cabin (C-130)."
+    },
+    "combinedarms:aircraft/troop_seat_olive": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          -0.05,
+          7.4
+        ],
+        [
+          16.0,
+          27.0,
+          15.9
+        ]
+      ],
+      "notes": "Two fold-down seats of olive webbing (Chinook). Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/troop_seat_olive_row": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          -0.05,
+          7.4
+        ],
+        [
+          32.0,
+          27.0,
+          15.9
+        ]
+      ],
+      "notes": "Six seats of olive webbing, three blocks long. Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/troop_seat_olive_folded": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          6.0,
+          13.2
+        ],
+        [
+          32.0,
+          27.0,
+          15.9
+        ]
+      ],
+      "notes": "The same row folded up against the wall."
+    },
+    "combinedarms:aircraft/troop_seat_crashworthy": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          7.4
+        ],
+        [
+          16.0,
+          30.9,
+          15.6
+        ]
+      ],
+      "notes": "Two high-backed seats with harnesses (Chinook and Black Hawk today). Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/troop_seat_crashworthy_row": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          0.0,
+          7.4
+        ],
+        [
+          32.0,
+          30.9,
+          15.6
+        ]
+      ],
+      "notes": "Six high-backed seats, three blocks long. Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/troop_seat_padded": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.2,
+          0.0,
+          7.2
+        ],
+        [
+          15.8,
+          31.0,
+          15.7
+        ]
+      ],
+      "notes": "Two padded fold-down seats with armrests (C-17). Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/troop_seat_padded_row": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.8,
+          0.0,
+          7.2
+        ],
+        [
+          31.8,
+          31.0,
+          15.7
+        ]
+      ],
+      "notes": "Six padded seats, three blocks long. Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/passenger_seats": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -5.25,
+          -0.05,
+          2.0
+        ],
+        [
+          21.35,
+          22.7,
+          12.6
+        ]
+      ],
+      "notes": "Airliner seats for transports and airliners."
+    },
+    "combinedarms:aircraft/passenger_pallet": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.8,
+          0.0,
+          -12.0
+        ],
+        [
+          31.8,
+          22.7,
+          20.0
+        ]
+      ],
+      "notes": "Two rows of airliner seats on a pallet that rolls up the ramp (C-17, C-130)."
+    },
+    "combinedarms:aircraft/bucket_seats": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          7.4
+        ],
+        [
+          16.0,
+          18.2,
+          15.9
+        ]
+      ],
+      "notes": "Two dished aluminium seats, as in a C-47. Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/bucket_seats_row": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -16.0,
+          0.0,
+          7.4
+        ],
+        [
+          32.0,
+          18.2,
+          15.9
+        ]
+      ],
+      "notes": "Six dished aluminium seats, three blocks long. Stands against a cabin wall, facing in; set rows side by side."
+    },
+    "combinedarms:aircraft/pilot_seat": {
+      "kind": "part",
+      "scale": [
+        0.783,
+        0.783,
+        0.783
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          1.6,
+          0.0,
+          1.0
+        ],
+        [
+          14.4,
+          27.6,
+          16.0
+        ]
+      ],
+      "notes": "Flight-deck seat on rails, with armrests and a sheepskin cover."
+    },
+    "combinedarms:aircraft/loadmaster_seat": {
+      "kind": "part",
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          3.6,
+          0.0,
+          4.2
+        ],
+        [
+          15.4,
+          22.6,
+          15.0
+        ]
+      ],
+      "notes": "Folding seat on a post, with a control box and a headset, for beside the ramp."
+    },
+    "combinedarms:aircraft/ramp_helicopter_hinge": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          -1.1,
+          0.0
+        ]
+      },
+      "bounds": [
+        [
+          -16.0,
+          -1.85,
+          -1.35
+        ],
+        [
+          32.0,
+          0.3,
+          1.6
+        ]
+      ],
+      "notes": "Rear ramp for a Chinook-sized helicopter. Stand it on the last block of the cabin floor."
+    },
+    "combinedarms:aircraft/ramp_helicopter": {
+      "kind": "part",
+      "scale": [
+        1.062,
+        1.062,
+        1.062
+      ],
+      "pivot": [
+        7.5331,
+        7.439,
+        31.6588
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.8779,
+          5.6499,
+          -15.8
+        ],
+        [
+          29.9442,
+          9.7931,
+          31.8
+        ]
+      ],
+      "notes": "Helicopter cargo ramp, 3 wide: the door itself. It turns about its hinge at the pivot."
+    },
+    "combinedarms:aircraft/ramp_medium_hinge": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          -1.1,
+          0.0
+        ]
+      },
+      "bounds": [
+        [
+          -16.0,
+          -1.85,
+          -1.35
+        ],
+        [
+          32.0,
+          0.3,
+          1.6
+        ]
+      ],
+      "notes": "Rear ramp for a C-130-sized transport. Stand it on the last block of the cabin floor."
+    },
+    "combinedarms:aircraft/ramp_medium": {
+      "kind": "part",
+      "scale": [
+        1.062,
+        1.062,
+        1.062
+      ],
+      "pivot": [
+        7.5331,
+        7.439,
+        31.6588
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.8779,
+          5.6499,
+          -15.8
+        ],
+        [
+          29.9442,
+          9.7931,
+          31.8
+        ]
+      ],
+      "notes": "Cargo ramp, 3 wide: the door itself. It turns about its hinge at the pivot."
+    },
+    "combinedarms:aircraft/ramp_large_hinge": {
+      "kind": "part",
+      "scale": [
+        1.681,
+        1.681,
+        1.681
+      ],
+      "pivot": [
+        8.0,
+        0.0,
+        4.76
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          -0.6545,
+          0.0
+        ]
+      },
+      "bounds": [
+        [
+          -15.8,
+          -1.1007,
+          -0.8033
+        ],
+        [
+          31.8,
+          0.1785,
+          0.952
+        ]
+      ],
+      "notes": "Rear ramp for a C-17-sized transport, two blocks above the ground. Stand it on the last block of the cabin floor."
+    },
+    "combinedarms:aircraft/ramp_large": {
+      "kind": "part",
+      "scale": [
+        1.734,
+        1.734,
+        1.734
+      ],
+      "pivot": [
+        7.1495,
+        4.5553,
+        31.7135
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.8,
+          3.4597,
+          -15.8
+        ],
+        [
+          30.099,
+          5.9969,
+          31.8
+        ]
+      ],
+      "notes": "Cargo ramp, 5 wide: the door itself. It turns about its hinge at the pivot."
+    },
+    "combinedarms:aircraft/upper_door_medium_hinge": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          14.0,
+          -0.4
+        ]
+      },
+      "bounds": [
+        [
+          -16.0,
+          13.0,
+          -1.15
+        ],
+        [
+          32.0,
+          16.0,
+          2.0
+        ]
+      ],
+      "notes": "Closes the opening above the ramp of a C-130-sized transport. Hang it from the ceiling at the tail end, facing the nose; raise it to open."
+    },
+    "combinedarms:aircraft/upper_door_medium": {
+      "kind": "part",
+      "scale": [
+        1.012,
+        1.012,
+        1.012
+      ],
+      "pivot": [
+        7.9086,
+        7.9086,
+        31.0586
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.5207,
+          7.1672,
+          -15.8
+        ],
+        [
+          31.3379,
+          10.4789,
+          31.8
+        ]
+      ],
+      "notes": "Upper cargo door, 3 wide: the door itself. It turns about its hinge at the pivot."
+    },
+    "combinedarms:aircraft/upper_door_large_hinge": {
+      "kind": "part",
+      "scale": [
+        1.681,
+        1.681,
+        1.681
+      ],
+      "pivot": [
+        8.0,
+        9.52,
+        4.76
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          8.33,
+          -0.238
+        ]
+      },
+      "bounds": [
+        [
+          -15.8,
+          7.735,
+          -0.6842
+        ],
+        [
+          31.8,
+          9.52,
+          1.19
+        ]
+      ],
+      "notes": "Closes the opening above the ramp of a C-17-sized transport. Hang it from the ceiling at the tail end, facing the nose; raise it to open."
+    },
+    "combinedarms:aircraft/upper_door_large": {
+      "kind": "part",
+      "scale": [
+        1.684,
+        1.684,
+        1.684
+      ],
+      "pivot": [
+        7.7773,
+        4.7511,
+        31.3546
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.8,
+          4.3057,
+          -15.8
+        ],
+        [
+          31.3546,
+          6.2952,
+          31.8
+        ]
+      ],
+      "notes": "Upper cargo door, 5 wide: the door itself. It turns about its hinge at the pivot."
+    },
+    "combinedarms:aircraft/crew_door_hinge": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          -0.9,
+          -0.5
+        ]
+      },
+      "bounds": [
+        [
+          0.0,
+          -1.6,
+          -1.2
+        ],
+        [
+          16.0,
+          0.3,
+          1.4
+        ]
+      ],
+      "notes": "Folds down from its sill and becomes a stair, as beside the nose of a C-130. Raise it to close it."
+    },
+    "combinedarms:aircraft/crew_door": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8.0,
+        7.9,
+        15.6
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          0.4,
+          6.7,
+          -15.8
+        ],
+        [
+          15.6,
+          17.3,
+          16.3
+        ]
+      ],
+      "notes": "Crew door with steps: the door itself. It turns about its hinge at the pivot."
+    },
+    "combinedarms:aircraft/jump_door": {
+      "kind": "part",
+      "scale": [
+        0.994,
+        0.994,
+        0.994
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -0.05,
+          -0.05,
+          5.95
+        ],
+        [
+          16.05,
+          32.0,
+          10.4
+        ]
+      ],
+      "notes": "Paratroop door for an opening one wide and two high, with a round window, rails to slide on and a step folded up. Close it into the side of the fuselage."
+    },
+    "combinedarms:aircraft/sliding_door": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        0,
+        8
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -7.0,
+          0.0,
+          6.0
+        ],
+        [
+          23.0,
+          24.4,
+          8.6
+        ]
+      ],
+      "notes": "Sliding cabin door of a transport helicopter, two windows and a rail to slide on."
+    },
+    "combinedarms:aircraft/bomb_bay_door_hinge": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          15.4,
+          -0.4
+        ]
+      },
+      "bounds": [
+        [
+          -16.0,
+          14.85,
+          -0.95
+        ],
+        [
+          32.0,
+          16.0,
+          1.4
+        ]
+      ],
+      "notes": "One half of a bomb bay, three blocks long. Hang it under the belly beside the opening and set a second one across from it, turned round. Raise it to close it."
+    },
+    "combinedarms:aircraft/bomb_bay_door": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        8,
+        7.4
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -15.8,
+          7.45,
+          -7.8
+        ],
+        [
+          31.8,
+          9.6,
+          7.95
+        ]
+      ],
+      "notes": "Bomb bay door, 3 long (WW2): the door itself. It turns about its hinge at the pivot."
+    },
+    "combinedarms:aircraft/weapon_bay_door_hinge": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        16,
+        8
+      ],
+      "attach": {
+        "door": [
+          8.0,
+          15.4,
+          -0.4
+        ]
+      },
+      "bounds": [
+        [
+          -16.0,
+          14.85,
+          -0.95
+        ],
+        [
+          32.0,
+          16.0,
+          1.4
+        ]
+      ],
+      "notes": "One half of a stealth fighter\u2019s or bomber\u2019s weapon bay, with saw-tooth ends. Works like the older one."
+    },
+    "combinedarms:aircraft/weapon_bay_door": {
+      "kind": "part",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        8,
+        8,
+        7.4
+      ],
+      "attach": {},
+      "bounds": [
+        [
+          -14.8,
+          7.45,
+          -7.8
+        ],
+        [
+          30.8,
+          9.6,
+          7.95
+        ]
+      ],
+      "notes": "Weapon bay door, 3 long (stealth): the door itself. It turns about its hinge at the pivot."
     },
     "combinedarms:aircraft/pylon_wing": {
       "kind": "part",
@@ -12059,60 +12998,6 @@
       ],
       "notes": "Red and white barrier for a gate."
     },
-    "combinedarms:base/tent": {
-      "kind": "part",
-      "scale": [
-        2.4,
-        2.4,
-        2.4
-      ],
-      "pivot": [
-        8,
-        0,
-        8
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -10.0,
-          -0.05,
-          -15.0
-        ],
-        [
-          26.0,
-          23.0,
-          31.0
-        ]
-      ],
-      "notes": "Ridge tent for a squad."
-    },
-    "combinedarms:base/tent_command": {
-      "kind": "part",
-      "scale": [
-        2.353,
-        2.353,
-        2.353
-      ],
-      "pivot": [
-        6.5429,
-        0.0,
-        8.4857
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -15.8,
-          -0.05,
-          -15.8
-        ],
-        [
-          31.8,
-          20.7886,
-          30.8286
-        ]
-      ],
-      "notes": "Large frame tent with a door and an air conditioner."
-    },
     "combinedarms:base/field_kitchen": {
       "kind": "part",
       "scale": [
@@ -12626,87 +13511,6 @@
       ],
       "notes": "Aircraft fuel pump with its hose."
     },
-    "combinedarms:airfield/flight_line_mast": {
-      "kind": "part",
-      "scale": [
-        5.447,
-        5.447,
-        5.447
-      ],
-      "pivot": [
-        8.0,
-        -15.2,
-        8.0
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          0.0,
-          -15.2,
-          0.0
-        ],
-        [
-          16.0,
-          31.8,
-          16.0
-        ]
-      ],
-      "notes": "High mast that lights an apron."
-    },
-    "combinedarms:port/container_crane": {
-      "kind": "part",
-      "scale": [
-        22.314,
-        22.314,
-        22.314
-      ],
-      "pivot": [
-        5.6,
-        0.0,
-        13.6
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -1.54,
-          -0.05,
-          -15.8
-        ],
-        [
-          12.74,
-          31.5,
-          31.8
-        ]
-      ],
-      "notes": "Ship-to-shore gantry crane. The boom reaches out over the ship."
-    },
-    "combinedarms:port/portal_crane": {
-      "kind": "part",
-      "scale": [
-        10.745,
-        10.745,
-        10.745
-      ],
-      "pivot": [
-        7.9333,
-        -15.8,
-        15.9333
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -4.5617,
-          -15.85,
-          -15.8
-        ],
-        [
-          20.4283,
-          31.8,
-          29.8167
-        ]
-      ],
-      "notes": "Tall jib crane that rolls along a dry dock."
-    },
     "combinedarms:port/keel_block": {
       "kind": "part",
       "scale": [
@@ -12977,60 +13781,6 @@
       ],
       "notes": "Drum buoy a ship ties up to."
     },
-    "combinedarms:port/workboat": {
-      "kind": "part",
-      "scale": [
-        3.396,
-        3.396,
-        3.396
-      ],
-      "pivot": [
-        8.0,
-        0.0,
-        8.6
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -0.8,
-          -3.0,
-          -15.8
-        ],
-        [
-          16.8,
-          28.0,
-          26.6
-        ]
-      ],
-      "notes": "Small tug that pushes ships in port."
-    },
-    "combinedarms:port/gangway_tower": {
-      "kind": "part",
-      "scale": [
-        3.2,
-        3.2,
-        3.2
-      ],
-      "pivot": [
-        8.0,
-        -13.2,
-        14.2
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -0.05,
-          -13.2,
-          -15.8
-        ],
-        [
-          16.05,
-          31.8,
-          22.25
-        ]
-      ],
-      "notes": "Stair tower for boarding a ship from the quay."
-    },
     "combinedarms:office/desk_ops": {
       "kind": "part",
       "scale": [
@@ -13084,33 +13834,6 @@
         ]
       ],
       "notes": "Swivel chair."
-    },
-    "combinedarms:office/monitor_wall": {
-      "kind": "part",
-      "scale": [
-        1.739,
-        1.739,
-        1.739
-      ],
-      "pivot": [
-        8.0,
-        -2.2,
-        8.0
-      ],
-      "attach": {},
-      "bounds": [
-        [
-          -15.0,
-          -2.2,
-          12.6
-        ],
-        [
-          31.0,
-          31.8,
-          15.0
-        ]
-      ],
-      "notes": "Wall of big screens for an operations room."
     },
     "combinedarms:office/map_table": {
       "kind": "part",

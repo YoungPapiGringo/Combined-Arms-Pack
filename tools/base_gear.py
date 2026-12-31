@@ -85,9 +85,6 @@ def build():
     radar('radar_aesa_truck', 'Air-defence radar', 'Folding flat-panel radar on a trailer.', TRAILER + '''b 1 7.4 -12 15 16 0 oh; y 8 14 6 7.4 10 md; at panel 8 12 14''', dict(L=9.0), 'radar_aesa_panel', 'panel', 0)
     part('radar_aesa_panel', 'radar_aesa_truck', 'The panel; turn it to search.', '''
         b -4 6 5 20 30 8 ol north=af @x,-12,8,6,6.5; b -3 7 8 19 29 10 oh @x,-12,8,6,6.5; b 4 0 5 12 8 11 ol; bb 2 2 10 4 20 11.6 md @x,-24,3,2,11; b 0 30 5.4 16 31 7.6 md @x,-12,8,6,6.5''', (8, 0, 8), 'sensor/', H=4.2)
-    radar('radar_wall', 'Early-warning array', 'Huge flat radar on a tower that never needs to turn.', '''
-        b -14 0 -4 30 2 30 concrete_part; b -12 2 1.2 28 9 28 dm; b -12 9 3.8 28 16 28 dm; b -12 16 6.4 28 23 28 dm; b -12 23 9 28 30 28 dm; b -12 30 11.6 28 37 28 dm; b -12 37 14.2 28 44 28 dm
-        b -12 2 -1.4 28 47 1.2 gp @x,20,8,2,0; b -9 5 -1.8 25 44 -1.4 af @x,20,8,2,0; p north; b -12 44 15 28 45.6 28.4 gp; b 4 2 28 12 12 29 md; bb -8 26 27.9 0 34 28.4 fan_part; y 20 22 0.6 45 53 rd''', dict(H=12.0))
     radar('radar_mast', 'Low-flyer radar', 'Radar on a tall mast that sees missiles skimming the ground.', TRAILER + '''b 1 7.4 -12 15 15 -2 oh; b 4 7.4 11 12 46 19 lt; bb 3.6 7.4 10.6 4.6 47 11.6 ol; bb 3.6 7.4 18.4 4.6 47 19.4 ol; b 3.8 19.6 10.8 12.2 20.4 19.2 ol; b 3.8 32.6 10.8 12.2 33.4 19.2 ol; b 3 46 10 13 48 20 md; at head 8 48 15''', dict(H=10.0), 'radar_mast_head', 'head', 0)
     part('radar_mast_head', 'radar_mast', 'The turning head.', '''
         b 6 0 6 10 4 10 md; b -6 3 6 22 13 9 ol north=ad south=oh @x,10,8,3,8; b -5 13 6.4 21 14 8.4 md @x,10,8,3,8; b -2 4 9 18 11 11 ol @x,10,8,3,8''', (8, 0, 8), 'sensor/', W=4.4)
@@ -115,9 +112,6 @@ def build():
         b 2 0 2 14 2 14 concrete_part; b 4 2 4 12 20 12 lt; bb 3.6 2 3.6 4.6 20 4.6 or; bb 3.6 2 11.4 4.6 20 12.4 or; b 2 20 2 14 22 14 md; y 8 8 3 22 25 dm; at dish 8 25 8''', dict(H=6.4), 'radar_airport_dish', 'dish', 0)
     part('radar_airport_dish', 'radar_airport', 'The turning dish.', '''
         b 6 0 6 10 5 10 md; b -8 5 7 24 15 8 mm @x,14,8,4,8; p north; b -8 4 6 24 5.4 8.6 or @x,14,8,4,8; b -8 14.6 6 24 16 8.6 or @x,14,8,4,8; bb -8.6 4 6 -7.4 16 8.6 or @x,14,8,4,8; b 7.4 2 -6 8.6 3.2 7 or; b 6.4 3.2 -8 9.6 6 -5 dm @x,14,8,4.6,-6.5; b -8 17 6.6 24 19 8 dm @x,14,8,4,8''', (8, 0, 8), 'sensor/', W=6.4)
-    radar('radar_horizon', 'Over-the-horizon array', 'Line of tall aerials that sees far past the horizon.', '''
-        b -15 0 5 31 1.4 11 concrete_part; bb -14 1.4 7.4 -12.8 36 8.6 or; bb -7 1.4 7.4 -5.8 36 8.6 dm; bb 0 1.4 7.4 1.2 36 8.6 or; b 7.4 1.4 7.4 8.6 36 8.6 dm; b -15 14 7.8 31 14.6 8.2 ml; b -15 24 7.8 31 24.6 8.2 ml; b -15 34 7.8 31 34.6 8.2 ml
-        b -14 1.4 11 30 30 11.4 mm''', dict(W=14.0))
     radar('sat_dish_ground', 'Satellite ground station', 'Large communications dish aimed at the sky.', '''
         b 0 0 0 16 2 16 concrete_part; b 4 2 4 12 14 12 dm; bb 2.4 10 5 4 19 11 gp; z 8 20 11 -3 -1.6 dm @no; b 7 14 6 9 20 12 gp'''.replace('z 8 20 11 -3 -1.6 dm @no; ', '') + '''; at dish 8 18 8''', dict(H=4.4), 'sat_dish_ground_dish', 'dish', 38)
     part('sat_dish_ground_dish', 'sat_dish_ground', 'The dish.', '''

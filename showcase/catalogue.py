@@ -67,6 +67,11 @@ AIRCRAFT = [
      'Big aircraft rocket (WW2); Aircraft torpedo on its crutch (WW2); Tank-busting cannon under a wing (WW2); Drop tank on a wing rack (WW2)'),
     ('WW2 aircraft bombs, rockets and torpedoes', 'table', 'bomb small; bomb; bomb heavy; Radio-guided bomb (WW2); Aerial depth bomb; rocket; Heavy aircraft rocket (WW2); torpedo aerial; Flying bomb (WW2); tracer'),
     ('Rotors, propellers and aircraft parts', 'Helicopter rotor; Tail rotor; Propeller, 4 blades; Propeller, 3 blades; Jet nozzle; Drop tank; Ejection seat'),
+    ('Seats for transport aircraft', 'Troop seats, red webbing; Row of six troop seats, red webbing; Six troop seats folded away, red; Center row of twelve troop seats, red; Troop seats, olive webbing; Row of six troop seats, olive webbing; '
+     'Six troop seats folded away, olive; Crash-proof troop seats; Row of six crash-proof troop seats; Padded wall seats; Row of six padded wall seats; Three passenger seats; Ten passenger seats on a cargo pallet; Bucket seats (WW2); '
+     'Row of six bucket seats (WW2); Transport pilot’s seat; Loadmaster’s seat'),
+    ('Cargo ramps, bay doors and side doors', 'raised', 'Helicopter cargo ramp, 3 wide; Cargo ramp, 3 wide; Cargo ramp, 5 wide; Upper cargo door, 3 wide; Upper cargo door, 5 wide; Crew door with steps; Paratroop door; Helicopter sliding door; '
+     'Bomb bay door, 3 long (WW2); Weapon bay door, 3 long (stealth)'),
     ('Landing gear, small to large', 'Tail wheel; Light aircraft wheel; Helicopter wheel; Helicopter skids; WW2 fighter gear; WW2 bomber gear; Carrier nose gear; Jet fighter main gear; Large jet main gear; Four-wheel bogie; Six-wheel bogie; Seaplane float'),
     ('Hangar bay', 'Tow tractor; Bomb cart; Weapons loader; Missile rack; Bomb pallet; Fuel tank rack; Tool chest; Aircraft jack; Work stand; Engine stand; Engine hoist; Fuel cart; Power cart; Deck fire truck; Forklift; Helicopter dolly; Wheel chocks; Tie-down rack; '
      'Cargo pallet; Ready-room chair'),
@@ -79,7 +84,7 @@ GROUND = [
     ('Modern base air defence', 'Missile battery; Interceptor battery; Vertical missile battery; Short-range missile box; Shoulder missile post; Land close-in gun; Laser defence station'),
     ('Modern base guns and launchers', 'Modern howitzer; Rocket artillery; Heavy mortar; Anti-tank missile; Grenade launcher post; Heavy machine gun post; Sentry gun; Coastal missile launcher; Ballistic missile launcher; Missile silo; Drone catapult'),
     ('WW2 base weapons', 'Anti-aircraft gun; Quad machine guns; Coastal gun; Howitzer; Six-tube rocket launcher; Recoilless rifle; Mortar; Machine-gun nest; Anti-air searchlight; Barrage balloon; Tank trap; Shell pallet'),
-    ('Modern base radars', 'Ground radar; Air-defence radar; Missile tracking dish; Height-finding radar; Low-flyer radar; Airfield radar; Long-wave radar; Radome tower; Satellite ground station; Communications tower; Early-warning array; Over-the-horizon array'),
+    ('Modern base radars', 'Ground radar; Air-defence radar; Missile tracking dish; Height-finding radar; Low-flyer radar; Airfield radar; Long-wave radar; Radome tower; Satellite ground station; Communications tower'),
     ('WW2 base radars', 'WW2 giant dish radar; WW2 early-warning radar'),
 ]
 GEAR = [
@@ -94,11 +99,11 @@ GEAR = [
     ('Crew (every role has four faces)', 'crew'),
 ]
 BASES = [
-    ('Base', 'Guard booth; Barrier arm; Security camera; Speed sign; Street light; Light tower; Air-raid siren; Army tent; Command tent; Field kitchen; Portable toilet; Skip; Range target; Anchor monument'),
-    ('Airfield', 'Runway edge light; Taxiway light; Glide-path lights; Approach light bar; Runway sign; Taxiway sign; Windsock; Fuel pump; Boarding steps; Apron floodlight mast'),
-    ('Office and headquarters', 'Operations desk; Office chair; Screen wall; Map table; Office desk; Filing cabinets; Briefing stand; Bench; Vending machine'),
+    ('Base', 'Guard booth; Barrier arm; Security camera; Speed sign; Street light; Light tower; Air-raid siren; Field kitchen; Portable toilet; Skip; Range target; Anchor monument'),
+    ('Airfield', 'Runway edge light; Taxiway light; Glide-path lights; Approach light bar; Runway sign; Taxiway sign; Windsock; Fuel pump; Boarding steps'),
+    ('Office and headquarters', 'Operations desk; Office chair; Map table; Office desk; Filing cabinets; Briefing stand; Bench; Vending machine'),
     ('Military cargo', 'Ammunition crates; Weapon cases; Missile container; Stack of missile containers; Engine container; Fuel drums; Jerry-can rack; Fuel bladder; Field generator; Water trailer; Medical supplies; Air-drop crate; Helicopter sling load'),
     ('Civilian cargo', 'Pallet of boxes; Pallet of sacks; Pallet of drums; Parcel cage; Market crates; Wooden barrels; Stack of crates; Large wooden crate; Bulk bags; Timber stack; Steel beams; Pipe stack; Steel coil; Cable drum; Gas bottle cage; Load under a tarp; Tank container; '
      'Refrigerated container; Open container'),
-    ('Port and dockyard', 'Quay bollard; Floating fender; Shore power box; Keel block; Dock shore; Scaffolding; Welding set; Gangway tower; Channel buoy (red); Channel buoy (green); Mooring buoy; Harbour workboat; Dockyard crane; Container crane'),
+    ('Port and dockyard', 'Quay bollard; Floating fender; Shore power box; Keel block; Dock shore; Scaffolding; Welding set; Channel buoy (red); Channel buoy (green); Mooring buoy'),
 ]

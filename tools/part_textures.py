@@ -437,7 +437,57 @@ def rope_dark():
     return a
 
 
+def webbing(colour, name):
+    """Woven seat straps: broad bands up and down, crossed by others, with dark gaps between them."""
+    a = solid(tuple(int(v * 0.42) for v in colour), name, 0.04, 0.03)
+    y, x = np.mgrid[0:S, 0:S]
+    up, across = x % 8 < 6, y % 8 < 5
+    over_up = (x // 8 + y // 8) % 2 == 0
+    base = np.array(colour, float)
+    for mask, shade in ((up & ~(across & ~over_up), 1.0), (across & ~(up & over_up), 0.9)):
+        a[mask, :3] = base * shade
+    a[:, :, :3] *= np.where(up & (x % 8 == 0) | up & (x % 8 == 5), 0.82, 1.0)[..., None]
+    a[:, :, :3] *= (1 + 0.05 * rng(name + 'w').normal(size=(S, S)))[..., None]
+    return a
+
+
+def ramp_deck(name='ramp_deck'):
+    """The floor of a cargo ramp: grey metal, black grip strips, and rings to tie cargo to."""
+    a = metal((142, 148, 150), name, seams=False)
+    for x0 in (3, 11, 19, 27):
+        a[:, x0:x0 + 3, :3] = (44, 46, 48)
+        a[::3, x0:x0 + 3, :3] = (62, 64, 66)
+    for y0 in (6, 22):
+        for x0 in (7, 23):
+            a[y0:y0 + 4, x0:x0 + 4, :3] = (84, 88, 90)
+            a[y0 + 1:y0 + 3, x0 + 1:x0 + 3, :3] = (28, 30, 32)
+            a[y0, x0 + 1:x0 + 3, :3] = (214, 178, 60)
+    return a
+
+
+def frames(colour, name):
+    """The inside of an aircraft skin: frames and stringers with round holes to save weight."""
+    a = metal(tuple(int(v * 0.8) for v in colour), name, seams=False)
+    for k in (0, 16):
+        a[:, k:k + 4, :3] = colour
+        a[:, k + 4, :3] *= 0.7
+        a[k:k + 3, :, :3] = tuple(int(v * 0.94) for v in colour)
+        a[k + 3, :, :3] *= 0.7
+        for y in (7, 23):
+            a[y:y + 3, k + 1:k + 3, :3] = tuple(int(v * 0.45) for v in colour)
+    return a
+
+
 TEXTURES = {
+    'web_red': lambda: webbing((190, 46, 40), 'web_red'),
+    'web_olive': lambda: webbing((104, 108, 66), 'web_olive'),
+    'web_tan': lambda: webbing((176, 152, 112), 'web_tan'),
+    'ramp_deck': ramp_deck,
+    'frames_white': lambda: frames((206, 210, 204), 'frames_white'),
+    'frames_green': lambda: frames((132, 146, 84), 'frames_green'),
+    'cushion_blue': lambda: cloth((58, 78, 108), 'cushion_blue'),
+    'cushion_gray': lambda: cloth((112, 120, 126), 'cushion_gray'),
+    'cushion_black': lambda: cloth((44, 46, 50), 'cushion_black'),
     'crate_wood': lambda: crate((168, 132, 86), 'crate_wood', (70, 54, 36)),
     'crate_green': lambda: crate((92, 98, 58), 'crate_green', (214, 206, 150)),
     'crate_red': lambda: crate((92, 98, 58), 'crate_red', (206, 70, 50)),

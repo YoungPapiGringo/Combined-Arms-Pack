@@ -7,7 +7,7 @@ import math
 from classes import HANGARS, air_plot
 from plan import *  # noqa: F401,F403
 from plan import Plan, girder, slab, stair
-from yard import block, bore, hill, roof_lights, stair_tower, truss
+from yard import block, roof_lights, stair_tower, truss
 
 YELLOW_X, YELLOW_Z = f'{YELLOW_LINE}[facing=east]', f'{YELLOW_LINE}[facing=south]'
 
@@ -278,63 +278,6 @@ def blister_pen(base):
     p.put('base/quad_50_mount', c, 4, 6, 180, 'base/quad_50_guns', 'guns', 35)
     p.put('cargo/drums_olive', c - 5, 0, 32, 0)
     p.put('hangar/bomb_rack_cart', c + 5, 0, 32, 0)
-    return p
-
-
-def quonset_camp(base):
-    """Four round-roofed huts of 7 × 15 and a store of 13 × 31, at their real sizes. After the Quonset hut, Rhode Island (1941)."""
-    p = Plan(base, 63, 47)
-    p.floor(0, 20, 62, 26, ASPHALT)
-    p.fill(0, -1, 23, 62, -1, 23, YELLOW_X)
-
-    def hut(cx, half, high, z0, z1, door, skin):
-        p.floor(cx - half, z0, cx + half, z1, TILE)
-        heights = curve(half, high, 2.0, 1)
-        shell(p, cx - half, heights, z0, z1, lambda a, z: skin if z % 4 else PLATE, ground=True)
-        for z in (z0, z1):
-            end_wall(p, cx - half, heights, z, OLIVE)
-        for z in range(z0 + 3, z1 - 2, 4):                             # windows that stick out of the curve
-            for s in (-1, 1):
-                p.set(cx + s * half, 1, z, HANGAR_GLASS)
-                p.set(cx + s * half, 2, z, HANGAR_GLASS) if heights[0] >= 2 else None
-        for z in range(z0 + 3, z1, 6):
-            p.set(cx, high - 1, z, 'copper_lantern[hanging=true]')
-        z, face = (z1, 'south') if door == 'south' else (z0, 'north')
-        p.door(cx, 0, z, 'poplar_door', face)
-        for s in (-2, 2):
-            p.set(cx + s, 1, z, CLEAR)
-    for i, cx in enumerate((6, 18, 30, 42)):
-        hut(cx, 3, 4, 3, 17, 'south', CORRUGATED if i % 2 else OLIVE)
-        p.fill(cx, -1, 18, cx, -1, 20, CONCRETE)
-        for z in (5, 8, 11):
-            for s, face in ((-1, 'west'), (1, 'east')):
-                if i < 2:
-                    p.bed(cx + s, 0, z, 'green_bed', face)
-        if i == 2:
-            p.fill(cx - 2, 0, 5, cx - 2, 0, 12, 'smithing_table')
-        if i == 3:
-            p.put('office/desk', cx, 0, 7, 0)
-            p.put('office/desk', cx, 0, 11, 0)
-    hut(20, 6, 7, 29, 45, 'north', CORRUGATED)                         # the big store, open at one end
-    p.floor(13, 29, 27, 45, SHOP_FLOOR)
-    p.floor(28, 29, 62, 46, CONCRETE)
-    heights = curve(6, 7, 2.0, 1)
-    p.clear(17, 0, 29, 23, 4, 29)
-    p.fill(17, 5, 29, 23, 5, 29, HAZARD)
-    p.put('cargo/crate_stack', 16, 0, 41, 0)
-    p.put('cargo/drums_olive', 24, 0, 42, 0)
-    p.put('cargo/ammo_stack', 16, 0, 36, 0)
-    del heights
-    hut(48, 6, 7, 29, 45, 'north', OLIVE)
-    p.clear(45, 0, 29, 51, 4, 29)
-    p.fill(45, 5, 29, 51, 5, 29, HAZARD)
-    p.put('hangar/engine_stand', 45, 0, 38, 0)
-    p.put('hangar/tool_chest', 52, 0, 40, 90)
-    for x, z in ((54, 6), (57, 12)):
-        p.tree(x, z, 0, 6)
-    p.put('base/field_kitchen', 52, 0, 15, 0)
-    p.disc(35, 37, 2, 0, SANDBAGS, 1)
-    p.put('airfield/windsock', 35, 0, 37, 0)
     return p
 
 
@@ -690,91 +633,9 @@ def alert_hangar(base):
     return p
 
 
-def mountain_airbase(base):
-    """A hangar inside a hill: a tunnel 19 wide with two doors, parking for nine jets, briefing room, power and fuel. After Željava, Yugoslavia (1968)."""
-    w, l = air_plot('Jet fighter')
-    p = Plan(base, 115, 101)
-    p.floor(0, 82, 114, 100, ASPHALT)
-    ground = hill(p, 0, 0, 114, 84, 27, 7, 'south')
-    left, right, high, back = 27, 87, 11, 24
-
-    bore(p, left - 10, back, left + 10, 84, high)
-    bore(p, right - 10, back, right + 10, 84, high)
-    bore(p, left - 10, back - 10, right + 10, back + 10, high)
-    for x0 in (left, right):                                           # open the corners again
-        p.clear(x0 - 9, 0, back - 9, x0 + 9, 6, back + 11)
-    p.clear(left - 9, 0, back - 8, right + 9, 6, back + 8)
-    for c in (left, right):                                            # portals with a thick rolling door
-        p.fill(c - 14, 0, 79, c + 14, 14, 82, CONCRETE)
-        p.clear(c - 10, 0, 79, c + 10, high - 2, 82)
-        p.fill(c + 5, 0, 80, c + 10, high - 2, 81, HAZE)
-        p.fill(c + 5, 0, 82, c + 5, high - 2, 82, HAZARD)
-        p.fill(c - 14, -1, 80, c + 14, -1, 80, girder('x'))
-        p.fill(c - 10, high - 1, 82, c + 10, high - 1, 82, HAZARD)
-        for x in (c - 14, c + 14):
-            for k in range(8):                                         # wing walls hold back the hill
-                p.fill(x, 0, 83 + k, x, 13 - k, 83 + k, CONCRETE)
-        p.fill(c - 14, -1, 83, c + 14, -1, 100, ASPHALT)
-        p.fill(c, -1, back, c, -1, 100, YELLOW_Z)
-        for z in range(back, 80, 8):
-            for x in (c - 5, c + 5):
-                p.set(x, high - 1, z, LAMP)
-    p.fill(left, -1, back, right, -1, back, YELLOW_X)
-    for x in range(left + 12, right - 8, 8):
-        for z in (back - 5, back + 5):
-            p.set(x, high - 1, z, LAMP)
-    for c in (left, right):                                            # parking: nose to tail in the legs, side by side at the back
-        for z in (back + 14, back + 14 + l + 2):
-            if z + l < 80:
-                spot(p, 'Jet fighter', c, z)
-    # side rooms between the legs, reached through steel doors
-    for i, (z, name) in enumerate(((44, 'BRIEFING'), (58, 'POWER'))):
-        p.clear(left + 14, 0, z, right - 14, 4, z + 8)
-        p.walls(left + 13, 0, z - 1, right - 13, 5, z + 9, CONCRETE)
-        p.floor(left + 13, z - 1, right - 13, z + 9, TILE)
-        p.fill(left + 13, 5, z - 1, right - 13, 5, z + 9, CONCRETE)
-        for c, s in ((left, 1), (right, -1)):
-            a, b = sorted((c + s * 10, c + s * 13))
-            p.clear(a, 0, z + 3, b, 2, z + 5)
-            p.fill(a, -1, z + 3, b, -1, z + 5, TILE)
-            p.fill(a, 3, z + 2, b, 3, z + 6, CONCRETE)
-            for zz in (z + 2, z + 6):
-                p.fill(a, 0, zz, b, 3, zz, CONCRETE)
-            p.fill(c + s * 12, 0, z + 3, c + s * 12, 2, z + 3, HAZARD)
-            p.fill(c + s * 12, 0, z + 5, c + s * 12, 2, z + 5, HAZARD)
-            p.words(name, c + s * 9.4 + (0.5), 3.4, z + 4.5, 270 if s > 0 else 90, 3)
-        for x in range(left + 18, right - 14, 8):
-            p.set(x, 4, z + 4, 'sea_lantern')
-        if i == 0:
-            for x in range(left + 20, right - 18, 3):
-                for zz in (z + 4, z + 6):
-                    p.put('hangar/ready_room_chair', x, 0, zz, 180)
-            p.fill(left + 24, 1, z, right - 24, 3, z, 'lapis_block')
-        else:
-            for x in range(left + 18, right - 18, 7):
-                p.fill(x, 0, z + 1, x + 3, 1, z + 3, 'smoker[facing=south]')
-                p.set(x + 1, 2, z + 2, 'purpur_pillar[axis=y]')
-                p.fill(x + 1, 3, z + 2, x + 1, 4, z + 2, 'purpur_pillar[axis=y]')
-    for x, z in ((30, 26), (52, 12), (66, 20), (80, 34), (44, 40), (60, 52), (88, 18), (22, 38), (70, 66), (46, 66)):
-        h = ground(x, z)
-        if h > 14:
-            p.tree(x, z, h, 7)
-    for x, z in ((57, 34), (40, 24)):                                  # radar and a gun on top
-        h = ground(x, z)
-        p.disc(x, z, 4, h - 1, CONCRETE)
-        p.clear(x - 4, h, z - 4, x + 4, h + 4, z + 4)
-        p.disc(x, z, 4, h, SANDBAGS, 3)
-        p.put('base/interceptor_launcher', x, h, z, 0, 'base/interceptor_box', 'box', 45) if x == 57 else p.put('base/quad_50_mount', x, h, z, 0, 'base/quad_50_guns', 'guns', 40)
-    for x in range(48, 67, 6):
-        p.put('airfield/taxiway_light', x, 0, 86, 0, glow=True)
-    p.put('hangar/tow_tractor', 57, 0, 92, 90)
-    del w
-    return p
-
-
 BUILDINGS = [
     ('lattice_hangar', 'Lattice-vault hangar', 'hangars', lattice_hangar), ('type_c_hangar', 'Brick wartime hangar', 'hangars', type_c_hangar), ('bellman_hangar', 'Steel wartime hangar', 'hangars', bellman_hangar),
-    ('blister_pen', 'Fighter pen with blister hangars', 'hangars', blister_pen), ('quonset_camp', 'Quonset camp', 'hangars', quonset_camp), ('seaplane_hangar', 'Domed seaplane hangar', 'hangars', seaplane_hangar),
+    ('blister_pen', 'Fighter pen with blister hangars', 'hangars', blister_pen), ('seaplane_hangar', 'Domed seaplane hangar', 'hangars', seaplane_hangar),
     ('patrol_hangar', 'Patrol aircraft hangar', 'hangars', patrol_hangar), ('airship_hangar', 'Airship hangar', 'hangars', airship_hangar), ('bomber_shelter', 'Bomber shelter with clamshell doors', 'hangars', bomber_shelter),
-    ('alert_hangar', 'Alert hangar, four pockets', 'hangars', alert_hangar), ('mountain_airbase', 'Air base inside a mountain', 'hangars', mountain_airbase),
+    ('alert_hangar', 'Alert hangar, four pockets', 'hangars', alert_hangar),
 ]
