@@ -1,4 +1,4 @@
-"""The real place behind every design that has one: (place, what it measures, what fits in the copy, where to read about it).
+"""The real place behind every design that has one: (place, what it measures, what fits in the copy, where to read about it if there is one good page).
 FITS holds what fits in the designs that are our own."""
 from classes import HANGARS, TANK_BAY, TANK_HALLS, air_plot, plot
 
@@ -51,19 +51,19 @@ REAL = {
     'radome_station': ('RAF Fylingdales, England (1963)', 'three balls 40 m across: real size here', 'a radar station', W + 'RAF_Fylingdales'),
     'pentagon_hq': ('The Pentagon, Virginia (1943)', '281 m a side, five floors, five rings', 'the main spawn or a headquarters', W + 'The_Pentagon'),
     'ship_memorial': ('USS Arizona Memorial, Pearl Harbor (1962)', '56 m long over the wreck: real size here', 'a memorial or a harbour spawn', W + 'USS_Arizona_Memorial'),
-    'belfast_hangar': ('the double hangar at Duxford, England (1917)', 'two spans of 30 m, 52 m long: real size here', _air('Medium bomber, WW2') + ', four times', 'https://www.britishlistedbuildings.co.uk/101128126-building-84-hangar-4-duxford-airfield-duxford'),
-    'blue_glass_hangar': ('Hangar 79, Ford Island, Pearl Harbor (1941)', 'some panes still have bullet holes', _hangar('HANGAR2') + '. ' + _air('Heavy bomber, WW2') + ', twice', 'https://www.pearlharboraviationmuseum.org'),
-    'arch_hangar': ('the arch hangar at Loring, Maine (1940s)', '104 x 96 m, for the B-36 bomber', _hangar('HANGAR3') + '. ' + _air('Strategic bomber'), 'https://thecounty.me'),
-    'bomber_hall': ('the bomber shelters at Engels, Russia (2026)', '63 x 63 m and 17 m high: real size here', _air('Strategic bomber'), 'https://militarywatchmagazine.com'),
-    'arctic_hangar': ('the Arctic Trefoil base, Franz Josef Land', 'its colours and round shapes', _hangar('HANGAR1') + '. ' + _air('Large jet fighter') + ', twice', 'https://thebarentsobserver.com'),
-    'soviet_shelters': ('the Soviet AU-13 jet shelter (1970s)', '13 m wide inside, under earth; 17 here', _air('Jet fighter') + ', twice', 'https://en.defence-ua.com'),
-    'shukhov_hangar': ('Shukhov’s steel hall, Vyksa, Russia (1897)', '38 x 73 m: real size here', _air('Medium bomber, WW2') + ', twice', 'https://structurae.net'),
+    'belfast_hangar': ('the double hangar at Duxford, England (1917)', 'two spans of 30 m, 52 m long: real size here', _air('Medium bomber, WW2') + ', four times', ''),
+    'blue_glass_hangar': ('Hangar 79, Ford Island, Pearl Harbor (1941)', 'some panes still have bullet holes', _hangar('HANGAR2') + '. ' + _air('Heavy bomber, WW2') + ', twice', ''),
+    'arch_hangar': ('the arch hangar at Loring, Maine (1940s)', '104 x 96 m, for the B-36 bomber', _hangar('HANGAR3') + '. ' + _air('Strategic bomber'), ''),
+    'bomber_hall': ('the bomber shelters at Engels, Russia (2026)', '63 x 63 m and 17 m high: real size here', _air('Strategic bomber'), ''),
+    'arctic_hangar': ('the Arctic Trefoil base, Franz Josef Land', 'its colours and round shapes', _hangar('HANGAR1') + '. ' + _air('Large jet fighter') + ', twice', ''),
+    'soviet_shelters': ('the Soviet AU-13 jet shelter (1970s)', '13 m wide inside, under earth; 17 here', _air('Jet fighter') + ', twice', ''),
+    'shukhov_hangar': ('Shukhov’s steel hall, Vyksa, Russia (1897)', '38 x 73 m: real size here', _air('Medium bomber, WW2') + ', twice', ''),
     'shuttle_hall': ('the Buran shuttle hall, Baikonur', '150 x 80 m and 70 m high: half size here', 'a space shuttle, or anything tall', 'https://www.russianspaceweb.com/baikonur_energia_112.html'),
     'tank_warehouse': ('the US Army tank depot, Eygelshoven, Netherlands', 'dry halls for a whole brigade', _tanks(24), 'https://www.army.mil/article/179831'),
-    'panzer_barracks': ('the tank school at Wünsdorf, Germany (1935)', 'garages below, rooms above', _tanks(8), 'https://www.urbex.nl'),
+    'panzer_barracks': ('the tank school at Wünsdorf, Germany (1935)', 'garages below, rooms above', _tanks(8), ''),
     'tank_arsenal': ('Detroit Arsenal Tank Plant, Michigan (1941)', 'a factory of glass, five blocks long', _tanks(8), W + 'Detroit_Arsenal'),
     'ural_works': ('the tank works at Chelyabinsk, Russia (1941)', 'called Tankograd, Tank City', _tanks(12), W + 'Chelyabinsk_Tractor_Plant'),
-    'soviet_boxes': ('the tank hangars at Kubinka, Russia (1972)', 'plain army garages, now a museum', _tanks(20), 'https://paris33.org'),
+    'soviet_boxes': ('the tank hangars at Kubinka, Russia (1972)', 'plain army garages, now a museum', _tanks(20), ''),
 }
 
 FITS = {

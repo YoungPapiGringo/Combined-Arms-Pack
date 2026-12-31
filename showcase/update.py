@@ -25,6 +25,7 @@ TURN = 24000                      # commands in one tick; Minecraft stops a chai
 ZONE = 14                         # chunks along the side of one area
 SKY = 200                         # empty air to compare untouched land with
 COPY = 240                        # ground level of the copies that old buildings are compared with
+SEEN = 130                        # and of the copy of what stands there now
 MOST = 32768                      # blocks one fill can change
 CODES = 'abcde'
 
@@ -196,7 +197,7 @@ def leave(steps, w, folder, before, old, ground, state_of):
     """Buildings that were on the older version's lots: the ones still there keep their models, the others go if they are as they were built.
     Returns (names that stay, boxes that are dealt with here)."""
     import templates
-    now = {s['name']: (list(s['box']), digest(w.plans[s['name']])) for s in w.sites}  # noqa: F821
+    now = {s['name']: (list(s['box']), globals()['digest'](w.plans[s['name']])) for s in w.sites}
     stay = [s for s in before['sites'] if now.get(s['name']) == (list(s['box']), s['look'])]
     gone = [s for s in before['sites'] if s not in stay]
     for i, (area, boxes) in enumerate(together([s['box'] for s in stay])):
@@ -213,11 +214,14 @@ def leave(steps, w, folder, before, old, ground, state_of):
         cut = templates.export(folder, {f'old_{name}': was, f'new_{name}': plan})
         put = lambda kind, y: [f'place template ca:lot/{kind}_{name}_{i + 1} {x0 + a} {y + low} {z0 + c} none none 1 0 strict' for i, (a, c, _) in enumerate(cut[f'{kind}_{name}'])]
         parts = slices(box, low, high)
-        sun = 'daylight_detector[inverted=false,power=0] replace daylight_detector strict'
+        # What changes by itself doesn't count: detectors follow the sun, copper ages, grass spreads. Both copies get one kind of each.
+        alike = [f'{b} replace {t} strict' for b, t in (('daylight_detector', 'daylight_detector'), ('copper_block', '#ca:copper'), ('dirt', GROUND))]
         lines = [f'scoreboard players set #leave_{name} ca_id 1'] + put('old', COPY)
-        for a, y0, c, d, y1, e in parts:                               # daylight detectors follow the sun, so they don't count
-            lines += [f'fill {a} {y0} {c} {d} {y1} {e} {sun}', f'fill {a} {y0 + COPY} {c} {d} {y1 + COPY} {e} {sun}',
-                      f'execute unless blocks {a} {y0} {c} {d} {y1} {e} {a} {y0 + COPY} {c} all run scoreboard players set #leave_{name} ca_id 0', f'fill {a} {y0 + COPY} {c} {d} {y1 + COPY} {e} air strict']
+        for a, y0, c, d, y1, e in parts:
+            lines.append(f'clone {a} {y0} {c} {d} {y1} {e} {a} {y0 + SEEN} {c} strict')
+            lines += [f'fill {a} {y0 + up} {c} {d} {y1 + up} {e} {how}' for up in (SEEN, COPY) for how in alike]
+            lines.append(f'execute unless blocks {a} {y0 + SEEN} {c} {d} {y1 + SEEN} {e} {a} {y0 + COPY} {c} all run scoreboard players set #leave_{name} ca_id 0')
+            lines += [f'fill {a} {y0 + up} {c} {d} {y1 + up} {e} air strict' for up in (SEEN, COPY)]
         lines.append(f'execute if score #leave_{name} ca_id matches 0 run return run scoreboard players add #altered ca_id 1')
         lines += [f'fill {a} {max(0, y0)} {c} {d} {y1} {e} air strict' for a, y0, c, d, y1, e in parts] + put('new', 0)
         f = steps.write(f'leave/{name}', lines)
@@ -273,6 +277,22 @@ def steps_for(before, w, folder, code, placing):
     stay, done = leave(steps, w, folder, before, old, ground, state_of)
     dealt = {(x, z) for x0, z0, x1, z1 in done for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)}
     placing = [q for q in placing if q[2] not in stay]
+
+    def soil(x, z):
+        """Whether the top of the ground is grass or dirt here when the buildings are put down."""
+        p = (x, -1, z)
+        if (x, z) in dealt:
+            name = parse(state_of(p))[0]
+        elif p in w.site_cells:                                        # nothing changes here until the building comes
+            name = (old.get(p) or ground(p))[0]
+        else:
+            name = parse(w.blocks[p])[0] if p in w.blocks else ground(p)[0]
+        return name in ('grass_block', 'dirt')
+    boxes = {s['name']: s['box'] for s in w.sites}
+    wanted = []
+    for _, _, name in placing:
+        x0, z0, x1, z1 = boxes[name]
+        wanted.append(f'scoreboard players set #want_{name} ca_id {sum(soil(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1))}')
     changed = 0
     for p in set(old) | set(w.blocks):
         if p in w.site_cells or (p[0], p[2]) in dealt:                 # belongs to a building: its template brings it
@@ -360,7 +380,7 @@ def steps_for(before, w, folder, code, placing):
     for area, name, _ in placing:
         steps.add(area, [(name, 100)])
     print(f'{code}: {changed} blocks changed in {len(zones)} areas, {total} commands, {len(placing)} buildings, {steps.chunks} chunks loaded in turn, {len(gone)} weapons gone')
-    return steps.finish()
+    return steps.write('start', wanted + [f'function {steps.finish()}'])
 
 
 def buildings(w, folder, parts):
@@ -376,13 +396,9 @@ def buildings(w, folder, parts):
             for z in range(z0, z1 + 1, 16):
                 a, b = min(x + 15, x1), min(z + 15, z1)
                 lines.append(f'execute unless blocks {x} 0 {z} {a} 24 {b} {x} {SKY} {z} all run scoreboard players set #empty ca_id 0')
-        soil = 0                                                       # and the ground: all grass where the showcase has nothing of its own
-        for x in range(x0, x1 + 1):
-            for z in range(z0, z1 + 1):
-                s = w.under[(x, -1, z)] if (x, -1, z) in w.site_cells else w.blocks.get((x, -1, z))
-                soil += s is None or s in ('grass_block', 'dirt')
+        # and the ground: as much grass as there should be by now, or someone laid a floor (steps_for counts it)
         lines += [f'execute store result score #soil ca_id run clone {x0} -1 {z0} {x1} -1 {z1} {x0} {SKY} {z0} filtered {GROUND}', f'fill {x0} {SKY} {z0} {x1} {SKY} {z1} air strict',
-                  f'execute unless score #soil ca_id matches {soil} run scoreboard players set #empty ca_id 0',
+                  f'execute unless score #soil ca_id = #want_{site["name"]} ca_id run scoreboard players set #empty ca_id 0',
                   'execute if score #empty ca_id matches 0 run return run scoreboard players add #lots ca_id 1']
         far = [x0, z0, x1, z1]
         for name, x, y, z, turn in site['parts']:
@@ -417,6 +433,8 @@ def main(folder, *repos):
     parts = templates.export(folder, w.plans)
     placing = buildings(w, folder, parts)
     write(folder, 'data/ca/tags/block/ground.json', [json.dumps({'values': ['minecraft:grass_block', 'minecraft:dirt']})])
+    copper = [n for n in w.registry if ('copper' in n or n.endswith('lightning_rod')) and not n.startswith('waxed_') and not n.endswith('_ore') and 'torch' not in n and not n.startswith('raw_')]
+    write(folder, 'data/ca/tags/block/copper.json', [json.dumps({'values': ['minecraft:' + n for n in sorted(copper)]})])
     starts = {code: steps_for(old_world(repo), w, folder, code, placing) for code, repo in zip(CODES, repos)}
 
     look = '-32 -32 31 31', '288 -112 399 -1'                          # enough to tell the versions apart

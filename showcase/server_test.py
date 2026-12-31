@@ -15,6 +15,7 @@ import sys
 import threading
 import time
 import urllib.request
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -167,6 +168,12 @@ def update(kind, version, folder, pack, older):
               ('the update pack is on', 'datapack list enabled', 'CombinedArms-World-Update'),
               ('a second time does nothing', 'function ca:update', '')]
     wrong = 0
+    with zipfile.ZipFile(pack) as z:                                   # which older buildings the update found changed
+        olds = sorted({os.path.basename(n)[:-11] for n in z.namelist() if f"/update/{'abcde'[['first', 'second', 'third', 'fourth', 'fifth'].index(older)]}/leave/" in n and not n.endswith('_models.mcfunction')})
+    begin = len(s.lines)
+    s.send(*(f'scoreboard players get #leave_{n} ca_id' for n in olds))
+    time.sleep(3)
+    print('changed:', [m.group(1) for line in s.lines[begin:] for m in [re.search(r'#leave_(\w+) has 0', line)] if m], 'of', len(olds), 'older buildings')
     for what, command, expect in checks:
         begin = len(s.lines)
         s.send(command)
