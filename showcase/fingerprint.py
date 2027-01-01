@@ -13,6 +13,9 @@ import sys
 import zlib
 
 
+PLAYED = b'\x04\x00\x0aLastPlayed'
+
+
 def contents(path):
     data = open(path, 'rb').read()
     if path.endswith('.mca'):
@@ -25,7 +28,9 @@ def contents(path):
                 body = data[at + 5:at + 4 + size]
                 out.append(struct.pack('>I', i) + (zlib.decompress(body) if kind == 2 else gzip.decompress(body) if kind == 1 else body))
         return b''.join(out)
-    return gzip.decompress(data) if data[:2] == b'\x1f\x8b' else data
+    data = gzip.decompress(data) if data[:2] == b'\x1f\x8b' else data
+    at = data.find(PLAYED) + len(PLAYED) if PLAYED in data else 0
+    return data[:at] + bytes(8) + data[at + 8:] if at else data          # when it was made is the one thing that always differs
 
 
 def fingerprint(folder):
