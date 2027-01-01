@@ -318,11 +318,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": 2,
+      "chars": [
+        "\ue500\ue501\ue502"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": 0,
       "chars": [
         "\ue404\ue405\ue406\ue407"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": 0,
+      "chars": [
+        "\ue504\ue505\ue506"
       ]
     },
     {
@@ -336,11 +354,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -2,
+      "chars": [
+        "\ue508\ue509\ue50a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -4,
       "chars": [
         "\ue40c\ue40d\ue40e\ue40f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -4,
+      "chars": [
+        "\ue50c\ue50d\ue50e"
       ]
     },
     {
@@ -354,11 +390,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -6,
+      "chars": [
+        "\ue510\ue511\ue512"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -8,
       "chars": [
         "\ue414\ue415\ue416\ue417"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -8,
+      "chars": [
+        "\ue514\ue515\ue516"
       ]
     },
     {
@@ -372,11 +426,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -10,
+      "chars": [
+        "\ue518\ue519\ue51a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -12,
       "chars": [
         "\ue41c\ue41d\ue41e\ue41f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -12,
+      "chars": [
+        "\ue51c\ue51d\ue51e"
       ]
     },
     {
@@ -390,11 +462,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -14,
+      "chars": [
+        "\ue520\ue521\ue522"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -16,
       "chars": [
         "\ue424\ue425\ue426\ue427"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -16,
+      "chars": [
+        "\ue524\ue525\ue526"
       ]
     },
     {
@@ -408,11 +498,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -18,
+      "chars": [
+        "\ue528\ue529\ue52a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -20,
       "chars": [
         "\ue42c\ue42d\ue42e\ue42f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -20,
+      "chars": [
+        "\ue52c\ue52d\ue52e"
       ]
     },
     {
@@ -426,11 +534,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -22,
+      "chars": [
+        "\ue530\ue531\ue532"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -24,
       "chars": [
         "\ue434\ue435\ue436\ue437"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -24,
+      "chars": [
+        "\ue534\ue535\ue536"
       ]
     },
     {
@@ -444,11 +570,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -26,
+      "chars": [
+        "\ue538\ue539\ue53a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -28,
       "chars": [
         "\ue43c\ue43d\ue43e\ue43f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -28,
+      "chars": [
+        "\ue53c\ue53d\ue53e"
       ]
     },
     {
@@ -462,11 +606,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -30,
+      "chars": [
+        "\ue540\ue541\ue542"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -32,
       "chars": [
         "\ue444\ue445\ue446\ue447"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -32,
+      "chars": [
+        "\ue544\ue545\ue546"
       ]
     },
     {
@@ -480,11 +642,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -34,
+      "chars": [
+        "\ue548\ue549\ue54a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -36,
       "chars": [
         "\ue44c\ue44d\ue44e\ue44f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -36,
+      "chars": [
+        "\ue54c\ue54d\ue54e"
       ]
     },
     {
@@ -498,11 +678,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -38,
+      "chars": [
+        "\ue550\ue551\ue552"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -40,
       "chars": [
         "\ue454\ue455\ue456\ue457"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -40,
+      "chars": [
+        "\ue554\ue555\ue556"
       ]
     },
     {
@@ -516,11 +714,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -42,
+      "chars": [
+        "\ue558\ue559\ue55a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -44,
       "chars": [
         "\ue45c\ue45d\ue45e\ue45f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -44,
+      "chars": [
+        "\ue55c\ue55d\ue55e"
       ]
     },
     {
@@ -534,11 +750,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -46,
+      "chars": [
+        "\ue560\ue561\ue562"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -48,
       "chars": [
         "\ue464\ue465\ue466\ue467"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -48,
+      "chars": [
+        "\ue564\ue565\ue566"
       ]
     },
     {
@@ -552,11 +786,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -50,
+      "chars": [
+        "\ue568\ue569\ue56a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -52,
       "chars": [
         "\ue46c\ue46d\ue46e\ue46f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -52,
+      "chars": [
+        "\ue56c\ue56d\ue56e"
       ]
     },
     {
@@ -570,11 +822,29 @@
     },
     {
       "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -54,
+      "chars": [
+        "\ue570\ue571\ue572"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "combinedarms:font/radar_marks.png",
       "height": 5,
       "ascent": -56,
       "chars": [
         "\ue474\ue475\ue476\ue477"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/radar_echoes.png",
+      "height": 5,
+      "ascent": -56,
+      "chars": [
+        "\ue574\ue575\ue576"
       ]
     }
   ]

@@ -29,6 +29,7 @@ import naval  # noqa: E402
 import part_textures  # noqa: E402
 import plating  # noqa: E402
 import radar_screen  # noqa: E402
+import radars  # noqa: E402
 import sensors  # noqa: E402
 import ship_blocks as sb  # noqa: E402
 import ship_textures as st  # noqa: E402
@@ -769,6 +770,7 @@ def main():
     model_menu.write(os.path.join(ROOT, 'model-catalogue.json'), listed)
     armed, states = weapons.build({m.id: m for m in item_models}, manifest['models'], listed['models'])
     model_menu.write(os.path.join(ROOT, 'weapon-models.json'), armed)
+    model_menu.write(os.path.join(ROOT, 'radar-models.json'), radars.build(listed['models']))
     kit = model_menu.marker_models()
     for name, picture in model_menu.pictures().items():
         write_png(os.path.join(ours, 'textures', 'item', 'kit', name + '.png'), np.asarray(picture, dtype=float))

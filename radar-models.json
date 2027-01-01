@@ -1,0 +1,28 @@
+{
+  "about": "Written by tools/generate.py in the Combined-Arms-Pack repository. Do not edit by hand. Distance, strength, weight and cost are in the plugin's radars.yml.",
+  "groups": [
+    {"slot": 6, "name": "Ship radars", "icon": "kit/air_search_radar", "models": ["navigation_radar", "air_search_radar", "long_range_radar", "phased_array_panel", "fire_control_radar", "submarine_radar_mast", "sensor_mast"]},
+    {"slot": 13, "name": "WW2 ship radars", "icon": "kit/ww2_radar", "models": ["ww2_radar", "ww2_gun_director"]}
+  ],
+  "models": {
+    "air_search_radar": {"moves": "spin", "part": 1, "seconds": 5, "screen": "AIR SEARCH"},
+    "long_range_radar": {"moves": "spin", "part": 1, "seconds": 5, "screen": "LONG RANGE"},
+    "navigation_radar": {"moves": "spin", "part": 1, "seconds": 2.5, "screen": "NAVIGATION"},
+    "phased_array_panel": {"screen": "PHASED ARRAY"},
+    "fire_control_radar": {"moves": "follow", "part": 0, "screen": "FIRE CONTROL"},
+    "submarine_radar_mast": {"moves": "spin", "part": 0, "seconds": 3, "screen": "SUB MAST"},
+    "sensor_mast": {"screen": "SENSOR MAST"},
+    "ww2_radar": {"moves": "spin", "part": 1, "seconds": 10, "screen": "WW2 SEARCH"},
+    "ww2_gun_director": {"moves": "follow", "part": 0, "screen": "GUN DIRECTOR"},
+    "ground_radar": {"screen": "GROUND RADAR"},
+    "air_defence_radar": {"moves": "spin", "part": 1, "seconds": 6, "screen": "AIR DEFENSE"},
+    "missile_tracking_dish": {"moves": "follow", "part": "all", "screen": "TRACKING DISH"},
+    "height_finding_radar": {"moves": "nod", "part": 1, "seconds": 4, "screen": "HEIGHT FINDER"},
+    "low_flyer_radar": {"moves": "spin", "part": 1, "seconds": 6, "screen": "LOW FLYER"},
+    "airfield_radar": {"moves": "spin", "part": 1, "seconds": 5, "screen": "AIRFIELD"},
+    "long_wave_radar": {"moves": "spin", "part": 0, "seconds": 12, "screen": "LONG WAVE"},
+    "radome_tower": {"screen": "RADOME"},
+    "ww2_giant_dish_radar": {"moves": "follow", "part": "all", "screen": "GIANT DISH"},
+    "ww2_early_warning_radar": {"moves": "spin", "part": 0, "seconds": 12, "screen": "EARLY WARNING"}
+  }
+}

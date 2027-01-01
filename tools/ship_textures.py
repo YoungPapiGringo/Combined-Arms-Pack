@@ -265,24 +265,25 @@ def ammo_crate(part, name='ammo_crate'):
 
 
 def radar_console(part, name='radar_console'):
-    """Radar console (loom): a round green scope on the front."""
+    """Radar console (loom): a round scope on the front and a strip for its name. This is how it looks while it is off; the plugin
+    draws the picture over it. The plugin's RadarScreens knows where the scope and the strip are."""
     a = solid((58, 64, 70), name + part, 0.025, 0.012)
     frame(a, 0, 1.2, 0.7)
     if part == 'front':
         def scope(d, n):
             c, cy, r = n / 2, n * 0.40, n * 0.31
             d.ellipse([c - r * 1.12, cy - r * 1.12, c + r * 1.12, cy + r * 1.12], fill=(26, 28, 30, 255))
-            d.ellipse([c - r, cy - r, c + r, cy + r], fill=(10, 58, 36, 255))
+            d.ellipse([c - r, cy - r, c + r, cy + r], fill=(13, 24, 20, 255))
             for k in (0.66, 0.33):
-                d.ellipse([c - r * k, cy - r * k, c + r * k, cy + r * k], outline=(40, 140, 84, 255), width=n // 96)
-            d.pieslice([c - r, cy - r, c + r, cy + r], -70, -40, fill=(40, 150, 88, 255))
-            d.line([c, cy, c + r * math.cos(math.radians(-40)), cy + r * math.sin(math.radians(-40))],
-                   fill=(150, 255, 180, 255), width=n // 64)
-            for (x, y) in ((0.36, 0.30), (0.60, 0.52), (0.42, 0.55)):
-                d.ellipse([x * n - n * 0.02, y * n - n * 0.02, x * n + n * 0.02, y * n + n * 0.02], fill=(170, 255, 190, 255))
+                d.ellipse([c - r * k, cy - r * k, c + r * k, cy + r * k], outline=(26, 52, 40, 255), width=n // 96)
+            d.pieslice([c - r * 0.9, cy - r * 0.9, c + r * 0.9, cy + r * 0.9], 200, 250, fill=(30, 44, 40, 255))      # light on the glass
+            d.ellipse([c - r * 0.72, cy - r * 0.72, c + r * 0.72, cy + r * 0.72], fill=(13, 24, 20, 255))
+            for k in (0.66, 0.33):
+                d.ellipse([c - r * k, cy - r * k, c + r * k, cy + r * k], outline=(26, 52, 40, 255), width=n // 96)
         a = over(a, supersampled(scope))
+        a[25:28, 4:28, :3] = (12, 20, 17)
         for i, x in enumerate(range(4, 28, 3)):
-            a[26:28, x:x + 2, :3] = [(200, 60, 50), (210, 210, 200), (230, 180, 40)][i % 3]
+            a[29, x:x + 2, :3] = [(200, 60, 50), (210, 210, 200), (230, 180, 40)][i % 3]
     elif part == 'top':
         for y in range(5, 28, 4):
             a[y, 6:26, :3] *= 0.5
@@ -749,18 +750,19 @@ def compass(name='compass'):
 
 
 def scope_small(name='scope_small'):
-    """Square radar repeater screen."""
-    a = solid((12, 44, 34), name, 0.02, 0.01)
+    """Square radar repeater screen while it is off: a scope and a strip for its name, as on the console. The top of a picture on
+    this block is nearest the reader, so it is drawn upside down."""
+    a = solid((16, 30, 26), name, 0.02, 0.01)
     frame(a, 0, 2.6, 2.0, 2)
 
     def rings(d, n):
-        c = n / 2
-        for r in (0.36, 0.22, 0.08):
-            d.ellipse([c - r * n, c - r * n, c + r * n, c + r * n], outline=(50, 170, 110, 255), width=n // 64)
-        d.line([c, c, c + 0.26 * n, c - 0.26 * n], fill=(160, 255, 190, 255), width=n // 40)
-        d.ellipse([0.30 * n, 0.58 * n, 0.36 * n, 0.64 * n], fill=(190, 255, 200, 255))
-        d.ellipse([0.62 * n, 0.28 * n, 0.68 * n, 0.34 * n], fill=(190, 255, 200, 255))
-    return over(a, supersampled(rings))
+        c, cy, wide, high = n / 2, n * 0.433, n * 0.303, n * 0.353
+        d.ellipse([c - wide, cy - high, c + wide, cy + high], fill=(13, 24, 20, 255))
+        for k in (1, 0.66, 0.33):
+            d.ellipse([c - wide * k, cy - high * k, c + wide * k, cy + high * k], outline=(26, 52, 40, 255), width=n // 64)
+    a = over(a, supersampled(rings))
+    a[26:29, 4:28, :3] = (10, 17, 15)
+    return a[::-1, ::-1].copy()
 
 
 def lamp_glass(name='lamp_glass', colour=(255, 236, 176), core=(255, 250, 226)):

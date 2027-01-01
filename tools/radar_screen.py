@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 from models import Model
 
 SIZE, CELL, ROWS = 64, 2, 32
-ADVANCE, BACK, LAND, MARK = 0xE100, 0xE110, 0xE200, 0xE400
+ADVANCE, BACK, LAND, MARK, ECHO = 0xE100, 0xE110, 0xE200, 0xE400, 0xE500
 RUNS = (1, 2, 4, 8, 16, 32)                       # land is drawn in runs of this many cells
 MARK_STEP, MARK_ROWS, MARK_SIZE = 2, 30, 5
 MARKS = (                                         # contact shapes, 5 by 5
@@ -20,6 +20,11 @@ MARKS = (                                         # contact shapes, 5 by 5
     ('..#..', '..#..', '#####', '..#..', '.###.'),        # aircraft
     ('#####', '#...#', '#...#', '#...#', '#####'),        # parked
     ('..#..', '..#..', '##.##', '..#..', '..#..'),        # this console
+)
+ECHOES = (                                        # more of them, for how strong an echo is
+    ('.....', '..#..', '.###.', '..#..', '.....'),        # small craft
+    ('.###.', '#####', '#####', '#####', '.###.'),        # big ship
+    ('..#..', '..#..', '..#..', '.###.', '.#.#.'),        # missile, drone or bomb
 )
 TEXTURE = 'combinedarms:item/'
 
@@ -78,18 +83,22 @@ def build():
     return out
 
 
+def _shapes(shapes):
+    out = np.zeros((MARK_SIZE, MARK_SIZE * len(shapes), 4))
+    for i, rows in enumerate(shapes):
+        for y, row in enumerate(rows):
+            for x, on in enumerate(row):
+                if on == '#':
+                    out[y, i * MARK_SIZE + x] = 255
+    return out
+
+
 def font_pictures():
     """{texture under combinedarms/textures/font: picture}"""
     land = np.zeros((CELL, SIZE * len(RUNS), 4))
     for i, run in enumerate(RUNS):
         land[:, i * SIZE:i * SIZE + run * CELL] = 255
-    marks = np.zeros((MARK_SIZE, MARK_SIZE * len(MARKS), 4))
-    for i, rows in enumerate(MARKS):
-        for y, row in enumerate(rows):
-            for x, on in enumerate(row):
-                if on == '#':
-                    marks[y, i * MARK_SIZE + x] = 255
-    return {'radar_land': land, 'radar_marks': marks}
+    return {'radar_land': land, 'radar_marks': _shapes(MARKS), 'radar_echoes': _shapes(ECHOES)}
 
 
 def font():
@@ -103,4 +112,6 @@ def font():
     for row in range(MARK_ROWS):
         providers.append({'type': 'bitmap', 'file': 'combinedarms:font/radar_marks.png', 'height': MARK_SIZE, 'ascent': 2 - row * MARK_STEP,
                           'chars': [''.join(chr(MARK + row * 4 + i) for i in range(len(MARKS)))]})
+        providers.append({'type': 'bitmap', 'file': 'combinedarms:font/radar_echoes.png', 'height': MARK_SIZE, 'ascent': 2 - row * MARK_STEP,
+                          'chars': [''.join(chr(ECHO + row * 4 + i) for i in range(len(ECHOES)))]})
     return {'providers': providers}
