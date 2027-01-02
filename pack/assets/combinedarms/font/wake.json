@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "combinedarms:font/wake_churn.png",
+      "file": "combinedarms:font/wake_wash_a_0.png",
       "height": 40,
       "ascent": 27,
       "chars": [
@@ -11,7 +11,7 @@
     },
     {
       "type": "bitmap",
-      "file": "combinedarms:font/wake_foam_a.png",
+      "file": "combinedarms:font/wake_wash_a_1.png",
       "height": 40,
       "ascent": 27,
       "chars": [
@@ -20,11 +20,308 @@
     },
     {
       "type": "bitmap",
-      "file": "combinedarms:font/wake_foam_b.png",
+      "file": "combinedarms:font/wake_wash_a_2.png",
       "height": 40,
       "ascent": 27,
       "chars": [
         "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_a_3.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_a_4.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_a_5.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_b_0.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_b_1.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_b_2.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue008"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_b_3.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue009"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_b_4.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue00a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_b_5.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue00b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_c_0.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue00c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_c_1.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue00d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_c_2.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue00e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_c_3.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue00f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_c_4.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_wash_c_5.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_a_0.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_a_1.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_a_2.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_a_3.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_a_4.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_a_5.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_b_0.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue018"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_b_1.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue019"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_b_2.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue01a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_b_3.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue01b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_b_4.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue01c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_b_5.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue01d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_c_0.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue01e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_c_1.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue01f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_c_2.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_c_3.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue021"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_c_4.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue022"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_crest_c_5.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue023"
       ]
     }
   ]
