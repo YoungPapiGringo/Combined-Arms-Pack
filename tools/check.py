@@ -204,6 +204,10 @@ def main():
             if not any(fills(e, base_only) for e in m['elements']):
                 err(block, 'would leave a see-through hole: its model must', 'cover its base' if base_only else 'fill the cube')
     check_opaque()
+    for name, sound in json.load(open(os.path.join(A, 'combinedarms', 'sounds.json'))).items():
+        for one in sound['sounds']:
+            if not os.path.exists(os.path.join(A, 'combinedarms', 'sounds', one['name'].split(':')[1] + '.ogg')):
+                err(name, 'has no file', one['name'])
     if len(sys.argv) > 1:
         check_vanilla(sys.argv[1])
     for e in errors:

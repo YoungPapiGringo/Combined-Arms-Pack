@@ -669,10 +669,27 @@ def models_page(manifest):
         f.write('\n'.join(out) + '\n')
 
 
+def keep_sounds():
+    """The sounds have a tool of their own, tools/sounds.py, that takes a while. What it made stays."""
+    kept = {}
+    for folder, _, files in os.walk(os.path.join(PACK, 'assets', NAMESPACE)):
+        for name in files:
+            path = os.path.join(folder, name)
+            if name.endswith('.ogg') or name == 'sounds.json':
+                with open(path, 'rb') as f:
+                    kept[path] = f.read()
+    return kept
+
+
 def main():
+    sounds = keep_sounds()
     if os.path.exists(PACK):
         shutil.rmtree(PACK)
     os.makedirs(PACK)
+    for path, data in sounds.items():
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'wb') as f:
+            f.write(data)
     write_json(os.path.join(PACK, 'pack.mcmeta'), {
         'pack': {
             'description': 'Combined Arms: naval materials, vehicle parts and weapons',

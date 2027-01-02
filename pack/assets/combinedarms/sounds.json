@@ -1,0 +1,903 @@
+{
+ "weapon.machine_gun": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/machine_gun_1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "combinedarms:weapon/machine_gun_2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "combinedarms:weapon/machine_gun_3",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "combinedarms:weapon/machine_gun_4",
+    "attenuation_distance": 96
+   }
+  ],
+  "subtitle": "Machine gun fires"
+ },
+ "weapon.autocannon": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/autocannon_1",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:weapon/autocannon_2",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:weapon/autocannon_3",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:weapon/autocannon_4",
+    "attenuation_distance": 128
+   }
+  ],
+  "subtitle": "Autocannon fires"
+ },
+ "weapon.autocannon_heavy": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/autocannon_heavy_1",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:weapon/autocannon_heavy_2",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:weapon/autocannon_heavy_3",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:weapon/autocannon_heavy_4",
+    "attenuation_distance": 144
+   }
+  ],
+  "subtitle": "Autocannon fires"
+ },
+ "weapon.gatling": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/gatling_1",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:weapon/gatling_2",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:weapon/gatling_3",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:weapon/gatling_4",
+    "attenuation_distance": 144
+   }
+  ],
+  "subtitle": "Rotary cannon fires"
+ },
+ "weapon.gatling_light": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/gatling_light_1",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:weapon/gatling_light_2",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:weapon/gatling_light_3",
+    "attenuation_distance": 112
+   }
+  ],
+  "subtitle": "Rotary gun fires"
+ },
+ "weapon.gun": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/gun_1",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/gun_2",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/gun_3",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/gun_4",
+    "attenuation_distance": 176
+   }
+  ],
+  "subtitle": "Gun fires"
+ },
+ "weapon.gun_far": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/gun_far_1",
+    "attenuation_distance": 400
+   },
+   {
+    "name": "combinedarms:weapon/gun_far_2",
+    "attenuation_distance": 400
+   },
+   {
+    "name": "combinedarms:weapon/gun_far_3",
+    "attenuation_distance": 400
+   }
+  ],
+  "subtitle": "Distant gunfire"
+ },
+ "weapon.tank_gun": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/tank_gun_1",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/tank_gun_2",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/tank_gun_3",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/tank_gun_4",
+    "attenuation_distance": 176
+   }
+  ],
+  "subtitle": "Tank gun fires"
+ },
+ "weapon.howitzer": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/howitzer_1",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:weapon/howitzer_2",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:weapon/howitzer_3",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:weapon/howitzer_4",
+    "attenuation_distance": 192
+   }
+  ],
+  "subtitle": "Howitzer fires"
+ },
+ "weapon.heavy_gun": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/heavy_gun_1",
+    "attenuation_distance": 208
+   },
+   {
+    "name": "combinedarms:weapon/heavy_gun_2",
+    "attenuation_distance": 208
+   },
+   {
+    "name": "combinedarms:weapon/heavy_gun_3",
+    "attenuation_distance": 208
+   },
+   {
+    "name": "combinedarms:weapon/heavy_gun_4",
+    "attenuation_distance": 208
+   }
+  ],
+  "subtitle": "Heavy gun fires"
+ },
+ "weapon.battleship_gun": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/battleship_gun_1",
+    "attenuation_distance": 256
+   },
+   {
+    "name": "combinedarms:weapon/battleship_gun_2",
+    "attenuation_distance": 256
+   },
+   {
+    "name": "combinedarms:weapon/battleship_gun_3",
+    "attenuation_distance": 256
+   }
+  ],
+  "subtitle": "Battleship guns fire"
+ },
+ "weapon.heavy_gun_far": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/heavy_gun_far_1",
+    "attenuation_distance": 512
+   },
+   {
+    "name": "combinedarms:weapon/heavy_gun_far_2",
+    "attenuation_distance": 512
+   },
+   {
+    "name": "combinedarms:weapon/heavy_gun_far_3",
+    "attenuation_distance": 512
+   }
+  ],
+  "subtitle": "Distant heavy gunfire"
+ },
+ "weapon.railgun": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/railgun_1",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:weapon/railgun_2",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:weapon/railgun_3",
+    "attenuation_distance": 192
+   }
+  ],
+  "subtitle": "Railgun fires"
+ },
+ "weapon.mortar": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/mortar_1",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:weapon/mortar_2",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:weapon/mortar_3",
+    "attenuation_distance": 112
+   }
+  ],
+  "subtitle": "Mortar fires"
+ },
+ "weapon.mortar_light": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/mortar_light_1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "combinedarms:weapon/mortar_light_2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "combinedarms:weapon/mortar_light_3",
+    "attenuation_distance": 96
+   }
+  ],
+  "subtitle": "Mortar fires"
+ },
+ "weapon.grenade": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/grenade_1",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:weapon/grenade_2",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:weapon/grenade_3",
+    "attenuation_distance": 80
+   }
+  ],
+  "subtitle": "Grenade launcher fires"
+ },
+ "weapon.rocket": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/rocket_1",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:weapon/rocket_2",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:weapon/rocket_3",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:weapon/rocket_4",
+    "attenuation_distance": 128
+   }
+  ],
+  "subtitle": "Rocket launches"
+ },
+ "weapon.missile": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/missile_1",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/missile_2",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:weapon/missile_3",
+    "attenuation_distance": 176
+   }
+  ],
+  "subtitle": "Missile launches"
+ },
+ "weapon.missile_heavy": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/missile_heavy_1",
+    "attenuation_distance": 256
+   },
+   {
+    "name": "combinedarms:weapon/missile_heavy_2",
+    "attenuation_distance": 256
+   },
+   {
+    "name": "combinedarms:weapon/missile_heavy_3",
+    "attenuation_distance": 256
+   }
+  ],
+  "subtitle": "Heavy missile launches"
+ },
+ "weapon.torpedo": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/torpedo_1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "combinedarms:weapon/torpedo_2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "combinedarms:weapon/torpedo_3",
+    "attenuation_distance": 96
+   }
+  ],
+  "subtitle": "Torpedo launches"
+ },
+ "weapon.release": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/release_1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "combinedarms:weapon/release_2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "combinedarms:weapon/release_3",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "Bomb drops"
+ },
+ "weapon.decoy": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/decoy_1",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:weapon/decoy_2",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:weapon/decoy_3",
+    "attenuation_distance": 80
+   }
+  ],
+  "subtitle": "Decoy launches"
+ },
+ "weapon.laser": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/laser_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:weapon/laser_2",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "Laser hums"
+ },
+ "weapon.jammer": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/jammer_1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:weapon/jammer_2",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "Jammer hums"
+ },
+ "weapon.hailer": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/hailer",
+    "attenuation_distance": 80
+   }
+  ],
+  "subtitle": "Hailer sounds"
+ },
+ "weapon.loaded": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/loaded_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "combinedarms:weapon/loaded_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "combinedarms:weapon/loaded_3",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "Weapon is loaded"
+ },
+ "weapon.incoming": {
+  "sounds": [
+   {
+    "name": "combinedarms:weapon/incoming_1",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "combinedarms:weapon/incoming_2",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "combinedarms:weapon/incoming_3",
+    "attenuation_distance": 72
+   }
+  ],
+  "subtitle": "Shell whistles"
+ },
+ "hit.explosion_small": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/explosion_small_1",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:hit/explosion_small_2",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:hit/explosion_small_3",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:hit/explosion_small_4",
+    "attenuation_distance": 112
+   }
+  ],
+  "subtitle": "Explosion"
+ },
+ "hit.explosion": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/explosion_1",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:hit/explosion_2",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:hit/explosion_3",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:hit/explosion_4",
+    "attenuation_distance": 176
+   }
+  ],
+  "subtitle": "Explosion"
+ },
+ "hit.explosion_large": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/explosion_large_1",
+    "attenuation_distance": 256
+   },
+   {
+    "name": "combinedarms:hit/explosion_large_2",
+    "attenuation_distance": 256
+   },
+   {
+    "name": "combinedarms:hit/explosion_large_3",
+    "attenuation_distance": 256
+   }
+  ],
+  "subtitle": "Large explosion"
+ },
+ "hit.explosion_far": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/explosion_far_1",
+    "attenuation_distance": 480
+   },
+   {
+    "name": "combinedarms:hit/explosion_far_2",
+    "attenuation_distance": 480
+   },
+   {
+    "name": "combinedarms:hit/explosion_far_3",
+    "attenuation_distance": 480
+   },
+   {
+    "name": "combinedarms:hit/explosion_far_4",
+    "attenuation_distance": 480
+   }
+  ],
+  "subtitle": "Distant explosion"
+ },
+ "hit.metal": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/metal_1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:hit/metal_2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:hit/metal_3",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:hit/metal_4",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:hit/metal_5",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "Armor is hit"
+ },
+ "hit.splash_small": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/splash_small_1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:hit/splash_small_2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:hit/splash_small_3",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:hit/splash_small_4",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "Splash"
+ },
+ "hit.splash": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/splash_1",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:hit/splash_2",
+    "attenuation_distance": 112
+   },
+   {
+    "name": "combinedarms:hit/splash_3",
+    "attenuation_distance": 112
+   }
+  ],
+  "subtitle": "Shell hits the water"
+ },
+ "hit.under_water": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/under_water_1",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:hit/under_water_2",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:hit/under_water_3",
+    "attenuation_distance": 176
+   }
+  ],
+  "subtitle": "Underwater explosion"
+ },
+ "hit.wreck": {
+  "sounds": [
+   {
+    "name": "combinedarms:hit/wreck_1",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:hit/wreck_2",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "combinedarms:hit/wreck_3",
+    "attenuation_distance": 128
+   }
+  ],
+  "subtitle": "Metal tears"
+ },
+ "engine.boiler": {
+  "sounds": [
+   {
+    "name": "combinedarms:engine/boiler_1",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/boiler_2",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/boiler_3",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/boiler_4",
+    "attenuation_distance": 80
+   }
+  ],
+  "subtitle": "Steam engine runs"
+ },
+ "engine.diesel": {
+  "sounds": [
+   {
+    "name": "combinedarms:engine/diesel_1",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/diesel_2",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/diesel_3",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/diesel_4",
+    "attenuation_distance": 80
+   }
+  ],
+  "subtitle": "Diesel engine runs"
+ },
+ "engine.turbine": {
+  "sounds": [
+   {
+    "name": "combinedarms:engine/turbine_1",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/turbine_2",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/turbine_3",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "combinedarms:engine/turbine_4",
+    "attenuation_distance": 80
+   }
+  ],
+  "subtitle": "Gas turbine runs"
+ },
+ "engine.reactor": {
+  "sounds": [
+   {
+    "name": "combinedarms:engine/reactor_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:engine/reactor_2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:engine/reactor_3",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:engine/reactor_4",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "Reactor hums"
+ },
+ "engine.piston": {
+  "sounds": [
+   {
+    "name": "combinedarms:engine/piston_1",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:engine/piston_2",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:engine/piston_3",
+    "attenuation_distance": 144
+   },
+   {
+    "name": "combinedarms:engine/piston_4",
+    "attenuation_distance": 144
+   }
+  ],
+  "subtitle": "Propeller plane flies"
+ },
+ "engine.jet": {
+  "sounds": [
+   {
+    "name": "combinedarms:engine/jet_1",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:engine/jet_2",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:engine/jet_3",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "combinedarms:engine/jet_4",
+    "attenuation_distance": 192
+   }
+  ],
+  "subtitle": "Jet flies"
+ },
+ "engine.rotor": {
+  "sounds": [
+   {
+    "name": "combinedarms:engine/rotor_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "combinedarms:engine/rotor_2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "combinedarms:engine/rotor_3",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "combinedarms:engine/rotor_4",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "Helicopter flies"
+ },
+ "vehicle.tracks": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/tracks_1",
+    "attenuation_distance": 56
+   },
+   {
+    "name": "combinedarms:vehicle/tracks_2",
+    "attenuation_distance": 56
+   },
+   {
+    "name": "combinedarms:vehicle/tracks_3",
+    "attenuation_distance": 56
+   },
+   {
+    "name": "combinedarms:vehicle/tracks_4",
+    "attenuation_distance": 56
+   }
+  ],
+  "subtitle": "Tank tracks clatter"
+ },
+ "vehicle.water": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/water_1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:vehicle/water_2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:vehicle/water_3",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "combinedarms:vehicle/water_4",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "Bow wave"
+ },
+ "vehicle.wind": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/wind_1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "combinedarms:vehicle/wind_2",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "Wind"
+ },
+ "vehicle.horn": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/horn",
+    "attenuation_distance": 320
+   }
+  ],
+  "subtitle": "Ship's horn"
+ },
+ "vehicle.groan": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/groan_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "combinedarms:vehicle/groan_2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "combinedarms:vehicle/groan_3",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "Hull groans"
+ },
+ "vehicle.bump": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/bump_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:vehicle/bump_2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:vehicle/bump_3",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "Hull hits something"
+ }
+}

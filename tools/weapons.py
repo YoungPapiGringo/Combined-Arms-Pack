@@ -26,6 +26,7 @@ NS = 'combinedarms:'
 # size     how big the flash is, in blocks. sound: mg, auto, gun, heavy, rocket, tube, drop, hum, horn, rail
 # kick     how far the barrel jumps back, in blocks
 # strike   for weapons against aircraft that also carry cruise missiles: sent to coordinates, they fire what this other weapon fires
+# arc      artillery: always fired this steeply, in degrees; how hard the round is thrown decides how far it goes
 # seat     where the gunner's seat is, from the turning point: [side, height, ahead]; it turns with the weapon. None: no seat
 # points   where the shots come out, in the model's own units. Left out: found from the front of the barrel, the attach points or the stores
 TOP = 'top'                                     # sit on the roof, over the middle
@@ -149,12 +150,20 @@ WEAPONS = {
     # ------------------------------------------------------------ tanks
     '120_mm_tank_gun': dict(action='gun', shot='tank_sabot', size=2.0, sound='gun', kick=0.6, turn=15, up=(-10, 20)),
     '125_mm_tank_gun': dict(action='gun', shot='tank_sabot', size=2.0, sound='gun', kick=0.6, turn=15, up=(-6, 15)),
-    '155_mm_tank_howitzer': dict(action='gun', shot='tank_shell', size=2.4, sound='heavy', kick=0.8, turn=15, up=(-3, 70)),
+    '155_mm_tank_howitzer': dict(action='gun', shot='tank_shell', called='155 mm shell', size=2.4, sound='heavy', kick=0.8, turn=15, up=(-3, 70), arc=58),
     'tank_autocannon': dict(action='gun', shot='tracer', size=0.7, sound='auto', kick=0.12, turn=15, up=(-10, 50)),
     'twin_35_mm_tank_guns': dict(action='gun', shot='tracer', size=0.8, sound='auto', kick=0.15, turn=15, up=(-10, 85), volley='all'),
     'roof_machine_gun': dict(action='gun', shot='tracer', size=0.45, sound='mg', kick=0.05, up=(-20, 65), seat=(0, 0.5, -1.0), split=(range(4, 99), (8, 9, 12))),
     '75_mm_tank_gun': dict(action='gun', shot='tank_shell', size=1.6, sound='gun', kick=0.45, turn=15, up=(-10, 25)),
     '88_mm_tank_gun': dict(action='gun', shot='tank_shell', size=1.9, sound='gun', kick=0.55, turn=15, up=(-8, 15)),
+    # ------------------------------------------------------------ artillery: on the ground, on a truck or on a deck
+    'modern_howitzer': dict(action='gun', shot='tank_shell', called='155 mm shell', size=2.4, sound='heavy', kick=0.7, up=(-3, 70), arc=58),
+    'howitzer': dict(action='gun', shot='tank_shell', called='105 mm shell', size=1.9, sound='gun', kick=0.5, up=(-3, 65), arc=56),
+    'heavy_mortar': dict(action='gun', shot='mortar_round', size=1.0, sound='tube', up=(40, 80), arc=68),
+    'mortar': dict(action='gun', shot='mortar_round', size=0.7, sound='tube', up=(0, 0), arc=66, points=[(8, 21, 3)]),
+    'rocket_artillery': dict(action='missile', shot='artillery_rocket', guide='none', size=1.8, sound='rocket', up=(0, 60), arc=50, volley='all', shrink=0.8),
+    'six_tube_rocket_launcher': dict(action='missile', shot='rocket', called='Artillery rocket', guide='none', size=1.3, sound='rocket', up=(0, 60), arc=48, volley='all',
+                                     points=[(8, 12, -10), (11.5, 10, -10), (11.5, 6, -10), (8, 4, -10), (4.5, 6, -10), (4.5, 10, -10)]),
 }
 
 # The shop's pages: where each sits in the window, its name, the weapon on its picture, and what is in it.
@@ -175,8 +184,9 @@ SHOP = [
     (22, 'WW2 aircraft guns', 'ball_turret', 'wing_gun ball_turret tail_turret tank_busting_cannon_under_a_wing_ww2'),
     (23, 'WW2 bombs, rockets and torpedoes', 'four_5in_rockets_under_a_wing_ww2', '500_lb_bomb_on_a_wing_rack_ww2 1_000_lb_bomb_on_a_belly_rack_ww2 four_small_bombs_in_a_row_ww2 bomb_bay_rack_with_eight_bombs_ww2 four_5in_rockets_under_a_wing_ww2 '
      'three_rocket_tubes_ww2 big_aircraft_rocket_ww2 aircraft_torpedo_on_its_crutch_ww2'),
-    (28, 'Tank guns', '120_mm_tank_gun', '120_mm_tank_gun 125_mm_tank_gun 155_mm_tank_howitzer tank_autocannon twin_35_mm_tank_guns roof_machine_gun'),
+    (28, 'Tank guns', '120_mm_tank_gun', '120_mm_tank_gun 125_mm_tank_gun tank_autocannon twin_35_mm_tank_guns roof_machine_gun'),
     (29, 'WW2 tank guns', '88_mm_tank_gun', '75_mm_tank_gun 88_mm_tank_gun'),
+    (30, 'Artillery', 'modern_howitzer', '155_mm_tank_howitzer modern_howitzer howitzer heavy_mortar mortar rocket_artillery six_tube_rocket_launcher'),
 ]
 SPIN_STEPS = 4
 
@@ -286,7 +296,7 @@ def build(models, sizes, listed):
         # What moves when it aims: the barrel on its mount, the whole thing, only from side to side, or nothing (racks, pods, deck cells)
         data['moves'] = 'none' if not turns or w.get('hides') or one and hinge is None and entry['sits'] == 'hang' else \
             'barrel' if not one or hinge else 'whole' if entry['sits'] == 'wall' and wid != 'casemate_gun' else 'turns'
-        for k in ('guide', 'aim', 'volley', 'kick', 'tilt', 'shrink', 'hatch', 'scatters', 'called', 'strike'):
+        for k in ('guide', 'aim', 'volley', 'kick', 'tilt', 'shrink', 'hatch', 'scatters', 'called', 'strike', 'arc'):
             if k in w:
                 data[k] = w[k]
         if 'drops' in w:
