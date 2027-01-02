@@ -1,12 +1,13 @@
 # Combined Arms resource pack
 
-The resource pack for the Combined Arms server (Minecraft Java 26.3, pack format 97). It does three things:
+The resource pack for the Combined Arms server (Minecraft Java 26.3, pack format 97). It does four things:
 
 1. **Building blocks.** Rarely used vanilla blocks get new 32×32 textures, shapes and names: ship paints and plates, camouflage, doors and hatches, lights, insignia, deck markings and hull numbers, port and airfield materials, ship propellers, tank tracks, cargo and more. The ordinary colour blocks (concrete, wool, terracotta), planks and plain copper keep their normal look. Copper blocks sound like stone underfoot, because the asphalt and camouflage use them. **[MATERIALS.md](MATERIALS.md) lists every one.**
 2. **The helm and engines.** The blocks the plugin uses for them look like a helm and six kinds of engine. They're real blocks, so they move and turn with the vehicle.
 3. **Weapons, sensors, munitions, battle effects and crew skins** under the `combinedarms` namespace, for the plugin to show. **[MODELS.md](MODELS.md) lists them.**
 
 Everything is drawn by code in `tools/`. Nothing is copied from another pack.
+4. **Sounds** for every engine type and every kind of weapon, explosions, tracks, a horn and a hull that breaks up. All of them are made by a program, [tools/sounds.py](tools/sounds.py); none is a recording.
 
 ## How players get it
 
@@ -80,6 +81,9 @@ python3 tools/preview.py    # rewrites the pictures in previews/
 | `tools/naval.py`, `sensors.py`, `aircraft.py`, `land.py`, `munitions.py`, `effects.py`, `controls.py` | The first item models, by subject |
 | `tools/ship_weapons.py`, `deck_gear.py`, `base_gear.py`, `medical.py`, `hangar.py`, `landing_gear.py`, `transport.py`, `wing_weapons.py`, `cargo.py`, `props.py`, `munitions_more.py` | The later ones, written in the short language `spec.py` explains; each also gives its real size and its place in the showcase |
 | `tools/part_textures.py` | Pictures for those models: cockpit and head-up display, medical, hangar and yard gear |
+
+After a change to `tools/sounds.py`, run `python3 tools/sounds.py` (needs NumPy, SciPy and FFmpeg) and copy `pack/assets/combinedarms/sounds.json`
+to `core/src/main/resources/pack-sounds.json` in the plugin. `tools/generate.py` leaves the sounds as they are.
 
 ## License
 
