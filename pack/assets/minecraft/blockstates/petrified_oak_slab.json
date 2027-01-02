@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "combinedarms:block/nothing"
+    },
+    "type=top": {
+      "model": "combinedarms:block/nothing"
+    },
+    "type=double": {
+      "model": "combinedarms:block/nothing"
+    }
+  }
+}

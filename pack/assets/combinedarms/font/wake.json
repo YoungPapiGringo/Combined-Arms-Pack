@@ -1,0 +1,31 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_churn.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_foam_a.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "combinedarms:font/wake_foam_b.png",
+      "height": 40,
+      "ascent": 27,
+      "chars": [
+        "\ue002"
+      ]
+    }
+  ]
+}

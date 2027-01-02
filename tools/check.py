@@ -196,7 +196,7 @@ def main():
     for path in files('minecraft', 'blockstates'):
         data = json.load(open(path))
         for v in list(data.get('variants', {}).values()) + [part['apply'] for part in data.get('multipart', ())]:
-            if not os.path.exists(model_path(v['model'])):
+            if not os.path.exists(model_path(v['model'])) and v['model'] != 'minecraft:block/weeping_vines':   # the game's own
                 err(path, 'points to a missing model', v['model'])
     for group, base_only in ((SOLID, False), (FULL_BASE, True)):
         for block in group:

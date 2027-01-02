@@ -37,6 +37,7 @@ import ship_textures as st  # noqa: E402
 import skins  # noqa: E402
 import sizes  # noqa: E402
 import textures as tx  # noqa: E402
+import wake  # noqa: E402
 import waxed  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -726,6 +727,14 @@ def main():
         write_png(os.path.join(ours, 'textures', 'font', name + '.png'), picture)
     write_json(os.path.join(ours, 'font', 'radar.json'), radar_screen.font())
     hull_font.write(os.path.join(PACK, 'assets'), os.path.join(ROOT, 'hull-faces.json'))
+    for name, picture in wake.pictures().items():
+        write_png(os.path.join(ours, 'textures', 'font', name + '.png'), picture)
+    write_json(os.path.join(ours, 'font', 'wake.json'), wake.font())
+    # Under a smoothly sailing ship lie blocks that hold people up. Two kinds have no invisible form in the game: half
+    # blocks (a slab nobody can get) and something to climb (vines so old that they don't grow on).
+    write_json(os.path.join(ours, 'models', 'block', 'nothing.json'), {'textures': {'particle': 'combinedarms:block/hull_frames'}})
+    write_json(os.path.join(vanilla, 'blockstates', 'petrified_oak_slab.json'), {'variants': {f'type={t}': {'model': 'combinedarms:block/nothing'} for t in ('bottom', 'top', 'double')}})
+    write_json(os.path.join(vanilla, 'blockstates', 'weeping_vines.json'), {'variants': {f'age={n}': {'model': 'combinedarms:block/nothing' if n == 25 else 'minecraft:block/weeping_vines'} for n in range(26)}})
 
     # Storage and crew: textures that wrap round Minecraft's own shapes.
     for colour, rgb in skins.CARGO_COLOURS.items():
