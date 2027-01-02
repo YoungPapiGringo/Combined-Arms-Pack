@@ -866,6 +866,44 @@
   ],
   "subtitle": "Ship's horn"
  },
+ "vehicle.falling": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/falling_1",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:vehicle/falling_2",
+    "attenuation_distance": 176
+   },
+   {
+    "name": "combinedarms:vehicle/falling_3",
+    "attenuation_distance": 176
+   }
+  ],
+  "subtitle": "Aircraft goes down"
+ },
+ "vehicle.fire": {
+  "sounds": [
+   {
+    "name": "combinedarms:vehicle/fire_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:vehicle/fire_2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:vehicle/fire_3",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "combinedarms:vehicle/fire_4",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "Wreck burns"
+ },
  "vehicle.groan": {
   "sounds": [
    {

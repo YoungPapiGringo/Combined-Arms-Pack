@@ -679,6 +679,32 @@ def wind(n):
     return looped(x, 'turbine', -41)
 
 
+def falling(n):
+    """An aircraft that nobody flies any more: its engine races, and the air tears at it."""
+    r = rng('falling', n)
+    long = 1.55
+    k = t(long)
+    f = (310 + 25 * n) * slow(r, long, 3, 0.02)
+    phase = 2 * np.pi * np.cumsum(f) / RATE
+    x = sum(np.sin(phase * i + r.uniform(0, 6)) / i ** 1.1 for i in range(1, 7)) * (1 + 0.35 * np.sin(2 * np.pi * 31 * k))
+    x = x / x.std()
+    air = band(pink(r, long), 140, 1900) * slow(r, long, 8, 0.3)
+    x = toned(x * 0.6 + air / air.std(), 'rocket', 9)
+    return bump(squash(x, 1.3), 0.6, FADE)
+
+
+def fire(n):
+    """A wreck burns: a low flutter, and things that crack in it."""
+    r = rng('fire', n)
+    x = band(brown(r, LOOP), 45, 420) * slow(r, LOOP, 7, 0.35)
+    x = x / x.std()
+    snaps = np.zeros(int(LOOP * RATE))
+    for _ in range(46):
+        d = r.uniform(0.002, 0.012)
+        add(snaps, band(white(r, d + 0.01), 700, 7000)[:int((d + 0.01) * RATE)] * np.exp(-t(d + 0.01) / (d * 0.4)), r.uniform(0, LOOP - 0.05), r.exponential(1.0))
+    return looped(x + snaps * 3.2, 'wash', -30)
+
+
 # name: (what makes it, how many versions, how far it can be heard in blocks at full volume, subtitle)
 def catalogue():
     guns = {
@@ -733,6 +759,8 @@ def catalogue():
         'vehicle.water': (water, 4, 48, 'Bow wave'),
         'vehicle.wind': (wind, 2, 24, 'Wind'),
         'vehicle.horn': (horn, 1, 320, 'Ship\'s horn'),
+        'vehicle.falling': (falling, 3, 176, 'Aircraft goes down'),
+        'vehicle.fire': (fire, 4, 64, 'Wreck burns'),
         'vehicle.groan': (groan, 3, 160, 'Hull groans'),
         'vehicle.bump': (lambda n: metal('bump', n, (165, 372, 690, 1240), 0.10, 1.6, 'tube'), 3, 64, 'Hull hits something'),
     }

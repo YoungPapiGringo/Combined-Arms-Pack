@@ -5,10 +5,9 @@ The resource pack for the Combined Arms server (Minecraft Java 26.3, pack format
 1. **Building blocks.** Rarely used vanilla blocks get new 32×32 textures, shapes and names: ship paints and plates, camouflage, doors and hatches, lights, insignia, deck markings and hull numbers, port and airfield materials, ship propellers, tank tracks, cargo and more. The ordinary colour blocks (concrete, wool, terracotta), planks and plain copper keep their normal look. Copper blocks sound like stone underfoot, because the asphalt and camouflage use them. **[MATERIALS.md](MATERIALS.md) lists every one.**
 2. **The helm and engines.** The blocks the plugin uses for them look like a helm and six kinds of engine. They're real blocks, so they move and turn with the vehicle.
 3. **Weapons, sensors, munitions, battle effects and crew skins** under the `combinedarms` namespace, for the plugin to show. **[MODELS.md](MODELS.md) lists them.**
-
-Everything is drawn by code in `tools/`. Nothing is copied from another pack.
 4. **Sounds** for every engine type and every kind of weapon, explosions, tracks, a horn and a hull that breaks up. All of them are made by a program, [tools/sounds.py](tools/sounds.py); none is a recording.
 
+Everything is drawn by code in `tools/`. Nothing is copied from another pack.
 ## How players get it
 
 By themselves: the Combined Arms plugin sends the newest version to everyone who joins the server. Each push to `main` builds the pack, and if anything in it changed, the **Build pack** run puts out a new [release](https://github.com/YoungPapiGringo/Combined-Arms-Pack/releases) with `CombinedArms-Pack.zip` and a small `pack.json` that says where it is. The plugin looks at that file every ten minutes (`resource-pack` in its config.yml), and `/ca pack` loads the newest version right away.
