@@ -28,6 +28,7 @@ import munitions  # noqa: E402
 import naval  # noqa: E402
 import part_textures  # noqa: E402
 import plating  # noqa: E402
+import hull_font  # noqa: E402
 import radar_screen  # noqa: E402
 import radars  # noqa: E402
 import sensors  # noqa: E402
@@ -724,6 +725,7 @@ def main():
     for name, picture in radar_screen.font_pictures().items():
         write_png(os.path.join(ours, 'textures', 'font', name + '.png'), picture)
     write_json(os.path.join(ours, 'font', 'radar.json'), radar_screen.font())
+    hull_font.write(os.path.join(PACK, 'assets'), os.path.join(ROOT, 'hull-faces.json'))
 
     # Storage and crew: textures that wrap round Minecraft's own shapes.
     for colour, rgb in skins.CARGO_COLOURS.items():

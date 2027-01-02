@@ -156,11 +156,13 @@ def check_fonts():
                 seen |= set(p['advances'])
                 continue
             ns, tex = split(p['file'])
-            if not os.path.exists(os.path.join(A, ns, 'textures', tex)):
+            if not os.path.exists(os.path.join(A, ns, 'textures', tex)) and not (rel.endswith('hull.json') and ns == 'minecraft'):
                 err(rel, 'picture missing:', p['file'])
             if p['ascent'] > p['height']:
                 err(rel, 'starts too high:', p['ascent'])
             for ch in ''.join(p['chars']):
+                if ch == '\0':
+                    continue                                             # a part of the picture that is no letter
                 if ch in seen:
                     err(rel, 'has', hex(ord(ch)), 'twice')
                 seen.add(ch)
