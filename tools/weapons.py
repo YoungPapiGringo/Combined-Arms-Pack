@@ -25,6 +25,7 @@ NS = 'combinedarms:'
 # aim      the way it leaves: front, up (deck cells), back (racks at the stern), down (bombs)
 # size     how big the flash is, in blocks. sound: mg, auto, gun, heavy, rocket, tube, drop, hum, horn, rail
 # kick     how far the barrel jumps back, in blocks
+# strike   for weapons against aircraft that also carry cruise missiles: sent to coordinates, they fire what this other weapon fires
 # seat     where the gunner's seat is, from the turning point: [side, height, ahead]; it turns with the weapon. None: no seat
 # points   where the shots come out, in the model's own units. Left out: found from the front of the barrel, the attach points or the stores
 TOP = 'top'                                     # sit on the roof, over the middle
@@ -68,8 +69,8 @@ WEAPONS = {
     'decoy_launcher': dict(action='decoy', shot='flare', size=0.6, sound='tube', aim='up', turn=0, up=(0, 0)),
     'turning_decoy_launcher': dict(action='decoy', shot='flare', size=0.6, sound='tube', up=(0, 0), seat=TOP, tilt=26, points=[(x, y, -1) for y in (15, 11) for x in (5, 8, 11)]),
     # ------------------------------------------------------------ modern missile launchers
-    'vertical_launcher_8_cells': dict(action='missile', shot='sam', guide='air', size=1.8, sound='rocket', aim='up', turn=0, up=(0, 0), hatch=1.0),
-    'deck_edge_vertical_launcher': dict(action='missile', shot='medium_air_defence_missile', guide='air', size=1.4, sound='rocket', aim='up', turn=0, up=(0, 0), hatch=0.9,
+    'vertical_launcher_8_cells': dict(action='missile', strike='armored_missile_box', shot='sam', guide='air', size=1.8, sound='rocket', aim='up', turn=0, up=(0, 0), hatch=1.0),
+    'deck_edge_vertical_launcher': dict(action='missile', strike='armored_missile_box', shot='medium_air_defence_missile', guide='air', size=1.4, sound='rocket', aim='up', turn=0, up=(0, 0), hatch=0.9,
                                         points=[(7, 2.6, z) for z in (-8, 2.6, 13.2, 23.8)]),
     'large_vertical_launcher': dict(action='missile', shot='missile_hypersonic', guide='cruise', size=2.6, sound='rocket', aim='up', turn=0, up=(0, 0), hatch=1.8, points=[(8, 3, z) for z in (-7, 8, 23)]),
     'eight_cell_missile_launcher': dict(action='missile', shot='medium_air_defence_missile', guide='air', size=1.2, sound='rocket', up=(-5, 80), seat=TOP, points=tubes((-3.6, -0.9, 16.9, 19.6), (10.8, 5.6), -13)),
@@ -285,7 +286,7 @@ def build(models, sizes, listed):
         # What moves when it aims: the barrel on its mount, the whole thing, only from side to side, or nothing (racks, pods, deck cells)
         data['moves'] = 'none' if not turns or w.get('hides') or one and hinge is None and entry['sits'] == 'hang' else \
             'barrel' if not one or hinge else 'whole' if entry['sits'] == 'wall' and wid != 'casemate_gun' else 'turns'
-        for k in ('guide', 'aim', 'volley', 'kick', 'tilt', 'shrink', 'hatch', 'scatters', 'called'):
+        for k in ('guide', 'aim', 'volley', 'kick', 'tilt', 'shrink', 'hatch', 'scatters', 'called', 'strike'):
             if k in w:
                 data[k] = w[k]
         if 'drops' in w:
